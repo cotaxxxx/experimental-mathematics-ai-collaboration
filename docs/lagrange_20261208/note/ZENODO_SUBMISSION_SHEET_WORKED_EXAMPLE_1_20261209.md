@@ -1,0 +1,70 @@
+# Zenodo 投稿票：GeoEnclosure 実例 1（ラグランジュ点）
+
+2026-12-09 · chat が用意。**投稿するのは Judge。** 下の「投稿前に済ませること」が先。
+
+## 投稿前に済ませること
+
+| # | 項目 | 状態 |
+|---|---|---|
+| 1 | Judge が結果を採用する（正の束 `5ea35bb`） | **未**（ボタンで伺う） |
+| 2 | Judge が短報を通読して確認する（日本語が正本） | 未 |
+| 3 | chat 以外の目で短報を一度読む（Muse か ChatGPT） | 未（勧め） |
+| 4 | `examples/README.md` の番号を直す（実例 1 ＝ ラグランジュ点、三軸は論文 II として別掲） | 未（Claude Code に渡す文は用意済み） |
+| 5 | 短報の頭書き「chat の草稿（Judge 未確認）」を外し、日付を公開日にする | 未（2 の後） |
+| 6 | 公開後、DOI を README と短報の関連欄に書き戻す | 公開後 |
+
+## 入力する項目
+
+| 欄 | 入れる内容 |
+|---|---|
+| Resource type | Publication / Working paper（GeoEnclosure 本体と同じ） |
+| Title | GeoEnclosure Worked Example 1: A Computation That Does Not Finish in 470 Seconds Finishes in 0.08 Seconds — The Lagrange Points as a Test Case |
+| Creators | Furuta, Katsushi（所属 DAYBREAK、ORCID 0009-0005-3129-8043） |
+| Publication date | 公開日 |
+| Version | 1.0 |
+| Languages | Japanese、English |
+| Licenses | 文書 CC BY 4.0、コード MIT |
+| Keywords | GeoEnclosure; interval arithmetic; computer-assisted proof; restricted three-body problem; Lagrange points; Krawczyk method; reproducibility; experimental mathematics |
+
+### Description（英語。そのまま貼れる）
+
+```
+Two versions of the same verified computation were run side by side with the same interval arithmetic, the same subdivision rule and the same budget. They differ only in the quantity that is measured. The naive version, which encloses the gradient of the effective potential as written, ran out of budget on 10 of 13 slabs after 11,168,459 sign tests and 470.4 s. The GeoEnclosure version, which factors out the symmetry and the degenerate factor before entering the boxes, covered the whole range in 5,370 tests and 0.08 s.
+
+The test case is the Lagrange points of the planar circular restricted three-body problem, for all mass ratios in [1e-4, 1/2]. That there are exactly five stationary points is classical and provable on paper; this note does not claim it. It records how much the choice of the measured quantity matters.
+
+The record includes what did not work: an independent check bundle by a different maker stopped at its budget after covering 1.4e-7 of the volume. Section 7 states what the example shows and what it does not.
+
+Contents: the short report (Japanese original and English translation), the preregistered verification method and reproduction code, the result of the single run, the independent check bundle and its result, and the audit records. Evidence grade: DIAGNOSTIC_ONLY.
+
+Use of AI: the verification method and code were made by Claude Code (Anthropic) under the author's direction; the check bundle by ChatGPT (OpenAI); audits and the draft of the note by Claude (Anthropic). Decisions and responsibility rest with the author.
+```
+
+### Related works
+
+| 関係 | 識別子 |
+|---|---|
+| Is supplement to | 10.5281/zenodo.24421364（GeoEnclosure 本体） |
+| References | 10.5281/zenodo.24581453（論文 II） |
+| Is supplemented by（URL） | https://github.com/cotaxxxx/GeoEnclosure |
+
+## 上げるファイル
+
+| ファイル | 中身 |
+|---|---|
+| `GeoEnclosure_Worked_Example_1_EN.md` | 短報（英訳）。最初に表示させる |
+| `GeoEnclosure_Worked_Example_1_JA.md` | 短報（日本語、正本） |
+| `GeoEnclosure_Worked_Example_1_package_20261209.zip` | 再現一式（12.3 MB、237 ファイル）。短報・正の束・その結果・検算の束・その結果・監査記録・SHA256SUMS |
+
+zip に入れていないもの（大きさのため。README に明記）：
+
+- 正の束の元出力の分割アーカイブ（約 130 MB）。GitHub の枝 `5ea35bb` にある。
+- 検算の束の符号台帳二本（約 1.80 GB と 1.56 GB）。研究 PC に保管し、SHA-256 だけ登録。
+
+短報を直したら zip は作り直す（中に短報が入っているため）。zip の SHA-256 はそのとき出し直す。
+
+## 判断が要る点
+
+1. **別の登録にするか、本体の新しい版にするか。** 11-26 の決定は「Zenodo 短報」なので、別の登録（DOI は新しい）として用意した。
+2. **監査記録を公開物に入れるか。** zip の `audit/` に Judge の裁定書と chat の監査記録が入っている。外したければ外せる。
+3. **PDF を付けるか。** 本体は Markdown で公開している。同じ形にそろえた。
