@@ -7,10 +7,10 @@
 | # | 項目 | 状態 |
 |---|---|---|
 | 1 | Judge が結果を採用する（正の束 `5ea35bb`） | **済**（2026-12-09、A1 相当。裁定 `JUDGE_RULING_LAGRANGE_ADOPTION_20261209.md`） |
-| 2 | Judge が短報を通読して確認する（日本語が正本） | 未 |
+| 2 | Judge が短報を通読して確認する（日本語が正本） | **済**（2026-12-09 09:34、修正なし） |
 | 3 | chat 以外の目で短報を一度読む | **済**：前稿を Astra が査読（反映 `cf803c4`）、改訂部分を Muse が監査（誤りなし、`MUSE_REVIEW_OF_REVISION_20261209.md`）。改訂していない部分を通して読んだのは Astra だけ |
 | 4 | `examples/README.md` の番号を直す（実例 1 ＝ ラグランジュ点、三軸は論文 II として別掲） | 未（Claude Code に渡す文は用意済み） |
-| 5 | 短報の頭書き「chat の草稿（Judge 未確認）」を外し、日付を公開日にする | 未（2 の後） |
+| 5 | 短報の頭書き「chat の草稿（Judge 未確認）」を外し、日付を公開日にする | **済**（Version 1.0、2026-12-09） |
 | 6 | 公開後、DOI を README と短報の関連欄に書き戻す | 公開後 |
 
 ## 入力する項目
@@ -54,14 +54,20 @@ Use of AI: the verification method and code were made by Claude Code (Anthropic)
 |---|---|
 | `GeoEnclosure_Worked_Example_1_EN.md` | 短報（英訳）。最初に表示させる |
 | `GeoEnclosure_Worked_Example_1_JA.md` | 短報（日本語、正本） |
-| `GeoEnclosure_Worked_Example_1_package_20261209.zip` | 再現一式（12.3 MB、237 ファイル）。短報・正の束・その結果・検算の束・その結果・監査記録・SHA256SUMS |
+| `GeoEnclosure_Worked_Example_1_package_v1.0.zip` | 再現一式（12.3 MB、237 ファイル）。短報・正の束・その結果・検算の束・その結果・監査記録・SHA256SUMS |
 
 zip に入れていないもの（大きさのため。README に明記）：
 
 - 正の束の元出力の分割アーカイブ（約 130 MB）。GitHub の枝 `5ea35bb` にある。
 - 検算の束の符号台帳二本（約 1.80 GB と 1.56 GB）。研究 PC に保管し、SHA-256 だけ登録。
 
-短報を直したら zip は作り直す（中に短報が入っているため）。zip の SHA-256 はそのとき出し直す。
+確定版の SHA-256：
+
+```
+651a06d3af1eb5de9158518652ebf90c35ee22e5a3c8a4689700c20f254311ed  GeoEnclosure_Worked_Example_1_package_v1.0.zip
+c2d7142965d75adf2621186b10e82409c24af524b852b6a835a26bd1fff9655e  GeoEnclosure_Worked_Example_1_EN.md
+ba61802e559aafbbfff5419369b7bc84524827fda106a905eb1cc8ac53b92f5e  GeoEnclosure_Worked_Example_1_JA.md
+```
 
 ## 判断が要る点
 
