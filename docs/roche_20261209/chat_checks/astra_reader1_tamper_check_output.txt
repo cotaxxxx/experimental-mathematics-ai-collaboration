@@ -1,0 +1,10 @@
+unchanged: VERIFIED  (calls 1381, at 119/'')
+line 4 LOW->RISING (a true statement): VERIFIED  (calls 1403, at 119/'')
+line 11 RISING->FALLING: UNCONFIRMED strict condition impossible: FALLING (calls 131, at 11/'0')
+line 45 CONCAVE->LOW: UNCONFIRMED strict condition impossible: LOW (calls 535, at 45/'')
+line 45 CONCAVE->RISING: UNCONFIRMED strict condition impossible: RISING (calls 547, at 45/'0')
+line 4 LOW->FALLING: UNCONFIRMED strict condition impossible: FALLING (calls 54, at 4/'0')
+line 25 RISING->LOW: UNCONFIRMED strict condition impossible: LOW (calls 307, at 25/'')
+line 43 FALLING->RISING: UNCONFIRMED strict condition impossible: RISING (calls 511, at 43/'')
+drop line 30: UNCONFIRMED partition (calls 362, at 30/'')
+SUMMARY: PASS

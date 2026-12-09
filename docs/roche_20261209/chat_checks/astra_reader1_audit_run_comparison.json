@@ -1,0 +1,26 @@
+{
+  "grade": "DIAGNOSTIC_ONLY",
+  "inputs": {
+    "identity.json": "6755c61771e3f96fe97660899741e7022ab365e2aeed42271b0f02c0fb77a14b",
+    "ledger.jsonl": "8a8276543be40935a1f962755ff167be3adabea820e162b74ce4c4b5b24f92ce",
+    "result.json": "3a10c77a8ecba6b3d4678553b1c4c613f210dc235154545c0c351a40f074ac76"
+  },
+  "readers": {
+    "reader0": {
+      "cpu": 0.119566098,
+      "exit_code": 2,
+      "reader_calls": 22,
+      "reason": "reader did not certify RISING",
+      "report_sha256": "a6a7c8b6e528c4e41f1c46b65e5b76d39e4271d030485467ae7c11817d99cef2",
+      "status": "UNCONFIRMED"
+    },
+    "reader1": {
+      "cpu": 1.721706438,
+      "exit_code": 0,
+      "reader_calls": 1381,
+      "report_sha256": "8e3a06cd587a87f3bbd03341594e7782e25e310c801bfa0c92f5d6c59f48bfd7",
+      "status": "VERIFIED"
+    }
+  },
+  "source_commit": "73d5b756fe31c9410c3104e3f466f809c16948ad"
+}
