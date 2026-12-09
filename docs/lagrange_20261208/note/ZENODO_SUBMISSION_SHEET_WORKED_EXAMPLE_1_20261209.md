@@ -18,7 +18,7 @@
 | 欄 | 入れる内容 |
 |---|---|
 | Resource type | Publication / Working paper（GeoEnclosure 本体と同じ） |
-| Title | GeoEnclosure Worked Example 1: A Computation That Does Not Finish in 470 Seconds Finishes in 0.08 Seconds — The Lagrange Points as a Test Case |
+| Title | GeoEnclosure Worked Example 1: 10 Slabs Undecided after 470 Seconds, All 13 Slabs Covered in 0.08 Seconds — The Lagrange Points as a Test Case |
 | Creators | Furuta, Katsushi（所属 DAYBREAK、ORCID 0009-0005-3129-8043） |
 | Publication date | 公開日 |
 | Version | 1.0 |
@@ -29,7 +29,7 @@
 ### Description（英語。そのまま貼れる）
 
 ```
-Two versions of the same verified computation were run side by side with the same interval arithmetic, the same subdivision rule and the same budget. They differ only in the quantity that is measured. The naive version, which encloses the gradient of the effective potential as written, ran out of budget on 10 of 13 slabs after 11,168,459 sign tests and 470.4 s. The GeoEnclosure version, which factors out the symmetry and the degenerate factor before entering the boxes, covered the whole range in 5,370 tests and 0.08 s.
+Two versions of the same verified computation were each run once, with the interval arithmetic, the rule for the direction of bisection and the limit on sign tests per slab held equal. The naive version, which encloses the gradient of the effective potential directly, reached the test budget on 10 of 13 slabs (undecided) after 11,168,459 sign tests and 470.4 CPU seconds. The GeoEnclosure version, which factors out the symmetry and the degenerate factor before entering the boxes, covered all 13 slabs in 5,370 tests and 0.08 CPU seconds. The limit was on sign tests per slab, not on time.
 
 The test case is the Lagrange points of the planar circular restricted three-body problem, for all mass ratios in [1e-4, 1/2]. That there are exactly five stationary points is classical and provable on paper; this note does not claim it. It records how much the choice of the measured quantity matters.
 

@@ -1,5 +1,5 @@
-# GeoEnclosure Worked Example 1: A Computation That Does Not Finish in 470 Seconds Finishes in 0.08 Seconds
-## The Lagrange points as a test case: changing only what is measured
+# GeoEnclosure Worked Example 1: 10 Slabs Undecided after 470 Seconds, All 13 Slabs Covered in 0.08 Seconds
+## The Lagrange points as a test case: enclosing the gradient directly versus using symmetry and factorisation
 
 2026-12-09 · DAYBREAK　/　**draft by chat (not yet confirmed by the Judge)** · English translation; the Japanese text is the original.
 
@@ -8,14 +8,14 @@ Related: GeoEnclosure research note, doi:10.5281/zenodo.24421364; Paper II (four
 
 ## Abstract
 
-Two versions were run side by side with the same interval arithmetic, the same subdivision rule and the same budget. They differ only in the quantity that is measured.
+That there are exactly five Lagrange points can be proved on paper. How much difference does it make to bring the formulas of that classical proof into an interval computation? With the interval arithmetic, the rule for the direction of bisection and the limit on sign tests per slab held equal, two versions were each run once on the research PC.
 
 | | Outcome | Sign tests | CPU time |
 |---|---|---:|---:|
-| Naive version (encloses ∇Ω as written) | out of budget on 10 of 13 slabs | 11,168,459 | 470.4 s |
-| GeoEnclosure version (replaces the measured quantity) | whole range covered | 5,370 | **0.08 s** |
+| Naive version (encloses the gradient directly) | reached the test budget on 10 of 13 slabs; undecided | 11,168,459 | 470.4 s |
+| GeoEnclosure version (uses symmetry and factorisation) | all 13 slabs covered | 5,370 | **0.08 s** |
 
-The test case is the Lagrange points of the planar circular restricted three-body problem. That there are five stationary points is a classical fact known to everyone, and it can be proved on paper. This note does not claim it. It uses a problem with a known answer to record **how much the choice of the measured quantity matters**. The range is the whole interval of mass ratios μ ∈ [10⁻⁴, 1/2].
+The limit was placed on the number of sign tests per slab, not on time. Both times are as measured by the runner; the independent re-check of the ledger was done separately. The range is the whole interval of mass ratios μ ∈ [10⁻⁴, 1/2]. The answer "five" is classical and this note does not claim it.
 
 The difference comes neither from a faster machine nor from finer boxes. It comes from how the degeneracy at small μ is handled: by pushing through it with subdivision, or by removing it first with symmetry and a rearrangement of the formula.
 
@@ -38,7 +38,7 @@ The points with ∇Ω = 0 are the Lagrange points. The three collinear points go
 
 ## 2 What the two versions share
 
-Both versions use the following four items in the same form. They differ only in the quantity measured inside a box (Sections 3 and 4).
+Common to both versions are the end lemmas, the uniqueness test, the interval arithmetic, the rule for the direction of bisection and the test budget. The GeoEnclosure version rearranges the measured formulas, uses a one-dimensional equation for the tubes on the axis, and uses the mirror symmetry for the lower half-plane (Sections 3 and 4).
 
 **End lemmas.** The far region and the neighbourhoods of the bodies are closed analytically.
 
@@ -48,7 +48,7 @@ Both versions use the following four items in the same form. They differ only in
 | N1 (larger body) | if 0 < r₁ ≤ 1/3 there is no zero |
 | N2 (smaller body) | if 0 < r₂ ≤ 1/10 and 4r₂³ ≤ μ there is no zero |
 
-The radius in N2 shrinks like μ^{1/3}. It is about nine tenths of the distance to L₁ and L₂ (the Hill scale). The bound reaches this far because the centrifugal force and the attraction of the larger body cancel exactly at P₂.
+The exclusion radius in N2 is min{1/10, (μ/4)^{1/3}}. For μ ≤ 0.004 it is about 0.909 times the Hill radius (μ/3)^{1/3}; for larger μ it is fixed at 1/10. The bound reaches the Hill scale because the centrifugal force and the attraction of the larger body cancel exactly at P₂.
 
 **Uniqueness test.** That a box X contains exactly one zero is shown by the contraction condition of Krawczyk. Such boxes, joined along μ, are called a tube.
 
@@ -63,7 +63,7 @@ The radius in N2 shrinks like μ^{1/3}. It is about nine tenths of the distance 
 ∇Ω = (Ω_x, Ω_y) is passed through interval arithmetic exactly as written.
 
 - If the interval of Ω_x or of Ω_y on a box does not contain zero, the box has no zero.
-- The tubes of all five points are built from ∇Ω and its Hessian.
+- The tubes of all five points are built from the gradient and the Hessian of the potential Ω.
 - Neither symmetry nor any rearrangement is used. The lower half-plane is covered by boxes like the upper one.
 
 ## 4 What the GeoEnclosure version measures
@@ -80,7 +80,7 @@ The radius in N2 shrinks like μ^{1/3}. It is about nine tenths of the distance 
 
 Q₁ and Q₂ are polynomials; there is no square root and no division. The off-axis zeros are the two points with r₁ = r₂ = 1, the vertices of the equilateral triangles.
 
-**On the axis.** For φ(x) = Ω_x(x, 0) we have φ′ = 1 + 2(1−μ)/|x+μ|³ + 2μ/|x−1+μ|³ > 0. So φ is strictly increasing on each of the three intervals.
+**On the axis.** For φ(x) = Ω_x(x, 0) we have φ′ = 1 + 2(1−μ)/|x+μ|³ + 2μ/|x−1+μ|³ > 0. So φ is strictly increasing on each of the three intervals (−∞,−μ), (−μ,1−μ), (1−μ,∞). On each interval φ tends to −∞ at the left end and to +∞ at the right end. Hence each interval contains exactly one zero; from left to right they are L₃, L₁, L₂.
 
 **Lower half-plane.** By mirror symmetry no boxes are made.
 
@@ -105,7 +105,9 @@ The bundle was run once on the research PC (AMD Ryzen 9 9900X).
 | 0.0008 ≤ μ < 0.1024 | 3–9 | the tubes were built, but boxes with undecided sign remained (120–230 thousand per slab) |
 | μ ≥ 0.1024 | 10–12 | covered (34 thousand to 460 thousand tests) |
 
-**Why the gap appears.** As μ → 0 the whole unit circle r₁ = 1 becomes almost stationary. On the circle ∇Ω is only of size μ, and at L₄ the determinant of the Hessian is (27/4)μ(1−μ). The naive version tries to read, box by box, the sign of this almost-zero quantity. In the GeoEnclosure version the quantities Q₁, Q₂ left after factoring out μ(1−μ) have no such degeneracy. This was not a difficulty of the kind that finer boxes resolve.
+**Why the gap appears.** On the circle r₁ = 1, along arcs that stay at least a fixed distance away from the smaller body P₂, we have ∇Ω = O(μ). The naive version tries to read, box by box, the sign of this almost-zero quantity. This was not a difficulty of the kind that finer boxes resolve.
+
+At L₄ and L₅ the Jacobian determinant of the original gradient (the Hessian determinant of Ω) is (27/4)μ(1−μ), which tends to zero as μ decreases. At the same two points the Jacobian determinant of the rearranged system is det D(Q₁,Q₂) = 4y = ±2√3, whose size does not change as the mass ratio decreases.
 
 **Comparison with the classical values (a check, not a claim).** For Earth–Moon and Saturn–Titan the five points were compared with the values published by JPL (15 digits). All five points were enclosed in boxes of width about 10⁻¹⁵, and the published values lie in the boxes within the rounding of the printed digits. The Morse indices, at seven values of μ, are two minima and three saddles; the alternating sum 2 − 3 = −1 agrees with the Euler characteristic of the plane with two points removed.
 
@@ -127,7 +129,7 @@ The machine confirmation of "exactly five" therefore rests on two things: the pr
 
 **It shows:**
 
-1. With the same interval arithmetic, the same subdivision and the same budget, the choice of the measured quantity separates "out of budget" from "0.08 seconds".
+1. With the interval arithmetic, the bisection rule and the test budget held equal, rearranging the measured formulas separates "10 slabs undecided" from "the whole range in 0.08 seconds".
 2. The difference comes from handling symmetry (factoring out y) and the degenerate factor (factoring out μ(1−μ)) in the formula, before entering the boxes.
 3. It is one instance of the basic policy of GeoEnclosure: before increasing computation, think about how to reduce it.
 
