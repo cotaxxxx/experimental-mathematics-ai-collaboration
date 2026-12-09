@@ -64,9 +64,9 @@ zip に入れていないもの（大きさのため。README に明記）：
 確定版の SHA-256：
 
 ```
-651a06d3af1eb5de9158518652ebf90c35ee22e5a3c8a4689700c20f254311ed  GeoEnclosure_Worked_Example_1_package_v1.0.zip
-c2d7142965d75adf2621186b10e82409c24af524b852b6a835a26bd1fff9655e  GeoEnclosure_Worked_Example_1_EN.md
-ba61802e559aafbbfff5419369b7bc84524827fda106a905eb1cc8ac53b92f5e  GeoEnclosure_Worked_Example_1_JA.md
+f9e570e017273a12762aacd43e793ca5ea084102554f9bc0a6a06d37eeefaa96  GeoEnclosure_Worked_Example_1_package_v1.0.zip
+86716b00962f96c9f2e166660c6cec12581e1ed47f555db219292eb4a20063ea  GeoEnclosure_Worked_Example_1_EN.md
+ef6f29657bc51f0566e998692bdb4b364f7e5eed8d77456f1b139a061e697643  GeoEnclosure_Worked_Example_1_JA.md
 ```
 
 ## 判断が要る点

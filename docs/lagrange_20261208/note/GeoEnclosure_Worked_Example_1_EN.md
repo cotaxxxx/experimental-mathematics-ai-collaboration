@@ -1,7 +1,7 @@
 # GeoEnclosure Worked Example 1: 10 Slabs Undecided after 470 Seconds, All 13 Slabs Covered in 0.08 Seconds
 ## The Lagrange points as a test case: enclosing the gradient directly versus using symmetry and factorisation
 
-2026-12-09 · DAYBREAK　/　**draft by chat (not yet confirmed by the Judge)** · English translation; the Japanese text is the original.
+2026-12-09 · DAYBREAK · Version 1.0 · English translation; the Japanese text is the original.
 
 Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043.
 Related: GeoEnclosure research note, doi:10.5281/zenodo.24421364; Paper II (four zero curves of the triaxial ellipsoid), doi:10.5281/zenodo.24581453.
