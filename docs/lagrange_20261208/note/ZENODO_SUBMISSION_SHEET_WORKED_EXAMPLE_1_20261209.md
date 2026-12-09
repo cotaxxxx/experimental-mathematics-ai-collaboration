@@ -11,7 +11,7 @@
 | 3 | chat 以外の目で短報を一度読む | **済**：前稿を Astra が査読（反映 `cf803c4`）、改訂部分を Muse が監査（誤りなし、`MUSE_REVIEW_OF_REVISION_20261209.md`）。改訂していない部分を通して読んだのは Astra だけ |
 | 4 | `examples/README.md` の番号を直す（実例 1 ＝ ラグランジュ点、三軸は論文 II として別掲） | **済**（GeoEnclosure main `3d822a5`、`0c26d45`） |
 | 5 | 短報の頭書き「chat の草稿（Judge 未確認）」を外し、日付を公開日にする | **済**（Version 1.0、2026-12-09） |
-| 6 | 公開後、DOI を README と短報の関連欄に書き戻す | 公開後 |
+| 6 | 公開後、DOI を README に書き戻す（短報は変えない） | **済**（2026-12-09 公開、doi:10.5281/zenodo.25006930。記録 `RECORD_WORKED_EXAMPLE_1_PUBLISHED.md`） |
 
 ## 入力する項目
 
