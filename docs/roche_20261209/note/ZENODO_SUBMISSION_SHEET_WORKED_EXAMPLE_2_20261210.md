@@ -12,7 +12,7 @@
 | 4 | 英訳 | **済**（数字と式は日本語と機械的に照合済み）。Judge は登録の前に一度見る |
 | 5 | 頭書きを Version 1.0 にし、日付を公開日にする | **済**（Version 1.0、2026-12-10、`9277a77`） |
 | 6 | 再現一式の zip と SHA-256 | **済**（下） |
-| 7 | 公開後、DOI を GeoEnclosure の `examples/README.md` に書き戻す | 公開後 |
+| 7 | 公開後、DOI を GeoEnclosure の `examples/README.md` に書き戻す | **済**（2026-12-10 公開、doi:10.5281/zenodo.25021789。記録 `RECORD_WORKED_EXAMPLE_2_PUBLISHED.md`） |
 
 ## 入力する項目
 
