@@ -54,7 +54,7 @@ Use of AI: the verification method and code were made by Claude Code (Anthropic)
 |---|---|
 | `GeoEnclosure_Worked_Example_1_EN.md` | 短報（英訳）。最初に表示させる |
 | `GeoEnclosure_Worked_Example_1_JA.md` | 短報（日本語、正本） |
-| `GeoEnclosure_Worked_Example_1_package_v1.0.zip` | 再現一式（12.3 MB、237 ファイル）。短報・正の束・その結果・検算の束・その結果・監査記録・SHA256SUMS |
+| `GeoEnclosure_Worked_Example_1_package_v1.0.zip` | 再現一式（約 12 MB、269 ファイル）。短報・正の束・その結果・検算の束・その結果・監査記録・SHA256SUMS |
 
 zip に入れていないもの（大きさのため。README に明記）：
 
