@@ -1,0 +1,4 @@
+lens_M/LEDGER_M_ge: 葉 13351 到達できない深さの組 0 祖先が葉である葉 0
+lens_M/LEDGER_M_naive: 葉 1304710 到達できない深さの組 0 祖先が葉である葉 0
+lens_T/LEDGER_T_ge: 葉 3609 到達できない深さの組 0 祖先が葉である葉 0
+lens_T/LEDGER_T_naive: 葉 44680 到達できない深さの組 0 祖先が葉である葉 0
