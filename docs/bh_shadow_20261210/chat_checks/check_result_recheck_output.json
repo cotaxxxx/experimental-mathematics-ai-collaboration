@@ -1,0 +1,24 @@
+{
+ "solver": {
+  "points": 48,
+  "sides": {
+   "outside": 19,
+   "inside": 26,
+   "horizon": 3
+  },
+  "disagreements_with_chat_table": 0,
+  "examples": [],
+  "result": "COVERED"
+ },
+ "reader": {
+  "points": 48,
+  "sides": {
+   "outside": 19,
+   "inside": 26,
+   "horizon": 3
+  },
+  "disagreements_with_chat_table": 0,
+  "examples": [],
+  "result": "VERIFIED"
+ }
+}

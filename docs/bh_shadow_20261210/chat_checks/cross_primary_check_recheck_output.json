@@ -1,0 +1,706 @@
+{
+ "points": 48,
+ "compared": 36,
+ "outside_primary_range": 12,
+ "disagreements": 0,
+ "in_band": 0,
+ "rows": [
+  {
+   "point": [
+    "0",
+    "-6",
+    "-2"
+   ],
+   "a": "0",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "0",
+    "-6",
+    "0"
+   ],
+   "a": "0",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "0",
+    "-6",
+    "4"
+   ],
+   "a": "0",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "0",
+    "-2",
+    "-2"
+   ],
+   "a": "0",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "0",
+    "-2",
+    "0"
+   ],
+   "a": "0",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "0",
+    "-2",
+    "4"
+   ],
+   "a": "0",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "0",
+    "0",
+    "-2"
+   ],
+   "a": "0",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "0",
+    "0",
+    "0"
+   ],
+   "a": "0",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "0",
+    "0",
+    "4"
+   ],
+   "a": "0",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "0",
+    "6",
+    "-2"
+   ],
+   "a": "0",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "0",
+    "6",
+    "0"
+   ],
+   "a": "0",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "0",
+    "6",
+    "4"
+   ],
+   "a": "0",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/3",
+    "-6",
+    "-2"
+   ],
+   "a": "3/5",
+   "check_side": "horizon",
+   "check_count": 1,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/3",
+    "-6",
+    "0"
+   ],
+   "a": "3/5",
+   "check_side": "horizon",
+   "check_count": 1,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/3",
+    "-6",
+    "4"
+   ],
+   "a": "3/5",
+   "check_side": "horizon",
+   "check_count": 1,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/3",
+    "-2",
+    "-2"
+   ],
+   "a": "3/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/3",
+    "-2",
+    "0"
+   ],
+   "a": "3/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/3",
+    "-2",
+    "4"
+   ],
+   "a": "3/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "B",
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/3",
+    "0",
+    "-2"
+   ],
+   "a": "3/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/3",
+    "0",
+    "0"
+   ],
+   "a": "3/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/3",
+    "0",
+    "4"
+   ],
+   "a": "3/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/3",
+    "6",
+    "-2"
+   ],
+   "a": "3/5",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/3",
+    "6",
+    "0"
+   ],
+   "a": "3/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/3",
+    "6",
+    "4"
+   ],
+   "a": "3/5",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/2",
+    "-6",
+    "-2"
+   ],
+   "a": "4/5",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/2",
+    "-6",
+    "0"
+   ],
+   "a": "4/5",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/2",
+    "-6",
+    "4"
+   ],
+   "a": "4/5",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/2",
+    "-2",
+    "-2"
+   ],
+   "a": "4/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/2",
+    "-2",
+    "0"
+   ],
+   "a": "4/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/2",
+    "-2",
+    "4"
+   ],
+   "a": "4/5",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/2",
+    "0",
+    "-2"
+   ],
+   "a": "4/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/2",
+    "0",
+    "0"
+   ],
+   "a": "4/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/2",
+    "0",
+    "4"
+   ],
+   "a": "4/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/2",
+    "6",
+    "-2"
+   ],
+   "a": "4/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/2",
+    "6",
+    "0"
+   ],
+   "a": "4/5",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [
+    "I"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "1/2",
+    "6",
+    "4"
+   ],
+   "a": "4/5",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [
+    "O"
+   ],
+   "outside_primary_range": false,
+   "agree": true
+  },
+  {
+   "point": [
+    "31/32",
+    "-6",
+    "-2"
+   ],
+   "a": "1984/1985",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [],
+   "outside_primary_range": true,
+   "agree": null
+  },
+  {
+   "point": [
+    "31/32",
+    "-6",
+    "0"
+   ],
+   "a": "1984/1985",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [],
+   "outside_primary_range": true,
+   "agree": null
+  },
+  {
+   "point": [
+    "31/32",
+    "-6",
+    "4"
+   ],
+   "a": "1984/1985",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [],
+   "outside_primary_range": true,
+   "agree": null
+  },
+  {
+   "point": [
+    "31/32",
+    "-2",
+    "-2"
+   ],
+   "a": "1984/1985",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [],
+   "outside_primary_range": true,
+   "agree": null
+  },
+  {
+   "point": [
+    "31/32",
+    "-2",
+    "0"
+   ],
+   "a": "1984/1985",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [],
+   "outside_primary_range": true,
+   "agree": null
+  },
+  {
+   "point": [
+    "31/32",
+    "-2",
+    "4"
+   ],
+   "a": "1984/1985",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [],
+   "outside_primary_range": true,
+   "agree": null
+  },
+  {
+   "point": [
+    "31/32",
+    "0",
+    "-2"
+   ],
+   "a": "1984/1985",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [],
+   "outside_primary_range": true,
+   "agree": null
+  },
+  {
+   "point": [
+    "31/32",
+    "0",
+    "0"
+   ],
+   "a": "1984/1985",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [],
+   "outside_primary_range": true,
+   "agree": null
+  },
+  {
+   "point": [
+    "31/32",
+    "0",
+    "4"
+   ],
+   "a": "1984/1985",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [],
+   "outside_primary_range": true,
+   "agree": null
+  },
+  {
+   "point": [
+    "31/32",
+    "6",
+    "-2"
+   ],
+   "a": "1984/1985",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [],
+   "outside_primary_range": true,
+   "agree": null
+  },
+  {
+   "point": [
+    "31/32",
+    "6",
+    "0"
+   ],
+   "a": "1984/1985",
+   "check_side": "inside",
+   "check_count": 0,
+   "ge_leaf_kinds": [],
+   "outside_primary_range": true,
+   "agree": null
+  },
+  {
+   "point": [
+    "31/32",
+    "6",
+    "4"
+   ],
+   "a": "1984/1985",
+   "check_side": "outside",
+   "check_count": 2,
+   "ge_leaf_kinds": [],
+   "outside_primary_range": true,
+   "agree": null
+  }
+ ]
+}

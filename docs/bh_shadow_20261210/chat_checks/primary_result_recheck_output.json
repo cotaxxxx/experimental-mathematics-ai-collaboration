@@ -1,0 +1,38 @@
+{
+ "ge": {
+  "columns": 203791,
+  "leaves": {
+   "O": 203791,
+   "I": 195742,
+   "B": 200946
+  },
+  "area_sum_is_1": true,
+  "columns_inside_another": 0,
+  "beta_chain_defects": 0,
+  "volume_fraction": {
+   "I": 0.32139719842553993,
+   "O": 0.6744096898858966,
+   "B": 0.004193111688563515
+  }
+ },
+ "ge_sample": {
+  "columns_sampled": 2000,
+  "from_a_above_0.99": 500,
+  "columns_with_a_above_0.99": 8135,
+  "violations": 0,
+  "examples": []
+ },
+ "naive": {
+  "leaves": {
+   "I": 47571,
+   "O": 151959,
+   "o": 1467933
+  },
+  "volume_sum_is_1": true,
+  "read_volume_fraction": 0.5486278533935547,
+  "sampled_leaves": 2000,
+  "violations": 0,
+  "examples": []
+ },
+ "ratio_budget_over_ge_tests": 21.72090479084981
+}
