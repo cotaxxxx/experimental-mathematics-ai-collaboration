@@ -32,7 +32,7 @@ R(r₊) = (2r₊ + aα)² ≥ 0。
 | 影の縁の外側（下の直線を除く） | 2 | 外の大きい根で向きを変えて遠くへ抜ける |
 | 直線 α = −2r₊/a の上（a > 0。影の外側にある） | 1 | 向きを変えて抜ける。もう 1 個の根がちょうど地平線の上にある |
 
-**地平線に根が触れる条件そのものは既知である.** 測地線の動径運動を根の並び方で分類した Compère, Liu & Long（arXiv:2106.03141v2、§3.6、式 (3.67)）は、光について地平線で R = (2r₊ − aλ)² ≥ 0 であり、根が地平線に触れるのは λ = 2r₊/a のとき、かつそのときだけだと書いている（λ = L/E = ξ）。光子軌道の値より大きいこと（λ_ph+ < λ₊）も記している。ただし同論文が書いているのは保存量の条件までで、画面の上の直線 α = −2r₊/a としては書いていない。影の外で根が開区間で 1 個になるという、影の数え方への帰結も書いていない。**影の数え方の中でのこの直線は、既知とは言えない。**地平線の角速度は Ω_H = a/(2r₊) なので、これは光の L/E が 1/Ω_H に等しい場合、つまり E − Ω_H L = 0 の場合にあたる。
+**地平線に根が触れる条件そのものは既知である.** 測地線の動径運動を根の並び方で分類した Compère, Liu & Long（arXiv:2106.03141v2、§3.6、式 (3.67)）は、光について地平線で R = (2r₊ − aλ)² ≥ 0 であり、根が地平線に触れるのは λ = 2r₊/a のとき、かつそのときだけだと書いている（λ = L/E = ξ）。光子軌道の値より大きいこと（λ_ph+ < λ₊）も記している。地平線の角速度は Ω_H = a/(2r₊) なので、この条件は光の L/E が 1/Ω_H に等しい場合、つまり E − Ω_H L = 0 の場合にあたる。ただし同論文が書いているのは保存量の条件までで、画面の上の直線 α = −2r₊/a としては書いていない。影の外で根が開区間で 1 個になるという、影の数え方への帰結も書いていない。**影の数え方の中でのこの直線は、既知とは言えない。**
 
 この直線には、GeoEnclosure の実例を作る途中で偶然行き当たった。本稿の目的は GeoEnclosure の手順を実例で示すことで、この直線の研究ではない。
 
@@ -306,7 +306,7 @@ P(r) = r³ − 3r² + 2a²r − aw(r − 1)。P は (1, ∞) にただ一つの�
 - S. E. Gralla, D. E. Holz, R. M. Wald, Black hole shadows, photon rings, and lensing rings, arXiv:1906.00873（p. 1、付録 A.2 を正の束の作り手が確認）。
 - E. Teo, Spherical orbits around a Kerr black hole, arXiv:2007.04022（式 (3.8) を正の束の作り手が確認）。
 - E. Himwich, M. D. Johnson, A. Lupsasca, A. Strominger, Universal polarimetric signatures of the black hole photon ring, Phys. Rev. D 101, 084020 (2020), arXiv:2001.08750（§II を検算の束の作り手が照合）。
-- G. Compère, Y. Liu, J. Long, Classification of radial Kerr geodesic motion, arXiv:2106.03141（§2.2、§3.2、§3.6 を監査が確認）。
+- G. Compère, Y. Liu, J. Long, Classification of radial Kerr geodesic motion, arXiv:2106.03141v2（§2.2、§3.2、§3.6 を監査が確認。§3.6、p. 31 は著者も確認）。
 - A. P. Porfyriadis, Y. Shi, A. Strominger, Photon emission near extreme Kerr black holes, arXiv:1607.06028（§1〜§3 を監査が確認）。
 - K. Furuta, *GeoEnclosure* (Version 1.0), Zenodo, 2026. doi:10.5281/zenodo.24421364.
 - K. Furuta, *GeoEnclosure Worked Example 1* (Version 1.0), Zenodo, 2026. doi:10.5281/zenodo.25006930.
