@@ -1,0 +1,28 @@
+== naive: status COVERED, calls 139715, pending []
+  records 139715 = trials 10 + nodes 139705; tags {'SPLIT': 69852, 'NO': 69387, 'OUT': 440, 'C': 8, 'B': 16, 'R': 2}
+  cert R: radius 2^-16, K strictly inside X True, X physical True, float root in K True, max gap [59.9945, 60.0110] deg
+  cert B: radius 2^-12, K strictly inside X True, X physical True, float root in K True, max gap [91.8682, 92.1319] deg
+  cert C: radius 2^-12, K strictly inside X True, X physical True, float root in K True, max gap [198.6429, 198.9945] deg
+  max-gap intervals pairwise disjoint: True
+  preorder rebuild complete, every split has both children, depth <= 105: True; leaves 69853; max depth 59
+  reader leaf records 69853, boxes differing from the rebuilt boxes 0, reader decisions {'NO': 69387, 'OUT': 440, 'C': 8, 'B': 16, 'R': 2}
+  OUT leaves with a gap < 1/256 turn on the whole box: 440/440
+  NO leaves 69387: no physical point 0, excluded by natural form 55313, by mean-value form 0, by Krawczyk 13735, by the auditor's own bisection (<= 12 levels, <= 4096 boxes) 339, not confirmed by the auditor 0
+  root R: 12 chart representations, leaf tags met {'R': 22}
+  root B: 12 chart representations, leaf tags met {'B': 16}
+  root C: 12 chart representations, leaf tags met {'C': 12}
+== geo: status COVERED, calls 1890, pending []
+  records 1890 = trials 10 + nodes 1880; tags {'SPLIT': 939, 'NO': 916, 'B': 2, 'OUT': 17, 'R': 3, 'C': 3}
+  cert R: radius 2^-16, K strictly inside X True, X physical True, float root in K True, max gap [59.9945, 60.0110] deg
+  cert B: radius 2^-12, K strictly inside X True, X physical True, float root in K True, max gap [91.8682, 92.1319] deg
+  cert C: radius 2^-12, K strictly inside X True, X physical True, float root in K True, max gap [198.6429, 198.9945] deg
+  max-gap intervals pairwise disjoint: True
+  preorder rebuild complete, every split has both children, depth <= 105: True; leaves 941; max depth 30
+  reader leaf records 941, boxes differing from the rebuilt boxes 0, reader decisions {'NO': 916, 'B': 2, 'OUT': 17, 'R': 3, 'C': 3}
+  OUT leaves with a gap < 1/256 turn on the whole box: 17/17
+  NO leaves 916: no physical point 0, excluded by natural form 661, by mean-value form 0, by Krawczyk 253, by the auditor's own bisection (<= 12 levels, <= 4096 boxes) 2, not confirmed by the auditor 0
+  root R: 23 chart representations, leaf tags met {'R': 33}
+  root B: 4 chart representations, leaf tags met {'B': 4}
+  root C: 4 chart representations, leaf tags met {'C': 4}
+
+problems: 0
