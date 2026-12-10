@@ -4,7 +4,7 @@
 2026-12-10 · DAYBREAK · Version 1.0 · English translation; the Japanese text is the original.
 
 Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043.
-Related: GeoEnclosure research note, doi:10.5281/zenodo.24421364; Worked Example 1 (Lagrange points), doi:10.5281/zenodo.25006930; Worked Example 2 (Roche limit), doi:10.5281/zenodo.25021789; Worked Example 3 (image count of a gravitational lens).
+Related: GeoEnclosure research note, doi:10.5281/zenodo.24421364; Worked Example 1 (Lagrange points), doi:10.5281/zenodo.25006930; Worked Example 2 (Roche limit), doi:10.5281/zenodo.25021789; Worked Example 3 (image count of a gravitational lens), doi:10.5281/zenodo.25046672.
 
 ## Abstract
 
@@ -225,3 +225,4 @@ The primary bundle (derivation and reproduction code) was made by Claude Code (A
 - K. Furuta, *GeoEnclosure* (Version 1.0), Zenodo, 2026. doi:10.5281/zenodo.24421364.
 - K. Furuta, *GeoEnclosure Worked Example 1* (Version 1.0), Zenodo, 2026. doi:10.5281/zenodo.25006930.
 - K. Furuta, *GeoEnclosure Worked Example 2* (Version 1.0), Zenodo, 2026. doi:10.5281/zenodo.25021789.
+- K. Furuta, *GeoEnclosure Worked Example 3* (Version 1.0), Zenodo, 2026. doi:10.5281/zenodo.25046672.

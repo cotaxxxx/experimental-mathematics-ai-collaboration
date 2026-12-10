@@ -14,7 +14,7 @@
 | 6 | 再現一式の zip と SHA-256 | **済**（下） |
 | 7 | 公開後、DOI を GeoEnclosure の `examples/README.md` に書き戻す | 公開のあと |
 
-実例 3 の DOI：短報の「関連」は実例 3 を DOI なしで挙げている。実例 3 の DOI が先に予約できたら、監査が短報に入れて zip を作り直す（数分）。
+実例 3 の DOI：予約された **10.5281/zenodo.25046672**（Judge の Zenodo 画面、19:34 JST）を、短報の「関連」と文献に入れて zip を作り直した（下のハッシュは作り直した後のもの）。
 
 ## 入力する項目
 
@@ -50,7 +50,7 @@ Use of AI: the primary bundle was made by Claude Code (Anthropic) under the auth
 | Is supplement to | 10.5281/zenodo.24421364（GeoEnclosure 本体） | Publication / Working paper |
 | References | 10.5281/zenodo.25006930（実例 1。同じ模型） | Publication / Working paper |
 | References | 10.5281/zenodo.25021789（実例 2） | Publication / Working paper |
-| References | 実例 3 の DOI（予約できたら） | Publication / Working paper |
+| References | 10.5281/zenodo.25046672（実例 3） | Publication / Working paper |
 | Is supplemented by（URL） | https://github.com/cotaxxxx/GeoEnclosure | Software |
 
 ## 上げるファイル
@@ -61,22 +61,22 @@ Use of AI: the primary bundle was made by Claude Code (Anthropic) under the auth
 | `GeoEnclosure_Worked_Example_4_JA.md` | 短報（日本語、正本） |
 | `GeoEnclosure_Worked_Example_4_package_v1.0.zip` | 再現一式 |
 
-zip は 8,690,741 バイト、167 項目（149 ファイルと 18 フォルダ）。内訳は、短報 2、正の束 19、その結果 43、検算の束 24、その結果 29、裁定・監査・査読 28、README・ライセンス・一覧 4。除外したものはない。ファイルごとのハッシュは `PACKAGE_v1.0_SHA256SUMS.txt`。
+zip は 8,690,781 バイト、167 項目（149 ファイルと 18 フォルダ）。内訳は、短報 2、正の束 19、その結果 43、検算の束 24、その結果 29、裁定・監査・査読 28、README・ライセンス・一覧 4。除外したものはない。ファイルごとのハッシュは `PACKAGE_v1.0_SHA256SUMS.txt`。
 
 確定版の SHA-256：
 
 ```
-49ee51cd25270bf283b2b964491b763127e0aa70a4bd9131165d426eaf06c613  GeoEnclosure_Worked_Example_4_package_v1.0.zip
-dece7122cd9519980d0f6cb2c863dd0ce40e43770a0c899c720d80e4feaae21e  GeoEnclosure_Worked_Example_4_EN.md
-7b8bf8b327f7aa0e64e74d78ee93cac7282fb15849abec0c1e770b3aecda83ed  GeoEnclosure_Worked_Example_4_JA.md
+e47863660ca7b0756e5423637e48c084c6aa1890048ca8df09c20f0286812fd7  GeoEnclosure_Worked_Example_4_package_v1.0.zip
+05e7e5f601764060864e72ef8e20c0931bb7b19a5638b43a89dafa884b0223f3  GeoEnclosure_Worked_Example_4_EN.md
+99a2219b4f2a2ce9323d5a3f7c956fe5204fa4bd03e8b1d4aa38044e650d4f8f  GeoEnclosure_Worked_Example_4_JA.md
 ```
 
 MD5（Zenodo の画面と照らす用）：
 
 ```
-ec4d7960c62f2280b7be752f8e41980c  GeoEnclosure_Worked_Example_4_package_v1.0.zip
-ecf4699975d661eac6ce40935f9382fa  GeoEnclosure_Worked_Example_4_EN.md
-9eaeea78a4ee077c03390bcf097d06c3  GeoEnclosure_Worked_Example_4_JA.md
+044f008825c655f518201b4c3f1fcf9e  GeoEnclosure_Worked_Example_4_package_v1.0.zip
+6d7910329eba7c75a0042304ca875e95  GeoEnclosure_Worked_Example_4_EN.md
+bea2b511bfb938dd68c20f36928962f6  GeoEnclosure_Worked_Example_4_JA.md
 ```
 
 ## 公開の前の確認

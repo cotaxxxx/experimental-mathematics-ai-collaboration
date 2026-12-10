@@ -4,7 +4,7 @@
 2026-12-10 · DAYBREAK · Version 1.0（日本語が正本）
 
 著者：古田 勝士（DAYBREAK）、ORCID 0009-0005-3129-8043。
-関連：GeoEnclosure 研究ノート doi:10.5281/zenodo.24421364、実例 1（ラグランジュ点）doi:10.5281/zenodo.25006930、実例 2（ロッシュ限界）doi:10.5281/zenodo.25021789、実例 3（重力レンズの像の数）。
+関連：GeoEnclosure 研究ノート doi:10.5281/zenodo.24421364、実例 1（ラグランジュ点）doi:10.5281/zenodo.25006930、実例 2（ロッシュ限界）doi:10.5281/zenodo.25021789、実例 3（重力レンズの像の数）doi:10.5281/zenodo.25046672。
 
 ## 要旨
 
@@ -225,3 +225,4 @@ C₂ > C₃ を全質量比で証明した文献は、二人の作り手とも�
 - K. Furuta, *GeoEnclosure* (Version 1.0), Zenodo, 2026. doi:10.5281/zenodo.24421364.
 - K. Furuta, *GeoEnclosure Worked Example 1* (Version 1.0), Zenodo, 2026. doi:10.5281/zenodo.25006930.
 - K. Furuta, *GeoEnclosure Worked Example 2* (Version 1.0), Zenodo, 2026. doi:10.5281/zenodo.25021789.
+- K. Furuta, *GeoEnclosure Worked Example 3* (Version 1.0), Zenodo, 2026. doi:10.5281/zenodo.25046672.
