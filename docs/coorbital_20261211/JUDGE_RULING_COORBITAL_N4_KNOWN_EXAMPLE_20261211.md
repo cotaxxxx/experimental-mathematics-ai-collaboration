@@ -26,4 +26,6 @@
    - 計画に書いた条件だけを実装する。
    - 証拠の格は DIAGNOSTIC_ONLY。
    - 鏡映対称性を使うなら、それは Albouy–Fu の定理への依存として書く。
-5. 作り手の割り当ては未決（Judge が決める）。
+5. 作り手（2026-12-11 08:2x JST 頃、Judge のボタン「Astra・Claude Code（推奨）」）。この追記を加えた commit を正とする。
+   - 正の束（素朴版・GeoEnclosure 版・導出）：Astra。依頼書は `REQUEST_ASTRA_COORBITAL_N4_PRIMARY_20261211.md`。N = 6 の自分の束（8ceff02）の設計とコードを土台にしてよい。
+   - 検算の束：Claude Code。順番は N = 6 の検算の束 → 五体問題の正の束 → N = 4 の検算の束。依頼書は正の束の監査の後に出す。
