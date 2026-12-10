@@ -1,6 +1,6 @@
 # Zenodo 投稿票：GeoEnclosure 実例 4（ロッシュ・ローブ）
 
-2026-12-10 · Claude（監査）が用意。**投稿するのは Judge。** 公開日は 2026-12-11（Judge。実例 3 と同じ日）。
+2026-12-10 · Claude（監査）が用意。**投稿するのは Judge。** 公開日は **2026-12-10**（Judge。実例 3 と同じ日。今夜の投稿に合わせて 12-11 から直した、5608a55）。
 
 ## 投稿前に済ませること
 
@@ -10,7 +10,7 @@
 | 2 | Judge の通読 | **済**（直しの指示なし） |
 | 3 | 監査以外の目で短報を読む | **済**（Muse：「このまま公開してよい」。観察一つを採用し、要旨の倍率を「約 130〜590 倍」に） |
 | 4 | 英訳 | **済**（数字は日本語と機械的に照合） |
-| 5 | 頭書きを Version 1.0、日付を 2026-12-11 に | **済**（9a54eb7） |
+| 5 | 頭書きを Version 1.0、日付を公開日に | **済**（2026-12-10、5608a55） |
 | 6 | 再現一式の zip と SHA-256 | **済**（下） |
 | 7 | 公開後、DOI を GeoEnclosure の `examples/README.md` に書き戻す | 公開のあと |
 
@@ -23,7 +23,7 @@
 | Resource type | Publication / Working paper |
 | Title | GeoEnclosure Worked Example 4: Only One Side Reached the Ends — The Order in Which the Roche Lobes Open, with Interval Arithmetic |
 | Creators | Furuta, Katsushi（所属 DAYBREAK、ORCID 0009-0005-3129-8043） |
-| Publication date | **2026-12-11**（初期値は UTC で出るので、違えば直す） |
+| Publication date | **2026-12-10** |
 | Version | 1.0 |
 | Languages | Japanese、English |
 | Licenses | 文書 CC BY 4.0、コード MIT |
@@ -61,22 +61,22 @@ Use of AI: the primary bundle was made by Claude Code (Anthropic) under the auth
 | `GeoEnclosure_Worked_Example_4_JA.md` | 短報（日本語、正本） |
 | `GeoEnclosure_Worked_Example_4_package_v1.0.zip` | 再現一式 |
 
-zip は 8,690,747 バイト、167 項目（149 ファイルと 18 フォルダ）。内訳は、短報 2、正の束 19、その結果 43、検算の束 24、その結果 29、裁定・監査・査読 28、README・ライセンス・一覧 4。除外したものはない。ファイルごとのハッシュは `PACKAGE_v1.0_SHA256SUMS.txt`。
+zip は 8,690,741 バイト、167 項目（149 ファイルと 18 フォルダ）。内訳は、短報 2、正の束 19、その結果 43、検算の束 24、その結果 29、裁定・監査・査読 28、README・ライセンス・一覧 4。除外したものはない。ファイルごとのハッシュは `PACKAGE_v1.0_SHA256SUMS.txt`。
 
 確定版の SHA-256：
 
 ```
-c9b74bce27122271e2f16bd41af6cb90ee48e9faf1059f4db61790db78e6ae41  GeoEnclosure_Worked_Example_4_package_v1.0.zip
-f4da7ab008351acd58154a7c5a42d11b9963069d75e86f23a8d65c95945eabf5  GeoEnclosure_Worked_Example_4_EN.md
-b81ebc4c45fd9ef885894815982265aa67ad2cc1268183ef504f7581e928284d  GeoEnclosure_Worked_Example_4_JA.md
+49ee51cd25270bf283b2b964491b763127e0aa70a4bd9131165d426eaf06c613  GeoEnclosure_Worked_Example_4_package_v1.0.zip
+dece7122cd9519980d0f6cb2c863dd0ce40e43770a0c899c720d80e4feaae21e  GeoEnclosure_Worked_Example_4_EN.md
+7b8bf8b327f7aa0e64e74d78ee93cac7282fb15849abec0c1e770b3aecda83ed  GeoEnclosure_Worked_Example_4_JA.md
 ```
 
 MD5（Zenodo の画面と照らす用）：
 
 ```
-1d06157ff865ca39406d213ee874a759  GeoEnclosure_Worked_Example_4_package_v1.0.zip
-2d783eba11acfde49ce12b42b1b2fe3f  GeoEnclosure_Worked_Example_4_EN.md
-edd0ae5b681213aeea089b7eb450791d  GeoEnclosure_Worked_Example_4_JA.md
+ec4d7960c62f2280b7be752f8e41980c  GeoEnclosure_Worked_Example_4_package_v1.0.zip
+ecf4699975d661eac6ce40935f9382fa  GeoEnclosure_Worked_Example_4_EN.md
+9eaeea78a4ee077c03390bcf097d06c3  GeoEnclosure_Worked_Example_4_JA.md
 ```
 
 ## 公開の前の確認

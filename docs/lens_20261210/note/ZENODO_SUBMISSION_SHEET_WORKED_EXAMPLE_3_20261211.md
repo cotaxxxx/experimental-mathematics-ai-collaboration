@@ -1,6 +1,6 @@
 # Zenodo 投稿票：GeoEnclosure 実例 3（重力レンズの像の数）
 
-2026-12-10 · Claude（監査）が用意。**投稿するのは Judge。** 公開日は 2026-12-11（Judge）。
+2026-12-10 · Claude（監査）が用意。**投稿するのは Judge。** 公開日は **2026-12-10**（Judge。今夜の投稿に合わせて 12-11 から直した、5608a55）。
 
 ## 投稿前に済ませること
 
@@ -10,7 +10,7 @@
 | 2 | Judge の通読（日本語が正本） | **済**（12-10 06:57、直しの指示なし） |
 | 3 | 監査以外の目で短報を読む | **済**（Muse：「修正後に公開」。反映は e2e28bb） |
 | 4 | 英訳 | **済**（数字は日本語と機械的に照合） |
-| 5 | 頭書きを Version 1.0、日付を公開日に | **済**（2026-12-11、da8dd76） |
+| 5 | 頭書きを Version 1.0、日付を公開日に | **済**（2026-12-10、5608a55） |
 | 6 | 再現一式の zip と SHA-256 | **済**（下） |
 | 7 | 公開後、DOI を GeoEnclosure の `examples/README.md` に書き戻す | 公開のあと |
 
@@ -21,7 +21,7 @@
 | Resource type | Publication / Working paper |
 | Title | GeoEnclosure Worked Example 3: The Side That Removed the Centre from the Equation Won — Counting the Images of a Gravitational Lens with Interval Arithmetic |
 | Creators | Furuta, Katsushi（所属 DAYBREAK、ORCID 0009-0005-3129-8043） |
-| Publication date | **2026-12-11**（初期値は UTC で出るので、違えば直す） |
+| Publication date | **2026-12-10** |
 | Version | 1.0 |
 | Languages | Japanese、English |
 | Licenses | 文書 CC BY 4.0、コード MIT |
@@ -63,17 +63,17 @@ zip は 6,438,574 バイト、187 項目（166 ファイルと 21 フォルダ�
 確定版の SHA-256：
 
 ```
-aa3ae1f633574c635217eb6f123056b7a6dd0fa2e62bc978418d7535c64cda39  GeoEnclosure_Worked_Example_3_package_v1.0.zip
-b2da5551fe9b5b8ce091c33c53a4ee0a7761b1ad536c9f71bf38f0f14aba6858  GeoEnclosure_Worked_Example_3_EN.md
-f230c1b23ef61fa85a3d9a5ce22b420b9d123ee72d408a8b41a37fc128c48c2e  GeoEnclosure_Worked_Example_3_JA.md
+ba7295ebf094340a0a848d74d74b32f17f78dadacb1768aea70f0d7910682a2e  GeoEnclosure_Worked_Example_3_package_v1.0.zip
+4a2a32f7562f3e4b6322c236cef7d25c765cc378b8063166faaea427a63114ca  GeoEnclosure_Worked_Example_3_EN.md
+865029bbb2270a0a17995ca4b6c1f4443cdd4e0672f47e306f880b838581530f  GeoEnclosure_Worked_Example_3_JA.md
 ```
 
 MD5（Zenodo の画面と照らす用）：
 
 ```
-2b0ada323e602ce6b88b8f4159c3f74a  GeoEnclosure_Worked_Example_3_package_v1.0.zip
-0f3a7763969d02bd5ae3585c7f05b3ab  GeoEnclosure_Worked_Example_3_EN.md
-d0d98f60d034d934e294dea4dda2abf3  GeoEnclosure_Worked_Example_3_JA.md
+f46d2e51e6a142730b018e70e63df26d  GeoEnclosure_Worked_Example_3_package_v1.0.zip
+9a2a5dd7e573c296b9039aa67a55cdc8  GeoEnclosure_Worked_Example_3_EN.md
+22dd5a391ad92ebebd9771407a6c03ae  GeoEnclosure_Worked_Example_3_JA.md
 ```
 
 ## 公開の前の確認
