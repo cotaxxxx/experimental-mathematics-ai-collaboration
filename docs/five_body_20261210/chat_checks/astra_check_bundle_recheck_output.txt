@@ -1,0 +1,12 @@
+[1] q^2 = t^2+t+1 in v: True;  z = v/(1-v): True;  dt/dv = (4*v**2 - 6*v + 3)/(4*v**2*(v - 1)**2);  t at v = 1/2, 3/4, sqrt3/2: [-1, 0, 1]
+[1] reader chart w = 1 - v gives the written t, q: True
+[1] reader B = (P + sqrt3 Q)/S for all signs: True;  solver B = U + sqrt3 V: True
+[2] d Omega/dx on the axis equals beta*D - (A - c t): max difference 4.59e-41
+[3] sign of dOmega/dtheta = sign(-sin 3 theta): violations 0 of 4000 samples
+[4] B near the ends of J0..J3: (-0.57735, 2.24217e+11); (-2.24217e+11, 2.07735e-36); (2.07735e-36, 3.33333e+35); (3.33333e+35, -0.57735)  (-c = -0.57735)
+[5] mu = 1/3: auditor per interval [1, 0, 1, 1], total 9 | solver: per interval [1, 0, 1, 1], total 9, auditor's root inside its v interval 3/3 | reader: per interval [1, 0, 1, 1], total 9, auditor's root inside its v interval 3/3
+[5] mu = 31/32: auditor per interval [1, 0, 1, 1], total 9 | solver: per interval [1, 0, 1, 1], total 9, auditor's root inside its v interval 3/3 | reader: per interval [1, 0, 1, 1], total 9, auditor's root inside its v interval 3/3
+[5] mu = 127/128: auditor per interval [1, 2, 1, 1], total 15 | solver: per interval [1, 2, 1, 1], total 15, auditor's root inside its v interval 5/5 | reader: per interval [1, 2, 1, 1], total 15, auditor's root inside its v interval 5/5
+[5] mu = 1: auditor per interval [1, 1, 0, 1], total 10 | solver: per interval [1, 1, 0, 1], total 10, auditor's root inside its v interval 3/3 | reader: per interval [1, 1, 0, 1], total 10, auditor's root inside its v interval 3/3
+
+problems: 0
