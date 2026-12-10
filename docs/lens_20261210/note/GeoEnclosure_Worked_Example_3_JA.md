@@ -1,7 +1,7 @@
 # GeoEnclosure 実例 3：中心を式から消した方が勝った
 ## 重力レンズの像の数で、GeoEnclosure 版は 56 万回で被覆、素朴版は 6,711 万回を使い切っても未決が残った
 
-2026-12-11 · DAYBREAK · Version 1.0（日本語が正本）
+2026-12-10 · DAYBREAK · Version 1.0（日本語が正本）
 
 著者：古田 勝士（DAYBREAK）、ORCID 0009-0005-3129-8043。
 関連：GeoEnclosure 研究ノート doi:10.5281/zenodo.24421364、実例 1（ラグランジュ点）doi:10.5281/zenodo.25006930、実例 2（ロッシュ限界）doi:10.5281/zenodo.25021789。

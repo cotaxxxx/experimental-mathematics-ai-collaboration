@@ -1,7 +1,7 @@
 # GeoEnclosure Worked Example 4: Only One Side Reached the Ends
 ## Recounting the order in which the Roche lobes open, L₁ → L₂ → L₃, for mass ratios from 0 to 1/2 with interval arithmetic
 
-2026-12-11 · DAYBREAK · Version 1.0 · English translation; the Japanese text is the original.
+2026-12-10 · DAYBREAK · Version 1.0 · English translation; the Japanese text is the original.
 
 Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043.
 Related: GeoEnclosure research note, doi:10.5281/zenodo.24421364; Worked Example 1 (Lagrange points), doi:10.5281/zenodo.25006930; Worked Example 2 (Roche limit), doi:10.5281/zenodo.25021789; Worked Example 3 (image count of a gravitational lens).

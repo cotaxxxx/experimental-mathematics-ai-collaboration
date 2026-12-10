@@ -1,7 +1,7 @@
 # GeoEnclosure Worked Example 3: The Side That Removed the Centre from the Equation Won
 ## Counting the images of a gravitational lens: the GeoEnclosure version covered the range in 563,852 tests; the naive version used all 67,108,864 tests and still left boxes undecided
 
-2026-12-11 · DAYBREAK · Version 1.0 · English translation; the Japanese text is the original.
+2026-12-10 · DAYBREAK · Version 1.0 · English translation; the Japanese text is the original.
 
 Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043.
 Related: GeoEnclosure research note, doi:10.5281/zenodo.24421364; Worked Example 1 (Lagrange points), doi:10.5281/zenodo.25006930; Worked Example 2 (Roche limit), doi:10.5281/zenodo.25021789.
