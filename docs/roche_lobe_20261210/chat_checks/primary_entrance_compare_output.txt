@@ -1,0 +1,11 @@
+E1 μ=9.09495e-13 形A  C1−C2=1.2126596e-12 C2−C3=4.0610657e-8 C3−C4=1.8189894e-12 | ge OK | ge-r1 OK | naive 読めず | naive-r1 読めず
+E2 μ=5.96046e-8 形A  C1−C2=7.9472923e-8 C2−C3=6.5683239e-5 C3−C4=1.1920929e-7 | ge OK | ge-r1 OK | naive OK | naive-r1 OK
+E3 μ=6.10352e-5 形A  C1−C2=8.138529e-5 C2−C3=0.0063619098 C3−C4=0.00012206651 | ge OK | ge-r1 OK | naive OK | naive-r1 OK
+E4 μ=0.000976563 形A  C1−C2=0.0013023433 C2−C3=0.037068895 C3−C4=0.0019521513 | ge OK | ge-r1 OK | naive OK | naive-r1 OK
+E5 μ=0.015625 形A  C1−C2=0.020793888 C2−C3=0.18211054 C3−C4=0.031000007 | ge OK | ge-r1 OK | naive OK | naive-r1 OK
+E6 μ=0.125 形A  C1−C2=0.16162821 C2−C3=0.37597787 C3−C4=0.23362448 | ge OK | ge-r1 OK | naive OK | naive-r1 OK
+E7 μ=0.25 形A  C1−C2=0.30946475 C2−C3=0.31625304 C3−C4=0.43244102 | ge OK | ge-r1 OK | naive OK | naive-r1 OK
+E8 μ=0.375 形B  C1−C2=0.4388384 C2−C3=0.17317431 C3−C4=0.59228922 | ge OK | ge-r1 OK | naive OK | naive-r1 OK
+E9 μ=0.499023 形B  C1−C2=0.54250865 C2−C3=0.0013881301 C3−C4=0.70610048 | ge OK | ge-r1 OK | naive OK | naive-r1 OK
+E10 μ=0.5 形B  C1−C2=0.54320378 C2−C3=0.0 C3−C4=0.70679622 | ge OK | ge-r1 OK | naive 読めず | naive-r1 読めず
+参照値と合わない記録 0
