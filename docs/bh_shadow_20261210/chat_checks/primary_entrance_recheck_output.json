@@ -1,0 +1,236 @@
+{
+ "E1": {
+  "point": [
+   "0",
+   "3",
+   "2"
+  ],
+  "open": 0,
+  "closed": 0,
+  "m": 18.0,
+  "side": "inside",
+  "L": 17.976509534532063,
+  "U": 18.00294337658352,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": "I",
+  "ge_leaf_ok": true,
+  "naive_kind": null,
+  "naive_ok": true
+ },
+ "E2": {
+  "point": [
+   "1/2",
+   "0",
+   "1/2"
+  ],
+  "open": 0,
+  "closed": 0,
+  "m": 25.969839684414143,
+  "side": "inside",
+  "L": 25.968755695134593,
+  "U": 25.977899269951727,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": "I",
+  "ge_leaf_ok": true,
+  "naive_kind": "I",
+  "naive_ok": true
+ },
+ "E3": {
+  "point": [
+   "1/2",
+   "0",
+   "6"
+  ],
+  "open": 2,
+  "closed": 2,
+  "m": 25.969839684414143,
+  "side": "outside",
+  "L": 25.968755695134593,
+  "U": 25.977899269951727,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": "O",
+  "ge_leaf_ok": true,
+  "naive_kind": "O",
+  "naive_ok": true
+ },
+ "E4": {
+  "point": [
+   "1/2",
+   "-239/32",
+   "1"
+  ],
+  "open": 2,
+  "closed": 2,
+  "m": -48.5634765625,
+  "side": "outside",
+  "L": null,
+  "U": -48.498909612235735,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": "O",
+  "ge_leaf_ok": true,
+  "naive_kind": null,
+  "naive_ok": true
+ },
+ "E5": {
+  "point": [
+   "1023/1024",
+   "0",
+   "1"
+  ],
+  "open": 0,
+  "closed": 0,
+  "m": 22.32507874880812,
+  "side": "inside",
+  "L": 22.324479088719002,
+  "U": 22.346744441436424,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": "I",
+  "ge_leaf_ok": true,
+  "naive_kind": "I",
+  "naive_ok": true
+ },
+ "E6": {
+  "point": [
+   "1023/1024",
+   "-17/8",
+   "1/4"
+  ],
+  "open": 2,
+  "closed": 2,
+  "m": -1.2678232192993164,
+  "side": "outside",
+  "L": null,
+  "U": -1.250882043822239,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": "O",
+  "ge_leaf_ok": true,
+  "naive_kind": null,
+  "naive_ok": true
+ },
+ "E7": {
+  "point": [
+   "1023/1024",
+   "-2",
+   "1/4"
+  ],
+  "open": 0,
+  "closed": 0,
+  "m": 4.04733447010101,
+  "side": "inside",
+  "L": 3.2193650908358036,
+  "U": 4.25089834476492,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": null,
+  "ge_leaf_ok": true,
+  "naive_kind": null,
+  "naive_ok": true
+ },
+ "E8": {
+  "point": [
+   "1/1024",
+   "5",
+   "1"
+  ],
+  "open": 0,
+  "closed": 0,
+  "m": 2.019524789551679,
+  "side": "inside",
+  "L": 1.980403340989633,
+  "U": 2.0243971805551673,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": "I",
+  "ge_leaf_ok": true,
+  "naive_kind": null,
+  "naive_ok": true
+ },
+ "E9": {
+  "point": [
+   "1/1048576",
+   "5",
+   "1"
+  ],
+  "open": 0,
+  "closed": 0,
+  "m": 2.0000190734801637,
+  "side": "inside",
+  "L": 1.9608823763585328,
+  "U": 2.004894673691424,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": "I",
+  "ge_leaf_ok": true,
+  "naive_kind": null,
+  "naive_ok": true
+ },
+ "E10": {
+  "point": [
+   "1/2",
+   "0",
+   "11/2"
+  ],
+  "open": 2,
+  "closed": 2,
+  "m": 25.969839684414143,
+  "side": "outside",
+  "L": 25.968755695134593,
+  "U": 25.977899269951727,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": "O",
+  "ge_leaf_ok": true,
+  "naive_kind": "O",
+  "naive_ok": true
+ },
+ "E11": {
+  "point": [
+   "1/2",
+   "0",
+   "5"
+  ],
+  "open": 0,
+  "closed": 0,
+  "m": 25.969839684414143,
+  "side": "inside",
+  "L": 25.968755695134593,
+  "U": 25.977899269951727,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": "I",
+  "ge_leaf_ok": true,
+  "naive_kind": "I",
+  "naive_ok": true
+ },
+ "E12": {
+  "point": [
+   "1/2",
+   "6",
+   "0"
+  ],
+  "open": 0,
+  "closed": 0,
+  "m": 1.4293937226147229,
+  "side": "inside",
+  "L": 1.3894606588272975,
+  "U": 1.4338684848485652,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": "I",
+  "ge_leaf_ok": true,
+  "naive_kind": "I",
+  "naive_ok": true
+ },
+ "E13": {
+  "point": [
+   "1/2",
+   "13/2",
+   "0"
+  ],
+  "open": 2,
+  "closed": 2,
+  "m": -3.9272958559164888,
+  "side": "outside",
+  "L": -3.971192493928529,
+  "U": -3.9224177985852777,
+  "m_in_[L,U]": true,
+  "ge_leaf_at_point": "O",
+  "ge_leaf_ok": true,
+  "naive_kind": "O",
+  "naive_ok": true
+ }
+}

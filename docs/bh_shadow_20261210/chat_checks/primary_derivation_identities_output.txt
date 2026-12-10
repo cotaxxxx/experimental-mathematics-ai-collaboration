@@ -1,0 +1,21 @@
+OK    R(q=0) equals the ruling's R
+OK    F' = 2gP/Delta^2 (F=g^2/Delta)
+OK    P = (r-1)(G - a w)
+OK    G' = 2((r-1)^3 + 1 - A)/(r-1)^2
+OK    P(r+) = -(r+ - 1) s
+OK    s = 2r+ - q + a alpha
+OK    case 3 (s=0): R'(r+) = -2 kappa K
+OK    P(rho)=0: g(rho) = 2 rho Delta(rho)/(rho-1)
+OK    K_c = g^2/Delta = 4 rho^2 Delta/(rho-1)^2
+OK    xi_c formula
+OK    eta_c formula
+OK    rho=2(1+cos t): rho(rho-3)^2 = 2(1+cos 3t)
+OK    df/dr
+OK    df/dalpha
+OK    df/da
+OK    expanded R (section 9)
+OK    dR/dalpha
+OK    dR/da
+OK    dR/dr
+OK    R/r^4 = T(1/r)
+OK    a=0,q=0: P = rho^2(rho-3), m_K = 27
