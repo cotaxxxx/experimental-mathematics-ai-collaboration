@@ -1,0 +1,4 @@
+max gap   60.0000 deg  hits   4775  gaps (np.float64(60.0), np.float64(60.0), np.float64(60.0), np.float64(60.0), np.float64(60.0), np.float64(60.0))
+max gap   91.9561 deg  hits  16131  gaps (np.float64(40.5199), np.float64(40.5199), np.float64(47.524), np.float64(91.9561), np.float64(91.9561), np.float64(47.524))
+max gap  198.8187 deg  hits   4531  gaps (np.float64(28.5367), np.float64(30.0128), np.float64(36.3095), np.float64(198.8187), np.float64(36.3095), np.float64(30.0128))
+classes: 3
