@@ -1,0 +1,4 @@
+leaves 224 | propagated box feasible 224 | feasible midpoint 224
+own bisection up to 16 levels / 65536 boxes per leaf: tried 224, confirmed 212 (ids passed on: [2275042, 2280319, 2431381, 3204561, 3247754, 3315825, 3596465, 3614882, 3840027, 7376556, 7500362, 7902237])  (1s)
+own bisection up to 20 levels / 1048576 boxes per leaf: tried 12, confirmed 12  (1s)
+not confirmed after all passes: 0 []

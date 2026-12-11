@@ -1,0 +1,4 @@
+leaves 224 leaves with a Newton root inside the box: 0
+classes reached (counts over all starts): {'C60.39': 3287, 'A69': 40, 'B60.55': 713, 'heptagon': 17}
+closest root to a leaf (rad, outside distance): min 2.343e-02 median 6.112e-02 max 1.593e-01
+nearest class per leaf: Counter({'C60.39': 217, 'B60.55': 4, 'A69': 3})
