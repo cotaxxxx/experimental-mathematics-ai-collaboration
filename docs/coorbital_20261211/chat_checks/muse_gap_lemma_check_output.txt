@@ -1,0 +1,11 @@
+theta_a = 1.891082 rad (108.351 deg)
+A. N=4: tested 198505, corrected bound violated 0, uncorrected bound violated 0, max(lhs - corrected rhs) = -6.087e-02
+A. N=6: tested 197126, corrected bound violated 0, uncorrected bound violated 0, max(lhs - corrected rhs) = -7.083e-01
+A. N=8: tested 195610, corrected bound violated 0, uncorrected bound violated 0, max(lhs - corrected rhs) = -1.209e+00
+B. N=3: classes 3, max gaps [120.0, 138.765, 265.278], smallest gap over all 47.361 deg, bound 2pi/(3N) = 40.000 deg, holds True
+B. N=4: classes 3, max gaps [90.0, 120.0, 239.649], smallest gap over all 37.356 deg, bound 2pi/(3N) = 30.000 deg, holds True
+B. N=5: classes 3, max gaps [72.0, 105.627, 218.276], smallest gap over all 32.660 deg, bound 2pi/(3N) = 24.000 deg, holds True
+B. N=6: classes 3, max gaps [60.0, 91.956, 198.819], smallest gap over all 28.537 deg, bound 2pi/(3N) = 20.000 deg, holds True
+B. N=7: classes 5, max gaps [51.429, 60.392, 60.548, 69.332, 179.447], smallest gap over all 26.278 deg, bound 2pi/(3N) = 17.143 deg, holds True
+B. N=8: classes 3, max gaps [45.0, 92.302, 157.011], smallest gap over all 24.460 deg, bound 2pi/(3N) = 15.000 deg, holds True
+B. N=9: classes 1, max gaps [40.0], smallest gap over all 40.000 deg, bound 2pi/(3N) = 13.333 deg, holds True
