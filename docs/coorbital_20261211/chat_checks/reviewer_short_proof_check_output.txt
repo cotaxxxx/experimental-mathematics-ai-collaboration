@@ -1,0 +1,5 @@
+N=4: tested 99245, violations 0, max(lhs - rhs) = -8.958e-03
+N=5: tested 98909, violations 0, max(lhs - rhs) = -1.552e-01
+N=6: tested 98558, violations 0, max(lhs - rhs) = -3.758e-01
+N=8: tested 97790, violations 0, max(lhs - rhs) = -7.746e-01
+N=12: tested 96340, violations 0, max(lhs - rhs) = -3.272e+00
