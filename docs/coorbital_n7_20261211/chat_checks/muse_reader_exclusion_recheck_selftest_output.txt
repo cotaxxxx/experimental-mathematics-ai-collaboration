@@ -1,0 +1,15 @@
+# self-test of muse_reader_exclusion_recheck.py on the published reader v3 ledgers (GeoEnclosure muse/coorbital-check-20261211 runs/v3), auditor 2026-12-12
+chat reader exclusion recheck N=4; numpy 2.5.3; python 3.13.18; THA 1.8910822898
+  records 1059, statuses {'bisected': 529, 'excluded': 486, 'certified': 44}, excluded leaves to recheck 486 (0s)
+[2r] N=4 reader excluded leaves 486: constraint 0, natural 419, Krawczyk (feasible midpoint) 52, own bisection 15, not confirmed 0
+
+problems: 0   (seconds 0)
+chat reader exclusion recheck N=6; numpy 2.5.3; python 3.13.18; THA 1.8910822898
+  records 85137, statuses {'bisected': 42568, 'excluded': 42553, 'certified': 16}, excluded leaves to recheck 42553 (0s)
+[2r] N=6 reader excluded leaves 42553: constraint 0, natural 35539, Krawczyk (feasible midpoint) 4688, own bisection 2326, not confirmed 0
+
+problems: 0   (seconds 1)
+# tamper test: N=6 reader ledger with all 16 certified leaves relabelled 'excluded' (must report 16)
+[2r] N=6 reader excluded leaves 42569: constraint 0, natural 35539, Krawczyk (feasible midpoint) 4688, own bisection 2326, not confirmed 16 ids e.g. [29797, 40476, 56635, 60783, 62977, 67811, 72615, 78198, 79271, 79279, 79666, 82573, 82644, 82905, 85135, 85136]
+
+problems: 16   (seconds 4)
