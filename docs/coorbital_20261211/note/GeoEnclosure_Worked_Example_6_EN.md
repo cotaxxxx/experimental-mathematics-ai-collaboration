@@ -1,7 +1,7 @@
 # GeoEnclosure Worked Example 6: The Equilibria of Six Satellites Ran Out at Three (Conditionally)
 ## Equal-mass coorbital satellites: an answer check at N = 4, then an interval-arithmetic diagnosis at N = 6
 
-2026-12-xx · DAYBREAK · Version 1.0 (the Japanese text is authoritative)
+2026-12-11 · DAYBREAK · Version 1.0 (the Japanese text is authoritative)
 
 Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043.
 Related: GeoEnclosure research note doi:10.5281/zenodo.24421364; Worked Examples 1–5 (doi:10.5281/zenodo.25006930, 25021789, 25046672, 25047991, 25049180).
