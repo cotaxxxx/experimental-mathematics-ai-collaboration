@@ -1,0 +1,12 @@
+theta_a check: fp(1.88)=0.0156116 fp(1.90)=-0.0124444
+theta_a = 1.89108228985
+type-E179    sum-2pi=-2.93e-18 max|F|= 7.32e-17 |detJ|=2.87945e+7 polish shift= 2.02e-18 min gap=26.277669 deg (>= 17.142857: True) max gap=179.44717 axes=[('sat', 6), ('gap', 2)]
+type-A69     sum-2pi= 8.07e-18 max|F|= 5.03e-17 |detJ|=    60.367 polish shift= 4.22e-18 min gap=39.581203 deg (>= 17.142857: True) max gap=69.33227 axes=[('sat', 3), ('gap', 6)]
+type-B60.55  sum-2pi=-2.93e-18 max|F|=  1.0e-17 |detJ|=  0.493123 polish shift= 2.08e-18 min gap=45.399971 deg (>= 17.142857: True) max gap=60.548136 axes=[('sat', 5), ('gap', 1)]
+type-C60.39  sum-2pi=-7.93e-18 max|F|= 2.88e-17 |detJ|=  0.674149 polish shift= 3.91e-18 min gap=44.135698 deg (>= 17.142857: True) max gap=60.391818 axes=[('sat', 1), ('gap', 4)]
+heptagon     sum-2pi= 7.47e-20 max|F|= 2.08e-19 |detJ|=  0.245497 polish shift= 1.07e-20 min gap=51.428571 deg (>= 17.142857: True) max gap=51.428571 axes=[('sat', 0), ('sat', 1), ('sat', 2), ('sat', 3), ('sat', 4), ('sat', 5), ('sat', 6), ('gap', 0), ('gap', 1), ('gap', 2), ('gap', 3), ('gap', 4), ('gap', 5), ('gap', 6)]
+distinct classes among candidates: 5 of 5
+ledger bytes per decision (N=6 v5 solver): 280.7
+  2e+06 decisions -> ledger ~ 0.56 GB (x7/6 for one more coordinate: 0.66 GB)
+  8e+06 decisions -> ledger ~ 2.25 GB (x7/6 for one more coordinate: 2.62 GB)
+  2e+07 decisions -> ledger ~ 5.61 GB (x7/6 for one more coordinate: 6.55 GB)
