@@ -34,3 +34,19 @@
      - N = 6 の solver と同定
      - reader は流し直さない。
   3. 2 類になった solver の台帳と結果は、失敗の記録としてそのまま残し、公開物に入れる。
+
+## 追記（2026-12-11 12:2x JST）：v5 で solver を流し直す（承認）
+
+- **この追記を加えた commit の 40 桁の ID を、v5 の流し直しの承認とする。**
+- 監査：`CHAT_AUDIT_MUSE_COORBITAL_CHECK_V5_ZIP_20261211.md`（173e955、合格）。Judge はボタンで「今流す（推奨）」を選んだ。
+- 対象：`coorbital-check-v5.zip`（SHA-256 bb798014c5b505efff12a4d187fd5976c26a26de26408ab4e41d1c8f71c64835）。Dig が `muse/coorbital-check-20261211` に別の commit で登録する。v3 の結果と直す前の版は残す。
+- 研究 PC で各一回流す。
+  1. `artificial_tests.py`
+  2. `regression_center_bug.py`
+  3. N = 4 の solver → 同定（reader の結果は `runs/v3/n4_reader/result.json`）
+  4. N = 6 の solver → 同定（reader の結果は `runs/v3/n6_reader/result.json`）
+- 決まり：
+  - reader は流し直さない。
+  - 1 か 2 が失敗したら 3・4 に進まない。
+  - 起動は `env --default-signal=INT`、`OPENBLAS_NUM_THREADS=1`。再試行しない。
+  - 結果は `runs/v5/` に登録する。
