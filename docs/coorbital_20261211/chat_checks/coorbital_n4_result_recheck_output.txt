@@ -1,0 +1,28 @@
+== n4_naive: status COVERED, calls 2396, pending []
+  records 2396 = trials 5 + nodes 2391; tags {'SPLIT': 1195, 'NO': 1142, 'OUT': 26, 'E2': 11, 'E1': 9, 'E3': 8}
+  cert E3: radius 2^-10, K strictly inside X True, X physical True, float root in K True, max gap [89.6484, 90.7031] deg
+  cert E1: radius 2^-8, K strictly inside X True, X physical True, float root in K True, max gap [117.1875, 122.8125] deg
+  cert E2: radius 2^-10, K strictly inside X True, X physical True, float root in K True, max gap [239.2971, 240.0002] deg
+  max-gap intervals pairwise disjoint: True
+  preorder rebuild complete, every split has both children, depth <= 105: True; leaves 1196; max depth 26
+  reader leaf records 1196, boxes differing from the rebuilt boxes 0, reader decisions {'NO': 1142, 'OUT': 26, 'E2': 11, 'E1': 9, 'E3': 8}
+  OUT leaves with a gap < 1/256 turn on the whole box: 26/26
+  NO leaves 1142: no physical point 0, excluded by natural form 980, by mean-value form 0, by Krawczyk 161, by the auditor's own bisection (<= 12 levels, <= 4096 boxes) 1, not confirmed by the auditor 0
+  root E1: 8 chart representations, leaf tags met {'E1': 12}
+  root E2: 8 chart representations, leaf tags met {'E2': 8}
+  root E3: 8 chart representations, leaf tags met {'E3': 64}
+== n4_geo: status COVERED, calls 253, pending []
+  records 253 = trials 5 + nodes 248; tags {'SPLIT': 123, 'NO': 112, 'E1': 2, 'E3': 6, 'E2': 2, 'OUT': 3}
+  cert E3: radius 2^-10, K strictly inside X True, X physical True, float root in K True, max gap [89.6484, 90.7031] deg
+  cert E1: radius 2^-8, K strictly inside X True, X physical True, float root in K True, max gap [117.1875, 122.8125] deg
+  cert E2: radius 2^-10, K strictly inside X True, X physical True, float root in K True, max gap [239.2971, 240.0002] deg
+  max-gap intervals pairwise disjoint: True
+  preorder rebuild complete, every split has both children, depth <= 105: True; leaves 125; max depth 13
+  reader leaf records 125, boxes differing from the rebuilt boxes 0, reader decisions {'NO': 112, 'E1': 2, 'E3': 6, 'E2': 2, 'OUT': 3}
+  OUT leaves with a gap < 1/256 turn on the whole box: 3/3
+  NO leaves 112: no physical point 0, excluded by natural form 84, by mean-value form 0, by Krawczyk 28, by the auditor's own bisection (<= 12 levels, <= 4096 boxes) 0, not confirmed by the auditor 0
+  root E1: 4 chart representations, leaf tags met {'E1': 4}
+  root E2: 4 chart representations, leaf tags met {'E2': 4}
+  root E3: 16 chart representations, leaf tags met {'E3': 40}
+
+problems: 0
