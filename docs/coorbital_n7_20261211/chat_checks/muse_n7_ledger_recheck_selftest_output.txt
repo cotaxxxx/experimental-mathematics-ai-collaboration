@@ -1,0 +1,74 @@
+# self-test of muse_n7_ledger_recheck.py on the published ledgers of Muse's N=4/N=6 check (GeoEnclosure muse/coorbital-check-20261211: runs/v5 solver, runs/v3 reader), run by the auditor 2026-12-11
+chat ledger recheck N=4; numpy 2.5.3; python 3.13.18; THA 1.8910822898
+  own root square: gaps deg [90.0, 90.0, 90.0, 90.0] max|F| 3.9e-18
+  own root 60-120: gaps deg [60.0, 60.0, 120.0, 120.0] max|F| 1.4e-15
+  own root kite: gaps deg [41.497721, 37.355908, 41.497721, 239.64865] max|F| 5.1e-15
+  solver: loaded 2049 records from <ledgers>/v5/n4_solver/ledger.jsonl (0s)
+[1] N=4 solver: nodes 2049, statuses {'bisected': 1024, 'excluded': 981, 'certified': 44}, one root True, tree complete and children are midpoint halves True, shrunk children 330, inflated certified children 40
+[2] N=4 solver excluded leaves 981: natural/constraint 866, Krawczyk 114, own bisection 0, not confirmed 1 ids e.g. [1862]
+  (0s)
+[3] N=4 solver root square: leaves met {'certified': 64}
+[3] N=4 solver root 60-120: leaves met {'certified': 64}
+[3] N=4 solver root kite: leaves met {'certified': 8}
+[3] N=4 solver: certified leaves 44, containing none of the auditor's roots 0
+[4] N=4 solver: undecided leaves 0
+  reader: loaded 1059 records from <ledgers>/v3/n4_reader/ledger.jsonl (0s)
+[1] N=4 reader: nodes 1059, statuses {'bisected': 529, 'excluded': 486, 'certified': 44}, one root True, tree complete and children are midpoint halves True, shrunk children 262, inflated certified children 43
+[3] N=4 reader root square: leaves met {'certified': 64}
+[3] N=4 reader root 60-120: leaves met {'certified': 64}
+[3] N=4 reader root kite: leaves met {'certified': 8}
+[3] N=4 reader: certified leaves 44, containing none of the auditor's roots 0
+[4] N=4 reader: undecided leaves 0
+
+problems: 1   (seconds 0)
+# (N=4 leaf 1862 is the known case confirmed with 40-digit Krawczyk: docs/coorbital_20261211/chat_checks/muse_v5_leaf1862_check.py)
+chat ledger recheck N=6; numpy 2.5.3; python 3.13.18; THA 1.8910822898
+  own root hexagon: gaps deg [60.0, 60.0, 60.0, 60.0, 60.0, 60.0] max|F| 1.8e-15
+  own root A: gaps deg [47.524007, 40.519869, 40.519869, 47.524007, 91.956124, 91.956124] max|F| 1.7e-15
+  own root B: gaps deg [30.012786, 28.536734, 30.012786, 36.309484, 198.818727, 36.309484] max|F| 9.2e-15
+  solver: loaded 258505 records from <ledgers>/v5/n6_solver/ledger.jsonl (2s)
+[1] N=6 solver: nodes 258505, statuses {'bisected': 129252, 'excluded': 129240, 'certified': 13}, one root True, tree complete and children are midpoint halves True, shrunk children 26576, inflated certified children 4
+[2] N=6 solver excluded leaves 129240: natural/constraint 109648, Krawczyk 19592, own bisection 0, not confirmed 0
+  (4s)
+[3] N=6 solver root hexagon: leaves met {'certified': 12}
+[3] N=6 solver root A: leaves met {'certified': 12}
+[3] N=6 solver root B: leaves met {'certified': 12}
+[3] N=6 solver: certified leaves 13, containing none of the auditor's roots 0
+[4] N=6 solver: undecided leaves 0
+  reader: loaded 85137 records from <ledgers>/v3/n6_reader/ledger.jsonl (4s)
+[1] N=6 reader: nodes 85137, statuses {'bisected': 42568, 'excluded': 42553, 'certified': 16}, one root True, tree complete and children are midpoint halves True, shrunk children 13620, inflated certified children 10
+[3] N=6 reader root hexagon: leaves met {'certified': 24}
+[3] N=6 reader root A: leaves met {'certified': 16}
+[3] N=6 reader root B: leaves met {'certified': 12}
+[3] N=6 reader: certified leaves 16, containing none of the auditor's roots 0
+[4] N=6 reader: undecided leaves 0
+
+problems: 0   (seconds 5)
+# tamper tests on the N=6 solver ledger (each must report problems > 0)
+## drop
+[1] N=6 solver: nodes 258504, statuses {'bisected': 129252, 'excluded': 129239, 'certified': 13}, one root True, tree complete and children are midpoint halves False, shrunk children 13, inflated certified children 0 | ids are not exactly 0..max once each; some node's parent is missing or not bisected; bisected nodes without exactly 2 children: 58289 e.g. [6, 14, 25, 28, 46]; children not midpoint halves of parent: 129238 e.g. parents [15, 16, 17, 18, 19]
+[2] N=6 solver excluded leaves 129239: natural/constraint 109647, Krawczyk 19592, own bisection 0, not confirmed 0
+[3] N=6 solver root hexagon: leaves met {'REMOVED': 12}
+[3] N=6 solver root A: leaves met {'REMOVED': 12}
+[3] N=6 solver root B: leaves met {'REMOVED': 12}
+[3] N=6 solver: certified leaves 13, containing none of the auditor's roots 13 ids [179153, 179597, 190455, 200619, 203829, 230750, 230752, 239472, 241731, 252592, 256360, 256361, 258503]; boxes e.g. lo [0.5237486939337376, 0.6336476123013219, 3.469410816073408, 0.6336403231820684, 0.5236785712536167] hi [0.5238951589166455, 0.633792448943659, 3.4706722096603717, 0.6337997380629151, 0.5239652815967725]
+[4] N=6 solver: undecided leaves 0
+problems: 17   (seconds 4)
+## relabel
+[1] N=6 solver: nodes 258505, statuses {'bisected': 129252, 'excluded': 129253}, one root True, tree complete and children are midpoint halves True, shrunk children 26580, inflated certified children 0
+[2] N=6 solver excluded leaves 129253: natural/constraint 109648, Krawczyk 19592, own bisection 0, not confirmed 13 ids e.g. [179154, 179598, 190456, 200620, 203830, 230751, 230753, 239473, 241732, 252593, 256361, 256362, 258504]
+[3] N=6 solver root hexagon: leaves met {'excluded': 12}
+[3] N=6 solver root A: leaves met {'excluded': 12}
+[3] N=6 solver root B: leaves met {'excluded': 12}
+[3] N=6 solver: certified leaves 0, containing none of the auditor's roots 0
+[4] N=6 solver: undecided leaves 0
+problems: 16   (seconds 4)
+## fakecert
+[1] N=6 solver: nodes 258505, statuses {'bisected': 129252, 'excluded': 129239, 'certified': 14}, one root True, tree complete and children are midpoint halves True, shrunk children 26576, inflated certified children 4
+[2] N=6 solver excluded leaves 129239: natural/constraint 109647, Krawczyk 19592, own bisection 0, not confirmed 0
+[3] N=6 solver root hexagon: leaves met {'certified': 12}
+[3] N=6 solver root A: leaves met {'certified': 12}
+[3] N=6 solver root B: leaves met {'certified': 12}
+[3] N=6 solver: certified leaves 14, containing none of the auditor's roots 1 ids [1272]; boxes e.g. lo [0.3490658503988659, 2.443460952792061, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659] hi [0.6108652381980153, 2.705260340591211, 0.8726646259971649, 0.8726646259971649, 0.8726646259971649]
+[4] N=6 solver: undecided leaves 0
+problems: 1   (seconds 3)
