@@ -289,9 +289,9 @@ B は衛星を通る軸（V 型）、C は隙間を通る軸（E 型）に乗る
 - H. Salo, C. F. Yoder, The dynamics of coorbital satellite systems, *Astronomy and Astrophysics* 205 (1988) 309–327（原論文は未読。数は Cors, Llibre & Ollé と Llibre の講演資料による）。
 - J. M. Cors, J. Llibre, M. Ollé, Central configurations of the planar coorbital satellite problem, *Celestial Mechanics and Dynamical Astronomy* 89 (2004) 319–342（著者版の本文を、二つの束の作り手が確認。§3、表 3〜7）。
 - A. Albouy, Y. Fu, Relative equilibria of four identical satellites, *Proceedings of the Royal Society A* 465 (2009) 2633–2645, doi:10.1098/rspa.2009.0115, arXiv:0902.3215（主定理を監査が ar5iv で確認）。
-- Huangfu, Meng, Reflection symmetry in the equal-mass 1+N coorbital problem for 5 ≤ N ≤ 8, arXiv:2610.31036v1 (2026)（定理 1.1、命題 4.4、§1.1 を、作り手と監査が確認）。
+- X. Huangfu, Z. Meng, Reflection symmetry in the equal-mass 1+N coorbital problem for 5 ≤ N ≤ 8, arXiv:2610.31036v1 (2026)（定理 1.1、命題 4.4、§1.1 を、作り手と監査が確認）。
 - Y. Deng, M. Hampton, Z. Wang, Symmetry and asymmetry in the 1+N coorbital problem, arXiv:2203.00163（監査が ar5iv で確認）。
-- M. Casasayas, J. Llibre, A. Nunes, *Celestial Mechanics and Dynamical Astronomy* (1994), doi:10.1007/BF00693325（要旨と二次引用だけ）。
+- J. Casasayas, J. Llibre, A. Nunes, Central configurations of the planar 1+N body problem, *Celestial Mechanics and Dynamical Astronomy* 60 (1994) 273–288, doi:10.1007/BF00693325（書誌を監査が出版社のページで確認。本文は未読）。
 - K. Furuta, *GeoEnclosure* (Version 1.0), Zenodo, 2026. doi:10.5281/zenodo.24421364.
 - K. Furuta, *GeoEnclosure Worked Example 1〜5*, Zenodo, 2026. doi:10.5281/zenodo.25006930、25021789、25046672、25047991、25049180.
 
