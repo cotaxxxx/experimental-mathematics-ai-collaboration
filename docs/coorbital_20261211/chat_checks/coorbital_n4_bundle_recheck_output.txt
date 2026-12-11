@@ -1,0 +1,15 @@
+[1] class max gap   90.0000 deg, hits  3639, gaps (np.float64(90.0), np.float64(90.0), np.float64(90.0), np.float64(90.0))
+[1] class max gap  120.0000 deg, hits 11054, gaps (np.float64(60.0), np.float64(60.0), np.float64(120.0), np.float64(120.0))
+[1] class max gap  239.6487 deg, hits  5159, gaps (np.float64(37.3559), np.float64(41.4977), np.float64(239.6487), np.float64(41.4977))
+[1] classes found: 3
+[2] f(u) < -1/(2u^2) on (0,1/4]: True;  backward f <= pi^2/(4t^2) on (0,pi): True;  forward f <= 1 on (0,pi]: True;  2pi/256 = 0.02454 < 1/40;  pi^2/40 = 0.2467 < 1/4;  chain sum 1.1254 < 2pi
+[3] solver E1: radius 2^-8, K strictly inside X True, X physical True, auditor root in K True, max gap [117.187, 122.812] deg
+[3] solver E2: radius 2^-10, K strictly inside X True, X physical True, auditor root in K True, max gap [239.297, 240.000] deg
+[3] solver E3: radius 2^-10, K strictly inside X True, X physical True, auditor root in K True, max gap [89.648, 90.703] deg
+[3] solver: max-gap intervals pairwise disjoint True
+[3] reader E1: radius 2^-8, K strictly inside X True, X physical True, auditor root in K True, max gap [117.187, 122.812] deg
+[3] reader E2: radius 2^-10, K strictly inside X True, X physical True, auditor root in K True, max gap [239.297, 240.000] deg
+[3] reader E3: radius 2^-10, K strictly inside X True, X physical True, auditor root in K True, max gap [89.648, 90.703] deg
+[3] reader: max-gap intervals pairwise disjoint True
+
+problems: 0
