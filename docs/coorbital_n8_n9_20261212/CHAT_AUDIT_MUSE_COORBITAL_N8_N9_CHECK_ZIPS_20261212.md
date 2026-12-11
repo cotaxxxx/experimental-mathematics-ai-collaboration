@@ -45,3 +45,22 @@
 - 直しは `identify.py`（と、必要なら `entrance_check.py`）だけで済む。solver と reader には触れない。
 - 監査の提案：入口の前に直す。直す前の版は残す。
 - 研究 PC の順番：Astra の N = 8 → N = 9（承認済み、b83dfe8）の後に、Muse の N = 8 → N = 9。
+
+## 追記：v2（identify の直し）の監査（2026-12-12 08:1x JST）
+
+| zip | SHA-256 |
+|---|---|
+| `coorbital-n8-check-v2.zip` | `234c9192d148ed6894e29a1fcf01dee678f52aa5a176e6beeca9e59d14480388` |
+| `coorbital-n9-check-v2.zip` | `c60737de78c54238f468f0dff77b89f094a1ef32e172055c275a49f8b97deb0a` |
+
+- **変わったもの**：`identify.py`、`entrance_check.py`、`artificial_tests.py`。`AMENDMENT_IDENTIFY.md` を足した。
+- **変わらないもの**：`solver.py`、`reader.py`、`PLAN*`、`DERIVATION.md`、`LITERATURE.json`、`RUN_PC.md`、`regression_center_bug.py`。バイト単位で同じ。
+- **直す前の版**：`identify_v1.py`、`entrance_check_v1.py` は、v1 の zip のファイルとバイト単位で一致する。
+- **指摘 1（箱の中の確認）は直った。** 磨いた根を箱の変数に戻し、余白 1e-9 rad で箱に入るかを確かめる。外れた数を `outside_box` に出し、1 つでもあれば `ambiguous` にする。余白の理由も書かれている。
+- **指摘 2（落ちない）は直った。** 特異、非有限、発散、領域外、60 回で収まらない場合を `PolishError` で拾い、`polish_failed` に数えて `ambiguous` にする。
+- **指摘 3**：入口の行列式の基準を「> 10⁻³」にそろえた。
+- 人工の試しに「箱の外へ磨く場合」「衝突に近い中心」の 2 つを足した。
+
+**気づいたこと（直さなくてよい）**：Newton 法を止める条件が「残差 < 10⁻¹⁴」のままである。倍精度でそこまで下がらない根があると、`polish_failed` が数えられて `ambiguous` になる。結論を甘くする方向ではなく、厳しくする方向の誤りなので、そのまま進めてよい。起きたときは報告に数として出る。監査は、類の数を自分の根の照合でも確かめる。
+
+**判定：** v2 で入口へ進めてよい。
