@@ -1,0 +1,4 @@
+radius 2^-14 turn: chart A ||I-CJ||inf <= 9.3251 (cond 2358.1); chart O <= 2.7467 (cond 785.1)
+radius 2^-16 turn: chart A ||I-CJ||inf <= 2.3328 (cond 2359.6); chart O <= 0.6870 (cond 785.5)
+radius 2^-18 turn: chart A ||I-CJ||inf <= 0.5832 (cond 2359.7); chart O <= 0.1718 (cond 785.5)
+radius 2^-20 turn: chart A ||I-CJ||inf <= 0.1458 (cond 2359.7); chart O <= 0.0429 (cond 785.5)
