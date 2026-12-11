@@ -21,3 +21,16 @@
 4. 結果は `muse/coorbital-check-20261211` の `examples/coorbital-check/runs/` に、v3 の commit の上に登録する。
 5. **隙間の下界の証明の一歩（DERIVATION.md §2）は、採否の裁定の前までに Muse に直してもらう。** 依頼書は `REQUEST_MUSE_COORBITAL_CHECK_AMENDMENT_20261211.md` の「直し 2」。計算には影響しない（主張は場合分けで正しく示せる、監査 45ddf57 §2）。
 6. Muse は、正の束の結果を見ないまま。
+
+## 追記（2026-12-11 12:0x JST）：solver を直して流し直す
+
+- v3 の本番（a3e0f87）で、N = 6 の solver が正六角形を含む箱を誤って捨てた（2 類）。reader は 3 類だった。
+- 監査（ff55589）は、原因を `krawczyk` の中心の寄せの誤りと特定した。バッチの中に寄せの要る箱があると、ほかの箱の中心が上の角になる。
+- Judge はボタンで「直して solver を流し直す（推奨）」を選んだ。
+  1. Muse に直しを頼む（`REQUEST_MUSE_COORBITAL_SOLVER_FIX_20261211.md`）。直す前の版を残す。
+  2. 監査が直した版を確かめ、Judge の承認の後に、研究 PC で次を各一回流す。
+     - 人工の試し
+     - N = 4 の solver と同定
+     - N = 6 の solver と同定
+     - reader は流し直さない。
+  3. 2 類になった solver の台帳と結果は、失敗の記録としてそのまま残し、公開物に入れる。
