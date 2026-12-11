@@ -1,0 +1,20 @@
+[1] N=4 solver v5: nodes 2049, statuses {'bisected': 1024, 'excluded': 981, 'certified': 44}, one root True, children are midpoint halves of the parent True, shrunk children 330, inflated certified children 40
+[3] N=4 solver v5 root square: leaves met {'certified': 64}
+[3] N=4 solver v5 root 60-120: leaves met {'certified': 64}
+[3] N=4 solver v5 root kite: leaves met {'certified': 8}
+[2] N=4 solver v5 excluded leaves: natural 866, Krawczyk 114, own bisection 0, not confirmed 1 e.g. [1862]
+[1] N=4 reader v3: nodes 1059, statuses {'bisected': 529, 'excluded': 486, 'certified': 44}, one root True, children are midpoint halves of the parent True, shrunk children 262, inflated certified children 43
+[3] N=4 reader v3 root square: leaves met {'certified': 64}
+[3] N=4 reader v3 root 60-120: leaves met {'certified': 64}
+[3] N=4 reader v3 root kite: leaves met {'certified': 8}
+[1] N=6 solver v5: nodes 258505, statuses {'bisected': 129252, 'excluded': 129240, 'certified': 13}, one root True, children are midpoint halves of the parent True, shrunk children 26576, inflated certified children 4
+[3] N=6 solver v5 root hexagon: leaves met {'certified': 12}
+[3] N=6 solver v5 root type-A: leaves met {'certified': 12}
+[3] N=6 solver v5 root type-B: leaves met {'certified': 12}
+[2] N=6 solver v5 excluded leaves: natural 109648, Krawczyk 19592, own bisection 0, not confirmed 0
+[1] N=6 reader v3: nodes 85137, statuses {'bisected': 42568, 'excluded': 42553, 'certified': 16}, one root True, children are midpoint halves of the parent True, shrunk children 13620, inflated certified children 10
+[3] N=6 reader v3 root hexagon: leaves met {'certified': 24}
+[3] N=6 reader v3 root type-A: leaves met {'certified': 16}
+[3] N=6 reader v3 root type-B: leaves met {'certified': 12}
+
+problems: 0
