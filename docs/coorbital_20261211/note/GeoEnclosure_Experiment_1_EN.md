@@ -1,4 +1,4 @@
-# GeoEnclosure Worked Example 6: The Equilibria of Six Satellites Ran Out at Three (Conditionally)
+# GeoEnclosure Experiment 1: The Equilibria of Six Satellites Ran Out at Three (Conditionally)
 ## Equal-mass coorbital satellites: an answer check at N = 4, then an interval-arithmetic diagnosis at N = 6
 
 2026-12-11 · DAYBREAK · Version 1.0 (the Japanese text is authoritative)
@@ -19,7 +19,7 @@ Count solutions related by rotation, reflection or relabelling as one class. How
   - N = 5 was classified by Huangfu & Meng (arXiv:2610.31036, October 2026, preprint): 3 classes. The same paper shows that the configurations are reflection-symmetric for N = 5–8, but states that it does not classify N = 6, 7, 8.
   - For N = 6, the numerical results of Cors, Llibre & Ollé (2004) list 3 classes. The numerical results of Salo & Yoder (1988) are reported in that paper and elsewhere as also giving 3. A numerical search cannot exclude others.
   - Within what we checked, we could not find a complete proof of the classification for N = 6.
-- **What this example does.** With one model and one way of counting, we first recount the known case N = 4 (the answer check), then enclose the whole angle space for N = 6 with intervals and count. Two bundles were built by different makers.
+- **What this note does.** With one model and one way of counting, we first recount the known case N = 4 (the answer check), then enclose the whole angle space for N = 6 with intervals and count. Two bundles were built by different makers.
 
 | Bundle | Version | N = 4 | N = 6 | Dependence on external results |
 |---|---|---|---|---|
@@ -44,13 +44,13 @@ Both versions finished, so the ratios are actual values, not lower bounds. The d
 
 **Failures are included.** In its first production run, the maker side of the check bundle wrongly discarded the box containing the regular hexagon and counted 2 classes for N = 6. It disagreed with the reader side's 3 classes, which exposed a program error (§10).
 
-## 1 The problem and where this example stands
+## 1 The problem and where this note stands
 
 **Model.** The primary has mass 1, each satellite mass ε, and we take ε → 0. The satellites lie on a circle of radius 1 and the whole rotates at a constant angular speed. The condition for a central configuration is the angle equation of the abstract (Cors, Llibre & Ollé 2004). f is odd and 2π-periodic. The N equations sum identically to 0, so it suffices to solve any N − 1 of them.
 
 **Classes.** Solutions related by rotation, reflection or relabelling form one class. Only collision-free solutions (no two satellites coincide) are counted. Continuation to finite masses and stability are not treated.
 
-**Where this example stands.** This is problem 1 of the second series of GeoEnclosure worked examples. The second series takes problems for which, within what we checked, we could not confirm a complete answer (a proof). The first series (Examples 1–5) used problems with known answers and showed the difference between two ways of measuring. The second series brings the same tool to places where the answer is not known, and opens what comes out as questions. Failures are included.
+**Where this note stands.** This is the first of the GeoEnclosure Experiments, the series that follows Worked Examples 1–5. The Experiments take problems for which, within what we checked, we could not confirm a complete answer (a proof); they are experimental mathematics in the plain sense. Worked Examples 1–5 used problems with known answers and showed the difference between two ways of measuring. The Experiments bring the same tool to places where the answer is not known, and open what comes out as questions. Failures are included.
 
 **Roles.** The text uses role names.
 
@@ -219,7 +219,7 @@ The audit's checks also use floating point with margins and are not proofs. The 
 
 ## 8 Problems posed (open questions)
 
-This note does not answer the following. They came up while building the example and are left open for readers, human or AI.
+This note does not answer the following. They came up while working on this problem and are left open for readers, human or AI.
 
 1. **Do the classes for N = 6 run out at 3?** The computation here gave 3 classes along two lines of argument. One assumes two external results (reflection symmetry and a gap lower bound); the other relies on neither. Both are interval-arithmetic diagnoses, not proofs with rigorous outward rounding. We leave the proof to others. One route would be to re-read the same covers with rigorous rounding and to confirm that the parts removed by constraint tightening and contraction also contain no solutions.
 2. **Is the gap lower bound 2π/(3N) known?** The lemma (§2.3) is a short paper proof that uses neither reflection symmetry nor any classification. Within the literature we checked (Huangfu & Meng, Albouy & Fu, Cors, Llibre & Ollé, Deng, Hampton & Wang and others), we did not find this general form.
@@ -229,7 +229,7 @@ This note does not answer the following. They came up while building the example
 3. **What about N = 7, 8?** The numerical results of Cors, Llibre & Ollé give 5 classes for N = 7 and 3 for N = 8. The same two lines of argument rise to dimensions 6 and 7. How far do the naive version's decisions grow, and how far does the gap to the symmetry-reduced version widen?
 4. **A question about how to check.** The maker-side error of the check bundle (§10) surfaced because the maker side and the reader side used different variables and different bisections. With only one of them, the wrong answer of 2 classes would have come out with "0 undecided". For a problem whose answer is unknown, how many independent implementations are enough?
 
-## 9 What this example shows and does not show
+## 9 What this note shows and does not show
 
 **It shows:**
 
