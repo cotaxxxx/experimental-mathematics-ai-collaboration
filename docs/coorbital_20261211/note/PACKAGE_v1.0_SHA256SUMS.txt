@@ -1,6 +1,6 @@
 2d234e6a7184a420a62417997caa59565cfe0fd19636e3ad44a498ca2e09d6e1  ./LICENSE
 03e53bcc98072856914a0bedc3d3885883e725d6e1054b89936a3dc1dc8b0956  ./LICENSE-docs
-53e8fee80a1b3a9bda28b9a5aff85ea0267b7fd351da2439f6dd8a291a4554d8  ./README.md
+5285e5a12df61dd718b698b2a7d5a470fa18efbad7b87658860460586b2c4897  ./README.md
 b35e2430e738aab39bd2638fa11c795b9d8f73deaa8ca2f6eedf8e5ea57efb2d  ./audit/CHAT_AUDIT_ASTRA_COORBITAL_N4_PRIMARY_BUNDLE_08058d9.md
 8d0e7d5a68f12ac6f13970ca8376ef353beaafacc7d0796e6d85ac5e13b47b08  ./audit/CHAT_AUDIT_ASTRA_COORBITAL_N6_PRIMARY_BUNDLE_8ceff02.md
 995f0738bc81171524ba9d8b74c0e2802f85d89e857756fd9b363f839d6bd4e2  ./audit/CHAT_AUDIT_COORBITAL_N4_PRIMARY_RESULT_878c565.md
@@ -49,12 +49,13 @@ cd080a1007657513f86d926acd03f6acb27286ec8b8f4596548fa3c5840f9ae5  ./audit/chat_c
 0f0b872d51539efbc4439fa0b1d1c493f3a3698d4f37b104c64757d528a9093e  ./audit/chat_checks/reviewer_short_proof_check_output.txt
 cb65f8ec178473ecbc8dac6b80f54b98bc466b605e486bf00b705ee2b9a33780  ./audit/note/CHATGPT_REVIEW_WORKED_EXAMPLE_6_20261211.md
 58891bcf7d4120708a110432cb47c4556b920c1d2dc4f9c486623794c8381feb  ./audit/note/CHAT_DRAFT_SERIES2_PROBLEM1_NOTE_JA_20261211.md
-6b9641b483511d55ba4f9152d8b522b136726fa6a554d32a5cf46666447d618e  ./audit/note/JUDGE_RULING_WORKED_EXAMPLE_6_PUBLICATION_20261211.md
+3ab3bbdd32e312ce66152155a2b20985a28fd9c1792bcd93cc9693bbae034eb5  ./audit/note/JUDGE_RULING_WORKED_EXAMPLE_6_PUBLICATION_20261211.md
 429aac4546df7cb94674a3130e6b7d9693e34ca0a98dd0d2fef73fbde99f8476  ./audit/note/JUDGE_RULING_WORKED_EXAMPLE_6_TITLE_REVIEW_20261211.md
 755e4e8ff83575eae71f1d414bf43231383b66dbb9e5b323e96e3873a4216cd6  ./audit/note/RECORD_CHATGPT_REVIEW_RESPONSE_20261211.md
 a12242e7f7aeff8ad593eae10afb72b42f5279898def5189a722844e14d2d2d4  ./audit/note/RECORD_MUSE_COMMENTS_WORKED_EXAMPLE_6_20261211.md
 f23e46208890fffc757accd7984942fd3203a1a76ea7f2cc1e5eb464f148313d  ./audit/note/RECORD_WORKED_EXAMPLE_6_JUDGE_READTHROUGH_20261211.md
 c52bbf17ded07591084810438a1423456de033f1345b83529b957c2afdd46f14  ./audit/note/REQUEST_CHATGPT_REVIEW_WORKED_EXAMPLE_6_20261211.md
+2fcc8d5cb4d15798883539836bf2cdf07cbcb4c06c72f1bb2d04b79a1913051d  ./audit/note/ZENODO_SUBMISSION_SHEET_WORKED_EXAMPLE_6_20261211.md
 d55471c9b446c0b6d12418c40e663a55d90893a1219a0452276d4ded7de09217  ./check-bundle/DERIVATION.md
 a8c1fb4ebd9043e330c1c78d3d376150abc7d49a3cd481a50607beb029e656f6  ./check-bundle/DIG_RECEIPT.md
 32ae292febc46b6f96747b279e10d6cddfae377592ead28d84b9cac8ad723c7c  ./check-bundle/FIX_NOTE.md
@@ -74,6 +75,7 @@ d3b31d44e7310e8a1dc7bc03dd8c3d34c300a11e11337ec12403d825462fafb0  ./check-bundle
 8ddbbb40154d9a979d5e23b8a84790517ab83cb48fec3d19da4b0647b5fdae34  ./check-bundle/runs/entrance_check.log
 1ecd6ddcc2836dbf0c7b86275bc72dc1c3f6e0ab3505eec5acdf4f6da0bf2db3  ./check-bundle/runs/runtime.txt
 1f0e38971c49b148fa1ee7a1d30f4a210fd1dfd6c355b3b9814fe417c35d3b22  ./check-bundle/runs/v3/RUN.json
+4f3aa3d4ed66a61e10dbe599534efa67a2350bf17680346e9fac40530383e92a  ./check-bundle/runs/v3/SHA256SUMS.txt
 c7d079400a683d8ede074772794a7265acd58b77295318e7c183b92647a8e8d6  ./check-bundle/runs/v3/entrance_check.exit.json
 74896109d6bca799038543ec4eb4f498fe0bd5346eb11141053bb2fc810a217d  ./check-bundle/runs/v3/entrance_check.log
 0a52bcef25260f50aae4ac2f46bc40bac3d92e75cdeec4b0a5be2bbcf5d2c67a  ./check-bundle/runs/v3/n4_identification.json
@@ -99,6 +101,7 @@ e8ae65315b249800e065def6b6079f57377c414a49beee1adf417e8ae083b806  ./check-bundle
 69be5daf8b90c2e5a3bbaa67f130026d21e6e11853e9c49e6d8a8b11d0a139eb  ./check-bundle/runs/v3/n6_solver/ledger.jsonl
 36fe295d724f5572348ca17e16fbd141cc2869e69e27ccae8c2752f93fa99ce7  ./check-bundle/runs/v3/n6_solver/result.json
 c6b0becf27f48fbbb4ac529416e45f5c8d6fc90b89d58283874d5fb75b7a6c21  ./check-bundle/runs/v5/RUN.json
+b9651d3462385f53ae1fa41ac8f5c56b37f0006b82471410c334128e19852011  ./check-bundle/runs/v5/SHA256SUMS.txt
 9ca8f204af7d422b0c756ab97c92bc0ef50c94c2a328fc789c0cc6a5a167be54  ./check-bundle/runs/v5/artificial_tests.exit.json
 3a8b2568252a0d7bdf387cf83ad656808ffca9112df7d14b86706f1fa0deb6a4  ./check-bundle/runs/v5/artificial_tests.log
 690c5553f7f3a40fe4f3f321933e28ebda74d154a6a6bc1a7b9c3287c0f116cd  ./check-bundle/runs/v5/n4_identification.json
@@ -124,8 +127,8 @@ d6388f714ad95e444682824cc22d953dc7f26760a1e458720de0a62fa895a47f  ./check-bundle
 f423d3bb4a6ae1598329fb2f025c9194f004e1d8724e9fd82f2df4489d1e537b  ./check-bundle/v1-failed-entrance/entrance_check.py
 3af0594ab5a4b03478c4d9f4b0c483689d29dc3d4e07bc6d5fab8e75dd4854e2  ./check-bundle/v3-derivation/DERIVATION.md
 d58dd281e3ec54cfd1b89891ee827964141643bfe5c20a06175423f7b9513910  ./check-bundle/v3-solver-center-bug/solver.py
-de0451869dc149a17b5e7583ce5df2749a28e9088b16f271d5a1895b65a9007e  ./note/GeoEnclosure_Worked_Example_6_EN.md
-17c4fe180c4e8053db788ce22e3a23884a339f3f629c527df5d6b156357e6d2f  ./note/GeoEnclosure_Worked_Example_6_JA.md
+f4010d10ea319187a6c2031b9d95569fecd9d748c93522a591c2ab3d636e1a16  ./note/GeoEnclosure_Experiment_1_EN.md
+d30142fb6dd23fae333790a710fa882c8a3ec35e94742d1271e8c2c8e8c17a37  ./note/GeoEnclosure_Experiment_1_JA.md
 0732952d61881c5368b336d9f92ede15948a464154ca8453758f154166b28882  ./primary-bundle-n4/DERIVATION.md
 2c41335e4b66b44f1f6b30e37f6d0e1fe1acb9e02640076b27de62f59bb53138  ./primary-bundle-n4/FROZEN.sha256
 49199fa67817aac4af19d280a12e7520945b45fb98bdb6b3c053e9b8ee4d6f5d  ./primary-bundle-n4/LITERATURE.json
@@ -133,6 +136,7 @@ c98d2c6688cd054a9a9e854f11df18575246a3a48b0990f17564a61b38c49266  ./primary-bund
 f26c51d4cd77fa3bbde907de305e4eb96e57c7dedfaa4de4d1d12d30019fb3c2  ./primary-bundle-n4/PLAN_INPUTS.json
 de8a4e0e4061c65efd468ac74c7056c04f2d4fd157ce4e9a47bef25469f14bad  ./primary-bundle-n4/REPORT.md
 edd328e6d4e8cd7dcef4fbe9238b0576958e4a0cf9d4457822c7f2a29dfa8956  ./primary-bundle-n4/RUN_PC.md
+110038e8c630bb3d443799b4711c5880ff3b3dbc2b5948ed8f5712d53827f5c6  ./primary-bundle-n4/SHA256SUMS.txt
 bcefcd57a6cb86072fbe0ab66e79f08873a24f1381a1ef47e6f650d8b367bca3  ./primary-bundle-n4/campaign.py
 14fdff364aed9703da1eef7e996f7bfecbd389f45d1dbe59ead851bff09e2229  ./primary-bundle-n4/certify.py
 208264c0714c4a906b9cea02aa215b07c1703fd811058a00f63b66be422242b6  ./primary-bundle-n4/coorbital-n4-primary.tar.gz
@@ -166,6 +170,7 @@ e5517822bcfe48e8521c28148a13cf5fb30c77cbc8c7494c553301e29688a3b0  ./primary-bund
 7e4355788c30787fce6fb10440d9bbe8f45a014cd229e4791503a83501f20b84  ./primary-bundle-n6/PLAN_INPUTS.json
 37a6e549ae9865802edda0837bbb7c0a6388d2ce725feb2f15fe49101905bded  ./primary-bundle-n6/REPORT.md
 218ee0bf27b55934a0f1c2a882fe9aa6a37f4e4c9d935254ed9f5075b624eafc  ./primary-bundle-n6/RUN_PC.md
+61f6d41cc7c8484333d6b876588babecd32167f6258c10fac2f728e79e06a58b  ./primary-bundle-n6/SHA256SUMS.txt
 bcefcd57a6cb86072fbe0ab66e79f08873a24f1381a1ef47e6f650d8b367bca3  ./primary-bundle-n6/campaign.py
 abe0dbb8013c9fb0da2918246bc81dfb986c40db127bd341584a0065a140cc64  ./primary-bundle-n6/certify.py
 d4fdc59658e5a411ff2a7422f3e1ca7b6d4754552ecd9c29a3b77714d33afaf3  ./primary-bundle-n6/coorbital-n6-primary.tar.gz
@@ -196,6 +201,7 @@ dbcafc2deb167548b3e99b3773996801a834c241198ecf4b3adb482b8e764a99  ./primary-bund
 59b6268db06f494730c9892da198b5b81fba49fb18d07dc2052b8f723fb34cb8  ./primary-bundle-n6/synthetic_results/ledger.jsonl.gz
 f403b9ec014fd546059aa31b0043aab095824a60545e8d3340ab472c74101c3e  ./primary-bundle-n6/synthetic_results/results.json
 4fed0a0c1e79613c048d16a6ec3fbdb935a1bc032d5908892c891141b837fb32  ./primary-result-n4/RUN.json
+6d53b8293c41b0d9bc4e57a1072aa960bb298552d3767dd71e0ca93c2c39c037  ./primary-result-n4/SHA256SUMS.txt
 ebbb3d71ed071f72b977bc727ccabd0dac1f7e4159afeab6c83b55a7c8e2ee5f  ./primary-result-n4/coorbital-n4-primary.tar.gz.sha256
 042df6466c46ca33997a56e1eccc6bc1cf001dd035c17289e48b0ba7e07fd26b  ./primary-result-n4/logs/ARCHIVE_SHA256.log
 71a5625e888a798d2d1f3590846db48b266cd16b63f1e573ba021482386d3319  ./primary-result-n4/logs/ARTIFICIAL.log
@@ -232,6 +238,7 @@ b55f87fa72beb2e8d5eb7ea1d17809863a9f30a02d4034c71d61b37e85b93e11  ./primary-resu
 8d3db9defcc7cfd28b331cdf0d7251bbe6b0c787bc2aaaed956dcf6d5a425ef3  ./primary-result-n4/n4_synthetic/ledger.jsonl.gz
 e385d8eb01079885c17b3577ce14a04933b8978f7c6265ba5daca5bd518696f0  ./primary-result-n4/n4_synthetic/results.json
 58680449cae958755be889c4a1d7b02c41a63dc4907e0a67df9ee5d6f7bc7a4e  ./primary-result-n6/RUN.json
+681568f6d16199cd6c6869069e44d48076e8d3f54442bae3cc9b7bf7b0e56018  ./primary-result-n6/SHA256SUMS.txt
 59b6268db06f494730c9892da198b5b81fba49fb18d07dc2052b8f723fb34cb8  ./primary-result-n6/artificial/ledger.jsonl.gz
 f403b9ec014fd546059aa31b0043aab095824a60545e8d3340ab472c74101c3e  ./primary-result-n6/artificial/results.json
 b9be521b3a4b778576d88af198bbf9a6b92019e4333771e3b34f89a2a2bece2f  ./primary-result-n6/coorbital-n6-primary.tar.gz.sha256
