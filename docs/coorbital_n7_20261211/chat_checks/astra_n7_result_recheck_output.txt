@@ -1,0 +1,33 @@
+== naive: status BUDGET, calls 524288, pending [['A', '000011011101100110001101001100001110111101101111001101'], ['A', '00001101110110011000110100110000111011110110111100111'], ['A', '00001101110110011000110100110000111011110110111101'], ['A', '0000110111011001100011010011000011101111011011111'], ['A', '00001101110110011000110100110000111011110111'], ['A', '00001101110110011000110100110000111011111'], ['A', '000011011101100110001101001100001111'], ['A', '00001101110110011000110100110001'], ['A', '0000110111011001100011010011001'], ['A', '000011011101100110001101001101'], ['A', '00001101110110011000110100111'], ['A', '00001101110110011000110101'], ['A', '0000110111011001100011011'], ['A', '00001101110110011000111'], ['A', '00001101110110011001'], ['A', '0000110111011001101'], ['A', '000011011101100111'], ['A', '000011011101101'], ['A', '00001101110111'], ['A', '00001101111'], ['A', '0000111'], ['A', '0001'], ['A', '001'], ['A', '01'], ['A', '1']]
+  records 524288 = trials 8 + nodes 524280; tags {'SPLIT': 262152, 'NO': 261669, 'OUT': 451, 'T2': 4, 'T1': 4}
+  cert R: radius 2^-18, K strictly inside X True, X physical True, float root in K True, max gap [51.4272, 51.4313] deg
+  cert T1: radius 2^-16, K strictly inside X True, X physical True, float root in K True, max gap [69.3268, 69.3433] deg
+  cert T2: radius 2^-16, K strictly inside X True, X physical True, float root in K True, max gap [179.4362, 179.4582] deg
+  cert T3: radius 2^-18, K strictly inside X True, X physical True, float root in K True, max gap [60.5454, 60.5509] deg
+  cert T4: radius 2^-18, K strictly inside X True, X physical True, float root in K True, max gap [60.3904, 60.3946] deg
+  max-gap intervals pairwise disjoint: True
+  BUDGET: stack left after the last record 25 boxes, equal to the pending list True
+  pending volume / initial chart box = 0.945899 (result.json 0.945899)
+  preorder rebuild complete, every split has both children, depth <= 126: True; leaves 262128; max depth 87
+  reader leaf records 262128, boxes differing from the rebuilt boxes 0, reader decisions {'NO': 261669, 'OUT': 451, 'T2': 4, 'T1': 4}
+  OUT leaves with a gap < 1/1024 turn on the whole box: 451/451
+  (naive NO leaves not re-excluded: BUDGET gives no count)
+== geo: status COVERED, calls 6765, pending []
+  records 6765 = trials 8 + nodes 6757; tags {'SPLIT': 3378, 'NO': 3359, 'OUT': 14, 'T2': 1, 'T3': 1, 'R': 1, 'T4': 2, 'T1': 1}
+  cert R: radius 2^-18, K strictly inside X True, X physical True, float root in K True, max gap [51.4272, 51.4313] deg
+  cert T1: radius 2^-16, K strictly inside X True, X physical True, float root in K True, max gap [69.3268, 69.3433] deg
+  cert T2: radius 2^-16, K strictly inside X True, X physical True, float root in K True, max gap [179.4362, 179.4582] deg
+  cert T3: radius 2^-18, K strictly inside X True, X physical True, float root in K True, max gap [60.5454, 60.5509] deg
+  cert T4: radius 2^-18, K strictly inside X True, X physical True, float root in K True, max gap [60.3904, 60.3946] deg
+  max-gap intervals pairwise disjoint: True
+  preorder rebuild complete, every split has both children, depth <= 126: True; leaves 3379; max depth 42
+  reader leaf records 3379, boxes differing from the rebuilt boxes 0, reader decisions {'NO': 3359, 'OUT': 14, 'T2': 1, 'T3': 1, 'R': 1, 'T4': 2, 'T1': 1}
+  OUT leaves with a gap < 1/1024 turn on the whole box: 14/14
+  NO leaves 3359: no physical point 0, excluded by natural form 2440, by mean-value form 0, by Krawczyk 918, by the auditor's own bisection (<= 12 levels, <= 4096 boxes) 1, not confirmed by the auditor 0
+  root R: 7 chart representations, leaf tags met {'R': 7}
+  root T2: 1 chart representations, leaf tags met {'T2': 1}
+  root T1: 1 chart representations, leaf tags met {'T1': 1}
+  root T3: 1 chart representations, leaf tags met {'T3': 1}
+  root T4: 1 chart representations, leaf tags met {'T4': 1}
+
+problems: 0
