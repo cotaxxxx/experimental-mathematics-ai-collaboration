@@ -36,4 +36,4 @@ zip の中身の一覧は `PACKAGE_v1.0_SHA256SUMS.txt`（278 ファイル）。
 - プレビューで、Albouy & Fu (2009) の参照の種別が Working paper になっていた。Judge がボタンで「種別を直して Publish（推奨）」を選び、Journal article に直してから公開した。
 - 予約した DOI は短報と zip の中に書き入れていない（実例 1〜5 と同じ。予約の記録 23fd6cf）。
 - 名前：短報は「実験数学 1／Experiment 1」（裁定 9022f86 の追記 83fb3a1）。裁定や記録のファイル名は、追跡のため「WORKED_EXAMPLE_6」のまま残した。
-- 書き戻し：GeoEnclosure main の `examples/README.md`（この記録と同じ日に、実験数学の一覧として加える）。
+- 書き戻し：GeoEnclosure main の `examples/README.md`（`2d314580f05c8bfa1f5773012914a78bf9538b42`、実験数学の一覧を新しく設けて 1 行目に加えた）。
