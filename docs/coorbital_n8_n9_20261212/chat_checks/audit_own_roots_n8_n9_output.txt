@@ -1,0 +1,6 @@
+N=8: trials 20000, converged 19950, classes 3
+  hits   516  max gap 157.011261 deg  min gap 24.460051 deg  gaps [np.float64(24.4601), np.float64(25.2481), np.float64(28.1137), np.float64(35.9025), np.float64(157.0113), np.float64(35.9025), np.float64(28.1137), np.float64(25.2481)]
+  hits 10784  max gap 92.301986 deg  min gap 30.974642 deg  gaps [np.float64(30.9746), np.float64(32.1858), np.float64(36.6844), np.float64(49.4915), np.float64(92.302), np.float64(49.4915), np.float64(36.6844), np.float64(32.1858)]
+  hits  8650  max gap 45.000000 deg  min gap 45.000000 deg  gaps [np.float64(45.0), np.float64(45.0), np.float64(45.0), np.float64(45.0), np.float64(45.0), np.float64(45.0), np.float64(45.0), np.float64(45.0)]
+N=9: trials 20000, converged 11730, classes 1
+  hits 11730  max gap 40.000000 deg  min gap 40.000000 deg  gaps [np.float64(40.0), np.float64(40.0), np.float64(40.0), np.float64(40.0), np.float64(40.0), np.float64(40.0), np.float64(40.0), np.float64(40.0), np.float64(40.0)]

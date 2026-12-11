@@ -1,0 +1,90 @@
+# self-test of muse_ledger_recheck_stream.py, auditor 2026-12-12: published N=4/N=6 ledgers of Muse's check (GeoEnclosure muse/coorbital-check-20261211 runs/v5 solver, runs/v3 reader), converted to the N=8/9 gzip format without 'depth'; then tamper tests on the N=6 solver ledger
+######## N=6 solver s6
+  loaded 258505 records (2s); statuses {'bisected': 129252, 'excluded': 129240, 'certified': 13}; duplicate/missing/out-of-range ids 0
+[1] tree: one root True, complete and children are midpoint halves True, shrunk children 26576, inflated certified children 4 (3s)
+[2] excluded leaves 129240: re-excluded directly 129240, by own bisection 12 levels 0, 16 levels 0, 20 levels 0, not confirmed 0 (3s)
+[3] auditor root #0 (max gap 60.0000 deg): leaves met {'certified': 12}
+[3] auditor root #1 (max gap 91.9561 deg): leaves met {'certified': 12}
+[3] auditor root #2 (max gap 198.8187 deg): leaves met {'certified': 12}
+[3] certified leaves 13, containing none of the auditor's roots 0
+[4] undecided leaves 0
+
+problems: 0   (seconds 3)   [a root inside an undecided leaf is not counted as a problem]
+######## N=6 reader r6
+  loaded 85137 records (1s); statuses {'bisected': 42568, 'excluded': 42553, 'certified': 16}; duplicate/missing/out-of-range ids 0
+[1] tree: one root True, complete and children are midpoint halves True, shrunk children 13620, inflated certified children 10 (1s)
+[2] excluded leaves 42553: re-excluded directly 40227, by own bisection 12 levels 2326, 16 levels 0, 20 levels 0, not confirmed 0 (2s)
+[3] auditor root #0 (max gap 60.0000 deg): leaves met {'certified': 24}
+[3] auditor root #1 (max gap 91.9561 deg): leaves met {'certified': 16}
+[3] auditor root #2 (max gap 198.8187 deg): leaves met {'certified': 12}
+[3] certified leaves 16, containing none of the auditor's roots 0
+[4] undecided leaves 0
+
+problems: 0   (seconds 2)   [a root inside an undecided leaf is not counted as a problem]
+######## N=4 solver s4
+  loaded 2049 records (0s); statuses {'bisected': 1024, 'excluded': 981, 'certified': 44}; duplicate/missing/out-of-range ids 0
+[1] tree: one root True, complete and children are midpoint halves True, shrunk children 330, inflated certified children 40 (0s)
+[2] excluded leaves 981: re-excluded directly 980, by own bisection 12 levels 0, 16 levels 0, 20 levels 0, not confirmed 1 ids e.g. [1862] (7s)
+[3] auditor root #0 (max gap 90.0000 deg): leaves met {'certified': 64}
+[3] auditor root #1 (max gap 120.0000 deg): leaves met {'certified': 64}
+[3] auditor root #2 (max gap 239.6487 deg): leaves met {'certified': 8}
+[3] certified leaves 44, containing none of the auditor's roots 0
+[4] undecided leaves 0
+
+problems: 1   (seconds 7)   [a root inside an undecided leaf is not counted as a problem]
+######## N=4 reader r4
+  loaded 1059 records (0s); statuses {'bisected': 529, 'excluded': 486, 'certified': 44}; duplicate/missing/out-of-range ids 0
+[1] tree: one root True, complete and children are midpoint halves True, shrunk children 262, inflated certified children 43 (0s)
+[2] excluded leaves 486: re-excluded directly 471, by own bisection 12 levels 15, 16 levels 0, 20 levels 0, not confirmed 0 (0s)
+[3] auditor root #0 (max gap 90.0000 deg): leaves met {'certified': 64}
+[3] auditor root #1 (max gap 120.0000 deg): leaves met {'certified': 64}
+[3] auditor root #2 (max gap 239.6487 deg): leaves met {'certified': 8}
+[3] certified leaves 44, containing none of the auditor's roots 0
+[4] undecided leaves 0
+
+problems: 0   (seconds 0)   [a root inside an undecided leaf is not counted as a problem]
+######## N=6 solver t_undec
+  loaded 258505 records (2s); statuses {'bisected': 129252, 'excluded': 129240, 'undecided': 13}; duplicate/missing/out-of-range ids 0
+[1] tree: one root True, complete and children are midpoint halves True, shrunk children 26580, inflated certified children 0 (3s)
+[2] excluded leaves 129240: re-excluded directly 129240, by own bisection 12 levels 0, 16 levels 0, 20 levels 0, not confirmed 0 (3s)
+[3] auditor root #0 (max gap 60.0000 deg): leaves met {'undecided': 12}
+[3] auditor root #1 (max gap 91.9561 deg): leaves met {'undecided': 12}
+[3] auditor root #2 (max gap 198.8187 deg): leaves met {'undecided': 12}
+[3] certified leaves 0, containing none of the auditor's roots 0
+[4] undecided leaves 13, volume fraction of the root box 2.310e-15, auditor-root representations inside them 36
+
+problems: 0   (seconds 3)   [a root inside an undecided leaf is not counted as a problem]
+######## N=6 solver t_relabel
+  loaded 258505 records (2s); statuses {'bisected': 129252, 'excluded': 129253}; duplicate/missing/out-of-range ids 0
+[1] tree: one root True, complete and children are midpoint halves True, shrunk children 26580, inflated certified children 0 (3s)
+[2] excluded leaves 129253: re-excluded directly 129240, by own bisection 12 levels 0, 16 levels 0, 20 levels 0, not confirmed 13 ids e.g. [179154, 179598, 190456, 200620, 203830, 230751, 230753, 239473, 241732, 252593, 256361, 256362, 258504] (4s)
+[3] auditor root #0 (max gap 60.0000 deg): leaves met {'excluded': 12}
+[3] auditor root #1 (max gap 91.9561 deg): leaves met {'excluded': 12}
+[3] auditor root #2 (max gap 198.8187 deg): leaves met {'excluded': 12}
+[3] certified leaves 0, containing none of the auditor's roots 0
+[4] undecided leaves 0
+
+problems: 16   (seconds 4)   [a root inside an undecided leaf is not counted as a problem]
+######## N=6 solver t_drop
+  loaded 258504 records (2s); statuses {'bisected': 129251, 'excluded': 129240, 'certified': 12}; duplicate/missing/out-of-range ids 2
+[1] tree: one root True, complete and children are midpoint halves False, shrunk children 26571, inflated certified children 4 | some parent is not 'bisected'; bisected nodes without exactly 2 children: 3 e.g. [0, 6, 258497]; children not midpoint halves of the parent: 1 (3s)
+[2] excluded leaves 129240: re-excluded directly 129240, by own bisection 12 levels 0, 16 levels 0, 20 levels 0, not confirmed 0 (4s)
+[3] auditor root #0 (max gap 60.0000 deg): leaves met {'REMOVED': 12}
+[3] auditor root #1 (max gap 91.9561 deg): leaves met {'certified': 12}
+[3] auditor root #2 (max gap 198.8187 deg): leaves met {'certified': 12}
+[3] certified leaves 12, containing none of the auditor's roots 0
+[4] undecided leaves 0
+
+problems: 3   (seconds 4)   [a root inside an undecided leaf is not counted as a problem]
+######## N=6 solver t_fake
+  loaded 258505 records (2s); statuses {'bisected': 129252, 'excluded': 129239, 'certified': 14}; duplicate/missing/out-of-range ids 0
+[1] tree: one root True, complete and children are midpoint halves True, shrunk children 26576, inflated certified children 4 (3s)
+[2] excluded leaves 129239: re-excluded directly 129239, by own bisection 12 levels 0, 16 levels 0, 20 levels 0, not confirmed 0 (4s)
+[3] auditor root #0 (max gap 60.0000 deg): leaves met {'certified': 12}
+[3] auditor root #1 (max gap 91.9561 deg): leaves met {'certified': 12}
+[3] auditor root #2 (max gap 198.8187 deg): leaves met {'certified': 12}
+[3] certified leaves 14, containing none of the auditor's roots 1 ids [1272]; first box lo [0.3490658503988659, 2.443460952792061, 0.3490658503988659, 0.3490658503988659, 0.3490658503988659] hi [0.6108652381980153, 2.705260340591211, 0.8726646259971649, 0.8726646259971649, 0.8726646259971649]
+[4] undecided leaves 0
+
+problems: 1   (seconds 4)   [a root inside an undecided leaf is not counted as a problem]
+# (N=4 solver leaf 1862: the known case, confirmed with 40-digit Krawczyk in docs/coorbital_20261211/chat_checks/muse_v5_leaf1862_check.py)
