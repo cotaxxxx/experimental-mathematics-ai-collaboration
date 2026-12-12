@@ -38,7 +38,11 @@ Use of AI: the primary bundle was made by ChatGPT (OpenAI, version 6.3) under th
 | Is supplement to | 10.5281/zenodo.24421364（GeoEnclosure 本体） | Publication / Working paper |
 | Continues | 10.5281/zenodo.25110440（実験数学 1-2） | Publication / Working paper |
 | References | 10.5281/zenodo.25084628（実験数学 1-1） | Publication / Working paper |
-| References | 10.5281/zenodo.25006930、25021789、25046672、25047991、25049180（実例 1〜5、5 行） | Publication / Working paper |
+| References | 10.5281/zenodo.25006930（実例 1） | Publication / Working paper |
+| References | 10.5281/zenodo.25021789（実例 2） | Publication / Working paper |
+| References | 10.5281/zenodo.25046672（実例 3） | Publication / Working paper |
+| References | 10.5281/zenodo.25047991（実例 4） | Publication / Working paper |
+| References | 10.5281/zenodo.25049180（実例 5） | Publication / Working paper |
 | Is supplemented by（URL） | https://github.com/cotaxxxx/GeoEnclosure | Software |
 
 - Journal article の行はない（1-1・1-2 で種別が Working paper になった所）。プレビューでは、すべて Working paper と Software であることを確かめる。
