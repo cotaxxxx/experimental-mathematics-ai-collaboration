@@ -41,3 +41,8 @@
   - Muse に短報の草稿を読ませるのは、その系列で Muse が担う検算がすべて終わってからにする（系列 1 なら N = 9 の reader の後）。
   - 束を作る前の「見たもの・覚えているもの」の申告を毎回求める。
   - 白紙の目が要る役（外部の査読など）は、新しい会話を開ける ChatGPT や Gemini に任せる。
+
+## 追記：開示文の登録（2026-12-12 15:10 JST）
+
+- Muse の開示文（本文は `muse_disclosure/AMENDMENT_DISCLOSURE.md`、dd42f43）を、Dig が `muse/coorbital-n8-check-20261212` @ `89ed89c` に `examples/coorbital-n8-check/AMENDMENT_DISCLOSURE.md` として登録した。監査が GitHub から読み、SHA-256 `bca2c62d…` が一致し、変更がこの 1 ファイルだけであることを確かめた。
+- 1-3 §10・§11 の空欄を埋めた。
