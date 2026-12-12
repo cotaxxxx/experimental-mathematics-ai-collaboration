@@ -1,7 +1,7 @@
 # GeoEnclosure Experiment 1-2: Do the Equilibria of Seven Satellites Run Out at Five?
 ## Two interval-arithmetic diagnoses agree on 5 classes, and the naive count did not finish
 
-2026-12-1x · DAYBREAK · Version 1.1 (the Japanese text is authoritative) · draft
+2026-12-12 · DAYBREAK · Version 1.1 (the Japanese text is authoritative)
 
 Changes from Version 1.0 (2026-12-12) are listed under "Version history" at the end.
 
@@ -306,12 +306,12 @@ Both the primary and the check bundles run on Python 3.10 or later with mpmath a
 
 ## Use of AI
 
-The primary bundle (derivation and reproduction code) was made by ChatGPT (OpenAI) under the author's direction. The check bundle was made by Muse (Meta) without seeing the primary bundle. Runs on the research PC and registration were handled by a separate ChatGPT conversation. The audit and the draft of this note were handled by Claude (Anthropic). The external review of this note was done by a new ChatGPT conversation. Since it is an AI of the same company as the primary maker, it was given only the draft, without earlier conversations or records. The pre-publication review was also done by ChatGPT (OpenAI), which checked the draft against the audit's original outputs and the check bundle's code. The choice of problem and scope, the adoption decisions and responsibility for the content rest with the author. The revisions of Version 1.1 were made by Claude (Anthropic), based on Gemini's (Google) review of Version 1.0 and on ChatGPT's review of Experiments 1-3 and 1-4 (the wording of the ordering effect). The pre-publication reviews of Version 1.1 were done by ChatGPT and Gemini (planned).
+The primary bundle (derivation and reproduction code) was made by ChatGPT (OpenAI) under the author's direction. The check bundle was made by Muse (Meta) without seeing the primary bundle. Runs on the research PC and registration were handled by a separate ChatGPT conversation. The audit and the draft of this note were handled by Claude (Anthropic). The external review of this note was done by a new ChatGPT conversation. Since it is an AI of the same company as the primary maker, it was given only the draft, without earlier conversations or records. The pre-publication review was also done by ChatGPT (OpenAI), which checked the draft against the audit's original outputs and the check bundle's code. The choice of problem and scope, the adoption decisions and responsibility for the content rest with the author. The revisions of Version 1.1 were made by Claude (Anthropic), based on Gemini's (Google) review of Version 1.0 and on ChatGPT's review of Experiments 1-3 and 1-4 (the wording of the ordering effect). The pre-publication reviews of Version 1.1 were done by ChatGPT and Gemini.
 
 ## Version history
 
 - **Version 1.0 (2026-12-12).** First publication. doi:10.5281/zenodo.25110440.
-- **Version 1.1 (2026-12-1x).** The production searches, bundles, results and reproduction package are unchanged. Only the text changed:
+- **Version 1.1 (2026-12-12).** The production searches, bundles, results and reproduction package are unchanged. Only the text changed:
   1. Reading the ratio: it was stated that the ratio 77 mixes the lowering of the dimension with the change in the fraction satisfying the ordering, not separated (Abstract, §9).
   2. N ≥ 3 was added to the lemma, with a note on N = 2 (§2.1).
   3. What the "image" of a class label is was stated, and the direction was corrected ("contained in the image of the certificate box" → "an image of the box is contained in the certificate box") (§3).

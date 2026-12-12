@@ -1,7 +1,7 @@
 # GeoEnclosure Experiment 1: The Equilibria of Six Satellites Ran Out at Three (Conditionally)
 ## Equal-mass coorbital satellites: an answer check at N = 4, then an interval-arithmetic diagnosis at N = 6
 
-2026-12-1x · DAYBREAK · Version 1.1 (the Japanese text is authoritative) · draft
+2026-12-12 · DAYBREAK · Version 1.1 (the Japanese text is authoritative)
 
 Experiment 1-1 of this series (the coorbital satellite problem with GeoEnclosure). Changes from Version 1.0 (2026-12-11) are listed under "Version history" at the end.
 
@@ -291,12 +291,12 @@ Both bundles run with Python 3.10 or later, mpmath and NumPy.
 
 ## Use of AI
 
-The primary bundle (derivation and reproduction code) was built by ChatGPT (OpenAI) under the author's direction. The check bundle was built by Muse (Meta) without seeing the primary bundle. Runs on the research PC and registration were handled by a separate ChatGPT conversation. The audit and the draft of this note were done by Claude (Anthropic). The external review of this note was done by a new ChatGPT conversation; because it is an AI from the same company as the primary maker, it was given only the draft, with no earlier conversations or records. The choice of problem and scope, the adoption decisions, and responsibility for the content are the author's. The revisions of Version 1.1 were made by Claude (Anthropic), based on Gemini's (Google) review of Experiment 1-2, which has the same design (omissions it pointed out), and on the post-publication audit. The pre-publication reviews of Version 1.1 were done by ChatGPT and Gemini (planned).
+The primary bundle (derivation and reproduction code) was built by ChatGPT (OpenAI) under the author's direction. The check bundle was built by Muse (Meta) without seeing the primary bundle. Runs on the research PC and registration were handled by a separate ChatGPT conversation. The audit and the draft of this note were done by Claude (Anthropic). The external review of this note was done by a new ChatGPT conversation; because it is an AI from the same company as the primary maker, it was given only the draft, with no earlier conversations or records. The choice of problem and scope, the adoption decisions, and responsibility for the content are the author's. The revisions of Version 1.1 were made by Claude (Anthropic), based on Gemini's (Google) review of Experiment 1-2, which has the same design (omissions it pointed out), and on the post-publication audit. The pre-publication reviews of Version 1.1 were done by ChatGPT and Gemini.
 
 ## Version history
 
 - **Version 1.0 (2026-12-11).** First publication. doi:10.5281/zenodo.25084628.
-- **Version 1.1 (2026-12-1x).** The production searches, bundles, results and reproduction package are unchanged. The text changed, and the results of an audit newly run after publication (checking the cut-away parts) were added:
+- **Version 1.1 (2026-12-12).** The production searches, bundles, results and reproduction package are unchanged. The text changed, and the results of an audit newly run after publication (checking the cut-away parts) were added:
   1. Reading the ratio: "the difference comes from lowering the dimension" was corrected to say that the lowering of the dimension and the change in the fraction satisfying the ordering are mixed and not separated (Abstract, §9).
   2. N ≥ 3 was added to the lemma, with a note on N = 2 (§2.3).
   3. What the "image" of a class label is was stated, and the direction was corrected ("the box is contained in an image of the certificate box" → "an image of the box is contained in the certificate box"). The leaf breakdown and why the number of labelled leaves differs from the number of classes were added (§3).
