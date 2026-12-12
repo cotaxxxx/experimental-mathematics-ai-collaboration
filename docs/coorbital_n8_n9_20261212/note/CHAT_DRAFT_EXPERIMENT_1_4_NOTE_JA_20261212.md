@@ -81,7 +81,7 @@
 ## 5　検算の束
 
 - **前提.** 鏡映対称の仮定も定理も使わない。自前の下界（13.33°）で衝突の近くを除き、回転だけを固定した 8 次元の全域を覆う。
-- **出発の範囲・二分の規則・区間演算.** 1-3 §5 と同じ（N = 9 に読み替え）。上限は判定 100,000,000 回。
+- **出発の範囲・二分の規則・区間演算.** 1-3 §5 と同じ（N = 9 に読み替え。角度の実装は α_k ∈ [(k − 1)·2π/27, 2π − (10 − k)·2π/27]、k = 2, …, 9）。上限は判定 100,000,000 回。正九角形の座標は二分の境目に乗らないので、認定の箱は 1 個だった。
 - **実行.** 一度に一つずつ流す決めで、隙間の実装（solver）、角度の実装（reader）、類の同定の順。
 
 | | 結果 | 判定の回数 | 経過時間 | メモリ |
@@ -159,4 +159,5 @@
 - A. Albouy, H. E. Cabral, A. A. Santos, Some problems on the classical n-body problem, *Celestial Mechanics and Dynamical Astronomy* 113 (2012) 369–375, doi:10.1007/s10569-012-9431-1, arXiv:1305.3191（問題 14）。
 - J. M. Cors, J. Llibre, M. Ollé (2004)、H. Salo, C. F. Yoder (1988)、X. Huangfu, Z. Meng, arXiv:2610.31036v1 (2026)：1-3 の文献と同じ。
 - K. Furuta, *GeoEnclosure* (Version 1.0), Zenodo, 2026. doi:10.5281/zenodo.24421364.
+- K. Furuta, *GeoEnclosure Worked Example 1〜5*, Zenodo, 2026. doi:10.5281/zenodo.25006930、25021789、25046672、25047991、25049180.
 - K. Furuta, *GeoEnclosure Experiment 1*（1-1）、*Experiment 1-2*、*Experiment 1-3*, Zenodo, 2026.
