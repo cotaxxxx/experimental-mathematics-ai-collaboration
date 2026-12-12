@@ -1,0 +1,7 @@
+  auditor root R1: max gap 92.301986 deg; chart representations A 16, V 0, E 2
+  (naive: BUDGET, no count; NO leaves not re-excluded)
+  NO leaves 5739: no physical point 0, natural form 4555, Krawczyk 1180, own bisection 3, not confirmed 1
+    unconfirmed (chart, depth): {('E', 41): 1}
+  tagged leaves 27 {'C1': 24, 'C2': 2, 'C3': 1}: attribution confirmed by the auditor {'C1': 24, 'C2': 2, 'C3': 1}, not confirmed 0
+  root R1 (label C3): 2 chart representations, leaf tags met {'C3': 1, 'NO': 1}
+problems: 2

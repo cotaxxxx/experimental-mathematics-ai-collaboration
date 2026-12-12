@@ -1,0 +1,25 @@
+N = 9, S = 27 * 2^48, delta = 1/27 turn
+  auditor root R0: max gap 40.000000 deg; chart representations A 18, O 9
+== naive: status BUDGET, calls 524288, nodes 524252, witness trials 36, pending 23
+  records 524252; certificate trials in records 36; nodes + trials = 524288 (calls 524288); tags {'SPLIT': 262137, 'OUT': 9933, 'NO': 252182}
+  new representatives: [] (result.json [])
+  max-gap intervals pairwise disjoint: True
+  labels -> auditor roots: {}
+  BUDGET: stack left 23 boxes, equal to the pending list True; pending volume 0.987802 (result.json 0.987802, equal True)
+  preorder rebuild complete, every split has both children: True; leaves 262115; max depth 72
+  OUT leaves with a gap < delta on the whole box or an empty difference range: 9933/9933
+  (naive: BUDGET, no count; NO leaves not re-excluded)
+== geo: status COVERED, calls 6207, nodes 6159, witness trials 48, pending 0
+  records 6159; certificate trials in records 48; nodes + trials = 6207 (calls 6207); tags {'SPLIT': 3079, 'OUT': 176, 'NO': 2903, 'C1': 1}
+  new representatives: ['C1'] (result.json ['C1'])
+  cert C1 (chart O): A radius 2^-16, K strictly inside X True, X physical True, auditor Krawczyk K' strictly inside X True, auditor roots in K ['R0'], max gap [39.9945, 40.0110] deg
+      chart O certificate radius 2^-18: K strictly inside X True, auditor Krawczyk strict True, chart K mapped to A inside A box X True
+  max-gap intervals pairwise disjoint: True
+  labels -> auditor roots: {C1: R0}
+  preorder rebuild complete, every split has both children: True; leaves 3080; max depth 41
+  OUT leaves with a gap < delta on the whole box or an empty difference range: 176/176
+  NO leaves 2903: no physical point 0, natural form 2407, Krawczyk 495, own bisection 1, not confirmed 0
+  tagged leaves 1 {'C1': 1}: attribution confirmed by the auditor {'C1': 1}, not confirmed 0
+  root R0 (label C1): 9 chart representations, leaf tags met {'C1': 9}
+
+problems: 0

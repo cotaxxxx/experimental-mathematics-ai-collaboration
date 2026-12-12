@@ -1,0 +1,35 @@
+N = 8, S = 1 * 2^48, delta = 1/4096 turn
+  auditor root R0: max gap 45.000000 deg; chart representations A 16, V 8, E 8
+  auditor root R1: max gap 92.301986 deg; chart representations A 16, V 0, E 2
+  auditor root R2: max gap 157.011261 deg; chart representations A 16, V 0, E 2
+== naive: status BUDGET, calls 524288, nodes 524026, witness trials 262, pending 27
+  records 524026; certificate trials in records 262; nodes + trials = 524288 (calls 524288); tags {'SPLIT': 262026, 'NO': 260455, 'OUT': 1537, 'C1': 5, 'C2': 3}
+  new representatives: ['C1', 'C2'] (result.json ['C1', 'C2'])
+  cert C1 (chart A): A radius 2^-16, K strictly inside X True, X physical True, auditor Krawczyk K' strictly inside X True, auditor roots in K ['R2'], max gap [157.0058, 157.0168] deg
+  cert C2 (chart A): A radius 2^-16, K strictly inside X True, X physical True, auditor Krawczyk K' strictly inside X True, auditor roots in K ['R1'], max gap [92.2910, 92.3130] deg
+  max-gap intervals pairwise disjoint: True
+  labels -> auditor roots: {C1: R2, C2: R1}
+  BUDGET: stack left 27 boxes, equal to the pending list True; pending volume 0.943797 (result.json 0.943797, equal True)
+  preorder rebuild complete, every split has both children: True; leaves 262000; max depth 93
+  OUT leaves with a gap < delta on the whole box or an empty difference range: 1537/1537
+  (naive: BUDGET, no count; NO leaves not re-excluded)
+== geo: status COVERED, calls 12750, nodes 11658, witness trials 1092, pending 0
+  records 11658; certificate trials in records 1092; nodes + trials = 12750 (calls 12750); tags {'SPLIT': 5828, 'NO': 5738, 'OUT': 64, 'C1': 24, 'C2': 2, 'C3': 2}
+  new representatives: ['C1', 'C2', 'C3'] (result.json ['C1', 'C2', 'C3'])
+  cert C1 (chart V): A radius 2^-16, K strictly inside X True, X physical True, auditor Krawczyk K' strictly inside X True, auditor roots in K ['R0'], max gap [44.9945, 45.0110] deg
+      chart V certificate radius 2^-18: K strictly inside X True, auditor Krawczyk strict True, chart K mapped to A inside A box X True
+  cert C2 (chart E): A radius 2^-16, K strictly inside X True, X physical True, auditor Krawczyk K' strictly inside X True, auditor roots in K ['R2'], max gap [157.0003, 157.0222] deg
+      chart E certificate radius 2^-18: K strictly inside X True, auditor Krawczyk strict True, chart K mapped to A inside A box X True
+  cert C3 (chart E): A radius 2^-16, K strictly inside X True, X physical True, auditor Krawczyk K' strictly inside X True, auditor roots in K ['R1'], max gap [92.2910, 92.3130] deg
+      chart E certificate radius 2^-18: K strictly inside X True, auditor Krawczyk strict True, chart K mapped to A inside A box X True
+  max-gap intervals pairwise disjoint: True
+  labels -> auditor roots: {C1: R0, C2: R2, C3: R1}
+  preorder rebuild complete, every split has both children: True; leaves 5830; max depth 42
+  OUT leaves with a gap < delta on the whole box or an empty difference range: 64/64
+  NO leaves 5738: no physical point 0, natural form 4555, Krawczyk 1180, own bisection 3, not confirmed 0
+  tagged leaves 28 {'C1': 24, 'C2': 2, 'C3': 2}: attribution confirmed by the auditor {'C1': 24, 'C2': 2, 'C3': 2}, not confirmed 0
+  root R0 (label C1): 16 chart representations, leaf tags met {'C1': 20}
+  root R1 (label C3): 2 chart representations, leaf tags met {'C3': 2}
+  root R2 (label C2): 2 chart representations, leaf tags met {'C2': 2}
+
+problems: 0
