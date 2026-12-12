@@ -1,0 +1,36 @@
+# self-test of muse_cutaway_recheck.py, auditor 2026-12-12: published ledgers of Muse's N=4/N=6 check (GeoEnclosure muse/coorbital-check-20261211 runs/v5 solver, runs/v3 reader; the N=6 solver is the implementation that covered N=6 in Experiment 1), converted to the gzip format without 'depth'; then a tamper test
+######## N=4 solver s4
+  loaded 2049 records (0s); bad ids 0
+[A] root: recorded box equals the declared domain True; cut-away slabs 0, not confirmed 0
+[B] children 2048 (pairs without a consistent half 0); children whose box is smaller than their half 370; cut-away slabs 774: excluded directly 644, own bisection 12 levels 7, hull with the kept child, or widened hull with a nearby re-certified leaf (zero on a face or corner) 123; children with an unconfirmed slab 0 (22s)
+[C] certified leaves 44: auditor's own Krawczyk (feasible midpoint, strict inclusion, K feasible) succeeds on 44 (float with margins, then mpmath intervals; 0 of them via a certified sub-box and a zero-free remainder)
+
+problems: 0   (seconds 22)   [C failures are reported, not counted as problems]
+######## N=4 reader r4
+  loaded 1059 records (0s); bad ids 0
+[A] root: recorded box equals the declared domain True; cut-away slabs 0, not confirmed 0
+[B] children 1058 (pairs without a consistent half 0); children whose box is smaller than their half 305; cut-away slabs 632: excluded directly 428, own bisection 12 levels 81, hull with the kept child, or widened hull with a nearby re-certified leaf (zero on a face or corner) 123; children with an unconfirmed slab 0 (14s)
+[C] certified leaves 44: auditor's own Krawczyk (feasible midpoint, strict inclusion, K feasible) succeeds on 44 (float with margins, then mpmath intervals; 1 of them via a certified sub-box and a zero-free remainder)
+
+problems: 0   (seconds 14)   [C failures are reported, not counted as problems]
+######## N=6 solver s6
+  loaded 258505 records (2s); bad ids 0
+[A] root: recorded box equals the declared domain True; cut-away slabs 0, not confirmed 0
+[B] children 258504 (pairs without a consistent half 0); children whose box is smaller than their half 26580; cut-away slabs 48831: excluded directly 48819, own bisection 12 levels 8, hull with the kept child, or widened hull with a nearby re-certified leaf (zero on a face or corner) 4; children with an unconfirmed slab 0 (3s)
+[C] certified leaves 13: auditor's own Krawczyk (feasible midpoint, strict inclusion, K feasible) succeeds on 13 (float with margins, then mpmath intervals; 0 of them via a certified sub-box and a zero-free remainder)
+
+problems: 0   (seconds 3)   [C failures are reported, not counted as problems]
+######## N=6 reader r6
+  loaded 85137 records (1s); bad ids 0
+[A] root: recorded box equals the declared domain True; cut-away slabs 0, not confirmed 0
+[B] children 85136 (pairs without a consistent half 0); children whose box is smaller than their half 13630; cut-away slabs 25086: excluded directly 22051, own bisection 12 levels 2991, hull with the kept child, or widened hull with a nearby re-certified leaf (zero on a face or corner) 44; children with an unconfirmed slab 0 (17s)
+[C] certified leaves 16: auditor's own Krawczyk (feasible midpoint, strict inclusion, K feasible) succeeds on 16 (float with margins, then mpmath intervals; 1 of them via a certified sub-box and a zero-free remainder)
+
+problems: 0   (seconds 17)   [C failures are reported, not counted as problems]
+######## N=6 solver t_cut  (tamper: one certified leaf's recorded box moved to the far corner of its own half, status 'excluded'; the root is now in a cut-away slab and must be reported)
+  loaded 258505 records (2s); bad ids 0
+[A] root: recorded box equals the declared domain True; cut-away slabs 0, not confirmed 0
+[B] children 258504 (pairs without a consistent half 0); children whose box is smaller than their half 26580; cut-away slabs 48826: excluded directly 48813, own bisection 12 levels 8, hull with the kept child, or widened hull with a nearby re-certified leaf (zero on a face or corner) 4; children with an unconfirmed slab 1 e.g. [179154] (4s)
+[C] certified leaves 12: auditor's own Krawczyk (feasible midpoint, strict inclusion, K feasible) succeeds on 12 (float with margins, then mpmath intervals; 0 of them via a certified sub-box and a zero-free remainder)
+
+problems: 1   (seconds 4)   [C failures are reported, not counted as problems]
