@@ -30,7 +30,7 @@ Failures are included: the primary bundle's first entrance stop (the naive chart
 
 Contents: the short report (Japanese original and English translation), the primary bundle with its stopped version and research-PC results, the check bundle with all runs (its two ledgers of about 10 GB are kept on the research PC and listed by SHA-256, size and line count), and the rulings, audit records, reviews and the audit's checking scripts.
 
-Use of AI: the primary bundle was made by ChatGPT (OpenAI) under the author's direction; the check bundle by Muse (Meta) without seeing the primary bundle; research-PC runs by a separate ChatGPT conversation; audits and the draft of the note by Claude (Anthropic); external reviews by ChatGPT conversations given only the draft. Decisions and responsibility rest with the author.
+Use of AI: the primary bundle was made by ChatGPT (OpenAI) under the author's direction; the check bundle by Muse (Meta) without seeing the primary bundle; research-PC runs by a separate ChatGPT conversation; audits and the draft of the note by Claude (Anthropic); an external review by a new ChatGPT conversation given only the draft, and a pre-publication review by ChatGPT that checked the draft against the audit outputs and the check bundle's code. Decisions and responsibility rest with the author.
 ```
 
 ### Related works
@@ -53,23 +53,23 @@ Use of AI: the primary bundle was made by ChatGPT (OpenAI) under the author's di
 
 ## 上げるファイル
 
-- zip は 64,134,782 バイト、308 項目（282 ファイルと 26 フォルダ）。
+- zip は 64,135,062 バイト、308 項目（282 ファイルと 26 フォルダ）。
   - 内訳：短報 2、正の束 150（止まった v1 を含む）、その結果 31、検算の束 47（研究 PC のすべての実行と監査の原票を含む）、裁定・監査・査読・監査の検査コード 48、README・ライセンス 3、一番上の SHA256SUMS.txt 1。
 - 大きさのために除いたもの：検算の束の台帳 2 本（約 10 GB、研究 PC に保持。裁定 39a6777）。SHA-256・バイト数・行数は README と `check-bundle/runs/LEDGERS.json`。
 - ファイルごとのハッシュは `PACKAGE_1-2_v1.0_SHA256SUMS.txt`（281 行。各束の中の SHA256SUMS.txt も数えた）。
 
 ```
-5881b2c5f70ff69208f9157998d5c08e1d6a49954df73a7b5a0e5666e126c40a  GeoEnclosure_Experiment_1-2_package_v1.0.zip
-dbaaabab02993ae53b19c105513592935d73d531f510dffdaa74bde59d702e42  GeoEnclosure_Experiment_1-2_EN.md
-015b0ab23f10ad8f5a08a671fbc714e121b374eb765e77c5b63a7ffedc0204a1  GeoEnclosure_Experiment_1-2_JA.md
+e8295856baa864ee268cc53934a32069c5baa27f35de94ac8dd90f72f9eaf7cd  GeoEnclosure_Experiment_1-2_package_v1.0.zip
+84025642e45cc1a163284f7bb09c50cd29d4537a3eda33eb3cf8124440b2dac0  GeoEnclosure_Experiment_1-2_EN.md
+258cb266e4d337a08c4a8924a49d76cf6fb86ffa658fd3252f0f6ca3114b2409  GeoEnclosure_Experiment_1-2_JA.md
 ```
 
 MD5：
 
 ```
-13bf2ee4730f920e071c756a3b876a73  GeoEnclosure_Experiment_1-2_package_v1.0.zip
-6fde7821faa20587c601eb6f8b33452f  GeoEnclosure_Experiment_1-2_EN.md
-266739b8ba2ba616a68b7798413f4a0a  GeoEnclosure_Experiment_1-2_JA.md
+71d58e4cac7f7966d7f3c560dbcaa700  GeoEnclosure_Experiment_1-2_package_v1.0.zip
+f5a249d71cff6a139a2721732eaf9de4  GeoEnclosure_Experiment_1-2_EN.md
+f3e5e67d2953660b29d3ba19ec9f26a4  GeoEnclosure_Experiment_1-2_JA.md
 ```
 
 ## 公開の前の確認

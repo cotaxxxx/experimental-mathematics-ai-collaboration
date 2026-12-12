@@ -296,7 +296,7 @@ Both the primary and the check bundles run on Python 3.10 or later with mpmath a
 
 ## Use of AI
 
-The primary bundle (derivation and reproduction code) was made by ChatGPT (OpenAI) under the author's direction. The check bundle was made by Muse (Meta) without seeing the primary bundle. Runs on the research PC and registration were handled by a separate ChatGPT conversation. The audit and the draft of this note were handled by Claude (Anthropic). The external review of this note was done by a new ChatGPT conversation. Since it is an AI of the same company as the primary maker, it was given only the draft, without earlier conversations or records. The choice of problem and scope, the adoption decisions and responsibility for the content rest with the author.
+The primary bundle (derivation and reproduction code) was made by ChatGPT (OpenAI) under the author's direction. The check bundle was made by Muse (Meta) without seeing the primary bundle. Runs on the research PC and registration were handled by a separate ChatGPT conversation. The audit and the draft of this note were handled by Claude (Anthropic). The external review of this note was done by a new ChatGPT conversation. Since it is an AI of the same company as the primary maker, it was given only the draft, without earlier conversations or records. The pre-publication review was also done by ChatGPT (OpenAI), which checked the draft against the audit's original outputs and the check bundle's code. The choice of problem and scope, the adoption decisions and responsibility for the content rest with the author.
 
 ## References
 
