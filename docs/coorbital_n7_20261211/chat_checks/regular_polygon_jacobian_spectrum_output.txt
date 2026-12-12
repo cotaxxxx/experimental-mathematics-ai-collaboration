@@ -1,0 +1,10 @@
+N= 3  positive 2  negative 0  eigenvalue closest to 0 +0.77831  cond of the 'satellite 0 fixed' Jacobian      3.0
+N= 4  positive 2  negative 1  eigenvalue closest to 0 +0.68934  cond of the 'satellite 0 fixed' Jacobian      6.1
+N= 5  positive 2  negative 2  eigenvalue closest to 0 +0.51666  cond of the 'satellite 0 fixed' Jacobian     21.4
+N= 6  positive 2  negative 3  eigenvalue closest to 0 +0.27831  cond of the 'satellite 0 fixed' Jacobian     72.0
+N= 7  positive 0  negative 6  eigenvalue closest to 0 -0.01421  cond of the 'satellite 0 fixed' Jacobian   2359.7
+N= 8  positive 0  negative 7  eigenvalue closest to 0 -0.35290  cond of the 'satellite 0 fixed' Jacobian    147.0
+N= 9  positive 0  negative 8  eigenvalue closest to 0 -0.73183  cond of the 'satellite 0 fixed' Jacobian    104.4
+N=10  positive 0  negative 9  eigenvalue closest to 0 -1.14646  cond of the 'satellite 0 fixed' Jacobian     93.8
+N=11  positive 0  negative 10  eigenvalue closest to 0 -1.59315  cond of the 'satellite 0 fixed' Jacobian     92.0
+N=12  positive 0  negative 11  eigenvalue closest to 0 -2.06896  cond of the 'satellite 0 fixed' Jacobian     93.7
