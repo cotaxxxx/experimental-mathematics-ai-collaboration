@@ -1,0 +1,9 @@
+regular octagon point (k*pi/4, k=1..7):
+  in the leaf (closed): False | on a face of the leaf: [0, 1, 3, 4, 5, 6] | distance outside the leaf per coordinate: [1.1102230246251565e-16, 2.220446049250313e-16, 2.4562396561123023e-09, 0.0, 0.0, 0.0, 0.0]
+  in the certified sibling: True
+leaf widths: [1.940834826186233e-09, 3.952865590406418e-09, 2.4562396561123023e-09, 4.066663450430497e-09, 2.4024138234324255e-09, 1.266324822779552e-09, 1.0336131950339222e-09]
+sibling E re-certified by the auditor (unique zero in E): True
+leaf excluded directly: False
+leaf settled (excluded, or its only possible zero is E's zero): True
+
+problems: 0
