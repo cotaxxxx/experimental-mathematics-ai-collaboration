@@ -296,7 +296,7 @@ The primary bundle (derivation and reproduction code) was built by ChatGPT (Open
 ## Version history
 
 - **Version 1.0 (2026-12-11).** First publication. doi:10.5281/zenodo.25084628.
-- **Version 1.1 (2026-12-1x).** The computations, bundles, results and reproduction package are unchanged. Only the text changed:
+- **Version 1.1 (2026-12-1x).** The production searches, bundles, results and reproduction package are unchanged. The text changed, and the results of an audit newly run after publication (checking the cut-away parts) were added:
   1. Reading the ratio: "the difference comes from lowering the dimension" was corrected to say that the lowering of the dimension and the change in the fraction satisfying the ordering are mixed and not separated (Abstract, §9).
   2. N ≥ 3 was added to the lemma, with a note on N = 2 (§2.3).
   3. What the "image" of a class label is was stated, and the direction was corrected ("the box is contained in an image of the certificate box" → "an image of the box is contained in the certificate box"). The leaf breakdown and why the number of labelled leaves differs from the number of classes were added (§3).

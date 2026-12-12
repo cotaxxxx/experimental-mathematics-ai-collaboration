@@ -20,6 +20,9 @@ ANGLE = [(4, 1_059, True), (6, 85_137, True), (7, 10_353_213, True), (8, 2_756_0
 COL = {"naive": "#257de0", "geo": "#f47230", "gap": "#00b894", "angle": "#f2a600"}
 MARK = {"naive": "o", "geo": "s", "gap": "^", "angle": "D"}
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
+# Segments drawn solid: only where the conditions are the same on both ends.
+# 4-6 skips N = 5, 7-8 switches to candidate-free, 8-9 changes range and gap bound.
+SOLID = {(6, 7)}
 
 LABELS = {
     "ja": dict(
@@ -28,7 +31,7 @@ LABELS = {
         gap="検算の束・隙間の実装", angle="検算の束・角度の実装",
         cap="正の束の上限 524,288", xlab="衛星の数 N", ylab="判定の回数（対数）",
         theorem="鏡映対称の定理の支え（N ≤ 8）", nocand="候補なし（N ≥ 8）",
-        unfinished="白抜き＝上限・停止で未了", oom="メモリの壁（26 GiB で停止）\n判定の回数なし。× の高さは値ではない",
+        unfinished="白抜き＝上限・停止で未了　破線＝両端で条件が違う区間", oom="メモリの壁（26 GiB で停止）\n判定の回数なし。× の高さは値ではない",
         no5="N = 5 は扱っていない",
         zsym="N = 9 の GeoEnclosure 版は\n鏡映対称な解 Z_sym だけ",
         title="共軌道衛星の系列：設定を変えた版と検算の、判定の回数",
@@ -39,7 +42,7 @@ LABELS = {
         gap="check, gap implementation", angle="check, angle implementation",
         cap="primary cap 524,288", xlab="number of satellites N", ylab="decisions (log scale)",
         theorem="supported by the reflection-symmetry theorem (N ≤ 8)", nocand="candidate-free (N ≥ 8)",
-        unfinished="hollow = stopped at cap or limit, unfinished", oom="memory wall (stopped at 26 GiB)\nno decision count; height of × is not a value",
+        unfinished="hollow = stopped at cap or limit, unfinished; dashed = conditions differ at the two ends", oom="memory wall (stopped at 26 GiB)\nno decision count; height of × is not a value",
         no5="N = 5 not treated",
         zsym="for N = 9 the GeoEnclosure version\ncovers only symmetric solutions Z_sym",
         title="Coorbital series: decisions of the two setups and of the check",
@@ -54,7 +57,10 @@ LABEL_HA = {"naive": "left", "geo": "left", "gap": "center", "angle": "left"}
 def series(ax, key, data, label):
     xs = [n for n, v, _ in data]
     ys = [v for _, v, _ in data]
-    ax.plot(xs, ys, color=COL[key], lw=2, zorder=3)
+    for (x0, y0), (x1, y1) in zip(zip(xs, ys), zip(xs[1:], ys[1:])):
+        solid = (x0, x1) in SOLID
+        ax.plot([x0, x1], [y0, y1], color=COL[key], lw=2, zorder=3,
+                ls="-" if solid else (0, (5, 3)))
     for n, v, done in data:
         ax.plot([n], [v], marker=MARK[key], ms=9, zorder=4,
                 mfc=COL[key] if done else "white", mec=COL[key], mew=2)

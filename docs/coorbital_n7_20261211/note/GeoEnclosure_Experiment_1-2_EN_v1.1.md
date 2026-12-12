@@ -311,7 +311,7 @@ The primary bundle (derivation and reproduction code) was made by ChatGPT (OpenA
 ## Version history
 
 - **Version 1.0 (2026-12-12).** First publication. doi:10.5281/zenodo.25110440.
-- **Version 1.1 (2026-12-1x).** The computations, bundles, results and reproduction package are unchanged. Only the text changed:
+- **Version 1.1 (2026-12-1x).** The production searches, bundles, results and reproduction package are unchanged. Only the text changed:
   1. Reading the ratio: it was stated that the ratio 77 mixes the lowering of the dimension with the change in the fraction satisfying the ordering, not separated (Abstract, §9).
   2. N ≥ 3 was added to the lemma, with a note on N = 2 (§2.1).
   3. What the "image" of a class label is was stated, and the direction was corrected ("contained in the image of the certificate box" → "an image of the box is contained in the certificate box") (§3).
