@@ -49,10 +49,12 @@ Use of AI: package, derivation and classifiers by ChatGPT (OpenAI) under the aut
 
 ## 上げるファイル（3 個）
 
-zip の組み立ての後に、大きさ・SHA-256・MD5 を書き入れる。
+| ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
+|---|---:|---|---|
+| `GeoEnclosure_Experiment_2-2_EN.md` | 22,110 B | `42a3030aef2172b2a86107464776c835dc3951b2631bfc225a266fa291525404` | `ca8e69a6d338e91c927da8feb7bac7d3` |
+| `GeoEnclosure_Experiment_2-2_package_v1.0.zip` | 1,515,516 B | `04b12d66588b923251b5ddbc2507dd66f869cb2eadc472ad973032732db5cb03` | `28afd0218bc4b275e3235d31d8c2a4bf` |
+| `GeoEnclosure_Experiment_2-2_figure_1.zip` | 96,889 B | `e142292de97d1a6cc48899de68e34e0058fe2c3c270f245212001c532dcac534` | `e24f7ad8ade8f747d0bcad94ef0a0456` |
 
-| ファイル | 中身 |
-|---|---|
-| `GeoEnclosure_Experiment_2-2_EN.md` | 短報（英語が正本） |
-| `GeoEnclosure_Experiment_2-2_package_v1.0.zip` | 一式（README 参照） |
-| `GeoEnclosure_Experiment_2-2_figure_1.zip` | 図 1 の PNG（保存の段階で作り直されないよう zip に包む。2-1 の教訓） |
+- 短報は一式の zip の `note/` のものと同じバイト（図へのリンクは `../figure/figure_2_2_en.png`）。
+- 一式の zip の中身の一覧は `PACKAGE_2-2_v1.0_SHA256SUMS.txt`（79 行）。導出の説明文 `package/acceptance/truss_2_1/README.md` は fc6d094 の直した版（`378b0f40…e2ee`）。
+- 図の zip は PNG を包んだもの（無圧縮、SHA256SUMS と MD5SUMS 入り）。PNG を直接上げない（2-1 で保存の段階で作り直された）。
