@@ -84,14 +84,14 @@ See the table in the Summary and Figure 1. In the consecutive model the primary 
 ## 6　Review and checks
 
 - The audit read both derivations and both counting arguments, and reproduced the reduction.
-- The check bundle's first version enclosed x(1 − x) and q(1 − q) by subtraction, which loses all accuracy where x is close to 1, and used `math.exp`, whose error is not bounded by its documentation. Both were corrected before the full run (§9).
+- The check bundle's first version enclosed x(1 − x) and q(1 − q) by subtraction, which loses all accuracy where x is close to 1, and used `math.exp`, whose error is not bounded by its documentation. Both were corrected before the full run (§8).
 - The answer check against the sealed closed-form boundary used floating-point sampling (two million points on the curve, 200,000 temperature samples per cell centre). It is an audit diagnostic, not a proof.
 
 ## 7　What this shows and does not show
 
 It shows that two different counting arguments, one built on the GeoEnclosure package and one written without it, give the same number on every cell where both give a number; that their undecided cells sit on the lines where the count changes; and that in the answer check neither bundle counted a cell crossed by the true boundary.
 
-It does not prove any count. It does not prove that the maximum number of steady states in this plane is five, nor that the five-state band is connected. It does not show that the separated three-state cells near t ≈ −2.5, β ≈ 1.7–2.2 belong to a separate region: undecided cells surround them. The maximum of five steady states for two exothermic first-order reactions is reported in the literature [3]; it was not given to either bundle. The times are not a speed comparison: the bundles differ in method, arithmetic and language.
+It does not prove any count. It does not prove that the maximum number of steady states in this plane is five, nor that the five-state band is connected. It does not show that the separated three-state cells near t ≈ −2.5, β ≈ 1.7–2.2 belong to a separate region: undecided cells surround them. The maximum of five steady states for two exothermic first-order reactions is stated in the record cited as [3]; it was not given to either bundle. The times are not a speed comparison: the bundles differ in method, arithmetic and language.
 
 ## 8　Record of deviations, failures and stopping points
 
@@ -113,5 +113,5 @@ GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) under the a
 ## References
 
 [1] K. Furuta, GeoEnclosure research note, Zenodo, doi:10.5281/zenodo.24421364.
-[2] A. Uppal, W. H. Ray, A. B. Poore, On the dynamic behavior of continuous stirred tank reactors, Chemical Engineering Science (1974). *(volume, pages and DOI to be verified before publication)*
-[3] Steady state multiplicity for two consecutive or isolated parallel first order reactions, University of Houston institutional repository, hdl:10657/12589. *(author and year to be verified before publication)*
+[2] A. Uppal, W. H. Ray, A. B. Poore, On the dynamic behavior of continuous stirred tank reactors, Chemical Engineering Science 29 (1974) 967–985, doi:10.1016/0009-2509(74)80089-8.
+[3] Steady state multiplicity for two consecutive or isolated parallel first order reactions, University of Houston institutional repository, hdl:10657/12589. The record states: "When both reactions are exothermic, a maximum of five steady state solutions could occur." The record gives no author or date.

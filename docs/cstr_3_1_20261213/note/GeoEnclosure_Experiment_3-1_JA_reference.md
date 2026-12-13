@@ -91,7 +91,7 @@ u = e^(t+θ)、v = e^(t+θ/2)/20 として
 
 示したこと：部品で組んだ数え方と、部品なしで書いた数え方という二つの違う議論が、両方が数を出したすべての区画で同じ数を出した。未決の区画は、数が変わる線の上にあった。答え合わせでは、どちらの束も真の境が横切る区画を数えなかった。
 
-示していないこと：どの個数も証明していない。この平面での定常状態の最大が 5 個であることも、5 個の帯がつながっていることも示していない。t ≈ −2.5、β ≈ 1.7〜2.2 のあたりで離れて見える 3 個の区画が別の領域であることも示していない。まわりを未決の区画に囲まれている。発熱する一次の反応二つで定常状態が最大 5 個になることは文献で述べられている [3] が、どちらの束にも渡していない。時間は速さの比較ではない。二つの束は、方法も、計算の仕方も、書き方も違う。
+示していないこと：どの個数も証明していない。この平面での定常状態の最大が 5 個であることも、5 個の帯がつながっていることも示していない。t ≈ −2.5、β ≈ 1.7〜2.2 のあたりで離れて見える 3 個の区画が別の領域であることも示していない。まわりを未決の区画に囲まれている。発熱する一次の反応二つで定常状態が最大 5 個になることは[3] の記録に述べられているが、どちらの束にも渡していない。時間は速さの比較ではない。二つの束は、方法も、計算の仕方も、書き方も違う。
 
 ## 8　ずれ・失敗・止まった所の記録
 
@@ -113,5 +113,5 @@ GeoEnclosure の部品と正の束は、著者の指示のもとで ChatGPT（Op
 ## 文献
 
 [1] 古田勝士, GeoEnclosure 研究ノート, Zenodo, doi:10.5281/zenodo.24421364.
-[2] A. Uppal, W. H. Ray, A. B. Poore, On the dynamic behavior of continuous stirred tank reactors, Chemical Engineering Science (1974).（巻・ページ・DOI は公開前に確認）
-[3] Steady state multiplicity for two consecutive or isolated parallel first order reactions, ヒューストン大学の機関リポジトリ, hdl:10657/12589.（著者と年は公開前に確認）
+[2] A. Uppal, W. H. Ray, A. B. Poore, On the dynamic behavior of continuous stirred tank reactors, Chemical Engineering Science 29 (1974) 967–985, doi:10.1016/0009-2509(74)80089-8.
+[3] Steady state multiplicity for two consecutive or isolated parallel first order reactions, ヒューストン大学の機関リポジトリ, hdl:10657/12589. 記録には「When both reactions are exothermic, a maximum of five steady state solutions could occur.」とある。記録に著者と日付の記載はない。
