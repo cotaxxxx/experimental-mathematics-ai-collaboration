@@ -49,17 +49,18 @@ There are two counting ranges. Each splits its load rectangle into 64 × 64 = 4,
 - Figure 1 (`figure_2_1_en.png`) shows the maps of the GeoEnclosure setting of the primary bundle in the first round and the rematch, with a sketch of the model.
 
 **What we found.**
-1. **Narrowing the range helped in each round; adding a different force formula hardly helped (compared on the cells counted by all three settings).**
-   - Narrowing the search range per cell cut the number of decisions to about 1/2.4 in (1) and 1/1.9 in (2). The effect was of the same size in the first round and the rematch, on each round's common cells.
-   - On top of the narrowed range, measuring the force with a formula in other coordinates gave almost nothing in (1). In (2) it gave a factor of 1.3 in the first round, which vanished in the rematch. The effect of that formula alone, added to the naive setting, was not measured.
-   - Counted over all cells including the undecided ones, this addition in fact increased the number of decisions in (1) (§8).
+1. **Narrowing the starting range reduced the decisions in both rounds and both ranges. The effect of changing the force enclosure depended on what was counted and how.**
+   - On the cells counted by all three settings, narrowing the range cut the number of decisions to about 1/2.4 in (1) and 1/1.9 in (2). The effect was of the same size in the first round and the rematch, on each round's common cells.
+   - On top of the narrowed range, changing the force enclosure made a difference within 1% in both ranges on the cells counted by all three settings in the rematch. On the common cells of (2) in the first round it reduced the decisions by about 24%.
+   - Counted over all cells including the undecided ones, the decisions in (1) in fact increased (§8).
+   - The changed force enclosure combines the elliptic formula and the direction formula; the effect of the elliptic formula alone was not measured.
 2. **The three settings of the first round stopped in the same cells, and revising the shared rules resolved most of them.**
    - The three settings of the first round, though their setups differ, left exactly the same cells undecided.
    - Reading the ledger of representative cases showed weaknesses in how root candidates were made and in certification near the supports.
    - In the rematch, which revised the search and certification rules shared by the three settings, the undecided cells fell under the same caps from 1,276 to 236 in (1) and from 2,472 to 531–542 in (2). In (2), a change that measures near the supports by distance and direction was made at the same time, so the contributions of the changes were not separated.
 3. **A note for researchers: these equilibrium equations have the same form as the equation of a gravitational lens made of two galaxies (§9).**
    - The "circle across which equilibria increase one at a time", seen in (2), corresponds to what lensing theory calls a "pseudo-caustic".
-4. **There are two kinds of undecided cell.** At zero load there are 5 equilibria, and the 4 cells around the origin contain loads with 3, 4 and 5 equilibria (a hand calculation after the fact, §9). These 4 cells have no single count valid for the whole cell. Some undecided cells stop because the tool falls short; others have no single count at all.
+4. **There were two kinds of undecided cell.** At zero load there are 5 equilibria, and the 4 cells around the origin contain loads with 3, 4 and 5 equilibria (a hand calculation after the fact, §9). These 4 cells have no single count valid for the whole cell. Among the undecided cells of the first round, some could be given a single count once the rules were revised, and some cannot be given one because the count changes within the cell.
 
 **Failures and stopping points are included.** Seven items are collected in §11. Undecided cells in the computation, a stop when reading after a measurement, stops before the production runs, and contact with prior information are written separately.
 
@@ -79,7 +80,7 @@ where e_A and e_B are the unit vectors from the supports to the apex. Once the a
 
 **Place of this problem.**
 - It was chosen to answer with numbers the question left by the coorbital satellite series, "which parts of the design helped, and by how much" (question 3 of the review 1-5).
-- It is a classical model in mechanics; (1) corresponds to the textbook snap-through. With zero horizontal load the apex moves only vertically, and there are 3 equilibria when the vertical load lies between the two extremal values ±2(L₀^{2/3} − 1)^{3/2} ≈ ±0.00302, 1 outside them, and 2 exactly at them.
+- It is a classical model in mechanics; (1) corresponds to the textbook snap-through. Under the length condition of (1), every equilibrium with zero horizontal load lies on x = 0, and there are 3 equilibria when the vertical load lies between the two extremal values ±2(L₀^{2/3} − 1)^{3/2} ≈ ±0.00302, 1 outside them, and 2 exactly at them.
 - (2) has been studied algebraically in work on planar two-spring mechanisms (Pigoski & Duffy 1995; Hines et al. 1996, 1998). We did not find a map in which the count was checked per load cell with interval arithmetic.
 
 **Roles.**
@@ -177,7 +178,7 @@ After the first-round results were adopted, the same maker was asked for a remat
 - The remaining undecided cells in (1) form only a thin band seen along the snap-through load (the fold). It is not shown that every grey cell actually contains the fold.
 - In (2), cells with **4** equilibria were confirmed for the first time (24 cells, horizontal load about ±0.85 to ±1.0, vertical load near 0).
 - The remaining undecided cells in (2) are the cells touching the support circles (224 cells; no positive bound on the distance to a support was available, so they stopped at the start by the preregistered rule; solutions on a support itself are not counted), the neighbourhood of the line of zero vertical load, and the surroundings of the cells with 4.
-- In (2), the naive setting decided 11 cells more than the domain-only and GeoEnclosure settings. In detail, 12 cells were counted only by the naive setting (all with 2, near the edges of the horizontal load), and 1 cell only by the domain-only setting. The settings with a narrowed range hit the depth cap in those 12 cells. This is probably because a different starting box shifts the bisection positions, but it was not checked.
+- In (2), 3,553 cells were counted by all three settings. In addition, 12 cells were counted only by the naive setting (near the edges of the horizontal load), and 1 cell (cell (5, 28)) was counted by both the domain-only and the GeoEnclosure settings while the naive setting left it undecided. All 13 of these cells were assigned 2. On balance the naive setting counted 11 cells more. The settings with a narrowed range hit the depth cap in those 12 cells. This is probably because a different starting box shifts the bisection positions, but it was not checked.
 
 ## 7　Audit and cross-checks
 
@@ -217,7 +218,7 @@ The decisions were compared in two tallies. One counts only the cells counted by
 | Rematch (2) | 537,653 | 314,752 | 323,727 | 1.71× | 0.97× |
 
 - **(a) Narrowing the range**: on the common cells, it helped by about the same factor in the first round and in the rematch (an observation on each round's common cells; the sets of cells differ between rounds). It also reduced the decisions over all cells.
-- **(b) Changing the measurement**: as an addition on top of the narrowed range, on the common cells it did not help in (1), and the factor of 1.3 in (2) of the first round vanished in the rematch. Over all cells it in fact increased the decisions in (1) considerably (about 2.1× in the first round and 1.6× in the rematch), because the search goes deeper inside the undecided cells before stopping. The effect of the elliptic formula alone added to the naive setting was not measured (§3).
+- **(b) Changing the force enclosure**: in (1), switching from the domain-only to the GeoEnclosure setting reduced the decisions by about 1% in both rounds on the cells counted by all three settings. But the decisions spent in undecided cells increased by 814,773 in the first round and 268,143 in the rematch, so the decisions over all cells became about 2.1× and 1.6× respectively. Among the undecided cells of (1), there were 0 cells in either round where the maximum depth of the GeoEnclosure setting exceeded that of the domain-only setting. Where in the tree and why the work increased cannot be decided from the decision counts and maximum depths alone. On the common cells of (2), the decisions fell by about 24% in the first round and rose by about 0.6% in the rematch. The effect of the elliptic formula alone added to the naive setting was not measured (§3).
 - **Search and certification rules**: from the first round to the rematch, the undecided cells fell to about 1/5.4 in (1) and 1/4.6–1/4.7 in (2). In the first round, changing the setup (the three settings) did not change the undecided cells; revising the shared rules moved them a lot.
 - In the coorbital satellite series, changing the variables also changed the shape of the starting range, so the two effects could not be separated (correction item 1 of 1-5). Here, with three settings side by side and the first round beside the rematch, the effects of range, measurement and process could be read separately.
 
@@ -234,7 +235,7 @@ This has the same form as the equation of a gravitational lens made of two galax
 Reading half the load as the source position β, the apex as the image position θ, the supports as the galaxy centres x₁, x₂, and setting E₁ = E₂ = L₀/2, the two coincide.
 - Split the force of the two springs into a part proportional to the length and a part proportional to the natural length. In the equilibrium equation the first parts add up to 2p. The second parts leave two terms of fixed size (L₀) whose direction alone changes. The deflection angle of an SIS galaxy likewise has fixed size and changing direction. Because these fixed-strength terms match, the equations are the same.
 - Conditions for comparing like with like: the two SIS lie in the same lens plane, there is no external shear, and images at the centres themselves are not counted. In (2) all configurations correspond; in (1) only the part selected by bar length is concerned.
-- A lens with a cusped centre has a "pseudo-caustic". Crossing it, images increase or decrease one at a time, and the new image is born at the central singularity (Evans & Wilkinson). At an ordinary fold they change two at a time; that is the difference.
+- The singular isothermal sphere lens considered here has a "pseudo-caustic". Crossing it where it meets no other boundary, an image is added or removed, and the new image is born at the central singularity (Evans & Wilkinson). At an ordinary fold they change two at a time; that is the difference.
 - For two galaxies, the pseudo-caustic around each galaxy is a circle (Shin & Evans). Putting the values of this problem into its centre and radius and converting back to loads gives exactly the "support hole" circle of §2 (centre (2 − L₀)C, radius L₀).
 - With the values of this problem, however, the two circles overlap (E₁ + E₂ = L₀ > 1, half the separation of the supports). In the classification of Shin & Evans this is past the first metamorphosis, where the two astroids have merged into a caustic with six cusps. The circles alone do not determine the count. Sorting the cells of the rematch (GeoEnclosure setting) by their position relative to the circles gives the following (an after-the-fact tally).
 
@@ -244,10 +245,10 @@ Reading half the load as the source position β, the apex as the image position 
 | inside one circle, outside the other | 0 | 1,918 | 24 | 318 |
 | touching at least one circle | 0 | 0 | 0 | 224 |
 
-  - Outside both there is only 1; inside a circle there are 2 or more; the circles act as the boundary of the count. Inside one circle there are cells with 2 and cells with 4, and the cells with 4 appear to lie inside the caustic.
+  - Among counted cells, every cell outside both circles has 1, and every cell inside one circle and outside the other has 2 or 4 (318 undecided cells remain in the latter). The cells with 4 appear to lie inside the caustic. The reason for the change across the circles comes from the literature; this table only shows that the cells agree with it.
   - The 224 cells touching a circle are the cells that stopped at the start by rule. The grey of the map is not taken as an independent check of the circles.
   - On this grid no cell lies entirely inside the overlap of the two circles.
-- Moreover, the potential energy equals twice the arrival-time function of the lens (the Fermat potential) plus a constant, and the stiffness matrix is twice the Jacobian matrix of the lens map (determinant of stiffness = 4 ÷ magnification). The snap-through (where the stiffness becomes 0) corresponds to the caustic (where the magnification becomes infinite), and stable equilibria correspond to images at a minimum of the arrival time. All of this can be checked by rewriting the equations (the audit also checked it numerically by sampling).
+- Moreover, with the dimensionless arrival-time function (Fermat potential) T(p; β) = \|p − β\|²/2 − (L₀/2)(r + s), we have V(p) = 2T(p; P/2) + c(P), where c(P) does not depend on position. The tangent stiffness matrix of the truss, K = ∇²V, is twice the Jacobian J of the lens map p ↦ β, so det K = 4 det J. At regular points, defining the signed magnification of each image as μ = 1/det J gives det K = 4/μ (for example, at zero load and p = (0, 0), K = diag(2, 2 − 2L₀) and the determinant is negative; with the positive magnification as a brightness factor, \|det K\| = 4/\|μ\|). Positions where the stiffness matrix has a zero eigenvalue correspond to the critical curves in the lens plane, and half the load there to the caustics in the source plane. At an ordinary fold (the snap-through) one eigenvalue becomes 0. Stable equilibria at a minimum of the energy correspond to images at a minimum of the arrival time. The pseudo-caustic circle comes from the singularity at the support and arises by a different mechanism from the image of an ordinary critical curve. All of this can be checked by rewriting the equations (the audit also checked it numerically by sampling).
 
 **To astronomers.** Build a shallow arch from two springs on a desk, and you may be able to check by hand how the stable equilibria (images at a minimum of the arrival time) appear and disappear.
 
@@ -262,17 +263,17 @@ Reading half the load as the source position β, the apex as the image position 
 
 **Hand calculation after the fact: 5 at zero load, and no single count in the 4 cells at the origin.** The following was solved by hand from the original equations after the production runs, and the audit also checked it with its own numerics. It is not mixed into the cell tallies.
 - At zero load the equilibria are (0, 0), (0, ±1/5) and (±L₀, 0), five in all. In the two outer ones one bar is short, L₀ − 1 ≈ 0.0198, so they are not in (1).
-- The 4 cells in (2) with a corner at the origin (side 3/64) contain the load (0, 0) with 5, (±3/64, 0) with 4, and (0, ±3/64) with 3 equilibria. None of these cells has a single correct k for the whole cell. These 4 cells were undecided in every track.
-- So there are two kinds of undecided cell: those stopped by caps or rules, and those in which the count really changes within the cell. Raising the caps cannot give a single k to the latter. The other grey cells have not been sorted into either kind.
+- Each of the 4 cells in (2) with a corner at the origin (side 3/64) contains the origin (5 equilibria) and the two corners on the axes with the signs of that cell, (±3/64, 0) (4) and (0, ±3/64) (3). None of these cells has a single correct k for the whole cell. These 4 cells were undecided in every track.
+- So among the undecided cells of the first round, some could be given a single count once the rules were revised, and some cannot be given one because the count changes within the cell. The 4 central cells, too, stopped at the start by rule. Raising the caps cannot give a single k to the latter. The other grey cells have not been sorted into either kind.
 - The largest count realized at a single point cannot be determined from the records of whole cells.
 
 ## 10　What this problem shows and does not show
 
 **Shows.**
 - When more than one track assigned a count to the same cell, the counts did not disagree, and they agreed with the audit's spot checks.
-- The effects of the design could be measured separately for range, measurement and rules. For this problem, these caps, these rules and this grid (64 × 64 closed cells, stopping at the first unresolved leaf), narrowing the range helped in each round, and adding the measurement hardly helped. One decision does not have a constant weight.
+- The effects of the design could be measured separately for range, measurement and rules. For this problem, these caps, these rules and this grid (64 × 64 closed cells, stopping at the first unresolved leaf), narrowing the starting range reduced the decisions in both rounds and both ranges. The effect of changing the force enclosure depended on what was counted and how, and was within 1% on the common cells of the rematch. One decision does not have a constant weight.
 - The cells where the first round stopped were the same in the three settings, and the weaknesses could be read from representative cases in the ledger. Revising the shared rules got past most of them.
-- Some undecided cells were stopped by rules or caps; in others the count changes within the cell (example: the 4 cells at the origin).
+- Among the undecided cells of the first round, some could be given a single count once the rules were revised, and some cannot because the count changes within the cell (example: the 4 cells at the origin).
 
 **Does not show.**
 - A proof of the number of equilibria. It is a diagnosis that assumes the outward rounding of the interval arithmetic, the implementation and the ledger.
