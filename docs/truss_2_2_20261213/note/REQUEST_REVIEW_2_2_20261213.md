@@ -23,3 +23,10 @@ The maker of the package (Astra) is also the maker of the method in this note; p
 - All numbers agree: tables, totals 4,096, the comparison, 8,191 calls, and Figure 1.
 - Fix 1: the §7 placeholder must be filled before publication. The second checker has not yet been run on these ledgers. → Rewritten as "written from the format document alone; passed its own self-tests; run on these ledgers pending".
 - Fix 2: "independent derivation" overstates; the maker is the 2-1 primary maker and knew the results. → Changed to "a different derivation, run by a different program", with independence limited to (a) no published input and (b) the comparison script committed before the results.
+
+## Review received: Astra (20:07 JST), file `ASTRA_REVIEW_EXPERIMENT_2_2_EN_20261213.md`
+
+- Part I (numbers, editorial): all numbers verified, including a full cross-tabulation and Figure 1 pixel checks. Editorial changes adopted: subtitle, definitions of x, y and the domains, the four zero-load cells, precise "different formulations" wording, Example 1 phrasing, figure caption, Py = 0 edge counts (18 + 18), residual numbers, setup-issue wording, full digests and the header-name note.
+- Part II (self-review, no independent status): **the inverse-map claim was false without branch and T ≠ 0 conditions** (counterexample at zero load: (±L, 0) share [0:1] with T = 0; and b = 0, 0 < a < L − 1 gives T = ±a on [0:1]). The classifier already separates branches and leaves possible T = 0 undecided, so no count changes. Adopted: corrected Summary and §2, crossing-rule wording, `SINGULARITY` instead of "near a support", replay scope (49,152 + 18), "run time before observation replay", both time estimates.
+- Optional post-run check (224 cells intersecting the two limiting-load circles, all undecided by both methods; 220 SINGULARITY, 4 SIGN): **re-checked by chat with 60-digit arithmetic, same result**; adopted, labelled as a post-run check.
+- Note: the mathematical review (Muse) and the audit (chat) had both accepted "one projective point gives one position"; recorded in §7 and §9.
