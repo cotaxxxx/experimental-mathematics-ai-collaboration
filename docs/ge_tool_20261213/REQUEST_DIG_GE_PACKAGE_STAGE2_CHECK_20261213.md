@@ -57,3 +57,46 @@ Muse の確認器の直した版（一行の直しの後）が届いたら、空
 - 二つのハッシュ
 - python と FLINT の版
 - かかった時間
+
+## 追記：仮想環境が作れず止まった件（18:04 JST）と Judge の裁定
+
+- Dig の報告：
+  - 研究 PC の Python 3.14.4 には ensurepip がなく、`python3 -m venv` が失敗した。
+  - 承認の範囲の外に出ないよう、そこで止めた。部品は何も入れていない。
+- Judge 裁定（ボタン、chat の推奨どおり）：**新しいフォルダだけに入れる.**
+  - 既存の隔離環境（2026-12-12 に事後承認した Python 3.12.16 の環境）の pip で、python-flint==0.9.0 を作業用の新しいフォルダ `$W/flintlib` に `--target` で入れる。
+  - システムにも既存の環境にも手を付けない。
+  - 動かすときは PYTHONPATH でそのフォルダを指す。
+- 手順の差し替え：
+
+```bash
+set -eu
+W=~/ge_pkg_check_20261213; cd "$W"
+rm -rf "$W/venv"          # 失敗した venv の残り（この作業で作ったものだけ）
+P312=<既存の隔離環境の python のパス>
+"$P312" -m pip install --quiet --no-deps --only-binary=:all: --target "$W/flintlib" python-flint==0.9.0
+ls "$W/flintlib" | grep -i dist-info && cat "$W"/flintlib/python_flint-0.9.0.dist-info/WHEEL | grep Tag
+PY=/usr/bin/python3; "$PY" --version
+PYTHONPATH="$W/flintlib" "$PY" -B -c "import flint; print('python-flint', flint.__version__, 'FLINT', flint.__FLINT_VERSION__)"
+
+# 1. 組み立て直しとハッシュ（標準ライブラリだけ）
+cd "$W/src/package"
+"$PY" -B build_backend.py
+sha256sum dist/geoenclosure-0.1.0.zip dist/geoenclosure-0.1.0-py3-none-any.whl
+
+# 2. 自己試験（ソースから、二つの土台、Python 3.14）
+PYTHONPATH="$W/flintlib" "$PY" -B -m geoenclosure.selftest --backend arb    2>&1 | tail -4; echo "exit ${PIPESTATUS[0]}"
+"$PY" -B -m geoenclosure.selftest --backend stdlib                          2>&1 | tail -4; echo "exit ${PIPESTATUS[0]}"
+
+# 3. zip だけで、flint のない Python
+cd "$W"
+env -i PATH=/usr/bin:/bin PYTHONPATH="$W/src/package/dist/geoenclosure-0.1.0.zip" \
+  /usr/bin/python3 -B -S -m geoenclosure.selftest 2>&1 | tail -4; echo "exit ${PIPESTATUS[0]}"
+
+# 4. 参考：既存の隔離環境の Python 3.12 でも（環境は変えない。PYTHONPATH だけ）
+cd "$W/src/package"
+PYTHONPATH="$W/flintlib" "$P312" -B -m geoenclosure.selftest --backend arb 2>&1 | tail -4; echo "exit ${PIPESTATUS[0]}"
+```
+
+- wheel の Tag は `cp310-abi3-manylinux…` のはず（3.12 でも 3.14 でも使える）。違えば止める。
+- 期待値と止まる条件は上のとおり。Python 3.14 は Astra が試していない版なので、3.14 で失敗が出たら、版の違いによるものかを含めて報告する。
