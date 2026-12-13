@@ -15,3 +15,10 @@ ca24783dcd4d1f2082a5f176aedd63b208a5035eba573a70899e11812c64451d  ./single/ledge
 ```
 
 - `series/cells.csv` と `single/cells.csv` は、突き合わせに使った CSV（`results/primary_bundle_*`）と一致。
+
+## Dig の報告（06:53 JST、Judge の中継）：PASS
+
+- zip：`cstr-3-1-primary-full-output-20261214.zip`、1,061,015 B、SHA-256 `2d141b7a87aa4f0c2595a6eefd2984659324fb3819d220a2dbf612b1230e97da`。10 ファイル（出力 9 ＋ `SHA256SUMS.txt`）を `primary_full/` の下に収録。対象 3b3fece、承認 5c58104。
+- 元の出力 9/9 一致、cells.csv 2 本は記録の値と一致、展開後の `sha256sum -c` 9/9、元ファイルとバイト一致。
+- 展開先で `run.py verify` を 1 回：PASS、終了 0、3.54 秒。verify は本番のファイル集合との完全一致を求めるので、`SHA256SUMS.txt` だけを一時的に退避し、終了後に戻した（元の OUT と zip は変えていない）。
+- 再計算なし、新しい部品なし、push なし。完了 06:51:07 JST。zip は研究 PC の Judge のダウンロードフォルダ。
