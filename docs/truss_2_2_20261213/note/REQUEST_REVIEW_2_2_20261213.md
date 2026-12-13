@@ -38,3 +38,8 @@ The maker of the package (Astra) is also the maker of the method in this note; p
 - Range notation: figure title changed from "Range (2)" to "Range ②".
 - Figure file name at packaging: to check when building the release.
 - Not adopted: Gemini's reading of §9 as evidence that the method "makes computation faster". The note explicitly does not compare speed (different languages and workloads; the 2–8 h figure was an assumption-based estimate, not a measurement).
+
+## Re-review received: Gemini (20:39 JST, final draft)
+
+- All numbers re-checked and consistent (both ranges, the cross-table row and column sums, 224 = 114 + 114 − 4, 49,170 = 49,152 + 18, 176.19 s). No changes needed.
+- Only point: the figure's relative path. Checked by chat: inside the package zip, `zenodo_2_2/note/GeoEnclosure_Experiment_2-2_EN.md` links to `../figure/figure_2_2_en.png`, which exists at `zenodo_2_2/figure/figure_2_2_en.png`. On the Zenodo page the note stands alone and the PNG is inside the figure zip, as for 2-1; no change.
