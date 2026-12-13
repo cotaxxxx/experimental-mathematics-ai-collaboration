@@ -106,3 +106,8 @@ git rev-parse HEAD
 - python と FLINT の版、開始と終了の時刻
 
 公開の結果との突き合わせは監査（chat）が行う。Dig は行わない。
+
+## 追記：作業フォルダの未追跡ファイルで止まった件（19:3x JST）と Judge の裁定
+
+- Dig の報告：`git status --short` に `?? package/dist/` が出た。段 2 の確認で組み立て直した配布物である。本番は 0 回。
+- Judge 裁定（ボタン、Dig の案、chat の推奨どおり）：`mv "$W/src/package/dist" "$W/stage2_dist"` で git の外へ移す。作業フォルダが空の状態（`git status --short` が何も出さない）を確かめてから、本番を一度だけ行う。ほかの手順は変えない。
