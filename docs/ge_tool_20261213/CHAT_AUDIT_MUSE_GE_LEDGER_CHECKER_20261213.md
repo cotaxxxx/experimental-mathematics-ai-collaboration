@@ -40,3 +40,31 @@
 
 - `python3 -B -I tests.py` を、python-flint のない環境で実行する。arb の照合は終了コード 2（再現不能）になり、構造と集計の照合だけが合格することを確かめる。
 - arb の照合には python-flint 0.9.0 が要る。研究 PC への導入は、Astra の合格の題の本番と合わせて、Judge の承認を一度にもらう。
+
+## 直した zip（fix1）（17:50 JST）
+
+対象は `muse_zips/geoenclosure-ledger-checker-20261213-fix1.zip`（23,329 B、SHA-256 `9c09981a19b8cc2dcbfe7b6dc453968c66d76cdf08ace392e372649799ad05f4`）。
+
+- `__pycache__` は外れた。
+- `SHA256SUMS.txt` の 4 行は、展開した中身と一致した。
+- `checker.py`・`tests.py`・`README.md` は前の zip と同じバイトである（SHA-256 一致）。
+- `AMBIGUITIES.md`（あいまいな所 10 個）が加わった。写しは `MUSE_AMBIGUITIES_LEDGER_FORMAT_20261213.md`。
+
+## あいまいな所 10 個の扱い（Judge 裁定、ボタン、chat の推奨どおり）
+
+- **1（python_flint_version）だけ締める.**
+  - 頭書きの `python_flint_version` は、arb のとき文字列 `"0.9.0"` でなければ形式の段で不合格とする。文書 §3 の表どおりで、Astra の部品の挙動と同じ。
+  - `flint_version` は記入例なので、自由な文のまま。
+  - Muse は確認器を一行直す。
+- **2〜10 は、Muse の採った読み方を正とする.**
+  - label は不透明な文
+  - claim と limits は文の規則だけを検査する
+  - 末尾の LF はちょうど一つ
+  - 包み直しは指定したときだけ行う（指定がなければ NOT_RUN）
+  - precision_bits に上限なし
+  - 負の分数は分子にだけ符号を付ける
+  - 事前に固定したかどうかは照合の範囲外
+  - 判定回数は同じ問題の定義の中でだけ比べる
+  - 数学の検証は NOT_PERFORMED
+  - Astra の `check` も同じ読み方にそろえる。
+- 合格の題を照合するときは、包み直しを全葉で指定する（`--all-leaves`）。指定しないと、§8 の反例 8（観測値の改変）は見つからない。
