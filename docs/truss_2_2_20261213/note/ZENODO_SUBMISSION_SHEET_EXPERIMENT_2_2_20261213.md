@@ -51,8 +51,8 @@ Use of AI: package, derivation and classifiers by ChatGPT (OpenAI) under the aut
 
 | ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
 |---|---:|---|---|
-| `GeoEnclosure_Experiment_2-2_EN.md` | 22,391 B | `c7b8737a01871297ca9c012752ed7df80213f4c6b5b2b1455bbaf04d73f200eb` | `1e6ad607dabfe53d66b99014dcb914aa` |
-| `GeoEnclosure_Experiment_2-2_package_v1.0.zip` | 1,512,348 B | `51dfbd8fce0cd8c306a2d6250b60246de2a7d8da489ef078613b475620686f40` | `70fde6fcbe03cb773fb621fcccb6c63c` |
+| `GeoEnclosure_Experiment_2-2_EN.md` | 22,455 B | `d3b49c3b481a325f8826a48a77388e144580390539c9ebd5bfa914662223b202` | `a4d56e0a17c298c2ea28ef39c52bd081` |
+| `GeoEnclosure_Experiment_2-2_package_v1.0.zip` | 1,512,412 B | `4e85edf92cad5f1233153ebf556ce8caa666b4829131057d3ea8c687f5556994` | `bc9e0739bd4fef1001e2bf1155a9f9af` |
 | `GeoEnclosure_Experiment_2-2_figure_1.zip` | 96,889 B | `e142292de97d1a6cc48899de68e34e0058fe2c3c270f245212001c532dcac534` | `e24f7ad8ade8f747d0bcad94ef0a0456` |
 
 - 短報は一式の zip の `note/` のものと同じバイト（図へのリンクは `../figure/figure_2_2_en.png`）。
