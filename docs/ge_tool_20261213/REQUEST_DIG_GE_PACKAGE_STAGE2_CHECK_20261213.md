@@ -100,3 +100,13 @@ PYTHONPATH="$W/flintlib" "$P312" -B -m geoenclosure.selftest --backend arb 2>&1 
 
 - wheel の Tag は `cp310-abi3-manylinux…` のはず（3.12 でも 3.14 でも使える）。違えば止める。
 - 期待値と止まる条件は上のとおり。Python 3.14 は Astra が試していない版なので、3.14 で失敗が出たら、版の違いによるものかを含めて報告する。
+
+## 追記 2：既存の隔離環境に pip がなく止まった件（18:2x JST）と Judge の裁定
+
+- Dig の報告：
+  - 既存の隔離環境（Python 3.12.16）は uv で作られていて、pip がない。ensurepip はある。
+  - 部品は何も入れていない。
+- Judge 裁定（ボタン、Dig の案、chat の推奨どおり）：作業フォルダの中に、Python 3.12.16 から新しい仮想環境 `$W/venv312` を作る。その pip で python-flint==0.9.0 を `$W/flintlib` に入れる。
+  - システムと既存の環境は変えない。
+  - 手順 1〜4 は追記 1 のとおり。`P312` の代わりに、pip を呼ぶところだけ `$W/venv312/bin/python` を使う。
+  - 手順 4（参考の 3.12）は `$W/venv312/bin/python` で実行してよい。
