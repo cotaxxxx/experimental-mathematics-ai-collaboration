@@ -35,3 +35,11 @@
 ## 報告
 
 commit、README の差分、新しい zip の SHA-256（wheel は変わらないはず）、自己試験が 50 件 FAILURES 0 のままであること。止まる。研究 PC での作り直しは Dig に頼む。
+
+## 追記：悪用への備え（Judge「Free ソフトだからね　悪いやつもいるからね」、23:30 JST）
+
+**Warning** に次の 3 項目を足す。
+
+8. Anyone can produce a ledger with this package. A ledger, its hash or a passing check is not a certificate, endorsement or signature. There is no "GeoEnclosure-certified" result, and no one is authorized to issue one. Verify a ledger yourself before relying on it.
+9. A ledger shows only the region and quantities its header declares. Check the header (domain, exclusions, conventions, limits) before reading the totals; a narrow domain or a broad exclusion can make a weak result look complete.
+10. Never run another person's classifier or script outside an isolated environment. Ledgers themselves are data: `check.verify` never executes code from a ledger, and probe expressions cannot name Python functions or modules.
