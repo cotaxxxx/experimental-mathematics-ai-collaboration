@@ -43,3 +43,16 @@ commit、README の差分、新しい zip の SHA-256（wheel は変わらない
 8. Anyone can produce a ledger with this package. A ledger, its hash or a passing check is not a certificate, endorsement or signature. There is no "GeoEnclosure-certified" result, and no one is authorized to issue one. Verify a ledger yourself before relying on it.
 9. A ledger shows only the region and quantities its header declares. Check the header (domain, exclusions, conventions, limits) before reading the totals; a narrow domain or a broad exclusion can make a weak result look complete.
 10. Never run another person's classifier or script outside an isolated environment. Ledgers themselves are data: `check.verify` never executes code from a ledger, and probe expressions cannot name Python functions or modules.
+
+## 追記 2：改造版と仕込みへの備え（Judge「良い改造はいいんだけど、ウイルス仕込んだりするとね」、23:33 JST）
+
+chat の確認（8a27cbe の `package/geoenclosure/` を読んだ）：import は標準ライブラリ（`fractions`、`decimal`、`hashlib`、`json`、`re`、`pathlib`、`dataclasses`、`contextvars` など）と、任意の python-flint だけ。`socket`、`urllib`、`http`、`subprocess`、`ctypes`、`pickle`、`eval`、`exec`、`os.system`、`importlib` は使っていない。ファイルに書くのは `cover.run` の出力フォルダ（新しく作る、上書きしない）と、自己試験の一時フォルダだけ。
+
+**Warning** に次の 2 項目を足す（この確認の内容を、使う人が自分で確かめられる形で書く）。
+
+11. Obtain the package only from the official record (the Zenodo DOI and the GitHub repository named there) and compare the SHA-256 of the ZIP or wheel with the value published in that record. A copy from anywhere else may have been modified.
+12. The official package uses only the Python standard library (and optionally python-flint 0.9.0). It never opens network connections, starts other programs, evaluates strings as code, or writes outside the output directory you pass to `cover.run` and the self-test's temporary directory. A copy that does any of these is not the official package. Prefer the ZIP or wheel; building from a source tree runs `build_backend.py`.
+
+README の末尾（ライセンスの近く）に、お願いとして一文を足す（MIT は改造を許しており、これは義務ではない）：
+
+- Modified versions are welcome. Please give them a different name or version label, state that they are modified, and do not present their output as coming from the official package.
