@@ -22,7 +22,7 @@ The second report of the second series of GeoEnclosure Experiments (structural m
 
 Model: the same two-degree-of-freedom von Mises truss and the same 64 × 64 closed load cells as Experiment 2-1 (supports at (−1, 0) and (1, 0), height 1/5, linear springs with constant 1 and natural length √(26/25); range 1 with both bars within ±20% of their natural length, range 2 the whole plane except the supports). A cell is counted only if exactly k equilibria hold for every load in the cell.
 
-What changed is what is measured. Experiment 2-1 searched the plane of apex positions. Here each position is described by its distances to the supports and a direction, one point of the real projective line, so the equilibrium condition becomes one scalar equation on a compact parameter, covered by at most three charts of 256 fixed sectors. With no position search left, the run over all cells of both ranges finished in about three minutes in Python; this is not faster than the C++ runs of 2-1 (28.2 s for three settings), and no speed comparison is made. On a fixed branch of an auxiliary quantity T with T ≠ 0, each admissible root gives one equilibrium; cells that cannot exclude T = 0 or a support are left undecided.
+What changed is what is measured. Experiment 2-1 searched the plane of apex positions. Here each position is described by its distances to the supports and a direction, one point of the real projective line, so the equilibrium condition becomes one scalar equation on a compact parameter, covered by at most three chart–branch combinations of 256 fixed sectors each. With this fixed-sector formulation, the run over all cells of both ranges finished in about three minutes in Python; this is not faster than the C++ rematch of 2-1 (28.2 s for three settings and a reader), and no speed comparison is made. On a fixed branch of an auxiliary quantity T with T ≠ 0, each admissible root gives one equilibrium; cells that cannot exclude T = 0 or a support are left undecided.
 
 Results (research PC, one run, Python with Arb): range 1 counted 3,704 cells and left 392 undecided; range 2 counted 3,376 (including 56 cells with four equilibria) and left 720 undecided. Against the union of the six published primary runs of 2-1, no cell counted by both has a different count (3,704 cells in range 1, 3,234 in range 2). In range 2 the projective method classified 142 cells that 2-1 left undecided, including 32 more cells with four equilibria; 2-1 classified 332 cells that this method left undecided, mostly in bands around the two circles where an equilibrium can touch a support. Together the two reports leave 388 of 4,096 cells undecided in range 2 (2-1 alone: 530). Worked Example 1 (five planar equilibria for every mass ratio in [1/10000, 1/2]) was reproduced with the same software.
 
@@ -51,10 +51,10 @@ Use of AI: package, derivation and classifiers by ChatGPT (OpenAI) under the aut
 
 | ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
 |---|---:|---|---|
-| `GeoEnclosure_Experiment_2-2_EN.md` | 22,455 B | `d3b49c3b481a325f8826a48a77388e144580390539c9ebd5bfa914662223b202` | `a4d56e0a17c298c2ea28ef39c52bd081` |
-| `GeoEnclosure_Experiment_2-2_package_v1.0.zip` | 1,512,412 B | `4e85edf92cad5f1233153ebf556ce8caa666b4829131057d3ea8c687f5556994` | `bc9e0739bd4fef1001e2bf1155a9f9af` |
+| `GeoEnclosure_Experiment_2-2_EN.md` | 22,555 B | `5902a08379ef7b82b4b7a2670a99fc69f1e480f1a2702b02cd90c6dca1c478ec` | `59e778f7a8c0e88d6b2da1c58250736d` |
+| `GeoEnclosure_Experiment_2-2_package_v1.0.zip` | 1,515,807 B | `10d65ab9065fdd40c7ffe317a47e4050ab169e4167fec2b77305739135e0e4da` | `9256745e190289e28f5425a9fd36ea80` |
 | `GeoEnclosure_Experiment_2-2_figure_1.zip` | 96,889 B | `e142292de97d1a6cc48899de68e34e0058fe2c3c270f245212001c532dcac534` | `e24f7ad8ade8f747d0bcad94ef0a0456` |
 
 - 短報は一式の zip の `note/` のものと同じバイト（図へのリンクは `../figure/figure_2_2_en.png`）。
-- 一式の zip の中身の一覧は `PACKAGE_2-2_v1.0_SHA256SUMS.txt`（78 行。投稿票・この一覧・日本語の参考訳は自分自身を指すか正本でないので、束に入れない）。導出の説明文 `package/acceptance/truss_2_1/README.md` は fc6d094 の直した版（`378b0f40…e2ee`）。
+- 一式の zip の中身の一覧は `PACKAGE_2-2_v1.0_SHA256SUMS.txt`（79 行。投稿票・この一覧・日本語の参考訳は自分自身を指すか正本でないので、束に入れない）。導出の説明文 `package/acceptance/truss_2_1/README.md` は fc6d094 の直した版（`378b0f40…e2ee`）。
 - 図の zip は PNG を包んだもの（無圧縮、SHA256SUMS と MD5SUMS 入り）。PNG を直接上げない（2-1 で保存の段階で作り直された）。

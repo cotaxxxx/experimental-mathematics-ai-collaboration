@@ -43,3 +43,8 @@ The maker of the package (Astra) is also the maker of the method in this note; p
 
 - All numbers re-checked and consistent (both ranges, the cross-table row and column sums, 224 = 114 + 114 − 4, 49,170 = 49,152 + 18, 176.19 s). No changes needed.
 - Only point: the figure's relative path. Checked by chat: inside the package zip, `zenodo_2_2/note/GeoEnclosure_Experiment_2-2_EN.md` links to `../figure/figure_2_2_en.png`, which exists at `zenodo_2_2/figure/figure_2_2_en.png`. On the Zenodo page the note stands alone and the PNG is inside the figure zip, as for 2-1; no change.
+
+## Review received: Dig (20:42 JST, relayed by the Judge), file `DIG_REVIEW_EXPERIMENT_2_2_20261213.md`
+
+- All run records match (counts, times, 52 self-tests, 8,194 leaves, 49,170 observations, hashes, commits, times). Derivation steps checked as correct.
+- Adopted: (1) "at most three closed charts" → "at most three chart–branch combinations"; (2) "Because no position search remains" (an untested causal claim) → "With this fixed-sector formulation"; (3) "28.2 s" → "the C++ rematch of 2-1 ... 28.2 s". Also applied to the Zenodo description and the JA reference.

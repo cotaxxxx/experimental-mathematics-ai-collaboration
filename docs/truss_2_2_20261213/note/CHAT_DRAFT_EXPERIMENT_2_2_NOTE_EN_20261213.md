@@ -21,7 +21,7 @@ The force is undefined at the two supports, which lie outside the position domai
 - Range ①: |Px| ≤ 3/10, |Py| ≤ 3/400. Both bar lengths must lie in the closed interval [4L/5, 6L/5].
 - Range ②: |Px|, |Py| ≤ 3/2. There is no further restriction on position.
 
-**What changed is what we measured.** 2-1 searched the plane of apex positions with interval boxes. 2-2 describes each position by its distances to the supports and a direction, given by a unit pair (c, d) with opposite pairs identified. This leaves one continuous, compact parameter. For each direction the possible signs of an auxiliary quantity T are tested separately. With T ≠ 0, each admissible root on a given branch corresponds to one equilibrium, and conversely. If the calculation cannot rule out an admissible solution with T = 0, the cell is left undecided. The parameter is covered by at most three closed charts of 256 fixed sectors each. No adaptive search in position space remains. Because no position search remains, the run over all cells of both ranges finished in about three minutes (176 s) in Python; 392 and 720 cells remained undecided. This is not faster than 2-1, whose C++ runs took 28.2 s for three settings; the languages and the work differ, and no speed comparison is made.
+**What changed is what we measured.** 2-1 searched the plane of apex positions with interval boxes. 2-2 describes each position by its distances to the supports and a direction, given by a unit pair (c, d) with opposite pairs identified. This leaves one continuous, compact parameter. For each direction the possible signs of an auxiliary quantity T are tested separately. With T ≠ 0, each admissible root on a given branch corresponds to one equilibrium, and conversely. If the calculation cannot rule out an admissible solution with T = 0, the cell is left undecided. The parameter is covered by at most three chart–branch combinations, each divided into 256 fixed closed sectors. No adaptive search in position space remains. With this fixed-sector formulation, the run over all cells of both ranges finished in about three minutes (176 s) in Python; 392 and 720 cells remained undecided. This is not faster than 2-1: the C++ rematch of 2-1 took 28.2 s for three settings and a reader. The languages and the work differ, and no speed comparison is made.
 
 **Results** (research PC, one run, Python with Arb at 128 bits):
 
@@ -156,7 +156,7 @@ The published side is the union of the six published primary runs of 2-1 (three 
 
 It shows that two different formulations, implemented in separate programs and languages, give the same count on every cell both could classify: 3,704 cells in ① and 3,234 in ②. It also shows that changing what is measured moves the failures rather than only shrinking them: 2-2 classifies 32 more cells with four equilibria, and fails more often in bands around the two limiting-load circles.
 
-It does not prove any count; the grade stays DIAGNOSTIC_ONLY. It does not compare speed: 2-2 ran in Python with Arb, 2-1 in C++ with three settings and a reader (28.2 s in all), so the work and the language differ. It does not settle the cells that neither method classifies, including the four cells sharing the origin, which cannot have a single count.
+It does not prove any count; the grade stays DIAGNOSTIC_ONLY. It does not compare speed: 2-2 ran in Python with Arb, while the C++ rematch of 2-1 with three settings and a reader took 28.2 s in all; the work and the language differ. It does not settle the cells that neither method classifies, including the four cells sharing the origin, which cannot have a single count.
 
 ## 9　Record of deviations, failures and stopping points
 
@@ -183,7 +183,7 @@ It does not prove any count; the grade stays DIAGNOSTIC_ONLY. It does not compar
 
 - Package, derivation, classifiers and a self-review: ChatGPT (OpenAI), under the author's direction.
 - Check maker (mathematical review, independent ledger checker, review of the draft): Muse (Meta), without seeing the package code.
-- Research-PC runs: a separate ChatGPT conversation.
+- Research-PC runs and a pre-publication review: a separate ChatGPT conversation.
 - Audit, comparison and this draft: Claude (Anthropic).
 - Pre-publication reviews: ChatGPT and Gemini (Google).
 - Decisions and responsibility rest with the author.
