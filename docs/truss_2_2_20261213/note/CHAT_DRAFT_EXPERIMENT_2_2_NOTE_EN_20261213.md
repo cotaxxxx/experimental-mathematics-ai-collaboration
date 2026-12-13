@@ -114,7 +114,9 @@ Undecided reasons: "sign" (a strict sign could not be separated), "near a suppor
 
 Each range used 8,191 outer calls (4,095 bisections and 4,096 cells). Every leaf was re-evaluated from the ledger alone with the same backend (49,170 recorded enclosures in all), with no mismatch.
 
-[Figure 1: maps of range ② — 2-1 union, 2-2, and agreement/new/only-2-1 cells. To be drawn.]
+![Figure 1](figure_2_2_en.png)
+
+**Figure 1.** Range ②. Left: cells counted by Experiment 2-1 (union of its six published primary runs). Middle: cells counted by 2-2. Right: comparison; no cell counted by both has different counts. Grey is undecided, not "no solution".
 
 ## 6　Comparison with Experiment 2-1
 
@@ -134,6 +136,7 @@ The published side is the union of the six published primary runs of 2-1 (three 
 - All 24 cells where 2-1 found 4 equilibria are 4 in 2-2 as well. Of the 56 cells with 4 equilibria in 2-2, 36 touch the row of zero vertical load.
 - Of the 332 cells decided only by 2-1, 2-2 left 320 undecided as "near a support" and 12 as "sign".
 - In ①, 2-2 decided a subset of what 2-1 decided.
+- In Figure 1 the cells decided only by 2-1 lie in bands around the two circles |P − (2 − L)C| = L (C a support). On these circles an equilibrium can touch a support; 2-1 §9 identified them with the pseudo-caustics of a two-galaxy lens. The projective parameter has its "near a support" failures there.
 
 The two measures fail in different places. The plane search of 2-1 is better near the supports. The projective parameter of 2-2 is better where several equilibria crowd together, which is where the four-equilibria cells are.
 
