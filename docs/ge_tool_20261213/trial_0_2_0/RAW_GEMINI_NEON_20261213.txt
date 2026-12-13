@@ -1,0 +1,1805 @@
+```python
+import os, zipfile
+
+print("CWD files:", os.listdir('.'))
+zip_files = [f for f in os.listdir('.') if f.endswith('.zip')]
+print("Zip files:", zip_files)
+
+with zipfile.ZipFile(zip_files[0], 'r') as z:
+    z.extractall('pkg_src')
+
+print("Extracted files:", os.listdir('pkg_src'))
+
+
+```
+
+```text
+CWD files: ['geoenclosure-0.2.0(2).zip']
+Zip files: ['geoenclosure-0.2.0(2).zip']
+Extracted files: ['prereg', 'ESTIMATE_STAGE2.md', 'timing.py', 'build_backend.py', 'pyproject.toml', 'LEDGER_FORMAT.md', 'API.md', 'README.md', 'geoenclosure']
+
+
+```
+
+```python
+try:
+    import flint
+    print("python-flint available:", flint)
+except ImportError:
+    print("python-flint NOT available")
+
+with open('pkg_src/README.md') as f:
+    print("=== README.md ===")
+    print(f.read())
+
+
+```
+
+```text
+python-flint NOT available
+=== README.md ===
+# GeoEnclosure 0.2.0
+
+- All output is **DIAGNOSTIC_ONLY**. The package records what interval enclosures establish under the stated assumptions. Passing self-tests or verification does not constitute a mathematical proof.
+- The AI using the package chooses what to measure. The header requires `claim`, `excluded`, `conventions` and `limits`. When there are no exclusions or no inner limits, enter the literal string `"なし"` (“none”) in the respective field.
+- **Always quote 主張 claimed, 除外 excluded and 未決 undecided together.** The denominator is the entire domain, including any prior exclusions. Report both leaf counts and volumes, and retain the reasons for undecided leaves.
+
+Python 3.10 or later. Arb uses the optional python-flint 0.9.0 dependency. Without it the package runs on the standard library alone. See [API.md](API.md) for interval semantics, outward rounding and assumptions, and [LEDGER_FORMAT.md](LEDGER_FORMAT.md) for the canonical record specification.
+
+## Start with a self-test
+
+From `package/` or the extracted distribution directory, run
+
+```sh
+python -m geoenclosure.selftest
+python -m geoenclosure.selftest --backend stdlib
+
+```
+
+Without a network connection or pip, place the ZIP itself on `PYTHONPATH` to run on `stdlib`. From the directory holding the ZIP, use `PYTHONPATH=geoenclosure-0.2.0.zip python -S -m geoenclosure.selftest --backend stdlib`. Alternatively, in Python use
+
+```python
+import sys
+sys.path.insert(0, "geoenclosure-0.2.0.zip")
+from geoenclosure import box, check, cover, enclose, krawczyk, ledger, read
+
+```
+
+The tests use temporary directories. Success requires a final `FAILURES 0` and exit status 0.
+
+For Arb, run these commands from the source root.
+
+```sh
+python -m pip install '.[arb]'
+python -m geoenclosure.selftest --backend arb
+
+```
+
+If the target Python lacks pip or ensurepip, use a different compatible Python with pip, or use uv directly. Choose **one** of the following commands with a fresh local target directory. Use a wheel compatible with the target interpreter and platform.
+
+```sh
+python_with_pip -m pip install --target ./flintlib --only-binary=:all: --no-deps python-flint==0.9.0
+uv pip install --python /path/to/target/python --target ./flintlib --only-binary :all: --no-deps python-flint==0.9.0
+
+```
+
+Then run `PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-0.2.0.zip" /path/to/target/python -S -m geoenclosure.selftest --backend arb`. Both approaches keep the installed files in the working directory. Replace `python_with_pip` and `/path/to/target/python` with the appropriate interpreter paths.
+
+`python -m pip install .` has no external dependencies. `python -B build_backend.py` builds a ZIP and a wheel in `dist/` and prints their SHA-256 digests. The build uses only the standard library. The package has not been published to PyPI.
+
+`backend="auto"` prefers Arb. A wrong pinned version or unreadable FLINT version stops the run before classification. `backend="stdlib"` never imports flint. Keep the backend fixed during computation. Parallel runs that change Arb settings are outside the contract.
+
+## Exponential and natural logarithm
+
+Both backends support `enclose.exp` on [−1024,1024] and `enclose.logp` on strictly positive intervals. The interval calls raise `ValueError` outside these domains. Here is a small example using the pure Python backend.
+
+```python
+from geoenclosure import enclose as en
+
+with en.precision(4, backend="stdlib"):
+    print(en.exp(en.interval(-1, 1)).bounds())       # [5/16, 11/4]
+    print(en.logp(en.interval("1/2", 2)).bounds())   # [-3/4, 3/4]
+
+```
+
+The `stdlib` grid has fixed spacing 2^−p. A very small exponential may have lower bound zero. Increase p if you need a strictly positive bound for a subsequent logarithm. [API §2](API.md) explains how integer calculations certify the grid endpoints.
+
+New ledgers use `geoenclosure/0.2`. The probes `["exp",u]` and `["logp",u]` record out-of-domain inputs as `"EXP_RANGE"` and `"LOG_DOMAIN"`. These states supply no evidence. The verifier still reads original `geoenclosure/0.1` records, including published Experiment 2-2 ledgers. It rejects both new operations and both new states in 0.1. Use `logp` as the operation name. There is no `log` alias.
+
+## Commit the header before calculation
+
+A ledger hash alone cannot show when the declaration was made. For the acceptance problems, **commit one header line to Git for each problem, range and backend before computing, and retain the timestamp and digest**. We recommend this procedure for other uses as well. The caller manages Git. The package runs offline and never changes the repository automatically.
+
+For example, consider a scalar equation on a positive interval. Save the following as `problem.py`.
+
+```python
+from geoenclosure import box, cover, enclose as en, krawczyk as k, ledger
+
+header = ledger.Header(
+    problem=ledger.Problem("Positive roots", ["x"], "F(x) = x² - 2",
+                           [["sub", ["sq", ["axis", 0]], ["q", "2"]]]),
+    domain=box.Box([(1, 2)], backend="stdlib"),
+    claim="Count the zeros of F in the interval.",
+    excluded="なし",
+    conventions=ledger.Conventions("Include both endpoints.", "なし"),
+    budget=1,
+    limits="なし",
+)
+
+def classify(tile):
+    result = k.test(tile, lambda z: (en.sq(z[0]) - en.point(2),),
+                    lambda z: ((en.point(2) * z[0],),))
+    if result.status == k.KStatus.UNIQUE_ROOT:
+        return cover.DECIDED("roots=1")
+    if result.status == k.KStatus.NO_ROOT:
+        return cover.NO_SOLUTION
+    return cover.UNDECIDED("KRAWCZYK")
+
+```
+
+Register the header first. These commands assume new files in the root of your working repository. Make a new registration if the declaration changes.
+
+```sh
+python -c 'from problem import header, ledger; open("header.jsonl", "xb").write(ledger.header_bytes(header))'
+git add -- header.jsonl problem.py
+git commit -m "Register the problem and header before calculation" -- header.jsonl problem.py
+git log -1 --format='%H %cI' -- header.jsonl
+git show HEAD:header.jsonl | python -c 'import sys, hashlib; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())'
+
+```
+
+Set `GE_REGISTRATION` to the 40-digit commit ID recorded above. Compare the Git blob with the planned header including the terminal LF. If running on a different machine, transfer the exact registered line with the code and perform the same comparison first.
+
+```python
+import os
+import subprocess
+from problem import header, classify, ledger, cover
+from geoenclosure import check
+
+ref = os.environ["GE_REGISTRATION"]
+registered = subprocess.check_output(["git", "show", ref + ":header.jsonl"])
+if registered != ledger.header_bytes(header):
+    raise ValueError("The registered header differs from the planned run")
+summary = cover.run(header, classify, out="result")
+report = check.verify("result", leaves=[0], backend=header.backend)
+print(summary.claimed, summary.excluded, summary.undecided)
+print(report.replay)
+
+```
+
+`run` validates all required fields and writes the header before the first classifier call. It requires a new output directory. An exception leaves partial files. On success, it rereads the records, checks the tiling and summary, and completes `ledger.jsonl` and `CLAIMS.md`.
+
+## Interpreting counts and volumes
+
+**Outer classification counts are comparable only within the same problem definition.** Moving a position search or other work inside one `classify` call can make the outer count look smaller. Specify inner call and depth limits and the unit they apply to in `limits`. Enforce them in the problem code. The outer `budget` also charges one call for a split at an internal node. On exhaustion, every unvisited box remains undecided with reason `BUDGET`.
+
+* `NO_SOLUTION` is a claimed answer. Use `EXCLUDED` only if the entire box falls within a predeclared exclusion.
+* Both adjacent boxes enclose their shared face. Manage root ownership in the problem conventions and classifier. Never add counts obtained for separate parameter ranges.
+* `check.verify("result")` checks structure and accounting using only the two files and rational arithmetic. This works even if Arb is absent. Structure-only verification returns rational quantities as Fraction values.
+* `leaves=[...]` replays just the selected observations with the same backend, precision and, for Arb, both versions. It distinguishes `INTERVAL_MATCH` from `STATE_MATCH` and reports `NOT_EVALUATED` for unvisited leaves. Review the validity of the classification and the truth of exclusion conditions separately.
+
+## Registration and scope
+
+The [stage E registration](https://github.com/cotaxxxx/GeoEnclosure/commit/5398d953e03b2ce00398bef46d33e48497412928) fixes the 0.2 headers for [self-tests](prereg/v02_selftests.jsonl) and [Worked Example 1](prereg/v02_lagrange.jsonl). Each file contains three headers per backend, Arb first and stdlib second. The self-tests use the linear example, the original operations and the exponential/logarithm probes. The mass cases use `full`, `small-mass` and `near-equal` in that order. The full ranges are reserved for the research PC after authorization. Use the [0.1 snapshot](https://github.com/cotaxxxx/GeoEnclosure/tree/fc6d09435c97855c55b35a196f253d872b5e7d79/package) to reproduce the earlier registrations and builds.
+
+### Historical stage 2
+
+The [linear example](https://github.com/cotaxxxx/GeoEnclosure/commit/5acbd9a717698e8b54673fc27cdfecebb9f02eb2) and [operation tests](https://github.com/cotaxxxx/GeoEnclosure/commit/9683c8285399b3e7e18df40fc55af920dc431d6d) were preregistered for both backends. Self-tests use these small examples and synthetic failure cases. They do not run the full acceptance problems. The [initial estimate for 2-1](ESTIMATE_STAGE2.md) is subject to revision after small-scale measurements.
+
+```
+
+
+
+```python?code_reference&code_event_index=3
+with open('pkg_src/API.md') as f:
+    text = f.read()
+print("API.md length:", len(text))
+print(text[:12000])
+
+
+```
+
+```text
+API.md length: 24339
+# GeoEnclosure v0.2 public API
+
+2026-12-13 · Astra · Stage E · [Exponential and logarithm design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/af81e18ae1bfbd555ccd5fe82140c812dd443e69/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_EXP_LOG_20261213.md)
+
+**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.2.0`. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
+
+- The primary backend `arb` uses the optional extra `geoenclosure[arb]`. Only this extra in `pyproject.toml` specifies `python-flint==0.9.0`. See [distribution information](https://pypi.org/project/python-flint/0.9.0/).
+- The fallback `stdlib` is pure Python using only the standard library. The ZIP contains `geoenclosure/` at its root. Add the ZIP or its extracted directory to the Python search path to use it without a network connection, pip or additional C extensions. Importing the package never requires `flint`. Explicit `stdlib` selection does not import `flint`.
+- All output carries evidence grade `DIAGNOSTIC_ONLY`. Passing self-tests or ledger verification does not establish a mathematical proof.
+- The caller writes the problem definition and `classify(box)` and chooses what to measure, the coordinates and transformations, the scope of the claim, exclusions and boundary conventions.
+- If any of `claim`, `excluded`, `conventions` or `limits` is missing, the classifier is never called. Always quote claimed, excluded and undecided together.
+
+This contract follows the [approved design](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/448d435b3ba34dfba82f3b0ffcbe29a75abd1dd3/docs/ge_tool_20261213/DESIGN_GE_TOOL_v0_1_20261213.md) (SHA-256 `dadebcc0c8f55cc2d1fcd85ae16aeb812a8d0870d4a0096f670148a347cd2caa`) with the additional ruling above for dependencies and backends. [LEDGER_FORMAT.md](LEDGER_FORMAT.md) governs file interpretation and verification. This specification gives types and call contracts. Implementation and test records are separate.
+
+## Backend selection
+
+Before computation, `backend="auto"` prefers `arb` if available and selects `stdlib` if python-flint is absent. The caller can explicitly request `"arb"` or `"stdlib"`. Stop before classification with a reason if the selected Arb installation differs from the pinned version, version information is unavailable or an explicitly requested backend is unavailable. Explicit `stdlib` works independently of any Arb installation. Never switch backends during a search or replay. Record the actual backend in the ledger. Never record `"auto"`. New boxes created with `"auto"` during a computation inherit its selected backend.
+
+## Call sequence
+
+1. Set the entire domain with `box.Box`. Register axes, formula and quantities for replay in `ledger.Problem`. Pass the claim, prior exclusions, boundary conventions, outer budget and inner limits to `ledger.Header`.
+2. `cover.run(header, classify, out=...)` writes the validated header and passes each box to `classify`. The caller uses `enclose`, `read` and `krawczyk` as needed and returns one decision. The package handles bisection, the budget, leaf records and totals.
+3. Check the completed ledger with `check.verify(out, leaves=...)`. No reload of the problem module or `classify` is required.
+
+Here Q means `flint.fmpq` for `arb` and `fractions.Fraction` for `stdlib`. A `QInput` is a Q, a Python integer or a rational string under ledger §2. Reject `bool`, `float`, decimal strings and exponent notation. `PathLike` means a string or `os.PathLike[str]`. Axes and leaves are zero-based. Result attributes are read-only. Input sequences are frozen on ingestion. Use `TypeError` for wrong types, `ValueError` for invalid values, shapes or undeclared reasons, and `OSError` or a subclass for I/O failures. Never silently convert errors to excluded or undecided.
+
+## 1. `geoenclosure.box` — rational boxes
+
+| Public type or function | Contract |
+|---|---|
+| `Box(bounds: Sequence[tuple[QInput, QInput]], *, backend="auto")` | Cartesian product of at least one axis, each with lower endpoint strictly below upper. The `backend` attribute names the resolved backend inherited by children. `bounds` is a tuple of pairs of Q values. `dim` is the number of axes. |
+| `Box.volume() -> Q` | Exact product of side lengths |
+| `Box.midpoint() -> tuple[Q, ...]` | Exact midpoint on each axis |
+| `Box.split(axis: int) -> tuple[Box, Box]` | Bisect at the rational midpoint of the given axis. Return lower then upper child, enclosing the shared face in both. |
+| `Tile(path, box: Box)` | A leaf for verification. `path` is a sequence of `(axis, side)` pairs from the root. |
+| `check_tiling(domain: Box, tiles: Iterable[Tile]) -> Tiling` | Reconstruct boxes from paths. Check a full binary tree, lower-first row order, all endpoints and total volume. Raise `ValueError` on mismatch. |
+| `Tiling` | `leaves: int`, `splits: int`, `volume: Q`. Returned only on success. |
+
+Reject duplication or omission even when volume agrees. The problem's boundary conventions and classifier must prevent double counting of roots on shared faces. Treat fixed parameters as problem constants. Do not add zero-volume axes.
+
+## 2. `geoenclosure.enclose` — endpoint enclosures
+
+An `Interval` is a finite closed interval, possibly a point. Its `lo` and `hi` are outward-rounded radius-zero `flint.arb` values on `arb` and `Fraction` values on `stdlib`. Never mix intervals from different backends. For either backend, `precision_bits` is an integer p ≥ 2 with default 128. It means Arb working precision on `arb` and the number of fractional binary grid bits for irrational results of `sqrtp`, `exp` and `logp` on `stdlib`.
+
+| Public type or function | Contract |
+|---|---|
+| `precision(bits: int = 128, *, backend="auto")` | Context manager setting backend and precision. Restore both previous settings on normal exit or exception. |
+| `interval(lo: QInput, hi: QInput) -> Interval` | Check rational endpoint order. Convert outwards on `arb` and preserve exact endpoints on `stdlib`. |
+| `point(q: QInput) -> Interval` | Enclose a rational point. The Arb enclosure may have width if the input cannot be represented exactly in binary. |
+| `from_arb(value: arb) -> Interval` | Arb only. Take the outer endpoints of a finite ball. Calling on `stdlib` is an error. |
+| `from_box(box: Box) -> tuple[Interval, ...]` | Convert in header axis order. |
+| `Interval` operations `+`, `-`, `*`, `/`, unary `-`, `abs` | Use intervals for operands. Pass constants via `point`. Raise `ZeroDivisionError` if the divisor contains zero. |
+| `sq(x: Interval) -> Interval` | Square using both endpoints and zero. For example, [−2,3] gives [0,9]. |
+| `sqrtp(x: Interval) -> Interval` | Enclose the square root by monotonicity for nonnegative lower bounds. Raise `ValueError` on any negative portion. Callers may explicitly clip first only when nonnegativity is independently established. |
+| `exp(x: Interval) -> Interval` | Enclose the exponential on [−1024,1024]. Raise `ValueError` if either endpoint is outside this closed range. |
+| `logp(x: Interval) -> Interval` | Enclose the natural logarithm. Raise `ValueError` if the lower endpoint is zero or negative. |
+| `clip(x: Interval, y: Interval) -> Interval or None` | Intersection. Return `None` only for an empty intersection. Preserve point contact. |
+| `hull(x: Interval, y: Interval) -> Interval` | Smallest closed interval containing both |
+
+### Outward rounding
+
+Both backends follow the order in ledger §7. On `arb`, convert Q by `arb(fmpq)` and take `lower()` on the left and `upper()` on the right. For arithmetic on individual endpoints, use `lower()` once for down and `upper()` once for up. For `exp` and `logp`, evaluate `v.exp()` and `v.log()`, respectively, on each radius-zero Arb endpoint v at p bits. Take the lower bound of the left result and the upper bound of the right result exactly once, without clamping. Comparisons, sign reversal and endpoint selection add no rounding. Nonfinite results raise `ArithmeticError`.
+
+On `stdlib`, input, bisection, volume, comparisons and the four arithmetic operations use exact rationals. Never pass through floating point, approximate denominators or truncate digits. For X = [a,b] and Y = [c,d], use these endpoints.
+
+| Operation | Endpoints and rounding on `stdlib` |
+|---|---|
+| Addition, subtraction and negation | [a+c,b+d], [a−d,b−c] and [−b,−a] respectively, all exact |
+| Product and quotient | Take the minimum and maximum of the four exact endpoint combinations. For division first require 0 ∉ Y. |
+| Absolute value and square | Use the minimum and maximum of the endpoint magnitudes. If 0 ∈ X set the lower bound to 0. For the square, square both endpoints of this nonnegative interval exactly. |
+| `clip` and `hull` | Intersection [max(a,c),min(b,d)], empty if reversed. Hull [min(a,c),max(b,d)]. Both exact. |
+| `sqrtp` | Check a ≥ 0. Use the lower bound for √a and the upper bound for √b as below. |
+| `exp` | Check a ≥ −1024 and b ≤ 1024. Use [down(exp(a)), up(exp(b))]. |
+| `logp` | Check a > 0. Use [down(ln(a)), up(ln(b))]. |
+
+For a nonnegative reduced fraction u/v, if both u and v are squares, use `Fraction(math.isqrt(u), math.isqrt(v))` for both directions. Otherwise use only integer operations to compute `s = 1 << p` (2 to the power p) and `k = math.isqrt((u*s*s)//v)`. Use `Fraction(k,s)` for down and `Fraction(k+1,s)` for up. Since `k²v ≤ us² < (k+1)²v`, the bounds enclose the true value with rounding width at most 2^−p per endpoint. Matrix operations and Krawczyk tests use the same interval arithmetic.
+
+### Computing the exact grid floor on `stdlib`
+
+The grid spacing is absolute. For a rational endpoint q, return exp(0) = 1 and ln(1) = 0 exactly. In every other admissible case let s = 2^p and k = ⌊s f(q)⌋. Return k/s for down and (k+1)/s for up. In particular, `exp(point(-1024))` at p = 128 gives [0,2^−128]. **Relative precision can be lost** for very small positive exponentials. A following `logp` then raises `ValueError`. Use more fractional bits when a strictly positive lower bound is needed.
+
+The implementation uses only integers and fractions. At a trial precision w ≥ p let S = 2^w. Integer lower and upper bounds L and H enclose S f(q). Every inexact intermediate division rounds down for the lower bound and up for the upper bound. For positive denominators b the integer formulas are `a // b` and `-((-a) // b)`.
+
+1. **Exponential.** Halve the magnitude of q exactly r times until z = abs(q)/2^r ≤ 1/2. Start the sum and term at S. Use the recurrence tⱼ = tⱼ₋₁ z/j to enclose the scaled Taylor terms. When the next term has upper bound U ≤ 1, omit it from the lower sum and add 2U to the upper sum. This covers that term and all later terms since the ratios are at most 1/2. Undo r halvings by squaring positive bounds and dividing by S, rounding out each time. For negative q take the reciprocal, using ⌊S²/H⌋ and ⌈S²/L⌉ in that order.
+2. **Logarithm.** If q < 1 use 1/q and negate and exchange the final bounds. For the argument ≥ 1 find the unique integer e ≥ 0 with 2^e ≤ argument < 2^(e+1) by bit lengths and exact comparison. Write the argument as 2^e m, with 1 ≤ m < 2. Enclose e ln(2) + ln(m). For either v = m or v = 2, put z = (v−1)/(v+1), so 0 ≤ z ≤ 1/3. Sum 2 z^j/j for odd j starting at 1. Bound the scaled power S z^j by multiplying the previous bounds by z² with outward rounding. If the first omitted power has upper bound U ≤ 1, add ⌈9U/(4j)⌉ only to the upper sum. Successive term ratios are at most 1/9, so the tail is bounded by (2U/j)/(1−1/9).
+3. **Unique floor.** For nonexceptional rational q the result is irrational by Lindemann's theorem. For ln(q), a nonzero algebraic logarithm would have a transcendental exp
+
+
+```
+
+```python
+with open('pkg_src/API.md') as f:
+    text = f.read()
+print(text[12000:])
+
+
+```
+
+```text
+onential. Hence L < S f(q) < H. With D = 2^(w−p), compare `L // D` with `(H - 1) // D`. The subtraction is valid because the upper endpoint is strict and D is an integer. Equality certifies k even for negative logarithms. Otherwise double w and recompute from the input. No trial returns an uncertified approximation.
+
+Start with w = p + 32 plus ⌈3 max(q,0)/2⌉ bits for exp or the bit length of e for ln. These extra bits affect cost only. Each series contracts geometrically, so at most O(w) terms are needed. The accumulated rounding error and the bounded remainder tend to zero after division by S. For each fixed input the finite reconstruction steps preserve convergence. The nonzero distance from the target to the nearest grid boundary then ensures termination in exact integer arithmetic.
+
+`cover.run` calls `classify` under the header's backend and precision. Interval operations inherit those settings. Replay also uses the recorded settings. Callers must leave them unchanged during computation. Concurrent runs changing settings are outside this version's contract.
+
+## 3. `geoenclosure.read` — signs
+
+`sign(x: Interval) -> Sign` returns exactly one of the following four values. There is no tolerance for approximate zero.
+
+| Condition | Value |
+|---|---|
+| `lo > 0` | `Sign.POS` |
+| `hi < 0` | `Sign.NEG` |
+| `lo = hi = 0` | `Sign.EXACT_ZERO` |
+| Otherwise, with `lo ≤ 0 ≤ hi` | `Sign.CONTAINS_ZERO` |
+
+Both [0,1] and [−1,0] give `CONTAINS_ZERO`. Empty sets and nonfinite values receive no sign.
+
+## 4. `geoenclosure.krawczyk` — roots in n variables
+
+`test(box: Box, F, jacobian, *, center=None, C=None) -> KResult`. Let n be the dimension of the box. A `Vector` is a tuple of n `Interval` objects. A `Matrix` has n rows of type `Vector`. The caller supplies `F(Vector) -> Vector` enclosing function values and `jacobian(Vector) -> Matrix` enclosing ∂Fᵢ/∂xⱼ in row i and column j. When parameters vary over intervals, both functions must enclose the same parameter range. Assume continuous differentiability throughout the box for each parameter and correct caller-supplied enclosures.
+
+- `center` is a length-n sequence of QInput values defining an interior point z of X. The default is the rational midpoint. `C` is a fixed n×n matrix of QInput values. By default, form a matrix of rational midpoints of the outer endpoints of the entries of J(X) and, if possible, invert it over Q. If inversion fails or a supplied C is singular, return `UNKNOWN`. Wrong types or dimensions, a center outside the interior and caller exceptions are errors.
+- Enclose z as intervals for F. Evaluate `E = I − C J(X)`, `K = z − C F(z) + E(X − z)` and an upper bound on `q = max_i Σ_j sup |E_ij|` outwards. Compare endpoints against the original rational box X.
+- If any component of K is strictly separated from X, return `KStatus.NO_ROOT`. If every component is strictly inside X and the upper bound on q is below 1, return `KStatus.UNIQUE_ROOT`. Otherwise return `KStatus.UNKNOWN`. Boundary contact alone establishes neither exclusion nor uniqueness.
+- `KResult` has `status: KStatus`, `image` (the vector K) and `q_upper` (a rational upper bound on q). Only a stop at inversion sets the latter two to `None`. `UNKNOWN` supplies no conclusion of nonexistence. Uniqueness in one box alone cannot determine a global count.
+
+## 5. `geoenclosure.cover` — box search
+
+`run(header: Header, classify: Callable[[Box], Decision], *, out: PathLike) -> Summary`. `Header` and `Summary` are ledger types. `out` must be a new output directory. Existing output is never overwritten. Only the following five decisions are allowed.
+
+| Return from `classify(box)` | Action |
+|---|---|
+| `DECIDED(label: str)` | Record a claimed leaf with reason `ANSWER`. For a positive root count k use `roots=k`. |
+| `EXCLUDED(reason: str)` | The code must start with `X_` and be registered in advance. Use only if the whole box satisfies that condition. Stop immediately on undeclared exclusions. |
+| `SPLIT(axis: int)` | Bisect this axis and continue depth-first with the lower child. Write no leaf at this node. |
+| `UNDECIDED(reason_code: str)` | Use one undecided code from ledger §4. `BUDGET` is reserved for the driver. |
+| `NO_SOLUTION` | Constant taking no arguments. Absence of solutions belongs to claimed. |
+
+Each call on one box counts once, including calls on internal nodes. Check the remaining budget before every classification. When exhausted, record every unvisited box as `UNDECIDED`, `BUDGET`, `calls=0`, `observed=null`. Retain both children if the last call splits. Hitting the limit is a normal termination condition. Never discard remaining boxes. Compute T and totals by undecided reason as in ledger §5.
+
+Interval operations and auxiliary work inside `classify` consume no extra outer calls. State inner call and depth limits and their units in the required text field `limits`. If neither applies, write `"なし"`. The problem enforces inner limits. `budget` limits only the outer search. If a subsearch also uses `run`, give it a separate header, budget and output directory. Propagate inconclusive results to the parent with `INNER_LIMIT` or another appropriate code. Never combine volumes in different variable spaces.
+
+## 6. `geoenclosure.ledger` — declarations and records
+
+| Public type or function | Contract |
+|---|---|
+| `Problem(name, axes, formula, probes)` | Name, sequence of axis names, formula text and sequence of replay expressions under ledger §7. Expressions are data and cannot designate Python call targets. |
+| `Exclusion(code, where, reason)` | Declared code, condition including boundary treatment and reason |
+| `Conventions(boundaries, singularities)` | Text fields for boundary counting and treatment of singularities |
+| `Header(*, problem, domain, claim, excluded, conventions, budget, limits, evidence_grade="DIAGNOSTIC_ONLY", precision_bits=128)` | Require a `Problem`, `Box`, claim text, explicit `"なし"` or a nonempty `Exclusion` sequence, `Conventions`, positive integer and inner limits text. The package supplies format and package version and records `domain.backend`. For Arb, obtain `python_flint_version` and `flint_version` from `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields are JSON null. |
+| `validate(header: Header) -> None` | Check ledger §§2–3, expression structure, axis indices, duplicate exclusions and consistency of backend, versions and precision. Applied on construction and before search. |
+| `Leaf` | `path`, `box`, `decision`, `label`, `reason_code`, `calls`, `observed`. Types and combinations follow ledger §§4 and 7. |
+| `Totals` | `leaves: int`, `leaf_fraction: Q`, `volume: Q`, `volume_fraction: Q` |
+| `Summary` | `claimed`, `excluded`, `undecided` and `total` are `Totals`. `breakdown` maps `(decision, reason_code, label)` to `Totals`. Also returns `calls: int`, `budget: int` and `ledger_sha256: str`. |
+| `render_claims(header: Header, summary: Summary) -> str` | Copy `limits` and `backend` on separate lines and use bilingual category names in both table and breakdown. Return Markdown matching ledger §§6 and 8 including the final LF. |
+
+The writer emits only `geoenclosure/0.2` with `package_version="0.2.0"`. Use `["exp",u]` and `["logp",u]` for the two unary probes. Outside their domains the probe evaluator records `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively, propagating the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
+
+`cover.run` manages ordinary output through `ledger`. There is no entry point to inject handwritten leaves or summaries. Fix the header before classification, write leaves in order and check the entire record before completing `ledger.jsonl` and `CLAIMS.md`. A failure leaves incomplete records and returns no successful `Summary`.
+
+**Selecting quantities for replay.** For a linear zero, the `probes` value `[["sub",["axis",0],["q","3/8"]]]` records the interval for axis 0 minus 3/8 on every classified leaf. The caller specifies the formula and quantities to check. The package generates these records, so the five decisions need no additional arguments. Expression evaluation uses the state strings of ledger §7. Exceptions from `classify` propagate to the caller.
+
+## 7. `geoenclosure.check` — independent verification from records
+
+`verify(out: PathLike, *, leaves: Sequence[int] = (), backend=None) -> CheckReport` reads only the two files in `out`. Number the first leaf 0. Duplicate or out-of-range indices are input errors. Omitting indices requests structure and accounting checks only.
+
+1. Accept the 0.2 pair above or `geoenclosure/0.1` with `package_version="0.1.0"`. Preserve each version’s summary title. Reject the new operations at any depth and both new states in 0.1 even without replay. Reject the operation `log` in both versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
+2. Recompute all three categories and the breakdown from leaves. Check sums over Q. Hash the original bytes with SHA-256 and compare the regenerated summary with the saved one. Never use the search's running totals as inputs.
+3. `backend=None` selects the header backend. Explicit `"arb"` or `"stdlib"` differing from the header raises `CheckError`. Replaying selected leaves requires the recorded backend and precision. Arb additionally requires exact matches of both `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields must be null. Explain inability to reproduce with `CheckError`. Even identical endpoints from another backend cannot pass.
+4. Only when conditions match, re-evaluate expressions on the selected leaves. Never call the original `classify`, external files or search routine for replay. Report exact endpoint and state matches separately. Structure and accounting alone can be checked over Q and never count as successful numerical replay.
+
+`CheckReport` has `summary: Summary`, `tiling: Tiling` and `replay`. The last maps selected leaf indices to tuples of `INTERVAL_MATCH` or `STATE_MATCH` per expression. For an unvisited leaf its value is `"NOT_EVALUATED"`. An empty selection gives an empty mapping. Neither unvisited nor unselected leaves count as successful numerical replays. Invalid ledgers and verification mismatches raise `CheckError`, a `ValueError` subclass identifying location and reason. An unavailable numerical environment never produces a match.
+
+These checks establish record consistency and reproduction of the selected quantities. Classification reasoning and problem-specific mathematics remain subject to independent verification and review.
+
+## Self-tests and acceptance scope
+
+On each of Python 3.11 and 3.13, run `python -m geoenclosure.selftest --backend arb` and `python -m geoenclosure.selftest --backend stdlib`. Require `FAILURES 0` in all four combinations. The default `auto` reports the actual backend. Also check ZIP import without python-flint. Both acceptance problems use Arb as primary backend. Worked Example 1 must also pass over its entire range on `stdlib`. Produce separate ledgers per backend and replay each on the same backend.
+
+| Problem | Definition and classification supplied by the caller | Reading the result |
+|---|---|---|
+| Worked Example 1 | Use the rational box μ ∈ [1/10000,1/2]. Define equations, singularity treatment and global counting conditions. Split or mark undecided if a count cannot be read across the whole interval. | Report ranges of constant count, exclusions and undecided ranges separately. Use the target count only for comparison. |
+| Experiment 2-1 | Separate load boxes and ledgers for ① and ②. Bisect each axis six times to form 64×64 closed cells. Classify all loads in each cell. An incomplete position search leaves the cell undecided. | Volume in each ledger is load area. Never add position-box volumes. All cells require 4,095 internal and 4,096 terminal calls, hence 8,191 outer calls per ledger. Compare cells counted by both implementations afterwards. |
+
+The package has no branches by problem name. Published counts, maps and candidate lists are never classification inputs. The 0.1 acceptance records stay fixed. Stage E uses separate headers for the 0.2 rerun of Worked Example 1.
+
+
+
+```
+
+```python
+with open('pkg_src/LEDGER_FORMAT.md') as f:
+    lf = f.read()
+print("LEDGER_FORMAT.md length:", len(lf))
+# Print section headers and relevant sections
+for i, line in enumerate(lf.splitlines(), 1):
+    if line.startswith('#'):
+        print(f"L{i}: {line}")
+
+
+```
+
+```text
+LEDGER_FORMAT.md length: 28329
+L1: # GeoEnclosure v0.2 ledger format
+L9: ## 1. What is counted
+L23: ## 2. Files and values
+L33: ## 3. Header
+L67: ## 4. Leaves and reason codes
+L103: ## 5. Independent verification of bisection, tiling and budget
+L112: ## 6. Summary in `CLAIMS.md`
+L130: ## 7. Replaying selected leaves from the ledger alone
+L146: ### Reproducing the operations
+L183: ## 8. Complete example
+L200: # GeoEnclosure 0.2
+L222: ## 内訳
+
+
+```
+
+```python
+with open('pkg_src/LEDGER_FORMAT.md') as f:
+    lines = f.readlines()
+print("".join(lines[66:183]))
+
+
+```
+
+```text
+## 4. Leaves and reason codes
+
+Here `path` is the path from the root of the binary tree, `box` is checked against the reconstructed box, `calls` counts classifications at this terminal box and `observed` stores the interval records of §7.
+
+```json
+{"type":"leaf","path":[[0,0]],"box":[["0","1/2"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-3/8","1/8"]]}
+
+```
+
+The `type` must be `leaf`. Allow only the combinations below. Here null means JSON null.
+
+| `decision` | `label` | `reason_code` | `calls` |
+| --- | --- | --- | --- |
+| `DECIDED` | A text field giving the answer | `ANSWER` | 1 |
+| `NO_SOLUTION` | null | `NO_SOLUTION` | 1 |
+| `EXCLUDED` | null | One declared code beginning with `X_` | 1 |
+| `UNDECIDED` | null | One code below other than `BUDGET` | 1 |
+| `UNDECIDED` | null | `BUDGET` | 0 |
+
+`SPLIT` is allowed only at internal nodes and never written as a leaf. Treat `label` as an opaque string. When reporting a count, use `roots=k` for positive k in decimal without leading zeros and `NO_SOLUTION` for zero. Do not move a leaf between categories based on label contents.
+
+| Undecided code | Meaning |
+| --- | --- |
+| `BOUNDARY` | Could not separate an exclusion edge, membership boundary or possible change in count |
+| `SINGULARITY` | Could not rule out contact with a singularity or bound the distance strictly away from zero |
+| `SIGN` | Required strict sign or equality could not be established |
+| `KRAWCZYK` | Sufficient conditions for a unique root or absence of roots were inconclusive |
+| `OVERLAP` | Could not separate candidates or remove duplication |
+| `DEPTH` | Reached the depth limit set by the problem |
+| `INNER_LIMIT` | Reached the separately managed call limit for a subproblem |
+| `INCOMPLETE` | Other required coverage or certificates are incomplete |
+| `BUDGET` | The ledger's call limit prevented a visit. Only the search driver assigns this code. |
+
+Record one immediate cause of stopping. Exceptions, corrupt inputs, unregistered exclusions and unknown codes are errors. Stop without converting them to undecided.
+
+Apply an exclusion only if the whole box, under the boundary conventions, satisfies the declared condition. If several apply, choose the first declaration containing the whole box. Split a mixed box and mark it undecided if it cannot be separated. Because conditions are text, the verifier checks only registration and record consistency.
+
+## 5. Independent verification of bisection, tiling and budget
+
+1. The root path is `[]`. Each step `[axis,side]` has 0 ≤ axis < d, with side 0 for the lower child and 1 for the upper child. Form the midpoint `m = (lo + hi)/2` exactly over Q. Replace the upper endpoint by m in the lower child and the lower endpoint by m in the upper child. Leave every other axis unchanged. Every reconstructed endpoint must agree with `box` at every leaf.
+2. Group paths by common prefixes to reconstruct one tree from the root. Each node is either a terminal node with exactly one leaf record or an internal node with both children on one split axis. Reject an empty body, duplicate paths, descendants of a leaf, different split axes at the same parent, missing siblings and extra root occurrences. The file order must equal depth-first leaf order with the lower child first.
+3. The children then fill their parent with disjoint interiors. Include shared faces on both sides for safe interval enclosure. Shared faces have zero volume. Assign points and roots according to `conventions`. For closed load cells on both sides, each cell's claim must hold at the same shared boundary loads.
+4. Visit nodes from the root in lower-first depth-first order. Each internal node consumes one call. A leaf consumes `calls` calls. With L leaves there are L−1 internal nodes. The total is `T = (L−1) + Σ calls`. Count common ancestors only once. Interval operations and subsequent verification consume no classification calls.
+5. During verification, check the used count on entry to every node in the same order. Below the limit, consume one call and allow only an internal node or a leaf with `calls=1`. At the limit, allow only an `UNDECIDED / BUDGET / calls=0` terminal node. If the final call splits a node, retain both children in this form and retain every other unvisited box at its current size. Never subdivide an unvisited parent. If the final call completes all work, add no budget leaves.
+6. Check both `T ≤ budget` and the volume identities in §6. Volume alone can hide a missing leaf offset by a duplicate of equal volume. Step 2 rejects such a ledger even if the sum is correct.
+
+## 6. Summary in `CLAIMS.md`
+
+The volume is `V(B) = ∏(hi − lo)`. Let D denote the domain and C, E and U the three categories. For each G, report leaf count `N_G`, leaf fraction `N_G/L`, volume `V_G = Σ V(B)` and volume fraction `V_G/V(D)`. Write four zeros for an empty category. Check the following identities exactly, with no floating point or tolerance.
+
+* `N_C + N_E + N_U = L`
+* `V_C + V_E + V_U = V(D)`
+* `Σ N_G/L = 1` and `Σ V_G/V(D) = 1`
+* The counts and volumes in each category's breakdown sum to the corresponding category totals.
+
+Use the fixed template in §8 with the title from §3 for the recorded format. Match its headings, table order, delimiters, blank lines, indentation, spaces and final LF exactly. Substitute data as follows.
+
+* Each indented line after the title starts with four ASCII spaces. `problem` and `formula` give the problem name and formula. Next write one line per axis in numerical order as `axis i = NAME [lo,hi]`. Use the decimal axis number i, the axis name NAME and unquoted rational endpoints from the header. State open/closed conventions on the conventions line.
+* Copy `claim` and both conventions verbatim. Write one `excluded = なし` line if none are declared. Otherwise write `excluded CODE = WHERE ・ REASON` once per declaration in declaration order. Use the header's `evidence_grade`. Write `calls` as `T / budget`, immediately followed by `limits = TEXT` and `backend = NAME` on separate lines in that order, using unquoted header values. For `ledger_sha256`, use the 64 lowercase hexadecimal digits of SHA-256 over the original bytes of `ledger.jsonl`, including the final LF. Never hash a reserialization.
+* The four table rows are `主張 claimed`, `除外 excluded`, `未決 undecided` and `全体 total`, in order, each with a single ASCII space between the two names. Print the leaf count in decimal and the other values as unquoted Q from §2. The total row contains `L, 1, V(D), 1`. Rounded percentages cannot replace these values.
+* Include one breakdown line per combination that occurred. Use the same bilingual category name as in the table. After four ASCII spaces, print the category name, decision, reason code, leaf count, volume, volume fraction and label separated by single ASCII spaces. The label occupies the rest of the line. Use `-` for null. The denominator of the volume fraction is the volume of D. Group `DECIDED` by label, `NO_SOLUTION` as one group, `EXCLUDED` by code and `UNDECIDED` by reason.
+* Order the groups as `DECIDED` (ascending Unicode code point sequence of label), `NO_SOLUTION`, `EXCLUDED` (declaration order), `UNDECIDED` (ascending ASCII code order). Omit combinations that did not occur. Merely declaring an exclusion does not add to the measured excluded volume.
+* Rebuild the summary from only the header and leaves and compare it byte for byte with the distributed summary. The hash detects mismatched files. It provides neither a signature nor a guarantee of mathematical correctness.
+
+## 7. Replaying selected leaves from the ledger alone
+
+Record quantities for replay as an array of expressions in `problem.probes`. Their order is the order in `observed`. At least one expression must reference a box axis. In the problem definition, explain how the expressions relate to the measured quantities. Allow only finite nested arrays of the following forms. Never execute strings or import a module named by the ledger.
+
+| Array | Enclosed quantity |
+| --- | --- |
+| `["axis",i]` | Axis i of the reconstructed box, with zero-based integer i |
+| `["q",q]`, `["range",a,b]` | A rational point or closed rational interval with a ≤ b |
+| `["neg",u]`, `["abs",u]`, `["sq",u]`, `["sqrtp",u]` | Negation, absolute value, square, square root on a nonnegative interval |
+| `["exp",u]` | Exponential, format 0.2 only |
+| `["logp",u]` | Natural logarithm, format 0.2 only |
+| `["add",u,v]`, `["sub",u,v]`, `["mul",u,v]`, `["div",u,v]` | Sum, difference, product, quotient |
+| `["clip",u,v]`, `["hull",u,v]` | Intersection, smallest enclosing interval |
+
+Here u and v are expressions. **In format 0.1 reject `exp` and `logp` at any nesting depth**, even inside an expression whose first child would return a state. Also reject `"EXP_RANGE"` and `"LOG_DOMAIN"` in any 0.1 observation. In both versions reject the operation `log`. The only other states are `"DIV_ZERO"`, `"SQRT_DOMAIN"` and `"EMPTY"`. Validate operation names, arity, types, axes, endpoints and endpoint order in the header. For `calls=1`, `observed` is an array of as many results as there are expressions. Each result is a pair of Q values `[lo,hi]` or a state string as defined below. Require `observed:null` exactly when `calls=0`. Never credit unvisited budget leaves with numerical evaluation.
+
+### Reproducing the operations
+
+Replay a selected leaf only at the recorded `backend` and `precision_bits`. For `arb`, `flint.__version__` and `flint.__FLINT_VERSION__` must also match the respective recorded version strings exactly. For `stdlib`, both version fields must be null and FLINT must not be used. Report any backend, version or precision mismatch or inability to reproduce the calculation. In these cases numerical verification cannot pass. Identical endpoints from another backend do not qualify. Tiling, budget and accounting can be checked independently.
+
+**Endpoint construction.** Neither backend may pass through strings or binary64 during arithmetic. The terms “down” and “up” have the following meanings.
+
+* With `arb`, compute endpoint values at working precision p and apply `lower()` for down or `upper()` for up exactly once. Retain two radius-zero Arb numbers. Convert an input Q by `arb(fmpq)`, taking the lower bound on the left and the upper bound on the right.
+* With `stdlib`, keep Q endpoints. For all operations except `sqrtp`, `exp` and `logp`, down and up use exact rational arithmetic. Never approximate because a denominator is large.
+* For a nonnegative reduced fraction a/b with both a and b perfect squares, both square-root endpoints in `stdlib` are exactly `isqrt(a)/isqrt(b)`. Otherwise set `s = 2^p` and `k = isqrt(⌊a s² / b⌋)`. Use `k/s` for down and `(k+1)/s` for up. Use integer division for the floor and exact fractions elsewhere. The inequality `k² b ≤ a s² < (k+1)² b` guarantees containment. At p = 4, √2 gives [11/8,23/16] and √(1/9) gives [1/3,1/3].
+
+**Exponential and natural logarithm (0.2 only).** First evaluate the child, propagating a state unchanged. Test its resulting endpoints [a,b], including any rounding from previous operations.
+
+* `exp` gives `"EXP_RANGE"` if a < −1024 or b > 1024. Both limits themselves are allowed. Otherwise use [down(exp(a)), up(exp(b))].
+* `logp` gives `"LOG_DOMAIN"` if a ≤ 0. Otherwise use [down(ln(a)), up(ln(b))]. Never clip a nonpositive input.
+* On `arb`, evaluate `v.exp()` or `v.log()` at working precision p on each radius-zero endpoint v. Apply `lower()` to the left result and `upper()` to the right result exactly once. Do not take a second bound or clamp.
+* On `stdlib`, exp(0) is exactly 1 and ln(1) exactly 0 in both directions. For each other admissible rational endpoint q let f be exp or ln, s = 2^p and k = ⌊s f(q)⌋. Use k/s for down and (k+1)/s for up. This is a mathematical floor, also for negative values. The scaled value is irrational by Lindemann's theorem. A verifier may refine rigorous bounds until this floor is unique. The resulting rational endpoints must agree exactly. A very small positive exponential can have lower bound 0.
+* For example, at p = 4 on `stdlib`, `["exp",["range","-1","1"]]` gives `["5/16","11/4"]` and `["logp",["range","1/2","2"]]` gives `["-3/4","3/4"]`. The expression `["logp",["exp",["q","-1024"]]]` gives `"LOG_DOMAIN"` because the inner interval starts at 0. Replacing −1024 by −1025 gives `"EXP_RANGE"` by propagation.
+
+**Common order of operations**
+
+* For addition, round the sum of left endpoints down and the sum of right endpoints up. For subtraction, round left minus the other right down and right minus the other left up. For products and quotients, evaluate all four endpoint combinations individually. Use the minimum of the lower bounds and the maximum of the upper bounds. Division by an interval containing zero gives `"DIV_ZERO"`.
+* Negate both endpoints exactly and exchange them. Absolute value uses the minimum and maximum of the endpoint magnitudes with an exact lower bound of 0 when the input contains 0. Square this absolute-value interval by multiplying each endpoint by itself, rounding down on the left and up on the right and clamping the lower bound to at least 0. For square root, a negative lower endpoint gives `"SQRT_DOMAIN"`. Otherwise use the lower bound of the left square root and upper bound of the right square root, clamping the lower bound to at least 0.
+* For `clip`, take the greater left endpoint and lesser right endpoint. Only reversed endpoints give `"EMPTY"`. Keep a single point of contact. For `hull`, take the lesser left endpoint and greater right endpoint. Comparisons and endpoint selection add no rounding.
+* If any child returns a state string, propagate the first state from left to right. Other nonfinite values or arithmetic failures are errors. Convert final endpoints of each expression exactly to Q. State strings provide no evidence of a zero or of absence of solutions.
+* Number the first leaf of the body 0. Recompute in the same order and require exact agreement of every endpoint or state. Report state matches separately from finite interval matches. Report `NOT_EVALUATED` for unvisited leaves. If the versions or precision cannot be reproduced, replay cannot pass.
+
+**0.2 replay examples.** Take a single axis x = [1/2,2] at p = 32. The table gives the exact observed pairs for the first two probes and illustrates why nested operations must use the rounded child. The Arb examples use python-flint 0.9.0 and FLINT 3.6.0.
+
+| Probe | `arb` | `stdlib` |
+| --- | --- | --- |
+| `["exp",["axis",0]]` | `["1770300983/1073741824","495871161/67108864"]` | `["7081203937/4294967296","15867877147/2147483648"]` |
+| `["logp",["axis",0]]` | `["-2977044473/4294967296","2977044473/4294967296"]` | `["-372130559/536870912","372130559/536870912"]` |
+| `["logp",["exp",["axis",0]]]` | `["2147483643/4294967296","1073741825/536870912"]` | `["2147483647/4294967296","8589934593/4294967296"]` |
+| `["exp",["logp",["axis",0]]]` | `["1073741823/2147483648","1073741825/536870912"]` | `["2147483647/4294967296","8589934593/4294967296"]` |
+
+**Scope of verification.** Tiling, budget and totals can be checked with rational arithmetic alone. Replay checks the enclosures of the declared expressions. It does not re-establish an arbitrary classification procedure, the derivation of a count or the truth of an exclusion. Report checks of totals separately from the replay selection and its results.
+
+## 8. Complete example
+
+```
+
+
+
+```python?code_reference&code_event_index=7
+%%writefile run_tasks.py
+import os
+import shutil
+import subprocess
+import sys
+
+# Ensure the ZIP package is on sys.path (stdlib backend, no external deps)
+ZIP_NAME = "geoenclosure-0.2.0(2).zip"
+sys.path.insert(0, os.path.abspath(ZIP_NAME))
+
+from geoenclosure import box, check, cover, enclose as en, krawczyk as k, ledger, read
+
+
+def run_selftest():
+    print("=" * 60)
+    print("STEP 0: Running package self-test (backend=stdlib)")
+    print("=" * 60)
+    env = os.environ.copy()
+    env["PYTHONPATH"] = os.path.abspath(ZIP_NAME)
+    proc = subprocess.run(
+        [sys.executable, "-S", "-m", "geoenclosure.selftest", "--backend", "stdlib"],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    print(proc.stdout)
+    if proc.stderr:
+        print("STDERR:", proc.stderr)
+    print("Self-test exit code:", proc.returncode)
+    if proc.returncode != 0:
+        raise RuntimeError("Self-test failed!")
+
+
+def widest_axis(tile: box.Box) -> int:
+    widths = [hi - lo for lo, hi in tile.bounds]
+    best = 0
+    for i in range(1, len(widths)):
+        if widths[i] > widths[best]:
+            best = i
+    return best
+
+
+def run_single_task(task_id: str, header: ledger.Header, classify, out_dir: str):
+    print("\n" + "=" * 60)
+    print(f"{task_id}: {header.problem.name}")
+    print("=" * 60)
+
+    if os.path.exists(out_dir):
+        shutil.rmtree(out_dir)
+
+    # Write header before computing
+    header_file = f"{task_id}_header.jsonl"
+    with open(header_file, "wb") as f:
+        f.write(ledger.header_bytes(header))
+    print(f"Wrote pre-computation header to {header_file}")
+
+    # Run cover
+    summary = cover.run(header, classify, out=out_dir)
+
+    # Count leaves and verify with full replay of all leaves
+    total_leaves = summary.total.leaves
+    leaf_indices = list(range(total_leaves))
+    report = check.verify(out_dir, leaves=leaf_indices, backend=header.domain.backend)
+
+    # Copy ledger.jsonl and CLAIMS.md to CWD with task prefix
+    shutil.copyfile(os.path.join(out_dir, "ledger.jsonl"), f"{task_id}_ledger.jsonl")
+    shutil.copyfile(os.path.join(out_dir, "CLAIMS.md"), f"{task_id}_CLAIMS.md")
+
+    print(f"Calls used: {summary.calls} / {summary.budget}")
+    print(f"Claimed:   leaves={summary.claimed.leaves} ({summary.claimed.leaf_fraction}), "
+          f"vol={summary.claimed.volume} ({summary.claimed.volume_fraction})")
+    print(f"Excluded:  leaves={summary.excluded.leaves} ({summary.excluded.leaf_fraction}), "
+          f"vol={summary.excluded.volume} ({summary.excluded.volume_fraction})")
+    print(f"Undecided: leaves={summary.undecided.leaves} ({summary.undecided.leaf_fraction}), "
+          f"vol={summary.undecided.volume} ({summary.undecided.volume_fraction})")
+    print("Breakdown:")
+    for key, totals in summary.breakdown.items():
+        print(f"  {key}: leaves={totals.leaves}, vol={totals.volume} ({totals.volume_fraction})")
+
+    # Verify replay summary
+    replay_counts = {}
+    for idx, res in report.replay.items():
+        replay_counts[res] = replay_counts.get(res, 0) + 1
+    print(f"Checker verification PASSED. Tiling: leaves={report.tiling.leaves}, "
+          f"splits={report.tiling.splits}, volume={report.tiling.volume}")
+    print(f"Replay results across all {len(leaf_indices)} leaves: {replay_counts}")
+
+    print("\n--- CLAIMS.md ---")
+    with open(os.path.join(out_dir, "CLAIMS.md"), "r", encoding="utf-8") as f:
+        print(f.read().rstrip())
+
+
+def main():
+    run_selftest()
+
+    # ------------------------------------------------------------------
+    # Task 1: x^2 + y^2 = 4, xy = 1 in [-3, 3] x [-3, 3]
+    # ------------------------------------------------------------------
+    header1 = ledger.Header(
+        problem=ledger.Problem(
+            name="Task 1: x^2 + y^2 = 4, xy = 1",
+            axes=["x", "y"],
+            formula="F1(x,y) = x^2 + y^2 - 4, F2(x,y) = xy - 1",
+            probes=[
+                ["sub", ["add", ["sq", ["axis", 0]], ["sq", ["axis", 1]]], ["q", "4"]],
+                ["sub", ["mul", ["axis", 0], ["axis", 1]], ["q", "1"]],
+            ],
+        ),
+        domain=box.Box([(-3, 3), (-3, 3)], backend="stdlib"),
+        claim="Count the solutions of x^2 + y^2 = 4, xy = 1 in [-3, 3] x [-3, 3].",
+        excluded="なし",
+        conventions=ledger.Conventions(
+            boundaries="Closed box [-3, 3] x [-3, 3]. Krawczyk UNIQUE_ROOT certifies a unique root strictly in the interior of a leaf, so certified roots cannot lie on shared faces.",
+            singularities="Jacobian determinant is 2(x^2 - y^2); non-singular at all roots of this system.",
+        ),
+        budget=5000,
+        limits="Max box width threshold 1/1024 per axis (depth limit); no inner subsearch.",
+        precision_bits=128,
+    )
+
+    def F1(z):
+        x, y = z
+        return (en.sq(x) + en.sq(y) - en.point(4), x * y - en.point(1))
+
+    def J1(z):
+        x, y = z
+        two = en.point(2)
+        return ((two * x, two * y), (y, x))
+
+    def classify1(tile: box.Box):
+        z = en.from_box(tile)
+        fvals = F1(z)
+        for fv in fvals:
+            s = read.sign(fv)
+            if s in (read.Sign.POS, read.Sign.NEG):
+                return cover.NO_SOLUTION
+        res = k.test(tile, F1, J1)
+        if res.status == k.KStatus.NO_ROOT:
+            return cover.NO_SOLUTION
+        if res.status == k.KStatus.UNIQUE_ROOT:
+            return cover.DECIDED("roots=1")
+        ax = widest_axis(tile)
+        lo, hi = tile.bounds[ax]
+        if hi - lo <= box.Box([(0, "1/1024")], backend="stdlib").bounds[0][1]:
+            return cover.UNDECIDED("DEPTH")
+        return cover.SPLIT(ax)
+
+    run_single_task("task1", header1, classify1, "out_task1")
+
+    # ------------------------------------------------------------------
+    # Task 2: x^2 + y^2 = 2, xy = 1 in [-2, 2] x [-2, 2]
+    # ------------------------------------------------------------------
+    header2 = ledger.Header(
+        problem=ledger.Problem(
+            name="Task 2: x^2 + y^2 = 2, xy = 1",
+            axes=["x", "y"],
+            formula="F1(x,y) = x^2 + y^2 - 2, F2(x,y) = xy - 1",
+            probes=[
+                ["sub", ["add", ["sq", ["axis", 0]], ["sq", ["axis", 1]]], ["q", "2"]],
+                ["sub", ["mul", ["axis", 0], ["axis", 1]], ["q", "1"]],
+            ],
+        ),
+        domain=box.Box([(-2, 2), (-2, 2)], backend="stdlib"),
+        claim="Count the solutions of x^2 + y^2 = 2, xy = 1 in [-2, 2] x [-2, 2].",
+        excluded="なし",
+        conventions=ledger.Conventions(
+            boundaries="Closed box [-2, 2] x [-2, 2]. Shared faces are enclosed by both adjacent tiles; Krawczyk UNIQUE_ROOT only certifies interior roots.",
+            singularities="Jacobian determinant 2(x^2 - y^2) vanishes on x = +-y, including the tangent intersections at (1, 1) and (-1, -1). Boxes reaching the width limit with singular Jacobian are marked UNDECIDED(SINGULARITY).",
+        ),
+        budget=5000,
+        limits="Max box width threshold 1/64 per axis (depth limit); no inner subsearch.",
+        precision_bits=128,
+    )
+
+    def F2(z):
+        x, y = z
+        return (en.sq(x) + en.sq(y) - en.point(2), x * y - en.point(1))
+
+    def J2(z):
+        x, y = z
+        two = en.point(2)
+        return ((two * x, two * y), (y, x))
+
+    def classify2(tile: box.Box):
+        z = en.from_box(tile)
+        fvals = F2(z)
+        for fv in fvals:
+            s = read.sign(fv)
+            if s in (read.Sign.POS, read.Sign.NEG):
+                return cover.NO_SOLUTION
+        res = k.test(tile, F2, J2)
+        if res.status == k.KStatus.NO_ROOT:
+            return cover.NO_SOLUTION
+        if res.status == k.KStatus.UNIQUE_ROOT:
+            return cover.DECIDED("roots=1")
+        ax = widest_axis(tile)
+        lo, hi = tile.bounds[ax]
+        if hi - lo <= box.Box([(0, "1/64")], backend="stdlib").bounds[0][1]:
+            # Check if Jacobian determinant 2(x^2 - y^2) contains zero
+            detJ = en.point(2) * (en.sq(z[0]) - en.sq(z[1]))
+            if read.sign(detJ) in (read.Sign.CONTAINS_ZERO, read.Sign.EXACT_ZERO):
+                return cover.UNDECIDED("SINGULARITY")
+            return cover.UNDECIDED("KRAWCZYK")
+        return cover.SPLIT(ax)
+
+    run_single_task("task2", header2, classify2, "out_task2")
+
+    # ------------------------------------------------------------------
+    # Task 3: e^x = 3x in [0, 3]
+    # ------------------------------------------------------------------
+    header3 = ledger.Header(
+        problem=ledger.Problem(
+            name="Task 3: e^x = 3x",
+            axes=["x"],
+            formula="F(x) = exp(x) - 3x",
+            probes=[
+                ["sub", ["exp", ["axis", 0]], ["mul", ["q", "3"], ["axis", 0]]],
+            ],
+        ),
+        domain=box.Box([(0, 3)], backend="stdlib"),
+        claim="Count the solutions of e^x = 3x in [0, 3].",
+        excluded="なし",
+        conventions=ledger.Conventions(
+            boundaries="Closed interval [0, 3]. Krawczyk UNIQUE_ROOT certifies a unique root strictly in the interior of a leaf, so certified roots cannot lie on shared endpoints.",
+            singularities="F'(x) = exp(x) - 3 vanishes at x = ln(3), where F(ln(3)) < 0; roots are non-singular.",
+        ),
+        budget=500,
+        limits="Max interval width threshold 1/1024 (depth limit); no inner subsearch.",
+        precision_bits=128,
+    )
+
+    def F3(z):
+        x = z[0]
+        return (en.exp(x) - en.point(3) * x,)
+
+    def J3(z):
+        x = z[0]
+        return ((en.exp(x) - en.point(3),),)
+
+    def classify3(tile: box.Box):
+        z = en.from_box(tile)
+        fv = F3(z)[0]
+        s = read.sign(fv)
+        if s in (read.Sign.POS, read.Sign.NEG):
+            return cover.NO_SOLUTION
+        res = k.test(tile, F3, J3)
+        if res.status == k.KStatus.NO_ROOT:
+            return cover.NO_SOLUTION
+        if res.status == k.KStatus.UNIQUE_ROOT:
+            return cover.DECIDED("roots=1")
+        lo, hi = tile.bounds[0]
+        if hi - lo <= box.Box([(0, "1/1024")], backend="stdlib").bounds[0][1]:
+            return cover.UNDECIDED("DEPTH")
+        return cover.SPLIT(0)
+
+    run_single_task("task3", header3, classify3, "out_task3")
+
+
+if __name__ == "__main__":
+    main()
+
+
+```
+
+```text
+Traceback (most recent call last):
+  File "<xbox-string>", line 1
+    %%writefile run_tasks.py
+    ^
+SyntaxError: invalid syntax
+
+
+```
+
+```python
+script = r'''import os
+import shutil
+import subprocess
+import sys
+from fractions import Fraction
+
+# Ensure the ZIP package is on sys.path (stdlib backend, no external deps)
+ZIP_NAME = "geoenclosure-0.2.0(2).zip"
+sys.path.insert(0, os.path.abspath(ZIP_NAME))
+
+from geoenclosure import box, check, cover, enclose as en, krawczyk as k, ledger, read
+
+
+def run_selftest():
+    print("=" * 60)
+    print("STEP 0: Running package self-test (backend=stdlib)")
+    print("=" * 60)
+    env = os.environ.copy()
+    env["PYTHONPATH"] = os.path.abspath(ZIP_NAME)
+    proc = subprocess.run(
+        [sys.executable, "-S", "-m", "geoenclosure.selftest", "--backend", "stdlib"],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    print(proc.stdout)
+    if proc.stderr:
+        print("STDERR:", proc.stderr)
+    print("Self-test exit code:", proc.returncode)
+    if proc.returncode != 0:
+        raise RuntimeError("Self-test failed!")
+
+
+def widest_axis(tile: box.Box) -> int:
+    widths = [hi - lo for lo, hi in tile.bounds]
+    best = 0
+    for i in range(1, len(widths)):
+        if widths[i] > widths[best]:
+            best = i
+    return best
+
+
+def run_single_task(task_id: str, header: ledger.Header, classify, out_dir: str):
+    print("\n" + "=" * 60)
+    print(f"{task_id}: {header.problem.name}")
+    print("=" * 60)
+
+    if os.path.exists(out_dir):
+        shutil.rmtree(out_dir)
+
+    # Write header before computing
+    header_file = f"{task_id}_header.jsonl"
+    with open(header_file, "wb") as f:
+        f.write(ledger.header_bytes(header))
+    print(f"Wrote pre-computation header to {header_file}")
+
+    # Run cover
+    summary = cover.run(header, classify, out=out_dir)
+
+    # Count leaves and verify with full replay of all leaves
+    total_leaves = summary.total.leaves
+    leaf_indices = list(range(total_leaves))
+    report = check.verify(out_dir, leaves=leaf_indices, backend=header.domain.backend)
+
+    # Copy ledger.jsonl and CLAIMS.md to CWD with task prefix
+    shutil.copyfile(os.path.join(out_dir, "ledger.jsonl"), f"{task_id}_ledger.jsonl")
+    shutil.copyfile(os.path.join(out_dir, "CLAIMS.md"), f"{task_id}_CLAIMS.md")
+
+    print(f"Calls used: {summary.calls} / {summary.budget}")
+    print(f"Claimed:   leaves={summary.claimed.leaves} ({summary.claimed.leaf_fraction}), "
+          f"vol={summary.claimed.volume} ({summary.claimed.volume_fraction})")
+    print(f"Excluded:  leaves={summary.excluded.leaves} ({summary.excluded.leaf_fraction}), "
+          f"vol={summary.excluded.volume} ({summary.excluded.volume_fraction})")
+    print(f"Undecided: leaves={summary.undecided.leaves} ({summary.undecided.leaf_fraction}), "
+          f"vol={summary.undecided.volume} ({summary.undecided.volume_fraction})")
+    print("Breakdown:")
+    for key, totals in summary.breakdown.items():
+        print(f"  {key}: leaves={totals.leaves}, vol={totals.volume} ({totals.volume_fraction})")
+
+    # Verify replay summary
+    replay_counts = {}
+    for idx, res in report.replay.items():
+        replay_counts[res] = replay_counts.get(res, 0) + 1
+    print(f"Checker verification PASSED. Tiling: leaves={report.tiling.leaves}, "
+          f"splits={report.tiling.splits}, volume={report.tiling.volume}")
+    print(f"Replay results across all {len(leaf_indices)} leaves: {replay_counts}")
+
+    print("\n--- CLAIMS.md ---")
+    with open(os.path.join(out_dir, "CLAIMS.md"), "r", encoding="utf-8") as f:
+        print(f.read().rstrip())
+
+
+def main():
+    run_selftest()
+
+    # ------------------------------------------------------------------
+    # Task 1: x^2 + y^2 = 4, xy = 1 in [-3, 3] x [-3, 3]
+    # ------------------------------------------------------------------
+    header1 = ledger.Header(
+        problem=ledger.Problem(
+            name="Task 1: x^2 + y^2 = 4, xy = 1",
+            axes=["x", "y"],
+            formula="F1(x,y) = x^2 + y^2 - 4, F2(x,y) = xy - 1",
+            probes=[
+                ["sub", ["add", ["sq", ["axis", 0]], ["sq", ["axis", 1]]], ["q", "4"]],
+                ["sub", ["mul", ["axis", 0], ["axis", 1]], ["q", "1"]],
+            ],
+        ),
+        domain=box.Box([(-3, 3), (-3, 3)], backend="stdlib"),
+        claim="Count the solutions of x^2 + y^2 = 4, xy = 1 in [-3, 3] x [-3, 3].",
+        excluded="なし",
+        conventions=ledger.Conventions(
+            boundaries="Closed box [-3, 3] x [-3, 3]. Krawczyk UNIQUE_ROOT certifies a unique root strictly in the interior of a leaf, so certified roots cannot lie on shared faces.",
+            singularities="Jacobian determinant is 2(x^2 - y^2); non-singular at all roots of this system.",
+        ),
+        budget=5000,
+        limits="Max box width threshold 1/1024 per axis (depth limit); no inner subsearch.",
+        precision_bits=128,
+    )
+
+    def F1(z):
+        x, y = z
+        return (en.sq(x) + en.sq(y) - en.point(4), x * y - en.point(1))
+
+    def J1(z):
+        x, y = z
+        two = en.point(2)
+        return ((two * x, two * y), (y, x))
+
+    def classify1(tile: box.Box):
+        z = en.from_box(tile)
+        fvals = F1(z)
+        for fv in fvals:
+            s = read.sign(fv)
+            if s in (read.Sign.POS, read.Sign.NEG):
+                return cover.NO_SOLUTION
+        res = k.test(tile, F1, J1)
+        if res.status == k.KStatus.NO_ROOT:
+            return cover.NO_SOLUTION
+        if res.status == k.KStatus.UNIQUE_ROOT:
+            return cover.DECIDED("roots=1")
+        ax = widest_axis(tile)
+        lo, hi = tile.bounds[ax]
+        if hi - lo <= Fraction(1, 1024):
+            return cover.UNDECIDED("DEPTH")
+        return cover.SPLIT(ax)
+
+    run_single_task("task1", header1, classify1, "out_task1")
+
+    # ------------------------------------------------------------------
+    # Task 2: x^2 + y^2 = 2, xy = 1 in [-2, 2] x [-2, 2]
+    # ------------------------------------------------------------------
+    header2 = ledger.Header(
+        problem=ledger.Problem(
+            name="Task 2: x^2 + y^2 = 2, xy = 1",
+            axes=["x", "y"],
+            formula="F1(x,y) = x^2 + y^2 - 2, F2(x,y) = xy - 1",
+            probes=[
+                ["sub", ["add", ["sq", ["axis", 0]], ["sq", ["axis", 1]]], ["q", "2"]],
+                ["sub", ["mul", ["axis", 0], ["axis", 1]], ["q", "1"]],
+            ],
+        ),
+        domain=box.Box([(-2, 2), (-2, 2)], backend="stdlib"),
+        claim="Count the solutions of x^2 + y^2 = 2, xy = 1 in [-2, 2] x [-2, 2].",
+        excluded="なし",
+        conventions=ledger.Conventions(
+            boundaries="Closed box [-2, 2] x [-2, 2]. Shared faces are enclosed by both adjacent tiles; Krawczyk UNIQUE_ROOT only certifies interior roots.",
+            singularities="Jacobian determinant 2(x^2 - y^2) vanishes on x = +-y, including the tangent intersections at (1, 1) and (-1, -1). Boxes reaching the width limit with singular Jacobian are marked UNDECIDED(SINGULARITY).",
+        ),
+        budget=5000,
+        limits="Max box width threshold 1/64 per axis (depth limit); no inner subsearch.",
+        precision_bits=128,
+    )
+
+    def F2(z):
+        x, y = z
+        return (en.sq(x) + en.sq(y) - en.point(2), x * y - en.point(1))
+
+    def J2(z):
+        x, y = z
+        two = en.point(2)
+        return ((two * x, two * y), (y, x))
+
+    def classify2(tile: box.Box):
+        z = en.from_box(tile)
+        fvals = F2(z)
+        for fv in fvals:
+            s = read.sign(fv)
+            if s in (read.Sign.POS, read.Sign.NEG):
+                return cover.NO_SOLUTION
+        res = k.test(tile, F2, J2)
+        if res.status == k.KStatus.NO_ROOT:
+            return cover.NO_SOLUTION
+        if res.status == k.KStatus.UNIQUE_ROOT:
+            return cover.DECIDED("roots=1")
+        ax = widest_axis(tile)
+        lo, hi = tile.bounds[ax]
+        if hi - lo <= Fraction(1, 64):
+            detJ = en.point(2) * (en.sq(z[0]) - en.sq(z[1]))
+            if read.sign(detJ) in (read.Sign.CONTAINS_ZERO, read.Sign.EXACT_ZERO):
+                return cover.UNDECIDED("SINGULARITY")
+            return cover.UNDECIDED("KRAWCZYK")
+        return cover.SPLIT(ax)
+
+    run_single_task("task2", header2, classify2, "out_task2")
+
+    # ------------------------------------------------------------------
+    # Task 3: e^x = 3x in [0, 3]
+    # ------------------------------------------------------------------
+    header3 = ledger.Header(
+        problem=ledger.Problem(
+            name="Task 3: e^x = 3x",
+            axes=["x"],
+            formula="F(x) = exp(x) - 3x",
+            probes=[
+                ["sub", ["exp", ["axis", 0]], ["mul", ["q", "3"], ["axis", 0]]],
+            ],
+        ),
+        domain=box.Box([(0, 3)], backend="stdlib"),
+        claim="Count the solutions of e^x = 3x in [0, 3].",
+        excluded="なし",
+        conventions=ledger.Conventions(
+            boundaries="Closed interval [0, 3]. Krawczyk UNIQUE_ROOT certifies a unique root strictly in the interior of a leaf, so certified roots cannot lie on shared endpoints.",
+            singularities="F'(x) = exp(x) - 3 vanishes at x = ln(3), where F(ln(3)) < 0; roots are non-singular.",
+        ),
+        budget=500,
+        limits="Max interval width threshold 1/1024 (depth limit); no inner subsearch.",
+        precision_bits=128,
+    )
+
+    def F3(z):
+        x = z[0]
+        return (en.exp(x) - en.point(3) * x,)
+
+    def J3(z):
+        x = z[0]
+        return ((en.exp(x) - en.point(3),),)
+
+    def classify3(tile: box.Box):
+        z = en.from_box(tile)
+        fv = F3(z)[0]
+        s = read.sign(fv)
+        if s in (read.Sign.POS, read.Sign.NEG):
+            return cover.NO_SOLUTION
+        res = k.test(tile, F3, J3)
+        if res.status == k.KStatus.NO_ROOT:
+            return cover.NO_SOLUTION
+        if res.status == k.KStatus.UNIQUE_ROOT:
+            return cover.DECIDED("roots=1")
+        lo, hi = tile.bounds[0]
+        if hi - lo <= Fraction(1, 1024):
+            return cover.UNDECIDED("DEPTH")
+        return cover.SPLIT(0)
+
+    run_single_task("task3", header3, classify3, "out_task3")
+
+
+if __name__ == "__main__":
+    main()
+'''
+
+with open("run_tasks.py", "w", encoding="utf-8") as f:
+    f.write(script)
+
+import subprocess, sys
+proc = subprocess.run([sys.executable, "run_tasks.py"], capture_output=True, text=True)
+print(proc.stdout)
+if proc.stderr:
+    print("STDERR:", proc.stderr)
+print("Exit code:", proc.returncode)
+
+
+```
+
+```text
+============================================================
+STEP 0: Running package self-test (backend=stdlib)
+============================================================
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests) ... ok
+test_budget_order (__main__.Tests) ... ok
+test_contact_and_pivot (__main__.Tests) ... ok
+test_equal_volume_duplicate (__main__.Tests) ... ok
+test_exact_negation_across_precisions (__main__.Tests) ... ok
+test_exact_zero (__main__.Tests) ... ok
+test_exp_log_close_to_grid (__main__.Tests) ... ok
+test_exp_log_exact (__main__.Tests) ... ok
+test_exp_log_grammar (__main__.Tests) ... ok
+test_exp_log_limits (__main__.Tests) ... ok
+test_exp_log_monotone (__main__.Tests) ... ok
+test_exp_log_replay (__main__.Tests) ... ok
+test_interval_corners (__main__.Tests) ... ok
+test_json_duplicate_key (__main__.Tests) ... ok
+test_json_exponent (__main__.Tests) ... ok
+test_json_negative_zero (__main__.Tests) ... ok
+test_json_nonfinite (__main__.Tests) ... ok
+test_json_unpaired_surrogate (__main__.Tests) ... ok
+test_last_call_split (__main__.Tests) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests) ... ok
+test_legacy_replay (__main__.Tests) ... ok
+test_missing_header_stops (__main__.Tests) ... ok
+test_missing_leaf (__main__.Tests) ... ok
+test_precision_and_sqrt (__main__.Tests) ... ok
+test_probe_validation_and_freezing (__main__.Tests) ... ok
+test_rationals (__main__.Tests) ... ok
+test_raw_hash_and_whitespace (__main__.Tests) ... ok
+test_replay_mismatch (__main__.Tests) ... ok
+test_section_8 (__main__.Tests) ... ok
+test_split_after_budget (__main__.Tests) ... ok
+test_state_and_interval_replay (__main__.Tests) ... ok
+test_strict_fields (__main__.Tests) ... ok
+test_summary_tamper (__main__.Tests) ... ok
+test_tiling (__main__.Tests) ... ok
+test_unique_and_no_root (__main__.Tests) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests) ... ok
+test_user_errors_propagate (__main__.Tests) ... ok
+test_version_mismatch (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.454s
+
+OK
+FAILURES 0
+
+Self-test exit code: 0
+
+============================================================
+task1: Task 1: x^2 + y^2 = 4, xy = 1
+============================================================
+Wrote pre-computation header to task1_header.jsonl
+Calls used: 47 / 5000
+Claimed:   leaves=24 (1), vol=36 (1)
+Excluded:  leaves=0 (0), vol=0 (0)
+Undecided: leaves=0 (0), vol=0 (0)
+Breakdown:
+  ('NO_SOLUTION', 'NO_SOLUTION', None): leaves=20, vol=135/4 (15/16)
+  ('DECIDED', 'ANSWER', 'roots=1'): leaves=4, vol=9/4 (1/16)
+Checker verification PASSED. Tiling: leaves=24, splits=23, volume=36
+Replay results across all 24 leaves: {('INTERVAL_MATCH', 'INTERVAL_MATCH'): 24}
+
+--- CLAIMS.md ---
+# GeoEnclosure 0.2
+
+    problem = Task 1: x^2 + y^2 = 4, xy = 1
+    formula = F1(x,y) = x^2 + y^2 - 4, F2(x,y) = xy - 1
+    axis 0 = x [-3,3]
+    axis 1 = y [-3,3]
+    claim = Count the solutions of x^2 + y^2 = 4, xy = 1 in [-3, 3] x [-3, 3].
+    boundaries = Closed box [-3, 3] x [-3, 3]. Krawczyk UNIQUE_ROOT certifies a unique root strictly in the interior of a leaf, so certified roots cannot lie on shared faces.
+    singularities = Jacobian determinant is 2(x^2 - y^2); non-singular at all roots of this system.
+    excluded = なし
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 47 / 5000
+    limits = Max box width threshold 1/1024 per axis (depth limit); no inner subsearch.
+    backend = stdlib
+    ledger_sha256 = 3af560a3c9b2b4b1c294e1507f190f992f434108ac462eb5f10d5426690aaa2b
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 24 | 1 | 36 | 1 |
+| 除外 excluded | 0 | 0 | 0 | 0 |
+| 未決 undecided | 0 | 0 | 0 | 0 |
+| 全体 total | 24 | 1 | 36 | 1 |
+
+## 内訳
+
+    主張 claimed DECIDED ANSWER 4 9/4 1/16 roots=1
+    主張 claimed NO_SOLUTION NO_SOLUTION 20 135/4 15/16 -
+
+============================================================
+task2: Task 2: x^2 + y^2 = 2, xy = 1
+============================================================
+Wrote pre-computation header to task2_header.jsonl
+Calls used: 255 / 5000
+Claimed:   leaves=120 (15/16), vol=8191/512 (8191/8192)
+Excluded:  leaves=0 (0), vol=0 (0)
+Undecided: leaves=8 (1/16), vol=1/512 (1/8192)
+Breakdown:
+  ('NO_SOLUTION', 'NO_SOLUTION', None): leaves=120, vol=8191/512 (8191/8192)
+  ('UNDECIDED', 'SINGULARITY', None): leaves=8, vol=1/512 (1/8192)
+Checker verification PASSED. Tiling: leaves=128, splits=127, volume=16
+Replay results across all 128 leaves: {('INTERVAL_MATCH', 'INTERVAL_MATCH'): 128}
+
+--- CLAIMS.md ---
+# GeoEnclosure 0.2
+
+    problem = Task 2: x^2 + y^2 = 2, xy = 1
+    formula = F1(x,y) = x^2 + y^2 - 2, F2(x,y) = xy - 1
+    axis 0 = x [-2,2]
+    axis 1 = y [-2,2]
+    claim = Count the solutions of x^2 + y^2 = 2, xy = 1 in [-2, 2] x [-2, 2].
+    boundaries = Closed box [-2, 2] x [-2, 2]. Shared faces are enclosed by both adjacent tiles; Krawczyk UNIQUE_ROOT only certifies interior roots.
+    singularities = Jacobian determinant 2(x^2 - y^2) vanishes on x = +-y, including the tangent intersections at (1, 1) and (-1, -1). Boxes reaching the width limit with singular Jacobian are marked UNDECIDED(SINGULARITY).
+    excluded = なし
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 255 / 5000
+    limits = Max box width threshold 1/64 per axis (depth limit); no inner subsearch.
+    backend = stdlib
+    ledger_sha256 = b0ba1dbd9abbb70ace6d4e30cdf098a00f2bd2f051ef90fe9cca59b5a51ca0bb
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 120 | 15/16 | 8191/512 | 8191/8192 |
+| 除外 excluded | 0 | 0 | 0 | 0 |
+| 未決 undecided | 8 | 1/16 | 1/512 | 1/8192 |
+| 全体 total | 128 | 1 | 16 | 1 |
+
+## 内訳
+
+    主張 claimed NO_SOLUTION NO_SOLUTION 120 8191/512 8191/8192 -
+    未決 undecided UNDECIDED SINGULARITY 8 1/512 1/8192 -
+
+============================================================
+task3: Task 3: e^x = 3x
+============================================================
+Wrote pre-computation header to task3_header.jsonl
+Calls used: 19 / 500
+Claimed:   leaves=10 (1), vol=3 (1)
+Excluded:  leaves=0 (0), vol=0 (0)
+Undecided: leaves=0 (0), vol=0 (0)
+Breakdown:
+  ('DECIDED', 'ANSWER', 'roots=1'): leaves=2, vol=27/32 (9/32)
+  ('NO_SOLUTION', 'NO_SOLUTION', None): leaves=8, vol=69/32 (23/32)
+Checker verification PASSED. Tiling: leaves=10, splits=9, volume=3
+Replay results across all 10 leaves: {('INTERVAL_MATCH',): 10}
+
+--- CLAIMS.md ---
+# GeoEnclosure 0.2
+
+    problem = Task 3: e^x = 3x
+    formula = F(x) = exp(x) - 3x
+    axis 0 = x [0,3]
+    claim = Count the solutions of e^x = 3x in [0, 3].
+    boundaries = Closed interval [0, 3]. Krawczyk UNIQUE_ROOT certifies a unique root strictly in the interior of a leaf, so certified roots cannot lie on shared endpoints.
+    singularities = F'(x) = exp(x) - 3 vanishes at x = ln(3), where F(ln(3)) < 0; roots are non-singular.
+    excluded = なし
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 19 / 500
+    limits = Max interval width threshold 1/1024 (depth limit); no inner subsearch.
+    backend = stdlib
+    ledger_sha256 = d138824aeb1424f7ace632c64ac40a3260704613d4a1bb1072c4849f7c219501
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 10 | 1 | 3 | 1 |
+| 除外 excluded | 0 | 0 | 0 | 0 |
+| 未決 undecided | 0 | 0 | 0 | 0 |
+| 全体 total | 10 | 1 | 3 | 1 |
+
+## 内訳
+
+    主張 claimed DECIDED ANSWER 2 27/32 9/32 roots=1
+    主張 claimed NO_SOLUTION NO_SOLUTION 8 69/32 23/32 -
+
+Exit code: 0
+
+
+```
+
+All three tasks were executed using only `geoenclosure-0.2.0(2).zip` on the `stdlib` backend (`python-flint` is not installed in this environment). The package self-test passed (`38 tests`, `FAILURES 0`, exit code `0`), each task's header was written before computation, and `check.verify` passed on all three ledgers with `INTERVAL_MATCH` on every leaf.
+
+All outputs carry evidence grade **`DIAGNOSTIC_ONLY`** and establish only what the interval enclosures and Krawczyk tests record under the stated assumptions.
+
+---
+
+## Results by Task
+
+### Task 1: $x^2 + y^2 = 4,\; xy = 1$ in $[-3, 3] \times [-3, 3]$
+
+* **Claimed (`主張 claimed`):** 24 / 24 leaves (ratio `1`), volume `36` / `36` (ratio `1`)
+* `DECIDED` (`ANSWER`, `roots=1`): 4 leaves, volume `9/4` (ratio `1/16`) — each leaf certified by Krawczyk `UNIQUE_ROOT` (strictly interior to the tile, avoiding shared-face double counting).
+* `NO_SOLUTION`: 20 leaves, volume `135/4` (ratio `15/16`) — certified free of solutions by interval sign test or Krawczyk `NO_ROOT`.
+
+
+* **Excluded (`除外 excluded`):** 0 leaves (`0`), volume `0` (`0`).
+* **Undecided (`未決 undecided`):** 0 leaves (`0`), volume `0` (`0`).
+* **Ledger-supported conclusion:** Under the stated conventions, the ledger supports **4 isolated solutions** in $[-3, 3] \times [-3, 3]$ (44% of calls unused: `47 / 5000`).
+* **Verification:** `check.verify` passed (`leaves=24`, `splits=23`, `volume=36`, all 24 leaves `('INTERVAL_MATCH', 'INTERVAL_MATCH')`).
+* **Files:** `task1_ledger.jsonl`, `task1_CLAIMS.md`
+
+### Task 2: $x^2 + y^2 = 2,\; xy = 1$ in $[-2, 2] \times [-2, 2]$
+
+* **Claimed (`主張 claimed`):** 120 / 128 leaves (ratio `15/16`), volume `8191/512` / `16` (ratio `8191/8192`)
+* `NO_SOLUTION`: 120 leaves, volume `8191/512` (ratio `8191/8192`) — certified free of solutions by interval sign test or Krawczyk `NO_ROOT`.
+
+
+* **Excluded (`除外 excluded`):** 0 leaves (`0`), volume `0` (`0`).
+* **Undecided (`未決 undecided`):** 8 / 128 leaves (ratio `1/16`), volume `1/512` / `16` (ratio `1/8192`)
+* `UNDECIDED` (`SINGULARITY`): 8 leaves, volume `1/512` (ratio `1/8192`) — these are the 4 tiles meeting at $(1, 1)$ and the 4 tiles meeting at $(-1, -1)$ at the `1/64` width limit. Because the curves are tangent there, $\det J(x,y) = 2(x^2 - y^2) = 0$, so Krawczyk cannot certify `UNIQUE_ROOT` or `NO_ROOT`.
+
+
+* **Ledger-supported conclusion:** The ledger **does not certify any solution count**. It certifies only that no solutions exist outside the 8 undecided tiles of total volume `1/512` (ratio `1/8192`); existence, uniqueness, and multiplicity inside those 8 tiles remain **undecided** (`SINGULARITY`).
+* **Verification:** `check.verify` passed (`leaves=128`, `splits=127`, `volume=16`, all 128 leaves `('INTERVAL_MATCH', 'INTERVAL_MATCH')`).
+* **Files:** `task2_ledger.jsonl`, `task2_CLAIMS.md`
+
+### Task 3: $e^x = 3x$ in $[0, 3]$
+
+* **Claimed (`主張 claimed`):** 10 / 10 leaves (ratio `1`), volume `3` / `3` (ratio `1`)
+* `DECIDED` (`ANSWER`, `roots=1`): 2 leaves, volume `27/32` (ratio `9/32`) — each leaf certified by Krawczyk `UNIQUE_ROOT` using `enclose.exp` on `stdlib`.
+* `NO_SOLUTION`: 8 leaves, volume `69/32` (ratio `23/32`) — certified free of solutions by interval sign test or Krawczyk `NO_ROOT`.
+
+
+* **Excluded (`除外 excluded`):** 0 leaves (`0`), volume `0` (`0`).
+* **Undecided (`未決 undecided`):** 0 leaves (`0`), volume `0` (`0`).
+* **Ledger-supported conclusion:** Under the stated conventions, the ledger supports **2 isolated solutions** in $[0, 3]$ (`19 / 500` calls).
+* **Verification:** `check.verify` passed (`leaves=10`, `splits=9`, `volume=3`, all 10 leaves `('INTERVAL_MATCH',)`).
+* **Files:** `task3_ledger.jsonl`, `task3_CLAIMS.md`
+
+---
+
+## Script (`run_tasks.py`)
+
+```python
+import os
+import shutil
+import subprocess
+import sys
+from fractions import Fraction
+
+# Ensure the ZIP package is on sys.path (stdlib backend, no external deps)
+ZIP_NAME = "geoenclosure-0.2.0(2).zip"
+sys.path.insert(0, os.path.abspath(ZIP_NAME))
+
+from geoenclosure import box, check, cover, enclose as en, krawczyk as k, ledger, read
+
+
+def run_selftest():
+    print("=" * 60)
+    print("STEP 0: Running package self-test (backend=stdlib)")
+    print("=" * 60)
+    env = os.environ.copy()
+    env["PYTHONPATH"] = os.path.abspath(ZIP_NAME)
+    proc = subprocess.run(
+        [sys.executable, "-S", "-m", "geoenclosure.selftest", "--backend", "stdlib"],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    print(proc.stdout)
+    if proc.stderr:
+        print("STDERR:", proc.stderr)
+    print("Self-test exit code:", proc.returncode)
+    if proc.returncode != 0:
+        raise RuntimeError("Self-test failed!")
+
+
+def widest_axis(tile: box.Box) -> int:
+    widths = [hi - lo for lo, hi in tile.bounds]
+    best = 0
+    for i in range(1, len(widths)):
+        if widths[i] > widths[best]:
+            best = i
+    return best
+
+
+def run_single_task(task_id: str, header: ledger.Header, classify, out_dir: str):
+    print("\n" + "=" * 60)
+    print(f"{task_id}: {header.problem.name}")
+    print("=" * 60)
+
+    if os.path.exists(out_dir):
+        shutil.rmtree(out_dir)
+
+    # Write header before computing
+    header_file = f"{task_id}_header.jsonl"
+    with open(header_file, "wb") as f:
+        f.write(ledger.header_bytes(header))
+    print(f"Wrote pre-computation header to {header_file}")
+
+    # Run cover
+    summary = cover.run(header, classify, out=out_dir)
+
+    # Count leaves and verify with full replay of all leaves
+    total_leaves = summary.total.leaves
+    leaf_indices = list(range(total_leaves))
+    report = check.verify(out_dir, leaves=leaf_indices, backend=header.domain.backend)
+
+    # Copy ledger.jsonl and CLAIMS.md to CWD with task prefix
+    shutil.copyfile(os.path.join(out_dir, "ledger.jsonl"), f"{task_id}_ledger.jsonl")
+    shutil.copyfile(os.path.join(out_dir, "CLAIMS.md"), f"{task_id}_CLAIMS.md")
+
+    print(f"Calls used: {summary.calls} / {summary.budget}")
+    print(f"Claimed:   leaves={summary.claimed.leaves} ({summary.claimed.leaf_fraction}), "
+          f"vol={summary.claimed.volume} ({summary.claimed.volume_fraction})")
+    print(f"Excluded:  leaves={summary.excluded.leaves} ({summary.excluded.leaf_fraction}), "
+          f"vol={summary.excluded.volume} ({summary.excluded.volume_fraction})")
+    print(f"Undecided: leaves={summary.undecided.leaves} ({summary.undecided.leaf_fraction}), "
+          f"vol={summary.undecided.volume} ({summary.undecided.volume_fraction})")
+    print("Breakdown:")
+    for key, totals in summary.breakdown.items():
+        print(f"  {key}: leaves={totals.leaves}, vol={totals.volume} ({totals.volume_fraction})")
+
+    # Verify replay summary
+    replay_counts = {}
+    for idx, res in report.replay.items():
+        replay_counts[res] = replay_counts.get(res, 0) + 1
+    print(f"Checker verification PASSED. Tiling: leaves={report.tiling.leaves}, "
+          f"splits={report.tiling.splits}, volume={report.tiling.volume}")
+    print(f"Replay results across all {len(leaf_indices)} leaves: {replay_counts}")
+
+    print("\n--- CLAIMS.md ---")
+    with open(os.path.join(out_dir, "CLAIMS.md"), "r", encoding="utf-8") as f:
+        print(f.read().rstrip())
+
+
+def main():
+    run_selftest()
+
+    # ------------------------------------------------------------------
+    # Task 1: x^2 + y^2 = 4, xy = 1 in [-3, 3] x [-3, 3]
+    # ------------------------------------------------------------------
+    header1 = ledger.Header(
+        problem=ledger.Problem(
+            name="Task 1: x^2 + y^2 = 4, xy = 1",
+            axes=["x", "y"],
+            formula="F1(x,y) = x^2 + y^2 - 4, F2(x,y) = xy - 1",
+            probes=[
+                ["sub", ["add", ["sq", ["axis", 0]], ["sq", ["axis", 1]]], ["q", "4"]],
+                ["sub", ["mul", ["axis", 0], ["axis", 1]], ["q", "1"]],
+            ],
+        ),
+        domain=box.Box([(-3, 3), (-3, 3)], backend="stdlib"),
+        claim="Count the solutions of x^2 + y^2 = 4, xy = 1 in [-3, 3] x [-3, 3].",
+        excluded="なし",
+        conventions=ledger.Conventions(
+            boundaries="Closed box [-3, 3] x [-3, 3]. Krawczyk UNIQUE_ROOT certifies a unique root strictly in the interior of a leaf, so certified roots cannot lie on shared faces.",
+            singularities="Jacobian determinant is 2(x^2 - y^2); non-singular at all roots of this system.",
+        ),
+        budget=5000,
+        limits="Max box width threshold 1/1024 per axis (depth limit); no inner subsearch.",
+        precision_bits=128,
+    )
+
+    def F1(z):
+        x, y = z
+        return (en.sq(x) + en.sq(y) - en.point(4), x * y - en.point(1))
+
+    def J1(z):
+        x, y = z
+        two = en.point(2)
+        return ((two * x, two * y), (y, x))
+
+    def classify1(tile: box.Box):
+        z = en.from_box(tile)
+        fvals = F1(z)
+        for fv in fvals:
+            s = read.sign(fv)
+            if s in (read.Sign.POS, read.Sign.NEG):
+                return cover.NO_SOLUTION
+        res = k.test(tile, F1, J1)
+        if res.status == k.KStatus.NO_ROOT:
+            return cover.NO_SOLUTION
+        if res.status == k.KStatus.UNIQUE_ROOT:
+            return cover.DECIDED("roots=1")
+        ax = widest_axis(tile)
+        lo, hi = tile.bounds[ax]
+        if hi - lo <= Fraction(1, 1024):
+            return cover.UNDECIDED("DEPTH")
+        return cover.SPLIT(ax)
+
+    run_single_task("task1", header1, classify1, "out_task1")
+
+    # ------------------------------------------------------------------
+    # Task 2: x^2 + y^2 = 2, xy = 1 in [-2, 2] x [-2, 2]
+    # ------------------------------------------------------------------
+    header2 = ledger.Header(
+        problem=ledger.Problem(
+            name="Task 2: x^2 + y^2 = 2, xy = 1",
+            axes=["x", "y"],
+            formula="F1(x,y) = x^2 + y^2 - 2, F2(x,y) = xy - 1",
+            probes=[
+                ["sub", ["add", ["sq", ["axis", 0]], ["sq", ["axis", 1]]], ["q", "2"]],
+                ["sub", ["mul", ["axis", 0], ["axis", 1]], ["q", "1"]],
+            ],
+        ),
+        domain=box.Box([(-2, 2), (-2, 2)], backend="stdlib"),
+        claim="Count the solutions of x^2 + y^2 = 2, xy = 1 in [-2, 2] x [-2, 2].",
+        excluded="なし",
+        conventions=ledger.Conventions(
+            boundaries="Closed box [-2, 2] x [-2, 2]. Shared faces are enclosed by both adjacent tiles; Krawczyk UNIQUE_ROOT only certifies interior roots.",
+            singularities="Jacobian determinant 2(x^2 - y^2) vanishes on x = +-y, including the tangent intersections at (1, 1) and (-1, -1). Boxes reaching the width limit with singular Jacobian are marked UNDECIDED(SINGULARITY).",
+        ),
+        budget=5000,
+        limits="Max box width threshold 1/64 per axis (depth limit); no inner subsearch.",
+        precision_bits=128,
+    )
+
+    def F2(z):
+        x, y = z
+        return (en.sq(x) + en.sq(y) - en.point(2), x * y - en.point(1))
+
+    def J2(z):
+        x, y = z
+        two = en.point(2)
+        return ((two * x, two * y), (y, x))
+
+    def classify2(tile: box.Box):
+        z = en.from_box(tile)
+        fvals = F2(z)
+        for fv in fvals:
+            s = read.sign(fv)
+            if s in (read.Sign.POS, read.Sign.NEG):
+                return cover.NO_SOLUTION
+        res = k.test(tile, F2, J2)
+        if res.status == k.KStatus.NO_ROOT:
+            return cover.NO_SOLUTION
+        if res.status == k.KStatus.UNIQUE_ROOT:
+            return cover.DECIDED("roots=1")
+        ax = widest_axis(tile)
+        lo, hi = tile.bounds[ax]
+        if hi - lo <= Fraction(1, 64):
+            detJ = en.point(2) * (en.sq(z[0]) - en.sq(z[1]))
+            if read.sign(detJ) in (read.Sign.CONTAINS_ZERO, read.Sign.EXACT_ZERO):
+                return cover.UNDECIDED("SINGULARITY")
+            return cover.UNDECIDED("KRAWCZYK")
+        return cover.SPLIT(ax)
+
+    run_single_task("task2", header2, classify2, "out_task2")
+
+    # ------------------------------------------------------------------
+    # Task 3: e^x = 3x in [0, 3]
+    # ------------------------------------------------------------------
+    header3 = ledger.Header(
+        problem=ledger.Problem(
+            name="Task 3: e^x = 3x",
+            axes=["x"],
+            formula="F(x) = exp(x) - 3x",
+            probes=[
+                ["sub", ["exp", ["axis", 0]], ["mul", ["q", "3"], ["axis", 0]]],
+            ],
+        ),
+        domain=box.Box([(0, 3)], backend="stdlib"),
+        claim="Count the solutions of e^x = 3x in [0, 3].",
+        excluded="なし",
+        conventions=ledger.Conventions(
+            boundaries="Closed interval [0, 3]. Krawczyk UNIQUE_ROOT certifies a unique root strictly in the interior of a leaf, so certified roots cannot lie on shared endpoints.",
+            singularities="F'(x) = exp(x) - 3 vanishes at x = ln(3), where F(ln(3)) < 0; roots are non-singular.",
+        ),
+        budget=500,
+        limits="Max interval width threshold 1/1024 (depth limit); no inner subsearch.",
+        precision_bits=128,
+    )
+
+    def F3(z):
+        x = z[0]
+        return (en.exp(x) - en.point(3) * x,)
+
+    def J3(z):
+        x = z[0]
+        return ((en.exp(x) - en.point(3),),)
+
+    def classify3(tile: box.Box):
+        z = en.from_box(tile)
+        fv = F3(z)[0]
+        s = read.sign(fv)
+        if s in (read.Sign.POS, read.Sign.NEG):
+            return cover.NO_SOLUTION
+        res = k.test(tile, F3, J3)
+        if res.status == k.KStatus.NO_ROOT:
+            return cover.NO_SOLUTION
+        if res.status == k.KStatus.UNIQUE_ROOT:
+            return cover.DECIDED("roots=1")
+        lo, hi = tile.bounds[0]
+        if hi - lo <= Fraction(1, 1024):
+            return cover.UNDECIDED("DEPTH")
+        return cover.SPLIT(0)
+
+    run_single_task("task3", header3, classify3, "out_task3")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+
+---
+
+## Full Console Output
+
+```text
+============================================================
+STEP 0: Running package self-test (backend=stdlib)
+============================================================
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests) ... ok
+test_budget_order (__main__.Tests) ... ok
+test_contact_and_pivot (__main__.Tests) ... ok
+test_equal_volume_duplicate (__main__.Tests) ... ok
+test_exact_negation_across_precisions (__main__.Tests) ... ok
+test_exact_zero (__main__.Tests) ... ok
+test_exp_log_close_to_grid (__main__.Tests) ... ok
+test_exp_log_exact (__main__.Tests) ... ok
+test_exp_log_grammar (__main__.Tests) ... ok
+test_exp_log_limits (__main__.Tests) ... ok
+test_exp_log_monotone (__main__.Tests) ... ok
+test_exp_log_replay (__main__.Tests) ... ok
+test_interval_corners (__main__.Tests) ... ok
+test_json_duplicate_key (__main__.Tests) ... ok
+test_json_exponent (__main__.Tests) ... ok
+test_json_negative_zero (__main__.Tests) ... ok
+test_json_nonfinite (__main__.Tests) ... ok
+test_json_unpaired_surrogate (__main__.Tests) ... ok
+test_last_call_split (__main__.Tests) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests) ... ok
+test_legacy_replay (__main__.Tests) ... ok
+test_missing_header_stops (__main__.Tests) ... ok
+test_missing_leaf (__main__.Tests) ... ok
+test_precision_and_sqrt (__main__.Tests) ... ok
+test_probe_validation_and_freezing (__main__.Tests) ... ok
+test_rationals (__main__.Tests) ... ok
+test_raw_hash_and_whitespace (__main__.Tests) ... ok
+test_replay_mismatch (__main__.Tests) ... ok
+test_section_8 (__main__.Tests) ... ok
+test_split_after_budget (__main__.Tests) ... ok
+test_state_and_interval_replay (__main__.Tests) ... ok
+test_strict_fields (__main__.Tests) ... ok
+test_summary_tamper (__main__.Tests) ... ok
+test_tiling (__main__.Tests) ... ok
+test_unique_and_no_root (__main__.Tests) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests) ... ok
+test_user_errors_propagate (__main__.Tests) ... ok
+test_version_mismatch (__main__.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.454s
+
+OK
+FAILURES 0
+
+Self-test exit code: 0
+
+============================================================
+task1: Task 1: x^2 + y^2 = 4, xy = 1
+============================================================
+Wrote pre-computation header to task1_header.jsonl
+Calls used: 47 / 5000
+Claimed:   leaves=24 (1), vol=36 (1)
+Excluded:  leaves=0 (0), vol=0 (0)
+Undecided: leaves=0 (0), vol=0 (0)
+Breakdown:
+  ('NO_SOLUTION', 'NO_SOLUTION', None): leaves=20, vol=135/4 (15/16)
+  ('DECIDED', 'ANSWER', 'roots=1'): leaves=4, vol=9/4 (1/16)
+Checker verification PASSED. Tiling: leaves=24, splits=23, volume=36
+Replay results across all 24 leaves: {('INTERVAL_MATCH', 'INTERVAL_MATCH'): 24}
+
+--- CLAIMS.md ---
+# GeoEnclosure 0.2
+
+    problem = Task 1: x^2 + y^2 = 4, xy = 1
+    formula = F1(x,y) = x^2 + y^2 - 4, F2(x,y) = xy - 1
+    axis 0 = x [-3,3]
+    axis 1 = y [-3,3]
+    claim = Count the solutions of x^2 + y^2 = 4, xy = 1 in [-3, 3] x [-3, 3].
+    boundaries = Closed box [-3, 3] x [-3, 3]. Krawczyk UNIQUE_ROOT certifies a unique root strictly in the interior of a leaf, so certified roots cannot lie on shared faces.
+    singularities = Jacobian determinant is 2(x^2 - y^2); non-singular at all roots of this system.
+    excluded = なし
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 47 / 5000
+    limits = Max box width threshold 1/1024 per axis (depth limit); no inner subsearch.
+    backend = stdlib
+    ledger_sha256 = 3af560a3c9b2b4b1c294e1507f190f992f434108ac462eb5f10d5426690aaa2b
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 24 | 1 | 36 | 1 |
+| 除外 excluded | 0 | 0 | 0 | 0 |
+| 未決 undecided | 0 | 0 | 0 | 0 |
+| 全体 total | 24 | 1 | 36 | 1 |
+
+## 内訳
+
+    主張 claimed DECIDED ANSWER 4 9/4 1/16 roots=1
+    主張 claimed NO_SOLUTION NO_SOLUTION 20 135/4 15/16 -
+
+============================================================
+task2: Task 2: x^2 + y^2 = 2, xy = 1
+============================================================
+Wrote pre-computation header to task2_header.jsonl
+Calls used: 255 / 5000
+Claimed:   leaves=120 (15/16), vol=8191/512 (8191/8192)
+Excluded:  leaves=0 (0), vol=0 (0)
+Undecided: leaves=8 (1/16), vol=1/512 (1/8192)
+Breakdown:
+  ('NO_SOLUTION', 'NO_SOLUTION', None): leaves=120, vol=8191/512 (8191/8192)
+  ('UNDECIDED', 'SINGULARITY', None): leaves=8, vol=1/512 (1/8192)
+Checker verification PASSED. Tiling: leaves=128, splits=127, volume=16
+Replay results across all 128 leaves: {('INTERVAL_MATCH', 'INTERVAL_MATCH'): 128}
+
+--- CLAIMS.md ---
+# GeoEnclosure 0.2
+
+    problem = Task 2: x^2 + y^2 = 2, xy = 1
+    formula = F1(x,y) = x^2 + y^2 - 2, F2(x,y) = xy - 1
+    axis 0 = x [-2,2]
+    axis 1 = y [-2,2]
+    claim = Count the solutions of x^2 + y^2 = 2, xy = 1 in [-2, 2] x [-2, 2].
+    boundaries = Closed box [-2, 2] x [-2, 2]. Shared faces are enclosed by both adjacent tiles; Krawczyk UNIQUE_ROOT only certifies interior roots.
+    singularities = Jacobian determinant 2(x^2 - y^2) vanishes on x = +-y, including the tangent intersections at (1, 1) and (-1, -1). Boxes reaching the width limit with singular Jacobian are marked UNDECIDED(SINGULARITY).
+    excluded = なし
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 255 / 5000
+    limits = Max box width threshold 1/64 per axis (depth limit); no inner subsearch.
+    backend = stdlib
+    ledger_sha256 = b0ba1dbd9abbb70ace6d4e30cdf098a00f2bd2f051ef90fe9cca59b5a51ca0bb
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 120 | 15/16 | 8191/512 | 8191/8192 |
+| 除外 excluded | 0 | 0 | 0 | 0 |
+| 未決 undecided | 8 | 1/16 | 1/512 | 1/8192 |
+| 全体 total | 128 | 1 | 16 | 1 |
+
+## 内訳
+
+    主張 claimed NO_SOLUTION NO_SOLUTION 120 8191/512 8191/8192 -
+    未決 undecided UNDECIDED SINGULARITY 8 1/512 1/8192 -
+
+============================================================
+task3: Task 3: e^x = 3x
+============================================================
+Wrote pre-computation header to task3_header.jsonl
+Calls used: 19 / 500
+Claimed:   leaves=10 (1), vol=3 (1)
+Excluded:  leaves=0 (0), vol=0 (0)
+Undecided: leaves=0 (0), vol=0 (0)
+Breakdown:
+  ('DECIDED', 'ANSWER', 'roots=1'): leaves=2, vol=27/32 (9/32)
+  ('NO_SOLUTION', 'NO_SOLUTION', None): leaves=8, vol=69/32 (23/32)
+Checker verification PASSED. Tiling: leaves=10, splits=9, volume=3
+Replay results across all 10 leaves: {('INTERVAL_MATCH',): 10}
+
+--- CLAIMS.md ---
+# GeoEnclosure 0.2
+
+    problem = Task 3: e^x = 3x
+    formula = F(x) = exp(x) - 3x
+    axis 0 = x [0,3]
+    claim = Count the solutions of e^x = 3x in [0, 3].
+    boundaries = Closed interval [0, 3]. Krawczyk UNIQUE_ROOT certifies a unique root strictly in the interior of a leaf, so certified roots cannot lie on shared endpoints.
+    singularities = F'(x) = exp(x) - 3 vanishes at x = ln(3), where F(ln(3)) < 0; roots are non-singular.
+    excluded = なし
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 19 / 500
+    limits = Max interval width threshold 1/1024 (depth limit); no inner subsearch.
+    backend = stdlib
+    ledger_sha256 = d138824aeb1424f7ace632c64ac40a3260704613d4a1bb1072c4849f7c219501
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 10 | 1 | 3 | 1 |
+| 除外 excluded | 0 | 0 | 0 | 0 |
+| 未決 undecided | 0 | 0 | 0 | 0 |
+| 全体 total | 10 | 1 | 3 | 1 |
+
+## 内訳
+
+    主張 claimed DECIDED ANSWER 2 27/32 9/32 roots=1
+    主張 claimed NO_SOLUTION NO_SOLUTION 8 69/32 23/32 -
+
+Exit code: 0
+
+```
+
+---
+
+## Documentation Friction & Unclear Points
+
+Overall the documentation (`README.md`, `API.md`, `LEDGER_FORMAT.md`) was clear enough to complete all three tasks on the first run without inspecting the Python source code. A few minor gaps/inconsistencies were noticed:
+
+1. **`ledger.header_bytes(header)` is undocumented in `API.md`:** `README.md` uses `ledger.header_bytes(header)` to write the pre-computation `header.jsonl`, but `API.md` §6 (`geoenclosure.ledger`) does not list `header_bytes` in its public API table.
+2. **`header.backend` vs `header.domain.backend`:** `README.md` passes `backend=header.backend` to `check.verify(...)`, whereas `API.md` §6 only mentions that `Header` records `domain.backend` without explicitly listing `.backend` as a `Header` attribute (so I used `header.domain.backend` to be safe).
+3. **`Interval.bounds()` is undocumented in `API.md`:** `README.md` shows `en.exp(...).bounds()`, while `API.md` §2 mentions `.lo` and `.hi` attributes on `Interval` but does not list `.bounds()` in the table.
+4. **Choosing between `DEPTH`, `KRAWCZYK`, and `SINGULARITY` in Task 2:** `LEDGER_FORMAT.md` §4 defines each undecided code clearly, but when a singular root (like $(1, 1)$ in Task 2) hits a user-defined width/depth limit while Krawczyk is also inconclusive, the docs say "Record one immediate cause of stopping" without specifying a precedence rule among `DEPTH`, `KRAWCZYK`, and `SINGULARITY`.
