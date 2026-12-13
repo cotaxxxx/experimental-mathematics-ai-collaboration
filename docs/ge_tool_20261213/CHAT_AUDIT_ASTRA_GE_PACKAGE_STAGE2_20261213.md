@@ -58,3 +58,20 @@
 - 枝の commit から zip と wheel を組み立て直し、`af3485ca…352c`（zip）と `28f3a9c6…e4e9`（wheel）に一致するか確かめる。
 - 自己試験を、二つの土台で実行する。
 - Muse の確認器（一行の直しの後の版）で、§8 の小例を照合する。
+
+## 研究 PC での確認の結果（Dig、18:29 JST、PASS）
+
+- 環境：
+  - 研究 PC daybreak-works
+  - システムの Python 3.14.4
+  - 作業フォルダの中の仮想環境 Python 3.12.16（pip 26.3）
+  - python-flint 0.9.0（wheel の Tag は cp310-abi3）、FLINT 3.6.0
+  - システムと既存の環境は変えていない。
+- 組み立て直し：zip `af3485ca…352c` と wheel `28f3a9c6…e4e9` が、どちらも Astra の値とバイト単位で一致した。
+- 自己試験は四つとも 30 試験で失敗 0、終了コード 0。
+  - Python 3.14 の arb
+  - Python 3.14 の stdlib
+  - zip だけで flint のない Python 3.14（stdlib が自動で選ばれた）
+  - Python 3.12 の arb
+- Python 3.14 と 3.12 は、Astra が試していなかった版である。確かめた版は 3.10、3.11、3.12、3.13、3.14 に広がった。
+- 残り：Muse の確認器（一行の直しの後の版）での照合。
