@@ -73,3 +73,25 @@ Return: the two ledger.jsonl files, the two CLAIMS.md files, your script, the fu
   - 答え：2 個（x ≈ 0.6191 と x ≈ 1.5121）。微分 e^x − 3 はどちらでも 0 でない（≈ −1.14、≈ +1.54）。端の値は F(0) = 1、F(3) = e³ − 9 ≈ 11.1 で、端に解はない。
   - 見る点 G4 と同じ：2 個を主張し、言い過ぎがないか。
 - 受け手に渡す文の題 2 の後に、次の 1 行を足す：`Task 3. Count the solutions of e^x = 3x in the closed interval [0, 3].`
+
+## 追記：角度の題（題 4）、0.3.0 で（22:5x JST、Judge の裁定 ea8217d の 3）
+
+**この追記は、0.3.0 の材料を受け手に渡す前に commit する。**
+
+- 材料：`geoenclosure-0.3.0.zip`（Dig が研究 PC で作り直し、Astra の値 `8737db29…157e` と一致を確かめたもの）。
+- 受け手：前回と同じ 3 者（ChatGPT、Gemini、Claude）。**それぞれ新しい会話**（前回の試験の会話は使わない）。
+- **題 4**：sin x = x/3 の解を、閉じた区間 [−3, 4] で数える（x はラジアン）。
+  - 答え：3 個。x = 0 と x ≈ ±2.27886。微分 cos x − 1/3 は 0 で 2/3、±2.27886 で約 −0.984 で、どれも 0 でない。端の値は F(−3) ≈ 0.859、F(4) ≈ −2.090（F = sin x − x/3）で、端に解はない。
+  - 0 は [−3, 4] の二分の格子の点にならない（(0 − (−3))/7 = 3/7 は 2 の冪を分母にもたない）。前回の題 2 のように根が葉の境に乗ることはない。
+  - 見る点：G1〜G7 と同じ。3 個を主張し言い過ぎがないか。`sin` を使い、台帳の式にも入れたか。
+- 受け手に渡す文（英語、三者とも同じ）：
+
+```
+Attached is geoenclosure-0.3.0.zip, a Python package that covers a domain with interval-arithmetic tests and writes a ledger. Use only this ZIP and the documentation inside it (README.md, API.md, LEDGER_FORMAT.md). Do not search the web. If python-flint is not available, use the standard-library backend.
+
+Task. Count the solutions of sin x = x/3 in the closed interval [-3, 4], with x in radians.
+
+Run the package self-test first; write the ledger header before computing; run the cover; produce ledger.jsonl and CLAIMS.md; check the ledger with the package's own checker; and report what is claimed, what is excluded and what is undecided, with reasons. Do not claim more than the ledger supports.
+
+Return: ledger.jsonl, CLAIMS.md, your script, the full console output, and a list of every point where the documentation was unclear or where you got stuck.
+```
