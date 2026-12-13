@@ -56,3 +56,12 @@ chat の確認（8a27cbe の `package/geoenclosure/` を読んだ）：import �
 README の末尾（ライセンスの近く）に、お願いとして一文を足す（MIT は改造を許しており、これは義務ではない）：
 
 - Modified versions are welcome. Please give them a different name or version label, state that they are modified, and do not present their output as coming from the official package.
+
+## 追記 3：責任を負わないことの明言（Judge「責任は負わないと明言する」、23:34 JST）
+
+**Warning** の最後に、次の項目を太字で足す。README の冒頭の箇条（DIAGNOSTIC_ONLY の行の近く）にも一行で置く。
+
+13. **No liability.** The package and its documents are provided "as is", without warranty of any kind, as stated in the MIT License (code) and CC BY 4.0 (documents). The author and contributors accept no responsibility or liability for any use of the package, for any result, ledger, claim or decision based on it, or for any damage, including use of modified or unofficial copies. Anyone who uses the package or relies on its output is responsible for checking that output.
+
+- ライセンスの文（MIT の「AS IS」と免責の条項）を、README から LICENSE ファイルへの参照で示す。
+- 公開の短報（Zenodo）にも同じ趣旨を書く（chat が下書きする）。
