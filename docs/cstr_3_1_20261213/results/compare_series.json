@@ -1,0 +1,30 @@
+{
+ "both": {
+  "1": 2821,
+  "3": 572,
+  "5": 315
+ },
+ "check_hist": {
+  "1": 2821,
+  "3": 572,
+  "5": 315
+ },
+ "check_reasons": {
+  "SIGN": 388
+ },
+ "conflict": [],
+ "neither": 375,
+ "only_check": {},
+ "only_positive": {
+  "3": 7,
+  "5": 6
+ },
+ "positive_hist": {
+  "1": 2821,
+  "3": 579,
+  "5": 321
+ },
+ "positive_reasons": {
+  "DEPTH": 375
+ }
+}

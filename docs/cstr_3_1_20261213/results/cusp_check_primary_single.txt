@@ -1,0 +1,2 @@
+cells touched by curve: 193; undecided among them: 193
+counted cells off the curve: 3903, agree: 3903; undecided off the curve: 0; errors: 0
