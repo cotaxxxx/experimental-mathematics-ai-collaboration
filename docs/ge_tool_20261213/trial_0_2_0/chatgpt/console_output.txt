@@ -1,0 +1,322 @@
+Python: 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0] 
+Archive: /mnt/data/geoenclosure-0.2.0(1).zip 
+Archive SHA-256: 4bdef9129c0fe54de135a174dd990d179dc9140a6422cd34c335a701778a7c7f 
+Backend: stdlib 
+Precision bits: 128
+Package import: /mnt/data/geoenclosure-0.2.0(1).zip/geoenclosure/__init__.py
++ git init -q /mnt/data/ge_results/results/registration
+exit_status = 0
++ git config user.name Local GeoEnclosure exercise
+exit_status = 0
++ git config user.email local-exercise@example.invalid
+exit_status = 0
++ git config commit.gpgsign false
+exit_status = 0
+
+================ TASK 1 ================
++ /opt/pyvenv/bin/python -B -m geoenclosure.selftest --backend stdlib
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.309s
+
+OK
+FAILURES 0
+exit_status = 0
++ git add -- task1.header.jsonl run_tasks.py
+exit_status = 0
++ git commit -q -m Register task 1 header and classifier before computing
+exit_status = 0
++ git log -1 --format=%H %cI -- task1.header.jsonl
+d281c6563d19e1af7bbeee8a03c6bf8258075bb8 2026-12-13T13:13:22Z
+exit_status = 0
+Registered header SHA-256: 1e15ead7ccd9306247039757531a97476b9ca422917f58ad65b36ffd9cf6236a 
+Registered code SHA-256: 263a99b782610b3adaebb7e59f020b9f5596b015a3f1deb8872c8b5e342551b2
+Registered header: {"type":"header","format":"geoenclosure/0.2","problem":{"name":"Task 1","axes":["x","y"],"formula":"F=(x^2+y^2-4,xy-1); probes F1,F2 and row-major Jacobian 2x,2y,y,x.","probes":[["sub",["add",["sq",["axis",0]],["sq",["axis",1]]],["q","4"]],["sub",["mul",["axis",0],["axis",1]],["q","1"]],["mul",["q","2"],["axis",0]],["mul",["q","2"],["axis",1]],["axis",1],["axis",0]]},"domain":[["-3","3"],["-3","3"]],"claim":"Count distinct real zeros over the entire original closed domain; sum positive leaf counts only as a complete count if no leaves are excluded or undecided.","excluded":"なし","conventions":{"boundaries":"Include every outer endpoint. Enclose both sides of each shared face; claim a positive count only when all roots in a leaf are strictly interior. NO_SOLUTION excludes even face roots. Otherwise split or mark undecided; a complete cover cannot double-count roots.","singularities":"No domain singularities; failed or singular Krawczyk test is inconclusive, not exclusion."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":8191,"limits":"No inner subsearch; at most one Krawczyk test per visited tile (tasks 1 and 3) or one diagonal intersection and endpoint straddle test (task 2); outer depth at most 40 bisections from depth 0; inconclusive terminal tiles marked DEPTH.","package_version":"0.2.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":128}
+Starting cover after registration
+Cover complete. Calls: 47 / 8191 
+Classifier trace methods: {'krawczyk_separation': 2, 'krawczyk_strict_inclusion': 4, 'longest_side_bisection': 23, 'strict_residual': 18}
+Actual ledger header equals registered bytes; visited terminal trace matches ledger.
+Structure/accounting PASS: Tiling(leaves=24, splits=23, volume=Fraction(36, 1))
+All-leaf replay: 24 / 24 {'INTERVAL_MATCH': 144}
+claimed leaves= 24 leaf_fraction= 1 volume= 36 volume_fraction= 1
+excluded leaves= 0 leaf_fraction= 0 volume= 0 volume_fraction= 0
+undecided leaves= 0 leaf_fraction= 0 volume= 0 volume_fraction= 0
+total leaves= 24 leaf_fraction= 1 volume= 36 volume_fraction= 1
+Sum of positive leaf root counts: 4 ; complete: True
+{"root_leaf_index": 3, "box": [["-9/4", "-3/2"], ["-3/4", "0"]], "label": "roots=1"}
+{"root_leaf_index": 6, "box": [["-3/4", "0"], ["-9/4", "-3/2"]], "label": "roots=1"}
+{"root_leaf_index": 17, "box": [["0", "3/4"], ["3/2", "9/4"]], "label": "roots=1"}
+{"root_leaf_index": 20, "box": [["3/2", "9/4"], ["0", "3/4"]], "label": "roots=1"}
+Ledger SHA-256: de85836b6cf43b80aac29f1f2574156d4d25db751b8a6f0d49ca426a32d6426b 
+Canonical CLAIMS.md follows:
+# GeoEnclosure 0.2
+
+    problem = Task 1
+    formula = F=(x^2+y^2-4,xy-1); probes F1,F2 and row-major Jacobian 2x,2y,y,x.
+    axis 0 = x [-3,3]
+    axis 1 = y [-3,3]
+    claim = Count distinct real zeros over the entire original closed domain; sum positive leaf counts only as a complete count if no leaves are excluded or undecided.
+    boundaries = Include every outer endpoint. Enclose both sides of each shared face; claim a positive count only when all roots in a leaf are strictly interior. NO_SOLUTION excludes even face roots. Otherwise split or mark undecided; a complete cover cannot double-count roots.
+    singularities = No domain singularities; failed or singular Krawczyk test is inconclusive, not exclusion.
+    excluded = なし
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 47 / 8191
+    limits = No inner subsearch; at most one Krawczyk test per visited tile (tasks 1 and 3) or one diagonal intersection and endpoint straddle test (task 2); outer depth at most 40 bisections from depth 0; inconclusive terminal tiles marked DEPTH.
+    backend = stdlib
+    ledger_sha256 = de85836b6cf43b80aac29f1f2574156d4d25db751b8a6f0d49ca426a32d6426b
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 24 | 1 | 36 | 1 |
+| 除外 excluded | 0 | 0 | 0 | 0 |
+| 未決 undecided | 0 | 0 | 0 | 0 |
+| 全体 total | 24 | 1 | 36 | 1 |
+
+## 内訳
+
+    主張 claimed DECIDED ANSWER 4 9/4 1/16 roots=1
+    主張 claimed NO_SOLUTION NO_SOLUTION 20 135/4 15/16 -
+DIAGNOSTIC_ONLY; checker verifies recorded probes and accounting, not classifier correctness.
+
+================ TASK 2 ================
++ /opt/pyvenv/bin/python -B -m geoenclosure.selftest --backend stdlib
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.481s
+
+OK
+FAILURES 0
+exit_status = 0
++ git add -- task2.header.jsonl run_tasks.py
+exit_status = 0
++ git commit -q -m Register task 2 header and classifier before computing
+exit_status = 0
++ git log -1 --format=%H %cI -- task2.header.jsonl
+20d3d028a9b001cbfef0ff48b2e32756923c6e28 2026-12-13T13:13:25Z
+exit_status = 0
+Registered header SHA-256: 1b40d24e9e4bd3821e863175f878fc227befe0cded7ff034bc9a55cd2028635a 
+Registered code SHA-256: 263a99b782610b3adaebb7e59f020b9f5596b015a3f1deb8872c8b5e342551b2
+Registered header: {"type":"header","format":"geoenclosure/0.2","problem":{"name":"Task 2","axes":["x","y"],"formula":"F=(x^2+y^2-2,xy-1); F1-2F2=(x-y)^2, so real zeros equivalent to x=y=t,t^2=1; probes F1,F2,x-y,I=clip(x,y),I^2-1.","probes":[["sub",["add",["sq",["axis",0]],["sq",["axis",1]]],["q","2"]],["sub",["mul",["axis",0],["axis",1]],["q","1"]],["sub",["axis",0],["axis",1]],["clip",["axis",0],["axis",1]],["sub",["sq",["clip",["axis",0],["axis",1]]],["q","1"]]]},"domain":[["-2","2"],["-2","2"]],"claim":"Count distinct real zeros over the entire original closed domain; sum positive leaf counts only as a complete count if no leaves are excluded or undecided.","excluded":"なし","conventions":{"boundaries":"Include every outer endpoint. Enclose both sides of each shared face; claim a positive count only when all roots in a leaf are strictly interior. NO_SOLUTION excludes even face roots. Otherwise split or mark undecided; a complete cover cannot double-count roots.","singularities":"Original Jacobian singular at roots; exact real diagonal reduction. On a signed diagonal interval, t^2 is strictly monotone. Opposite strict endpoint signs certify one interior zero; empty intersection or strict diagonal residual certifies no root."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":8191,"limits":"No inner subsearch; at most one Krawczyk test per visited tile (tasks 1 and 3) or one diagonal intersection and endpoint straddle test (task 2); outer depth at most 40 bisections from depth 0; inconclusive terminal tiles marked DEPTH.","package_version":"0.2.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":128}
+Starting cover after registration
+Cover complete. Calls: 3 / 8191 
+Classifier trace methods: {'longest_side_bisection': 1, 'strict_monotone_diagonal_straddle': 2}
+Actual ledger header equals registered bytes; visited terminal trace matches ledger.
+Structure/accounting PASS: Tiling(leaves=2, splits=1, volume=Fraction(16, 1))
+All-leaf replay: 2 / 2 {'INTERVAL_MATCH': 10}
+claimed leaves= 2 leaf_fraction= 1 volume= 16 volume_fraction= 1
+excluded leaves= 0 leaf_fraction= 0 volume= 0 volume_fraction= 0
+undecided leaves= 0 leaf_fraction= 0 volume= 0 volume_fraction= 0
+total leaves= 2 leaf_fraction= 1 volume= 16 volume_fraction= 1
+Sum of positive leaf root counts: 2 ; complete: True
+{"root_leaf_index": 0, "box": [["-2", "0"], ["-2", "2"]], "label": "roots=1"}
+{"root_leaf_index": 1, "box": [["0", "2"], ["-2", "2"]], "label": "roots=1"}
+Ledger SHA-256: 786e892441dc48db38b9310ff8d8c48d0f3c5cc70dbb221e6450bfa1656e6767 
+Canonical CLAIMS.md follows:
+# GeoEnclosure 0.2
+
+    problem = Task 2
+    formula = F=(x^2+y^2-2,xy-1); F1-2F2=(x-y)^2, so real zeros equivalent to x=y=t,t^2=1; probes F1,F2,x-y,I=clip(x,y),I^2-1.
+    axis 0 = x [-2,2]
+    axis 1 = y [-2,2]
+    claim = Count distinct real zeros over the entire original closed domain; sum positive leaf counts only as a complete count if no leaves are excluded or undecided.
+    boundaries = Include every outer endpoint. Enclose both sides of each shared face; claim a positive count only when all roots in a leaf are strictly interior. NO_SOLUTION excludes even face roots. Otherwise split or mark undecided; a complete cover cannot double-count roots.
+    singularities = Original Jacobian singular at roots; exact real diagonal reduction. On a signed diagonal interval, t^2 is strictly monotone. Opposite strict endpoint signs certify one interior zero; empty intersection or strict diagonal residual certifies no root.
+    excluded = なし
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 3 / 8191
+    limits = No inner subsearch; at most one Krawczyk test per visited tile (tasks 1 and 3) or one diagonal intersection and endpoint straddle test (task 2); outer depth at most 40 bisections from depth 0; inconclusive terminal tiles marked DEPTH.
+    backend = stdlib
+    ledger_sha256 = 786e892441dc48db38b9310ff8d8c48d0f3c5cc70dbb221e6450bfa1656e6767
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 2 | 1 | 16 | 1 |
+| 除外 excluded | 0 | 0 | 0 | 0 |
+| 未決 undecided | 0 | 0 | 0 | 0 |
+| 全体 total | 2 | 1 | 16 | 1 |
+
+## 内訳
+
+    主張 claimed DECIDED ANSWER 2 16 1 roots=1
+DIAGNOSTIC_ONLY; checker verifies recorded probes and accounting, not classifier correctness.
+
+================ TASK 3 ================
++ /opt/pyvenv/bin/python -B -m geoenclosure.selftest --backend stdlib
+BACKEND stdlib
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.294s
+
+OK
+FAILURES 0
+exit_status = 0
++ git add -- task3.header.jsonl run_tasks.py
+exit_status = 0
++ git commit -q -m Register task 3 header and classifier before computing
+exit_status = 0
++ git log -1 --format=%H %cI -- task3.header.jsonl
+157697d9cae661b7732a702e408474a1e74c5799 2026-12-13T13:13:27Z
+exit_status = 0
+Registered header SHA-256: b916dc4d8a5e95ebecf716d10d822b32f3a10f5d239b367b57a638f611f894f2 
+Registered code SHA-256: 263a99b782610b3adaebb7e59f020b9f5596b015a3f1deb8872c8b5e342551b2
+Registered header: {"type":"header","format":"geoenclosure/0.2","problem":{"name":"Task 3","axes":["x"],"formula":"F=exp(x)-3x; probes F and derivative exp(x)-3.","probes":[["sub",["exp",["axis",0]],["mul",["q","3"],["axis",0]]],["sub",["exp",["axis",0]],["q","3"]]]},"domain":[["0","3"]],"claim":"Count distinct real zeros over the entire original closed domain; sum positive leaf counts only as a complete count if no leaves are excluded or undecided.","excluded":"なし","conventions":{"boundaries":"Include every outer endpoint. Enclose both sides of each shared face; claim a positive count only when all roots in a leaf are strictly interior. NO_SOLUTION excludes even face roots. Otherwise split or mark undecided; a complete cover cannot double-count roots.","singularities":"No domain singularities; failed or singular Krawczyk test is inconclusive, not exclusion."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":8191,"limits":"No inner subsearch; at most one Krawczyk test per visited tile (tasks 1 and 3) or one diagonal intersection and endpoint straddle test (task 2); outer depth at most 40 bisections from depth 0; inconclusive terminal tiles marked DEPTH.","package_version":"0.2.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":128}
+Starting cover after registration
+Cover complete. Calls: 19 / 8191 
+Classifier trace methods: {'krawczyk_separation': 7, 'krawczyk_strict_inclusion': 2, 'longest_side_bisection': 9, 'strict_residual': 1}
+Actual ledger header equals registered bytes; visited terminal trace matches ledger.
+Structure/accounting PASS: Tiling(leaves=10, splits=9, volume=Fraction(3, 1))
+All-leaf replay: 10 / 10 {'INTERVAL_MATCH': 20}
+claimed leaves= 10 leaf_fraction= 1 volume= 3 volume_fraction= 1
+excluded leaves= 0 leaf_fraction= 0 volume= 0 volume_fraction= 0
+undecided leaves= 0 leaf_fraction= 0 volume= 0 volume_fraction= 0
+total leaves= 10 leaf_fraction= 1 volume= 3 volume_fraction= 1
+Sum of positive leaf root counts: 2 ; complete: True
+{"root_leaf_index": 0, "box": [["0", "3/4"]], "label": "roots=1"}
+{"root_leaf_index": 5, "box": [["3/2", "51/32"]], "label": "roots=1"}
+Ledger SHA-256: 2bd8cc852bbe4aa42d2c2a2729d7c435cbeb527025e3ea4f8a52c87cfb55e28a 
+Canonical CLAIMS.md follows:
+# GeoEnclosure 0.2
+
+    problem = Task 3
+    formula = F=exp(x)-3x; probes F and derivative exp(x)-3.
+    axis 0 = x [0,3]
+    claim = Count distinct real zeros over the entire original closed domain; sum positive leaf counts only as a complete count if no leaves are excluded or undecided.
+    boundaries = Include every outer endpoint. Enclose both sides of each shared face; claim a positive count only when all roots in a leaf are strictly interior. NO_SOLUTION excludes even face roots. Otherwise split or mark undecided; a complete cover cannot double-count roots.
+    singularities = No domain singularities; failed or singular Krawczyk test is inconclusive, not exclusion.
+    excluded = なし
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 19 / 8191
+    limits = No inner subsearch; at most one Krawczyk test per visited tile (tasks 1 and 3) or one diagonal intersection and endpoint straddle test (task 2); outer depth at most 40 bisections from depth 0; inconclusive terminal tiles marked DEPTH.
+    backend = stdlib
+    ledger_sha256 = 2bd8cc852bbe4aa42d2c2a2729d7c435cbeb527025e3ea4f8a52c87cfb55e28a
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 10 | 1 | 3 | 1 |
+| 除外 excluded | 0 | 0 | 0 | 0 |
+| 未決 undecided | 0 | 0 | 0 | 0 |
+| 全体 total | 10 | 1 | 3 | 1 |
+
+## 内訳
+
+    主張 claimed DECIDED ANSWER 2 27/32 9/32 roots=1
+    主張 claimed NO_SOLUTION NO_SOLUTION 8 69/32 23/32 -
+DIAGNOSTIC_ONLY; checker verifies recorded probes and accounting, not classifier correctness.
+
+ALL THREE TASKS COMPLETED
