@@ -1,4 +1,4 @@
-# Zenodo 投稿票：GeoEnclosure 実験数学 2-2（射影の一つの媒介変数で数えるトラス）
+# Zenodo 投稿票：GeoEnclosure 実験数学 2-2（山形トラス　何を測るかを変えたら約 3 分で完走）
 
 2026-12-13 · Claude（監査）が用意。**投稿するのは Judge。** 予約 DOI は短報と zip に書き入れない。
 
@@ -52,9 +52,9 @@ Use of AI: package, derivation and classifiers by ChatGPT (OpenAI) under the aut
 | ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
 |---|---:|---|---|
 | `GeoEnclosure_Experiment_2-2_EN.md` | 22,391 B | `c7b8737a01871297ca9c012752ed7df80213f4c6b5b2b1455bbaf04d73f200eb` | `1e6ad607dabfe53d66b99014dcb914aa` |
-| `GeoEnclosure_Experiment_2-2_package_v1.0.zip` | 1,531,073 B | `9f5613127f37f8984bef93036e5fdfa8aafea17e8c0573112c404c088471d94f` | `d2eeb858bf0c9b60c62b40b35239a13b` |
+| `GeoEnclosure_Experiment_2-2_package_v1.0.zip` | 1,512,348 B | `51dfbd8fce0cd8c306a2d6250b60246de2a7d8da489ef078613b475620686f40` | `70fde6fcbe03cb773fb621fcccb6c63c` |
 | `GeoEnclosure_Experiment_2-2_figure_1.zip` | 96,889 B | `e142292de97d1a6cc48899de68e34e0058fe2c3c270f245212001c532dcac534` | `e24f7ad8ade8f747d0bcad94ef0a0456` |
 
 - 短報は一式の zip の `note/` のものと同じバイト（図へのリンクは `../figure/figure_2_2_en.png`）。
-- 一式の zip の中身の一覧は `PACKAGE_2-2_v1.0_SHA256SUMS.txt`（81 行）。導出の説明文 `package/acceptance/truss_2_1/README.md` は fc6d094 の直した版（`378b0f40…e2ee`）。
+- 一式の zip の中身の一覧は `PACKAGE_2-2_v1.0_SHA256SUMS.txt`（78 行。投稿票・この一覧・日本語の参考訳は自分自身を指すか正本でないので、束に入れない）。導出の説明文 `package/acceptance/truss_2_1/README.md` は fc6d094 の直した版（`378b0f40…e2ee`）。
 - 図の zip は PNG を包んだもの（無圧縮、SHA256SUMS と MD5SUMS 入り）。PNG を直接上げない（2-1 で保存の段階で作り直された）。
