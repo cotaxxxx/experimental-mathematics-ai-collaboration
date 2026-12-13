@@ -65,3 +65,18 @@ README の末尾（ライセンスの近く）に、お願いとして一文を�
 
 - ライセンスの文（MIT の「AS IS」と免責の条項）を、README から LICENSE ファイルへの参照で示す。
 - 公開の短報（Zenodo）にも同じ趣旨を書く（chat が下書きする）。
+
+## 追記 4：有名なフリーソフトの注意点から（Judge「有名なフリーソフトあるから、それの注意点見るといいね」、23:36 JST）
+
+chat が調べた先例：
+- Apache Software Foundation の「Verifying Apache Software Foundation Releases」（https://www.apache.org/info/verification）：ハッシュは壊れていないことを示すが、本物であることまでは示さない。署名と鍵の確認が要る。ハッシュと署名は公式のサイトから取る。
+- Linux Mint の 2016 年の事件（InfoWorld の記事）：公式サイトが乗っ取られ、裏口入りのファイルに差し替えられた。そのとき、サイトに載っていたハッシュも一緒に差し替えられた。**ファイルと同じ所に置いたハッシュは、ファイルと一緒に書き換えられうる。**
+- SQLite（https://spdx.org/licenses/blessing.html）：著作権を放棄し、法律の文の代わりに「May you do good and not evil.」などの祝福を置く。
+
+これを受けて、項目 11 を次のように強める。
+
+11'. Obtain the package from the Zenodo record named by its DOI, or from the GitHub repository linked there, and compare the SHA-256 of the ZIP or wheel with the value in **the Zenodo record**. Files and hashes in a published Zenodo record cannot be changed afterwards; a hash shown on a web page or in a repository can be replaced together with the file. A matching hash shows that your copy equals the published one, not that the published code is correct.
+
+README の末尾のお願い（改造版について）の前に、SQLite にならった一行を置いてよい（任意。言い回しは Judge が決める）：
+
+- May you use it to check, not to persuade.
