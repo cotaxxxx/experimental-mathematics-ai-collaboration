@@ -95,3 +95,8 @@ GE ではすでに次が成り立っている（説明書に一文で明記す�
   - Intended use：区間演算で区画や箱を包み、符号を読み、主張・除外・未決を台帳に残す。結果は診断（DIAGNOSTIC_ONLY）。他の人や AI が読み直せる記録を作る。
   - Out-of-scope use：証明や認定として示すこと。台帳を、AI の答えに権威を添える飾りとして使うこと。安全や人命や金銭に直結する判断の唯一の根拠にすること。頭書きを読まずに合計だけを引用すること。
 - 脆弱性や誤りの連絡先の一文（連絡先は Judge の裁定による。決まるまで空けておく）。
+
+## 追記 6：連絡先（Judge の裁定、23:4x JST、ボタン、chat の推奨どおり）
+
+- 誤りや脆弱性の連絡先は **GitHub の Issues**（https://github.com/cotaxxxx/GeoEnclosure/issues）。個人の連絡先は書かない。
+- README に一文：Report errors or security problems through the Issues of the GitHub repository named in the Zenodo record. Reports are welcome; the author has no obligation to respond or fix, consistent with the no-liability statement.
