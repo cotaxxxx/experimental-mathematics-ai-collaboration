@@ -1,0 +1,33 @@
+{
+ "ledger_problem": "Experiment 2-1 / range 2 / full / grid (0,0) size 64",
+ "region": 2,
+ "published_dirs": [
+  "/tmp/claude-0/-home-claude/c84560e9-80f0-5030-8308-5fed2f20ba54/scratchpad/zenodo_2_1/results/rematch/global_naive",
+  "/tmp/claude-0/-home-claude/c84560e9-80f0-5030-8308-5fed2f20ba54/scratchpad/zenodo_2_1/results/rematch/global_domain",
+  "/tmp/claude-0/-home-claude/c84560e9-80f0-5030-8308-5fed2f20ba54/scratchpad/zenodo_2_1/results/rematch/global_geo",
+  "/tmp/claude-0/-home-claude/c84560e9-80f0-5030-8308-5fed2f20ba54/scratchpad/zenodo_2_1/results/first_round/global_naive",
+  "/tmp/claude-0/-home-claude/c84560e9-80f0-5030-8308-5fed2f20ba54/scratchpad/zenodo_2_1/results/first_round/global_domain",
+  "/tmp/claude-0/-home-claude/c84560e9-80f0-5030-8308-5fed2f20ba54/scratchpad/zenodo_2_1/results/first_round/global_geo"
+ ],
+ "new_counts": {
+  "1": 1420,
+  "2": 1900,
+  "4": 56
+ },
+ "new_undecided_reasons": {
+  "SINGULARITY": 540,
+  "SIGN": 180
+ },
+ "published_counted_union": 3566,
+ "published_counts": {
+  "1": 1612,
+  "2": 1930,
+  "4": 24
+ },
+ "both_counted": 3234,
+ "conflicts": 0,
+ "conflict_cells": [],
+ "new_only": 142,
+ "published_only": 332,
+ "neither": 388
+}
