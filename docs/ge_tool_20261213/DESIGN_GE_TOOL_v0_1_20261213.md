@@ -1,6 +1,6 @@
 # 設計書：GeoEnclosure ツール（Python の部品）v0.1 案（2026-12-13）
 
-書き手：Claude（設計と監査、記録の中では chat）。裁定は `JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md`。この設計書は Judge の承認の前の案である。
+書き手：Claude（設計と監査、記録の中では chat）。裁定は `JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md`。Judge 承認 2026-12-13 15:15 JST（「承認」）。この版で実装を依頼する。
 
 ## 1. 目的
 
