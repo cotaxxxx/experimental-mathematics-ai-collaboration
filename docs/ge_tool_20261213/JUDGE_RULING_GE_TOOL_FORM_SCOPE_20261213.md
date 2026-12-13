@@ -69,3 +69,8 @@ chat の推奨はどちらも同じだった。
 2. **Zenodo の束：部品＋短報＋合格の記録.** 部品の zip と wheel、英語の説明書、使い方の短報、合格の題と台帳、Muse の検算器 fix2、開発の記録を入れる。
 3. **PyPI への登録は今回は見送る.** Zenodo と GitHub で配る。PyPI は使われ方を見てから別に裁定する。
 4. **部品のコードを GeoEnclosure main に入れるのは公開の直前.** 試験と直しが終わった版を main の `package/` に入れ、その commit を Zenodo の束と同じにする。
+
+## 追加の裁定：段 E の次（Judge、22:0x JST、ボタン、chat の推奨どおり）
+
+- 段 E（0.2.0、exp と logp）の監査（`CHAT_AUDIT_ASTRA_GE_PACKAGE_STAGE_E_20261213.md`）を受けて、研究 PC で実例 1 の全範囲（両方の土台）と zip・wheel の作り直しを行う（`REQUEST_DIG_GE_PACKAGE_0_2_0_20261213.md`）。
+- Muse に検算器 fix3（形式 0.2）を頼む。Astra は 3-1 の段に進む。
