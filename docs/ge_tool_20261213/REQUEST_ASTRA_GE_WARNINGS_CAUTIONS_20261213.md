@@ -80,3 +80,18 @@ chat が調べた先例：
 README の末尾のお願い（改造版について）の前に、SQLite にならった一行を置いてよい（任意。言い回しは Judge が決める）：
 
 - May you use it to check, not to persuade.
+
+## 追記 5：Hugging Face Transformers の先例から（Judge「トランスフォーマー」、23:37 JST）
+
+chat が調べた先例：
+- transformers の SECURITY.md（https://github.com/huggingface/transformers/blob/main/SECURITY.md）：コードを実行しうる形式（pickle）より、実行できない形式（safetensors）を使う。`trust_remote_code=True` で他人のコードを動かす前に中身を確かめる。読み込む版を固定する（revision を指定）。脆弱性の連絡先を示す。
+- Hugging Face のモデルカードの型（https://huggingface.co/docs/hub/model-card-annotated）：「Uses」を Direct Use／Downstream Use／**Out-of-Scope Use（予想される誤用と、してはいけないこと）**に分け、「Bias, Risks, and Limitations」と「Recommendations」を置く。
+
+GE ではすでに次が成り立っている（説明書に一文で明記する）：台帳は厳密な JSON で、読み直しの式はデータであり、読むだけではコードが動かない（safetensors と同じ考え）。他人の分類の台本は `trust_remote_code` にあたり、隔離して中身を確かめてから流す（項目 10）。
+
+足すもの：
+- **Warning 14（版の固定）**：Cite and pin the exact package version (0.3.0) and the record's DOI. A ledger can be replayed only with the version, backend and precision recorded in its header.
+- README の「Warnings and cautions」の直後に、モデルカードにならった短い節 `## Intended use and out-of-scope use` を置く。
+  - Intended use：区間演算で区画や箱を包み、符号を読み、主張・除外・未決を台帳に残す。結果は診断（DIAGNOSTIC_ONLY）。他の人や AI が読み直せる記録を作る。
+  - Out-of-scope use：証明や認定として示すこと。台帳を、AI の答えに権威を添える飾りとして使うこと。安全や人命や金銭に直結する判断の唯一の根拠にすること。頭書きを読まずに合計だけを引用すること。
+- 脆弱性や誤りの連絡先の一文（連絡先は Judge の裁定による。決まるまで空けておく）。
