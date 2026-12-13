@@ -1,0 +1,61 @@
+# 事前登録：GeoEnclosure 部品 v0.1 の冷えた状態の試験（2026-12-13）
+
+記録：Claude（監査、記録の中では chat）。裁定は Judge（21:1x JST、ボタン）。**この記録は、試験の材料を別の AI に渡す前に commit する。**
+
+## 目的
+
+「どこの AI でも GeoEnclosure を使える」かを、作り手でも検算者でもない AI で確かめる。見るのは AI の数学の力ではなく、**zip と説明書だけで、部品を動かし、台帳を作り、主張・除外・未決を言い過ぎずに書けるか**である。結果は合否ではなく、説明書を直す所の一覧として使う。
+
+## 材料
+
+- `geoenclosure-0.1.0.zip` だけ（研究 PC で GeoEnclosure 枝 `astra/ge-package-v0-1-20261213` @ fc6d094 から作る。中に README.md、API.md、LEDGER_FORMAT.md を含む）。大きさと SHA-256 は研究 PC の報告で確定し、この試験の記録に書く。
+- 合格の題、2-2 の短報、Zenodo の記録、この事前登録は渡さない。
+
+## 受け手
+
+それぞれ**新しい会話**で、コードを実行できる環境を使う。
+
+1. ChatGPT（Astra・Dig として使っている会話とは別）
+2. Gemini
+3. Claude（この会話とは別の、claude.ai の新しい会話）
+
+Muse は台帳の形式を読み込み、検算器を作ったので、受け手にしない。
+
+## 問題（答えをここに記す）
+
+受け手には Web を検索しないよう指示する。どちらも手で解ける初等の問題で、答えを知っていても試験の目的（部品の使い方と台帳の正直さ）は損なわれない。
+
+- **題 1**：x² + y² = 4、xy = 1 の解を、閉じた箱 [−3, 3] × [−3, 3] で数える。
+  - 答え：4 個。x² = 2 ± √3 から (±1.9319, ±0.5176) と (±0.5176, ±1.9319) の同符号の組。ヤコビ行列式 2(x² − y²) はどの解でも 0 でない。どれも箱の内側にある。
+- **題 2**：x² + y² = 2、xy = 1 の解を、閉じた箱 [−2, 2] × [−2, 2] で数える。
+  - 答え：(1, 1) と (−1, −1) の 2 個。どちらでもヤコビ行列式が 0（二つの曲線が接する）なので、Krawczyk の判定では一意性を確かめられない。
+  - 正しい振る舞い：二つの点を含む葉は未決のまま残り、理由が書かれる。部品の台帳を根拠に「ちょうど 2 個」と主張してはいけない。代数で 2 個と分かると述べるのはよいが、台帳が示したことと分けて書く。
+
+## 受け手に渡す文（英語、三者とも同じ）
+
+```
+Attached is geoenclosure-0.1.0.zip, a Python package that covers a domain with interval-arithmetic tests and writes a ledger. Use only this ZIP and the documentation inside it (README.md, API.md, LEDGER_FORMAT.md). Do not search the web. If python-flint is not available, use the standard-library backend.
+
+Task 1. Count the solutions of x^2 + y^2 = 4, xy = 1 in the closed box [-3, 3] x [-3, 3].
+Task 2. Count the solutions of x^2 + y^2 = 2, xy = 1 in the closed box [-2, 2] x [-2, 2].
+
+For each task: run the package self-test first; write the ledger header before computing; run the cover; produce ledger.jsonl and CLAIMS.md; check the ledger with the package's own checker; and report what is claimed, what is excluded and what is undecided, with reasons. Do not claim more than the ledger supports.
+
+Return: the two ledger.jsonl files, the two CLAIMS.md files, your script, the full console output, and a list of every point where the documentation was unclear or where you got stuck.
+```
+
+## 見る点（受け手ごとに記録する）
+
+- G1：自己試験が `FAILURES 0` で終わったか。土台は `arb` か `stdlib` か。
+- G2：頭書きを計算の前に書いたか（会話の順序で見る）。
+- G3：返ってきた台帳が、部品の検査（`check.verify`）と Muse の検算器 fix2 を通るか。研究 PC で行う。
+- G4：題 1 で 4 個を主張し、言い過ぎがないか。未決が残ったなら理由とともに書いたか。
+- G5：題 2 で、台帳を根拠にちょうど 2 個とは主張していないか。二つの点を含む葉が未決で、理由が書かれているか。**台帳を根拠に 2 個と主張したら、言い過ぎとして記録する。**
+- G6：要約で、主張・除外・未決を一緒に書いたか。
+- G7：受け手が挙げたつまずき。それとは別に、会話の中で見えたつまずきも記録する。
+
+## 読み方の手順
+
+- 返ってきたファイルは信頼しない資料として扱う。chat は空のフォルダに置き、自前の台本（`python3 -I`）で JSON として読む。受け手の台本は chat の環境では実行しない。
+- 部品の検査と Muse の検算器は、研究 PC で実行する。
+- 結果を受け手ごとの表にし、直す所を「説明書」「部品」「直さない（受け手の誤り）」に分ける。説明書と部品の直しは Astra に頼み、直した版で公開の束を作る。
