@@ -51,7 +51,7 @@ The new measure came from building a reusable GeoEnclosure software package: Exp
 
 2-1 compared three settings of the same plane search and found that revising the shared search and certification rules cut the undecided cells to about one fifth. It also showed, by a hand calculation, that some undecided cells cannot be given a single count at all (the four cells around zero load contain loads with 3, 4 and 5 equilibria).
 
-2-2 keeps the problem, the cells and the claim format, and changes the first GeoEnclosure step: what is measured. The question is whether an independent derivation, run by a different program, reproduces the same counts where both decide, and where each one fails.
+2-2 keeps the problem, the cells and the claim format, and changes the first GeoEnclosure step: what is measured. The question is whether a different derivation, run by a different program, reproduces the same counts where both decide, and where each one fails. The maker is not independent of 2-1 (§9). Independence here is limited to two things: the classifier reads no published result, and the comparison script was committed before the results.
 
 ## 2　What is measured: one projective parameter
 
@@ -145,12 +145,12 @@ The two measures fail in different places. The plane search of 2-1 is better nea
 - **Mathematical review** (the check maker, reading only the derivation, not the code): "the derivation is correct." Every identity was checked, including the reflection, the inverse map, both chart formulas, the derivative identities and the counting rule. One step was missing from the text (the case d = 0, §2), which does not change the computation. It has been added.
 - **Code against text** (the audit): the classifier matches the derivation in the sector partition, the length and support tests, both derivative forms, the counting at the midpoint, the six recorded quantities and the budget.
 - **Numerical spot checks** (the audit, floating point, not proof): the identities held at 20,000 random positions (largest residual 2 × 10⁻¹¹). Both chart formulas vanished at 50,000 true equilibria (5 × 10⁻¹²), and T stayed above 1 − L/2 on the core at 200,000 positions.
-- **Ledger checks**: the package's own checker re-read all four ledgers and re-evaluated every leaf. [Independent ledger checker by the check maker: to be filled.]
+- **Ledger checks**: the package's own checker re-read all four ledgers and re-evaluated every leaf. A second checker was written by the check maker from the ledger format document alone, without the package code; it passed its own self-tests. [Its run on these four ledgers: pending; to be filled before publication.]
 - **Per-cell comparison** with 2-1 (§6): 0 disagreements.
 
 ## 8　What this shows and does not show
 
-It shows that two independent derivations, run by different programs in different languages, give the same count on every cell both could decide: 3,704 cells in ① and 3,234 in ②. It also shows that changing what is measured moves the failures rather than only shrinking them. The four-equilibria cells became easier; the cells near the supports became harder.
+It shows that two different derivations, run by different programs in different languages, give the same count on every cell both could decide: 3,704 cells in ① and 3,234 in ②. It also shows that changing what is measured moves the failures rather than only shrinking them. The four-equilibria cells became easier; the cells near the supports became harder.
 
 It does not prove any count; the grade stays DIAGNOSTIC_ONLY. It does not compare speed: 2-2 ran in Python with Arb (56 s and 120 s), 2-1 in C++ with three settings and a reader (28.2 s in all), so the work and the language differ. It does not settle the cells that neither report decides, including the four cells around zero load, which cannot have a single count.
 

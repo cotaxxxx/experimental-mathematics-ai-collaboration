@@ -17,3 +17,9 @@ The derivation itself has already been reviewed by another AI (Muse), and the au
 5. **Record of failures (§9).** Is anything missing that a reader would want disclosed?
 
 The maker of the package (Astra) is also the maker of the method in this note; please say so if a point concerns your own work, and keep that review separate.
+
+## Review received: Muse (20:00 JST, relayed by the Judge)
+
+- All numbers agree: tables, totals 4,096, the comparison, 8,191 calls, and Figure 1.
+- Fix 1: the §7 placeholder must be filled before publication. The second checker has not yet been run on these ledgers. → Rewritten as "written from the format document alone; passed its own self-tests; run on these ledgers pending".
+- Fix 2: "independent derivation" overstates; the maker is the 2-1 primary maker and knew the results. → Changed to "a different derivation, run by a different program", with independence limited to (a) no published input and (b) the comparison script committed before the results.
