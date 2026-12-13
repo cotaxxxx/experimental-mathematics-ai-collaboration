@@ -1,5 +1,5 @@
-# GeoEnclosure Experiment 2-2: Counting the Equilibria of the Two-Bar Truss Through One Projective Parameter
-## Two methods agree wherever both give a count. In range ②, the projective method classifies 142 additional cells
+# GeoEnclosure Experiment 2-2: The Shallow Two-Bar Truss — Changing What Is Measured, the Full Count Ran in About Three Minutes
+## The two methods agree wherever both give a count. In range ②, the projective method classifies 142 additional cells
 
 2026-12-13 · DAYBREAK · Version 1.0 (the English text is authoritative)
 
@@ -21,7 +21,7 @@ The force is undefined at the two supports, which lie outside the position domai
 - Range ①: |Px| ≤ 3/10, |Py| ≤ 3/400. Both bar lengths must lie in the closed interval [4L/5, 6L/5].
 - Range ②: |Px|, |Py| ≤ 3/2. There is no further restriction on position.
 
-**What changed is what we measured.** 2-1 searched the plane of apex positions with interval boxes. 2-2 describes each position by its distances to the supports and a direction, given by a unit pair (c, d) with opposite pairs identified. This leaves one continuous, compact parameter. For each direction the possible signs of an auxiliary quantity T are tested separately. With T ≠ 0, each admissible root on a given branch corresponds to one equilibrium, and conversely. If the calculation cannot rule out an admissible solution with T = 0, the cell is left undecided. The parameter is covered by at most three closed charts of 256 fixed sectors each. No adaptive search in position space remains.
+**What changed is what we measured.** 2-1 searched the plane of apex positions with interval boxes. 2-2 describes each position by its distances to the supports and a direction, given by a unit pair (c, d) with opposite pairs identified. This leaves one continuous, compact parameter. For each direction the possible signs of an auxiliary quantity T are tested separately. With T ≠ 0, each admissible root on a given branch corresponds to one equilibrium, and conversely. If the calculation cannot rule out an admissible solution with T = 0, the cell is left undecided. The parameter is covered by at most three closed charts of 256 fixed sectors each. No adaptive search in position space remains. Because no position search remains, the full count of both ranges ran in about three minutes (176 s) in Python. This is not faster than 2-1, whose C++ runs took 28.2 s for three settings; the languages and the work differ, and no speed comparison is made.
 
 **Results** (research PC, one run, Python with Arb at 128 bits):
 

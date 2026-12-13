@@ -7,7 +7,7 @@
 | 欄 | 入れる内容 |
 |---|---|
 | Resource type | Publication / Working paper |
-| Title | GeoEnclosure Experiment 2-2: Counting the Equilibria of the Two-Bar Truss Through One Projective Parameter — Two Methods Agree Wherever Both Give a Count; In Range 2, the Projective Method Classifies 142 Additional Cells |
+| Title | GeoEnclosure Experiment 2-2: The Shallow Two-Bar Truss — Changing What Is Measured, the Full Count Ran in About Three Minutes; the Two Methods Agree Wherever Both Give a Count |
 | Creators | Family name Furuta、Given names Katsushi（所属 DAYBREAK、ORCID 0009-0005-3129-8043） |
 | Publication date | 公開する日 |
 | Version | 1.0 |
@@ -22,7 +22,7 @@ The second report of the second series of GeoEnclosure Experiments (structural m
 
 Model: the same two-degree-of-freedom von Mises truss and the same 64 × 64 closed load cells as Experiment 2-1 (supports at (−1, 0) and (1, 0), height 1/5, linear springs with constant 1 and natural length √(26/25); range 1 with both bars within ±20% of their natural length, range 2 the whole plane except the supports). A cell is counted only if exactly k equilibria hold for every load in the cell.
 
-What changed is what is measured. Experiment 2-1 searched the plane of apex positions. Here each position is described by its distances to the supports and a direction, one point of the real projective line, so the equilibrium condition becomes one scalar equation on a compact parameter, covered by at most three charts of 256 fixed sectors. On a fixed branch of an auxiliary quantity T with T ≠ 0, each admissible root gives one equilibrium; cells that cannot exclude T = 0 or a support are left undecided.
+What changed is what is measured. Experiment 2-1 searched the plane of apex positions. Here each position is described by its distances to the supports and a direction, one point of the real projective line, so the equilibrium condition becomes one scalar equation on a compact parameter, covered by at most three charts of 256 fixed sectors. With no position search left, the full count of both ranges ran in about three minutes in Python; this is not faster than the C++ runs of 2-1 (28.2 s for three settings), and no speed comparison is made. On a fixed branch of an auxiliary quantity T with T ≠ 0, each admissible root gives one equilibrium; cells that cannot exclude T = 0 or a support are left undecided.
 
 Results (research PC, one run, Python with Arb): range 1 counted 3,704 cells and left 392 undecided; range 2 counted 3,376 (including 56 cells with four equilibria) and left 720 undecided. Against the union of the six published primary runs of 2-1, no cell counted by both has a different count (3,704 cells in range 1, 3,234 in range 2). In range 2 the projective method classified 142 cells that 2-1 left undecided, including 32 more cells with four equilibria; 2-1 classified 332 cells that this method left undecided, mostly in bands around the two circles where an equilibrium can touch a support. Together the two reports leave 388 of 4,096 cells undecided in range 2 (2-1 alone: 530). Worked Example 1 (five planar equilibria for every mass ratio in [1/10000, 1/2]) was reproduced with the same software.
 
