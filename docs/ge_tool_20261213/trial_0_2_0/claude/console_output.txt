@@ -1,0 +1,66 @@
+$ python3 -I geo_tasks.py <zip> run taskN 31a7426742b652fe7d85a8a754ac7a5218818f43
+=== task1 ===
+  selftest exit status: 0 | last line: FAILURES 0
+  selftest summary line: Ran 38 tests in 0.102s
+  registration commit: 31a7426742b652fe7d85a8a754ac7a5218818f43
+  registered header sha256: ed436fa0babc536ea13fc4f541ad890ca5d74ccb556980d11f0b1e59a4bf7dde
+  registered header == planned header (byte for byte, incl. final LF)
+  calls used 47 / budget 20000
+  claimed          leaves=24  leaf_fraction=1  volume=36  volume_fraction=1
+  excluded         leaves=0  leaf_fraction=0  volume=0  volume_fraction=0
+  undecided        leaves=0  leaf_fraction=0  volume=0  volume_fraction=0
+  total            leaves=24  leaf_fraction=1  volume=36  volume_fraction=1
+   breakdown ('NO_SOLUTION', 'NO_SOLUTION', None) leaves=20 volume=135/4 fraction=15/16
+   breakdown ('DECIDED', 'ANSWER', 'roots=1') leaves=4 volume=9/4 fraction=1/16
+  ledger_sha256 eaf3c13755f689ea2f38db4b2d7e908d2eae611d8ce719385de77bbe9065d4df
+  check.verify structure-only: OK, tiling leaves = 24 splits = 23 volume = 36
+  check.verify replay of all 24 leaves: {('INTERVAL_MATCH', 'INTERVAL_MATCH'): 24}
+    {"type":"leaf","path":[[0,0],[1,0],[0,0],[1,1],[0,1],[1,1]],"box":[["-9/4","-3/2"],["-3/4","0"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-7/4","13/8"],["-1","11/16"]]}
+    {"type":"leaf","path":[[0,0],[1,0],[0,1],[1,0],[0,1],[1,1]],"box":[["-3/4","0"],["-9/4","-3/2"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-7/4","13/8"],["-1","11/16"]]}
+    {"type":"leaf","path":[[0,1],[1,1],[0,0],[1,1],[0,0],[1,0]],"box":[["0","3/4"],["3/2","9/4"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-7/4","13/8"],["-1","11/16"]]}
+    {"type":"leaf","path":[[0,1],[1,1],[0,1],[1,0],[0,0],[1,0]],"box":[["3/2","9/4"],["0","3/4"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-7/4","13/8"],["-1","11/16"]]}
+  exit status 0  wall .28194s
+=== task2 ===
+  selftest exit status: 0 | last line: FAILURES 0
+  selftest summary line: Ran 38 tests in 0.103s
+  registration commit: 31a7426742b652fe7d85a8a754ac7a5218818f43
+  registered header sha256: c785224d10355afaa43473b84fc4621b5f0211b9f939a1df1090ea42682002de
+  registered header == planned header (byte for byte, incl. final LF)
+  calls used 415 / budget 20000
+  claimed          leaves=200  leaf_fraction=25/26  volume=2097151/131072  volume_fraction=2097151/2097152
+  excluded         leaves=0  leaf_fraction=0  volume=0  volume_fraction=0
+  undecided        leaves=8  leaf_fraction=1/26  volume=1/131072  volume_fraction=1/2097152
+  total            leaves=208  leaf_fraction=1  volume=16  volume_fraction=1
+   breakdown ('NO_SOLUTION', 'NO_SOLUTION', None) leaves=200 volume=2097151/131072 fraction=2097151/2097152
+   breakdown ('UNDECIDED', 'DEPTH', None) leaves=8 volume=1/131072 fraction=1/2097152
+  ledger_sha256 74adcb4006f5efb5a2c6db33e883497ccfcea8d8fa406701caf9d72d204d0ce9
+  check.verify structure-only: OK, tiling leaves = 208 splits = 207 volume = 16
+  check.verify replay of all 208 leaves: {('INTERVAL_MATCH', 'INTERVAL_MATCH'): 208}
+    {"type":"leaf","path":[[0,0],[1,0],[0,0],[1,0],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1]],"box":[["-1025/1024","-1"],["-1025/1024","-1"]],"decision":"UNDECIDED","label":null,"reason_code":"DEPTH","calls":1,"observed":[["0","2049/524288"],["0","2049/1048576"]]}
+    {"type":"leaf","path":[[0,0],[1,0],[0,0],[1,1],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0]],"box":[["-1025/1024","-1"],["-1","-1023/1024"]],"decision":"UNDECIDED","label":null,"reason_code":"DEPTH","calls":1,"observed":[["-2047/1048576","2049/1048576"],["-1/1024","1/1024"]]}
+    {"type":"leaf","path":[[0,0],[1,0],[0,1],[1,0],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1]],"box":[["-1","-1023/1024"],["-1025/1024","-1"]],"decision":"UNDECIDED","label":null,"reason_code":"DEPTH","calls":1,"observed":[["-2047/1048576","2049/1048576"],["-1/1024","1/1024"]]}
+    {"type":"leaf","path":[[0,0],[1,0],[0,1],[1,1],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0]],"box":[["-1","-1023/1024"],["-1","-1023/1024"]],"decision":"UNDECIDED","label":null,"reason_code":"DEPTH","calls":1,"observed":[["-2047/524288","0"],["-2047/1048576","0"]]}
+    {"type":"leaf","path":[[0,1],[1,1],[0,0],[1,0],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1],[0,1],[1,1]],"box":[["1023/1024","1"],["1023/1024","1"]],"decision":"UNDECIDED","label":null,"reason_code":"DEPTH","calls":1,"observed":[["-2047/524288","0"],["-2047/1048576","0"]]}
+    {"type":"leaf","path":[[0,1],[1,1],[0,0],[1,1],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0],[0,1],[1,0]],"box":[["1023/1024","1"],["1","1025/1024"]],"decision":"UNDECIDED","label":null,"reason_code":"DEPTH","calls":1,"observed":[["-2047/1048576","2049/1048576"],["-1/1024","1/1024"]]}
+    {"type":"leaf","path":[[0,1],[1,1],[0,1],[1,0],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1],[0,0],[1,1]],"box":[["1","1025/1024"],["1023/1024","1"]],"decision":"UNDECIDED","label":null,"reason_code":"DEPTH","calls":1,"observed":[["-2047/1048576","2049/1048576"],["-1/1024","1/1024"]]}
+    {"type":"leaf","path":[[0,1],[1,1],[0,1],[1,1],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0],[0,0],[1,0]],"box":[["1","1025/1024"],["1","1025/1024"]],"decision":"UNDECIDED","label":null,"reason_code":"DEPTH","calls":1,"observed":[["0","2049/524288"],["0","2049/1048576"]]}
+  exit status 0  wall .41684s
+=== task3 ===
+  selftest exit status: 0 | last line: FAILURES 0
+  selftest summary line: Ran 38 tests in 0.107s
+  registration commit: 31a7426742b652fe7d85a8a754ac7a5218818f43
+  registered header sha256: b3d83dca4d0bd7e84458ad61b8d34a176a8a931aa297a9e58525b276270d2d77
+  registered header == planned header (byte for byte, incl. final LF)
+  calls used 19 / budget 2000
+  claimed          leaves=10  leaf_fraction=1  volume=3  volume_fraction=1
+  excluded         leaves=0  leaf_fraction=0  volume=0  volume_fraction=0
+  undecided        leaves=0  leaf_fraction=0  volume=0  volume_fraction=0
+  total            leaves=10  leaf_fraction=1  volume=3  volume_fraction=1
+   breakdown ('DECIDED', 'ANSWER', 'roots=1') leaves=2 volume=27/32 fraction=9/32
+   breakdown ('NO_SOLUTION', 'NO_SOLUTION', None) leaves=8 volume=69/32 fraction=23/32
+  ledger_sha256 033a7da27a4987d542dea0c3d1c6d55e6749e787583f552fc616eb68516a0b8a
+  check.verify structure-only: OK, tiling leaves = 10 splits = 9 volume = 3
+  check.verify replay of all 10 leaves: {('INTERVAL_MATCH',): 10}
+    {"type":"leaf","path":[[0,0],[0,0]],"box":[["0","3/4"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-5/4","360188888212313492126049673919656431507/170141183460469231731687303715884105728"]]}
+    {"type":"leaf","path":[[0,1],[0,0],[0,0],[0,0],[0,0]],"box":[["3/2","51/32"]],"decision":"DECIDED","label":"roots=1","reason_code":"ANSWER","calls":1,"observed":[["-6370956386400004036257806976867769283/21267647932558653966460912964485513216","143657860758572238709796799184930831339/340282366920938463463374607431768211456"]]}
+  exit status 0  wall .26789s
