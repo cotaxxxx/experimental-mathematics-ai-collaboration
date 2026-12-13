@@ -1,0 +1,14 @@
+{
+ "physical": {
+  "samples": 14100,
+  "mismatch": 0,
+  "examples": [],
+  "seconds": 112.6
+ },
+ "global": {
+  "samples": 8120,
+  "mismatch": 0,
+  "examples": [],
+  "seconds": 124.0
+ }
+}
