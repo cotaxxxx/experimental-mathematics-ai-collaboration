@@ -122,7 +122,7 @@ No mass interval or load cell was excluded in any of the four ledgers. Each trus
 
 ![Figure 1](figure_2_2/figure_2_2_en.png)
 
-**Figure 1.** Range ②. The left panel combines the six published runs of 2-1. The middle panel shows 2-2. In both, grey means undecided, not "no solution". In the right panel, light blue marks equal counts, red marks cells classified only by 2-2, green marks cells classified only by 2-1, and grey marks cells neither classified. No common cell had different counts.
+**Figure 1.** Range ②. The left panel combines the six published runs of 2-1. The middle panel shows 2-2. In both, grey means undecided, not "no solution". In the right panel, light blue marks equal counts, red marks cells classified only by 2-2, green marks cells classified only by 2-1, and grey marks cells neither classified. No common cell had different counts. The 2-2 map is exactly symmetric about both axes, because the classifier works with |Px| and |Py|; 2-1 classified each cell separately, so its map is not exactly symmetric.
 
 ## 6　Comparison with Experiment 2-1
 

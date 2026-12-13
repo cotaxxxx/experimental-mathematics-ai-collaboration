@@ -49,6 +49,6 @@ leg2 = [Patch(color=cmap.colors[1], label=f"both counted, same k ({n_both})"),
         Patch(color=cmap.colors[3], label=f"only 2-1 ({n_old})"),
         Patch(color=cmap.colors[0], label=f"neither ({n_nei})")]
 ax[2].legend(handles=leg2, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=9, frameon=False)
-fig.suptitle("Range (2): |Px|, |Py| <= 3/2, 64 x 64 closed load cells", fontsize=12)
+fig.suptitle("Range ②: |Px|, |Py| ≤ 3/2, 64 × 64 closed load cells", fontsize=12)
 fig.savefig(out, dpi=150)
 print(n_both, n_new, n_old, n_nei)

@@ -30,3 +30,11 @@ The maker of the package (Astra) is also the maker of the method in this note; p
 - Part II (self-review, no independent status): **the inverse-map claim was false without branch and T ≠ 0 conditions** (counterexample at zero load: (±L, 0) share [0:1] with T = 0; and b = 0, 0 < a < L − 1 gives T = ±a on [0:1]). The classifier already separates branches and leaves possible T = 0 undecided, so no count changes. Adopted: corrected Summary and §2, crossing-rule wording, `SINGULARITY` instead of "near a support", replay scope (49,152 + 18), "run time before observation replay", both time estimates.
 - Optional post-run check (224 cells intersecting the two limiting-load circles, all undecided by both methods; 220 SINGULARITY, 4 SIGN): **re-checked by chat with 60-digit arithmetic, same result**; adopted, labelled as a post-run check.
 - Note: the mathematical review (Muse) and the audit (chat) had both accepted "one projective point gives one position"; recorded in §7 and §9.
+
+## Review received: Gemini (20:16 JST, relayed by the Judge; read draft v1)
+
+- §7 placeholder: already filled (3023595).
+- Figure 1 symmetry: 2-2 is exactly symmetric (checked by chat on all 4,096 cells); 2-1 is not exactly symmetric. → Sentence added to the caption.
+- Range notation: figure title changed from "Range (2)" to "Range ②".
+- Figure file name at packaging: to check when building the release.
+- Not adopted: Gemini's reading of §9 as evidence that the method "makes computation faster". The note explicitly does not compare speed (different languages and workloads; the 2–8 h figure was an assumption-based estimate, not a measurement).
