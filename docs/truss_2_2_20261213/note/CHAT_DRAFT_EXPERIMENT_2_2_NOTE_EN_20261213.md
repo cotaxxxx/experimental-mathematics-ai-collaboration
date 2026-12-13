@@ -145,11 +145,11 @@ The published side is the union of the six published primary runs of 2-1 (three 
 
 ## 7　Review and checks
 
-- **Mathematical review** (Muse, reading only the derivation, not the code): "the derivation is correct." Every identity was checked, including the reflection, the inverse map, both chart formulas, the derivative identities and the counting rule. One step was missing from the text (d = 0), which did not change the computation.
+- **Mathematical review** (the check maker, reading only the derivation, not the code): "the derivation is correct." Every identity was checked, including the reflection, the inverse map, both chart formulas, the derivative identities and the counting rule. One step was missing from the text (d = 0), which did not change the computation.
 - **Self-review by the developer** (no independent-review status): the statement "one projective point gives one position" was false without the branch and T ≠ 0 conditions (§2, the zero-load example). The classifier already treated the branches separately and left possible T = 0 undecided, so no count changes. The text has been corrected. Neither the mathematical review nor the audit had caught this.
 - **Code against text** (the audit): the classifier matches the derivation in the sector partition, the length and support tests, both derivative forms, the counting at the midpoint, the six recorded observations and the budget.
 - **Floating-point spot checks** (the audit; diagnostic, not proof): the largest observed absolute residual was 2.2 × 10⁻¹¹ for the identities at 20,000 sampled positions and 5.2 × 10⁻¹² for the chart formulas at 50,000 equilibrium samples. The smallest observed core value of T in 200,000 samples was 0.518 (> 1 − L/2 ≈ 0.490).
-- **Independent ledger checker**: written by Muse from the ledger format document alone, without the package code (version fix2, SHA-256 of the archive e6d0edbc8e22e8e32c110acecb00893f6c62dc38b951c5ebbafc5ac8d4a84a73). On the research PC it passed its 52 self-tests and read all four production ledgers: format, tiling, budget, totals and the byte-for-byte summary all passed, and all 49,170 recorded observations of the 8,194 leaves matched on replay (20:11 JST). Like the package's own checker, it verifies the records, not the counts.
+- **Independent ledger checker**: written by the check maker from the ledger format document alone, without the package code (version fix2, SHA-256 of the archive e6d0edbc8e22e8e32c110acecb00893f6c62dc38b951c5ebbafc5ac8d4a84a73). On the research PC it passed its 52 self-tests and read all four production ledgers: format, tiling, budget, totals and the byte-for-byte summary all passed, and all 49,170 recorded observations of the 8,194 leaves matched on replay (20:11 JST). Like the package's own checker, it verifies the records, not the counts.
 - **Per-cell comparison** with 2-1 (§6): no cell counted by both has different counts.
 
 ## 8　What this shows and does not show
@@ -182,7 +182,7 @@ It does not prove any count; the grade stays DIAGNOSTIC_ONLY. It does not compar
 ## Use of AI
 
 - Package, derivation, classifiers and a self-review: ChatGPT (OpenAI), under the author's direction.
-- Mathematical review and an independent ledger checker: Muse (Meta), without seeing the package code.
+- Check maker (mathematical review, independent ledger checker, review of the draft): Muse (Meta), without seeing the package code.
 - Research-PC runs: a separate ChatGPT conversation.
 - Audit, comparison and this draft: Claude (Anthropic).
 - Pre-publication reviews: ChatGPT and Gemini (Google).
