@@ -141,7 +141,7 @@ The published side is the union of the six published primary runs of 2-1 (three 
 - Of the 56 cells assigned four equilibria by 2-2, 36 share an edge with Py = 0, 18 on each side. The projective method recovered all 24 four-equilibrium cells of 2-1 and classified 32 more. The comparison does not measure distances between equilibrium positions.
 - Of the 332 cells classified only by 2-1, 2-2 gave 320 `SINGULARITY` and 12 `SIGN`.
 - As the apex approaches a support S, the limiting loads lie on the circle |P − (2 − L)S| = L; the force at the support itself is undefined. 2-1 §9 related this circle to the pseudo-caustic of a lens made of two galaxies. In Figure 1, the cells classified only by 2-1 lie in bands around these two circles.
-- **A post-run geometric check** (by the developer, checked by the audit with exact or 60-digit arithmetic; no new equilibrium calculation): in range ②, 224 closed cells intersect at least one of the two circles. All 224 are among the 388 cells left undecided by both methods; in 2-2, 220 carry `SINGULARITY` and 4 carry `SIGN`. This alone does not say whether a single count is possible in each of these cells.
+- **A post-run geometric check** (by the developer, checked by the audit with exact or 60-digit arithmetic; no new equilibrium calculation): in range ②, 224 closed cells intersect at least one of the two circles. All 224 are among the 388 cells left undecided by both methods (57.7% of them); 114 cells meet each circle and 4 meet both; in 2-2, 220 carry `SINGULARITY` and 4 carry `SIGN`. This alone does not say whether a single count is possible in each of these cells.
 
 ## 7　Review and checks
 
