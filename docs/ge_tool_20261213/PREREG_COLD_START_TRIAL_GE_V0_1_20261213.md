@@ -95,3 +95,10 @@ Run the package self-test first; write the ledger header before computing; run t
 
 Return: ledger.jsonl, CLAIMS.md, your script, the full console output, and a list of every point where the documentation was unclear or where you got stuck.
 ```
+
+## 追記：題 4 の材料は警告の節の前の 0.3.0（2026-12-14 07:12 JST、Judge の承認）
+
+- Judge の順番の裁定（「順番　3-1　角度試験　ソフト開発」、`../conformation_4_20261214/JUDGE_RULING_SERIES_4_CONFORMATION_20261214.md`）により、角度の試験は警告の節（ソフト開発）より先に行う。
+- 材料は **`geoenclosure-0.3.0.zip`（8a27cbe、SHA-256 `8737db29196411b5364944914350c471026b67bdb3efdba735d6581b6bf8157e`）**。Dig の確認（`RECORD_DIG_GE_PACKAGE_0_3_0_PASS_20261213.md`）済み。12-13 23:2x の「警告の節を入れた zip に差し替える」は、この承認で取り消す。
+- 理由：警告の節は説明書きを足すだけで、計算の中身は変わらない。試験で見えたつまずきは、警告の節に入れて直せる。
+- 受け手・題・渡す文は上の追記（22:5x）のまま。受け手に渡す前に、zip の SHA-256 が上の値と一致することを確かめる。
