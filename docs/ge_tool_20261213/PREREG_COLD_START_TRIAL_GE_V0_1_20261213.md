@@ -64,3 +64,12 @@ Return: the two ledger.jsonl files, the two CLAIMS.md files, your script, the fu
 
 - Judge が、研究 PC に Qwen3-30B-A3B が入っていると述べた。4 人目の受け手にするかは **Judge 保留**。動かし方（chat が書く標準ライブラリだけの自動の循環、または Dig の手での中継）も未定。
 - 受け手は上の 3 つのまま進める。Qwen を加える裁定が出たら、この記録に追記してから材料を渡す。
+
+## 追記：exp 入りの版で行う（21:2x JST、Judge の裁定）
+
+- 裁定（`../cstr_3_1_20261213/JUDGE_RULING_EXPERIMENT_3_1_20261213.md` の 4・5）により、部品に exp と log を足し（0.2.0）、試験はその版で行う。材料の zip は 0.2.0 の名前（`geoenclosure-0.2.0.zip`）になる。
+- Dig への zip の依頼（`REQUEST_DIG_GE_PACKAGE_TRIAL_ZIP_20261213.md`、fc6d094）は待たせる。0.2.0 の監査の後、commit を差し替えて出し直す。すでに作っていても、その zip は受け手に渡さない。
+- **題 3** を足す（受け手に渡す文にも足す）：e^x = 3x の解を、閉じた区間 [0, 3] で数える。
+  - 答え：2 個（x ≈ 0.6191 と x ≈ 1.5121）。微分 e^x − 3 はどちらでも 0 でない（≈ −1.14、≈ +1.54）。端の値は F(0) = 1、F(3) = e³ − 9 ≈ 11.1 で、端に解はない。
+  - 見る点 G4 と同じ：2 個を主張し、言い過ぎがないか。
+- 受け手に渡す文の題 2 の後に、次の 1 行を足す：`Task 3. Count the solutions of e^x = 3x in the closed interval [0, 3].`
