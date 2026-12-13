@@ -1,0 +1,32 @@
+{
+ "physical": {
+  "conflicts": 0,
+  "examples": [],
+  "decided_by_n_tracks": {
+   "0": 392,
+   "1": 198,
+   "2": 690,
+   "3": 2816
+  },
+  "union": {
+   "3": 2364,
+   "undecided": 392,
+   "1": 1340
+  }
+ },
+ "global": {
+  "conflicts": 0,
+  "examples": [],
+  "decided_by_n_tracks": {
+   "0": 1940,
+   "1": 278,
+   "2": 306,
+   "3": 1572
+  },
+  "union": {
+   "1": 1612,
+   "undecided": 1940,
+   "2": 544
+  }
+ }
+}

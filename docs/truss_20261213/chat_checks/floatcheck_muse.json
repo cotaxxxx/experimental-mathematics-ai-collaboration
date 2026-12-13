@@ -1,0 +1,14 @@
+{
+ "physical": {
+  "muse_only_cells": 884,
+  "samples": 4420,
+  "mismatch": 0,
+  "examples": []
+ },
+ "global": {
+  "muse_only_cells": 532,
+  "samples": 2660,
+  "mismatch": 0,
+  "examples": []
+ }
+}
