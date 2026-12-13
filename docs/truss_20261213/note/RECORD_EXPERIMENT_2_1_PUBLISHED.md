@@ -41,7 +41,12 @@
   - 公開前のプレビューの写真（最終は 13:08 JST ごろ）：表題、著者「Furuta, Katsushi」と ORCID の印、引用「Furuta, K. (2026).」、説明文、日付、版、種別、キーワード 17 語、関連資料 12 行（Journal article の 5 行を含む）、ライセンス、言語、全版共通の DOI。
   - 同じプレビューのファイル欄：4 個の MD5 がすべて一致し、合計 7.0 MB で余分なファイルがないこと。
   - 公開後の一覧の写真（13:09 JST）：公開済みの印、December 13, 2026 (1.0)、Working paper、Open、表題、著者。一覧の上から 2-1、1-5、1-4 の順。
-- 確かめていない：公開後のページの DOI の表示（一覧の写真には DOI が出ていない）。Zenodo のページを chat の環境から直接開くこと（許可の外で開けなかった）。DOI の解決。
+- 公開後の照合（研究 PC、Dig の報告、13:15 JST ごろ。chat の環境からは Zenodo を開けないため依頼した）：
+  - API `https://zenodo.org/api/records/25141560` は HTTP 200。doi 10.5281/zenodo.25141560、concept 10.5281/zenodo.25141559、date 2026-12-13、version 1.0、related 12、keywords 17、files 4。
+  - 4 ファイルを取り直し、大きさ、MD5、SHA-256 がすべて上の表と一致。
+  - DOI の解決：doi.org はまず `https://zenodo.org/doi/10.5281/zenodo.25141560` へ転送し、最後は `https://zenodo.org/records/25141560`（HTTP 200）に着く。
+  - Dig の判定 PASS。push はしていない。
+- 確かめていない：なし（Zenodo のページを chat の環境から直接は開いていない。照合は研究 PC で行った）。
 
 ## 経過
 
