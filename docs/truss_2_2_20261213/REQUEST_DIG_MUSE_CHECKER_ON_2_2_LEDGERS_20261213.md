@@ -42,3 +42,9 @@ done
 - 自己試験の出力の末尾
 - 四つの台帳それぞれの出力の末尾と終了コード
 - 時間
+
+## 追記：fix2 が届いた（20:09 JST）
+
+本当に直した版 fix2（`docs/ge_tool_20261213/muse_zips/geoenclosure-ledger-checker-20261213-fix2.zip`、SHA-256 `e6d0edbc8e22e8e32c110acecb00893f6c62dc38b951c5ebbafc5ac8d4a84a73`）が届いた。裁定どおりの版なので、これを使う。
+- fix1 をまだ走らせていなければ、手順の zip の名前とハッシュを fix2 に替えて一度だけ実行する。
+- fix1 をもう走らせていれば、その報告に加えて fix2 も同じ手順で走らせる。

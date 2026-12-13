@@ -68,3 +68,16 @@
   - 数学の検証は NOT_PERFORMED
   - Astra の `check` も同じ読み方にそろえる。
 - 合格の題を照合するときは、包み直しを全葉で指定する（`--all-leaves`）。指定しないと、§8 の反例 8（観測値の改変）は見つからない。
+
+## 一行の直しの版（fix2）（20:09 JST）
+
+- 対象：`muse_zips/geoenclosure-ledger-checker-20261213-fix2.zip`（SHA-256 `e6d0edbc8e22e8e32c110acecb00893f6c62dc38b951c5ebbafc5ac8d4a84a73`）。
+- 経緯：20:02 に届いた zip は fix1 と同じバイトだった。今回のものは別物である。
+- `SHA256SUMS.txt` の 4 行は中身と一致した。
+  - checker.py `09723044…0dda`
+  - tests.py `e42a6ac9…ab27`
+  - AMBIGUITIES.md `1c2efa4a…a503`
+- fix1 との差分は 2 か所だけ。
+  - checker.py：arb のとき `python_flint_version != "0.9.0"` なら CheckError。前は文の検査だけだった。
+  - tests.py：版を "0.9.1" にした arb の台帳を拒否し、その拒否が形式の段で起きることを確かめる試験を一つ足した。
+- 裁定（e14657e）どおり。研究 PC で 2-2 の台帳を読むときは、fix1 ではなく、この fix2 を使う（台帳の判定は同じになるはず）。
