@@ -44,7 +44,7 @@ with B = 15, S = 1/20, κ = 1/2, α = 2. A steady state is any real solution (x�
 
 ![Figure 1](figure_3_1/figure_3_1_en.png)
 
-**Figure 1.** (a) Single reaction, primary bundle. (b) Consecutive reactions, primary bundle: grey 1 state, blue 3, red 5, dark grey undecided. (c) Consecutive reactions, both bundles: cells counted by both with the same number, cells counted only by the primary bundle (green), cells undecided in both (grey). No cell is counted by both with different numbers.
+**Figure 1.** (a) Single reaction, primary bundle. (b) Consecutive reactions, primary bundle: light grey 1 state, blue 3, red 5, grey undecided. (c) Consecutive reactions, both bundles: cells counted only by the primary bundle (green), cells undecided in both (grey); all other cells (light grey) were counted by both with the same number. No cell is counted by both with different numbers.
 
 ## 1　Place of this note
 
@@ -84,7 +84,7 @@ See the table in the Summary and Figure 1. In the consecutive model the primary 
 ## 6　Review and checks
 
 - The audit read both derivations and both counting arguments, and reproduced the reduction.
-- The check bundle's first version enclosed x(1 − x) and q(1 − q) by subtraction, which loses all accuracy where x is close to 1, and used `math.exp`, whose error is not bounded by its documentation. Both were corrected before the full run (§8).
+- The check bundle's first version enclosed X(1 − X) and Y(1 − Y) (in its own notation x(1 − x) and q(1 − q)) by subtraction, which loses all accuracy where X or Y is close to 1, and used `math.exp`, whose error is not bounded by its documentation. Both were corrected before the full run (§8).
 - The answer check against the sealed closed-form boundary used floating-point sampling (two million points on the curve, 200,000 temperature samples per cell centre). It is an audit diagnostic, not a proof.
 
 ## 7　What this shows and does not show
@@ -98,7 +98,7 @@ It does not prove any count. It does not prove that the maximum number of steady
 - **Disclosure to the primary bundle's builder (an error of the audit).** The sealed preview was meant to be recorded only by its hash, but one sentence in the ruling record stated that cells with five steady states exist in the plane. The primary bundle's builder read it while checking an earlier ruling and reported this before starting the design. The maximum, the counts per cell and the location of the five-state cells were not disclosed. The Judge kept the builder; the check bundle's builder never saw the ruling record.
 - **Choice of the fixed values.** The audit chose B, S, κ and α with a coarse floating-point scan so that a five-state region would fall inside the plane. Neither bundle saw the scan.
 - **Check bundle, first version.** Corrected for cancellation and for the exponential's error bound (fix1) before the full run; the counting design was unchanged.
-- **One undecided cell in the small run** of the primary bundle, (44, 24), was also undecided in the check bundle.
+- **Small runs.** Before the full runs, each bundle was tried on 24 preselected cells per model. The one undecided cell in the primary bundle's small run, (44, 24), was also undecided in the check bundle's full run.
 
 ## 9　Reproduction
 
