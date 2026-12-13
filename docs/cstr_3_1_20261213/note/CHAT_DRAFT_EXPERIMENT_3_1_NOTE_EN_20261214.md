@@ -1,5 +1,5 @@
 # GeoEnclosure Experiment 3-1: Steady States of a Cooled Stirred-Tank Reactor — Two Independent Bundles Draw the Same Map, Including a Band with Five States
-## The first use of the GeoEnclosure software package on an open problem; the two bundles agree on every cell that both count
+## The first use of the GeoEnclosure software package on a problem whose answer its user did not know; the two bundles agree on every cell that both count
 
 2026-12-14 · DAYBREAK · Version 1.0 (the English text is authoritative) · **DRAFT for review**
 
@@ -19,7 +19,7 @@ GeoEnclosure is a way of working built from existing theory: **decide what to me
   0 = −x₂ + Da(1 − x₁)e^θ − Da S x₂ e^(κθ),
   0 = −(1 + β)θ + B Da(1 − x₁)e^θ + B α Da S x₂ e^(κθ),
 
-with B = 15, S = 1/20, κ = 1/2, α = 2. A steady state is any real solution (x₁, x₂, θ) ∈ ℝ³; nothing is clipped. The answer check is the single reaction A → B (drop x₂, keep B = 15), whose count (1 or 3) and boundary are known in closed form. The plane t = ln Da ∈ [−12, −2], β ∈ [0, 5/2] is split into 64 × 64 closed cells. A cell is counted only if one number k of steady states holds for every (t, β) in the cell; otherwise it is undecided.
+with B = 15, S = 1/20, κ = 1/2, α = 2. A steady state is any real solution (x₁, x₂, θ) ∈ ℝ³; nothing is clipped. The answer check is the single reaction A → B (drop x₂, keep B = 15), whose count and boundary are known in closed form: 1 or 3 steady states off the boundary curve, and 2 distinct ones on it (one of them double). The plane t = ln Da ∈ [−12, −2], β ∈ [0, 5/2] is split into 64 × 64 closed cells. A cell is counted only if one number k of steady states holds for every (t, β) in the cell; otherwise it is undecided.
 
 **Two bundles, two methods.** Both bundles reduce the three equations exactly to one equation in the temperature θ and show that every solution lies in a bounded interval (0 < θ < 45). They then count differently.
 - The **primary bundle** was built with the GeoEnclosure software package (version 0.2.0, Arb at 128 bits). It certifies the crossing direction of the scalar function only where a zero could lie, and counts one zero per run of strips with the same direction.
@@ -36,11 +36,11 @@ with B = 15, S = 1/20, κ = 1/2, α = 2. A steady state is any real solution (x�
 | Undecided in both | 375 | 193 |
 | Time (primary / check) | 13.0 s / 0.97 s | 5.3 s / 0.30 s |
 
-**Answer check.** The single-reaction boundary (a cusp in the plane) meets 193 cells. The primary bundle left exactly those 193 cells undecided and counted all other 3,903 cells correctly; the check bundle left those 193 and 6 more undecided and counted the other 3,897 correctly. Neither bundle counted a cell that the boundary crosses. This comparison was made after both runs against a closed-form boundary whose text had been sealed by a SHA-256 fixed before any result.
+**Answer check.** The single-reaction boundary consists of two fold curves that meet at a cusp at (t, β) = (−2, 2.75), just outside the plane (β ≤ 5/2). By a floating-point audit diagnostic made after both runs, the boundary meets 193 cells. The primary bundle left all 193 undecided and gave the closed-form count on the other 3,903 cells; the check bundle left those 193 and 6 more undecided and gave the closed-form count on the other 3,897. In this diagnostic neither bundle counted a cell that the boundary appears to cross. The closed-form boundary had been sealed by a SHA-256 fixed before any result. The diagnostic is not a proof (§6).
 
-**What appears.** For the consecutive reactions, a band of cells with **five** steady states runs diagonally through the region with three, with three-state regions on both sides (Figure 1b). The undecided cells lie along four curves, which look like the boundaries of two overlapping cusps (Figure 1c). These are observations of the map, not claims.
+**What appears.** For the consecutive reactions, a band of cells with **five** steady states runs diagonally through the region with three, with three-state regions on both sides (Figure 1b). The undecided cells lie in bands along four curves, which look like the boundaries of two overlapping cusps (Figure 1c). These are observations of the map, not claims.
 
-**What this shows about the method.** The package, used for the first time on a problem whose map was not known to its user, produced the same count as an independent implementation on every cell both counted, and its undecided cells were exactly the cells where the count changes in the answer check. As in Experiment 2-2, the decisive step was choosing what to measure: one temperature instead of three unknowns.
+**What this shows about the method.** The package, used for the first time on a problem whose map was not known to its user, produced the same count as an independent implementation on every cell both counted, and in the answer check its undecided cells were exactly the cells that the closed-form boundary appears to meet (a floating-point diagnostic). As in Experiment 2-2, the decisive step was choosing what to measure: one temperature instead of three unknowns.
 
 ![Figure 1](figure_3_1/figure_3_1_en.png)
 
@@ -64,11 +64,13 @@ Conversely each real zero of F gives unique concentrations that satisfy all thre
 
 ## 3　Certifying a whole cell
 
-**Primary bundle.** At a zero, F′ = (1 + β)(θH − 1) with H = 1 − X + Y(1 − Y)/(1 + 2Y). On each temperature strip the bundle first shrinks the enclosures of X and Y using the identity that holds at zeros, then encloses θH − 1. A strict sign fixes the crossing direction of every zero that could lie in the strip, for every parameter in the cell. Adjacent strips with the same direction form a run; a run contains at most one zero, decided by the signs of F at its ends, which are constant over the connected cell. A strip can also be cleared by a corner-and-curvature bound (F is monotone in t and in β). Undecided reasons: `DEPTH` (strip depth 26), `INNER_LIMIT` (512 strip visits) and `SIGN`.
+**Primary bundle.** At a zero, F′ = (1 + β)(θH − 1) with H = 1 − X + Y(1 − Y)/(1 + 2Y). On each temperature strip the bundle first shrinks the enclosures of X and Y using the identity that holds at zeros, then encloses θH − 1. A strict sign fixes the crossing direction of every zero that could lie in the strip, for every parameter in the cell. Adjacent strips with the same direction form a run; a run contains at most one zero, decided by the signs of F at its ends. A run end is either θ = 0 or θ = 45, where the sign is fixed (§2), or a seam with a strip that has no zero or the opposite direction; at such a seam F has no zero for any parameter in the cell, so its sign is constant over the connected cell and is read at one corner. A strip can also be cleared by a corner-and-curvature bound (F is monotone in t and in β). Undecided reasons: `DEPTH` (strip depth 26), `INNER_LIMIT` (512 strip visits) and `SIGN`.
 
-**Check bundle.** The bundle encloses F and ∂F/∂θ over the whole cell and a strip. Strips where F has a strict sign are cleared; strips where ∂F/∂θ has a strict sign contain at most one zero, decided by the endpoint signs at the cell's midpoint parameter; any other strip is split. Undecided reason: `SIGN`.
+**Check bundle.** The bundle encloses F and ∂F/∂θ over the whole cell and a strip. Strips where F has a strict sign are cleared; strips where ∂F/∂θ has a strict sign contain at most one zero, decided by the certified endpoint signs at the cell's centre parameter; any other strip is split. Undecided reason: `SIGN`.
 
-Both arguments make the count constant over the closed cell. Neither bundle was given the maximum number of steady states, a boundary curve or any candidate list.
+**Why one count holds for the whole cell.** Both certificates show, for every parameter in the closed cell, that every zero of F in [0, 45] is simple: a zero can lie only in a strip where the derivative has a strict sign. With F(0) > 0 and F(45) < 0, the implicit function theorem lets each zero move continuously with the parameter, and no zero can appear, vanish, merge with another or leave through the ends of the interval. The cell is connected, so the count is the same at every parameter in it. The primary bundle reads this count from its runs; the check bundle reads it at the cell's centre.
+
+Neither bundle was given the maximum number of steady states, a boundary curve or any candidate list.
 
 ## 4　How the run came about
 
@@ -89,9 +91,9 @@ See the table in the Summary and Figure 1. In the consecutive model the primary 
 
 ## 7　What this shows and does not show
 
-It shows that two different counting arguments, one built on the GeoEnclosure package and one written without it, give the same number on every cell where both give a number; that their undecided cells sit on the lines where the count changes; and that in the answer check neither bundle counted a cell crossed by the true boundary.
+It shows that two different counting arguments, one built on the GeoEnclosure package and one written without it, give the same number on every cell where both give a number; that their undecided cells are concentrated in bands along where the count appears to change; and that, by the floating-point diagnostic of the answer check, neither bundle counted a cell that the true boundary appears to cross.
 
-It does not prove any count. It does not prove that the maximum number of steady states in this plane is five, nor that the five-state band is connected. It does not show that the separated three-state cells near t ≈ −2.5, β ≈ 1.7–2.2 belong to a separate region: undecided cells surround them. The maximum of five steady states for two exothermic first-order reactions is stated in the record cited as [3]; it was not given to either bundle. The times are not a speed comparison: the bundles differ in method, arithmetic and language.
+It does not prove any count. It does not prove that the maximum number of steady states in this plane is five, nor that the five-state band is connected. It does not show that the separated three-state cells near t ≈ −2.5, β ≈ 1.7–2.2 belong to a separate region: undecided cells surround them. The maximum of five steady states for two exothermic first-order reactions is stated in a 1977 dissertation [3]; it was not given to either bundle. The times are not a speed comparison: the bundles differ in method, arithmetic and language.
 
 ## 8　Record of deviations, failures and stopping points
 
@@ -114,4 +116,4 @@ GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) under the a
 
 [1] K. Furuta, GeoEnclosure research note, Zenodo, doi:10.5281/zenodo.24421364.
 [2] A. Uppal, W. H. Ray, A. B. Poore, On the dynamic behavior of continuous stirred tank reactors, Chemical Engineering Science 29 (1974) 967–985, doi:10.1016/0009-2509(74)80089-8.
-[3] Steady state multiplicity for two consecutive or isolated parallel first order reactions, University of Houston institutional repository, hdl:10657/12589. The record states: "When both reactions are exothermic, a maximum of five steady state solutions could occur." The record gives no author or date.
+[3] C. A. Pikios, Steady state multiplicity for two consecutive or isolated parallel first order reactions, PhD dissertation, Chemical Engineering Department, University of Houston, 1977, hdl:10657/12589. Its abstract states: "When both reactions are exothermic, a maximum of five steady state solutions could occur."
