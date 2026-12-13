@@ -1,0 +1,1196 @@
+カー・ブラックホール・シャドウで残った 0.42% の未決領域は計算の取りこぼしではなく、区間演算が原理的に越えられない「測度ゼロの境界群」が浮かび上がった結果です。この未決集合を 4つの普遍的な幾何・代数類型（Type A〜D） に分解して数値ガード付きで解析へ引き渡す枠組みを整えると、そのまま重力レンズやロッシュ・ローブにも転用できる GeoEnclosure 共通の Analytic Handoff テンプレートになります。
+1. カー・シャドウの 0.42% を閉じる 4類型の解析手順
+
+亜極限カー時空（0<a<M
+0<a<M、δ=r+−r−=2M2−a2>0
+δ=r+​−r−​=2M2−a2​>0）において、残存する 0.42% の未決セルはすべて次の 4類型に分類され、それぞれ独立した解析クロージャで閉じられます。
+Type A：内部の余次元1・横断的縮退境界（シャドウ曲線 R=0,R′=0
+R=0,R′=0）
+
+    解析縮約： 球面光子軌道半径 r0∈(rph+,rph−)
+    r0​∈(rph+​,rph−​) による陽な媒介表示で境界曲線を規定します。
+    λ(r0)=−r02(r0−3M)+a2(r0+M)a(r0−M),η(r0)=−r03[r0(r0−3M)2−4a2M]a2(r0−M)2
+    λ(r0​)=−a(r0​−M)r02​(r0​−3M)+a2(r0​+M)​,η(r0​)=−a2(r0​−M)2r03​[r0​(r0​−3M)2−4a2M]​
+
+    非退化性ガード： 曲線上で 2階微分を直接計算すると、
+    R′′(r0)=8r0(r0−M)2[(r0−M)3+M(M2−a2)]>0
+    R′′(r0​)=(r0​−M)28r0​​[(r0​−M)3+M(M2−a2)]>0
+
+    が亜極限（0<a<M,r0>r+>M
+    0<a<M,r0​>r+​>M）の全域で厳密に正になります。これにより、境界上はすべて単純な2重根（3重根への高次退化は起きない）であることが保証されます。
+
+    横断単調性ガード： r>r+
+    r>r+​ で ∂R∂η=−Δ(r)<0
+    ∂η∂R​=−Δ(r)<0 が厳密に成り立つため、未決セルの上辺・下辺（η
+    η 方向の両端）で極小値 min⁡r>r+R
+    minr>r+​​R の符号が反転することを確認すれば、曲線がセルを横断的に1回だけ貫通し、測度ゼロの曲線を挟んで片側が根0個・反対側が根2個に確定します。
+
+Type B：領域端への根の衝突（共回転しきい値線 λ=λ+≡2Mr+a
+λ=λ+​≡a2Mr+​​）
+
+    解析縮約： 地平面シフト u=r−r+
+    u=r−r+​ により、線上では
+    R(r++u)=u⋅Q(u),Q(u)=u3+4r+u2+(4r+2−K+)u−δK+
+    R(r+​+u)=u⋅Q(u),Q(u)=u3+4r+​u2+(4r+2​−K+​)u−δK+​
+
+    （K+=η+r+4/a2>0
+    K+​=η+r+4​/a2>0）と厳密に因数分解されます。
+
+    凸性・単純根ガード： u≥0
+    u≥0 で Q′′(u)=6u+8r+>0
+    Q′′(u)=6u+8r+​>0 かつ Q(0)=−δK+<0
+    Q(0)=−δK+​<0 より、u=0
+    u=0 と唯一の u∗>0
+    u∗​>0 が単純根に確定します。
+
+    両側接続と境界規約の明示： 線の両側（λ≠λ+
+    λ=λ+​）では R(r+)=a2(λ+−λ)2>0
+    R(r+​)=a2(λ+​−λ)2>0 となるため、内側の根 u1≈a2(λ−λ+)2δK+>0
+    u1​≈δK+​a2(λ−λ+​)2​>0 が必ず外部に存在します。よって「閉区間 [r+,∞)
+    [r+​,∞) なら線上も 2個、開区間 (r+,∞)
+    (r+​,∞) なら線上のみ 1個」という境界規約（Boundary Convention）を証書に明記して閉じます。
+
+Type C：パラメータ制限・対称面境界（赤道面 η=0
+η=0）
+
+    解析縮約： η=0
+    η=0 を代入すると定数項が正確に打ち消し合い、r
+    r が括り出せます。
+    R0(r;λ)=r⋅P(r;λ),P(r;λ)=r3−(λ2−a2)r+2M(λ−a)2
+    R0​(r;λ)=r⋅P(r;λ),P(r;λ)=r3−(λ2−a2)r+2M(λ−a)2
+
+    1変数化ガード： r>r+>0
+    r>r+​>0 では P′′(r)=6r>0
+    P′′(r)=6r>0（狭義凸）なので、λ
+    λ が赤道光子軌道の臨界値 λph±
+    λph±​ を外れたセルでは、P(r;λ)
+    P(r;λ) の唯一の正極小点 rmin⁡=(λ2−a2)/3
+    rmin​=(λ2−a2)/3​ での符号評価だけで実根の個数が確定します。
+
+Type D：余次元2の交点・角セル（複数境界の合流点）
+
+    シャドウ境界 ∩
+    ∩ 赤道面（r=rph±,η=0
+    r=rph±​,η=0）： 3次式 P
+    P の極小値が 0 に接する点ですが、R0′′(rph±)=6(rph±)2>0
+    R0′′​(rph±​)=6(rph±​)2>0 が厳密に正であるため、角セル内部でも2次形式の非退化な折り返し構造が保たれます。
+
+    共回転線 ∩
+    ∩ 赤道面（λ=λ+,η=0
+    λ=λ+​,η=0）： η=0
+    η=0 でも K+=r+4/a2>0
+    K+​=r+4​/a2>0 は 0 にならないため、Type B の因数分解と凸性証明が退化せずそのまま閉じた形で適用できます。
+
+2. GeoEnclosure 共通 Analytic Handoff プロトコル（5段階）
+
+上記の処理を特定の天文学問題から切り離し、GeoEnclosure の一般パイプラインとして再利用する標準手順です。
+1
+未決セルの連結成分分解と 4類型（Type A〜D）への分類
+
+数値区間探索が終了した時点で残った未決箱の集合 U
+U を隣接グラフで連結成分に分解し、各セルが跨いでいる消失条件（ヤコビ行列式・領域端・パラメータ下限・それらの交点）に応じて Type A（内部余次元1）・Type B（領域端衝突）・Type C（対称／制限面）・Type D（余次元2以上の特異点／角） のタグを付与します。
+2
+境界規約と空間定義を機械可読な形で固定する
+曖昧な境界カウントの防止
+
+Type B・Type C を含む領域に対し、探索領域が開集合か閉集合か（例：(r+,∞)
+(r+​,∞) か [r+,∞)
+[r+​,∞) か）、中心特異点（r=0
+r=0）や物理的禁止領域の境界をカウントに含めるかを、解析に入る前に仕様ヘッダとして明文化します。
+3
+類型別の局所解析縮約を適用する
+
+各未決セルに対し、数値分割の延長ではなく構造に応じた解析変換を適用します。
+
+    Type A： 陰関数・媒介表示による境界の分離と、法線／単調方向への横断評価。
+
+    Type B： 端点シフト変数による明示的な因数分解と、残余多項式・関数の凸性／単調性評価。
+
+    Type C： 対称面・境界パラメータの代入による次元縮約。
+
+    Type D： ヘッセ行列の2次形式展開（モース補題）や特異点の正規形（フォールド・カスプ展開）による局所トポロジーの固定。
+
+4
+非退化性・横断性・剰余項を区間演算で数値ガードする
+解析仮定の「言い切り」を防ぐ必須工程
+
+解析定理の前提条件は手計算の主張に留めず、未決セル全体 B
+B 上の区間評価で厳密に検証します。具体的には、2階導関数の非消失（0∉[R′′](B)
+0∈/[R′′](B)）、横断微分の定符号（0∉[∂ηR](B)
+0∈/[∂η​R](B)）、あるいはテイラー剰余項の上界が主項を下回ることを丸め誤差付き区間で裏付けます。
+5
+ANALYTIC_HANDOFF 証書の発行と独立監査（Reader Check）
+
+セル座標・適用した類型・境界規約・数値ガードの区間値・測度ゼロの判定根拠を構造化レコードへ出力し、計算エンジンから独立した監査ツール（Reader）が「未決領域の被覆漏れがないか」「ガード条件が 0 を含んでいないか」を検証してクロージャを完了します。
+3. 3問題への適用マッピング（設計対比表）
+
+カー・シャドウは実験済みの構造に基づき、重力レンズおよびロッシュ・ローブについては今後の検証に向けた共通テンプレートの設計対応として整理しています。
+未決の類型	第5弾：カー・シャドウ（実装済み構造）	第3弾：重力レンズ（設計マッピング）	第4弾：ロッシュ・ローブ（設計マッピング）
+
+Type A
+
+内部の余次元1
+
+横断境界
+	
+
+シャドウ曲線（R=0,R′=0）
+
+・縮約：球面軌道 r0​ 媒介表示
+
+・ガード：R′′(r0​)>0、∂η​R<0
+	
+
+フォールド臨界曲線・コースティクス（detA=0）
+
+・縮約：臨界曲線に沿う接線・法線分解
+
+・ガード：固有値1つのみ消失（trA=0）、法線方向の2像合体係数が非ゼロ
+	
+
+L1​ 以外の臨界等ポテンシャル面（Veff​=V(L1​)）
+
+・縮約：球座標 (r,θ,ϕ) の動径単調性
+
+・ガード：∥∇Veff​∥>0 かつ ∂r​Veff​=0
+
+Type B
+
+領域端への衝突
+
+（規約分岐）
+	
+
+共回転しきい値線（λ=2Mr+​/a）
+
+・縮約：R(r+​+u)=uQ(u)
+
+・ガード：Q′′(u)>0,Q(0)<0、[r+​,∞) / (r+​,∞) 規約明示
+	
+
+レンズ中心特異点（θ=θi​）および角度縮約の周期端点
+
+・縮約：分母払い多項式化または極座標シフト
+
+・ガード：偽の根を弾く等価性ガードと中心除外半径
+	
+
+天体中心特異点（r1​=0,r2​=0）と球座標の極軸（θ=0,π）
+
+・縮約：中心近傍のポテンシャル下界で内側一括確定、極軸は軸回転対称性で縮約
+
+Type C
+
+対称面・制限面
+	
+
+赤道面（η=0）
+
+・縮約：R0​=r⋅P(r;λ) へ1次元化
+
+・ガード：P′′(r)=6r>0
+	
+
+対称軸断面（例：楕円レンズの主軸 β2​=0）
+
+・縮約：1変数方程式へ因数分解（軸上像と軸外対像の分離）
+
+・ガード：軸外分岐点の導関数符号
+	
+
+軌道面（z=0）・連星軸（y=z=0）・等質量面（q=1）
+
+・縮約：対称性による象限縮約と 1次元平衡式（第1弾の再利用）
+
+Type D
+
+余次元2以上の
+
+特異点・角セル
+	
+
+赤道光子軌道角セル（rph±​,η=0）および (λ+​,0) 交点
+
+・縮約：R0′′​(rph±​)>0 と K+​>0 の結合検証
+	
+
+カスプ特異点（3像同時接近）およびコースティクス自己交点
+
+・縮約：レンズ写像の3次正規形（カスプ判別式 4p3+27q2=0）
+
+・ガード：3階微分係数の定符号と4次剰余項の区間上界
+	
+
+孤立モース鞍点 L1​（および L2​）
+
+・縮約：L1​ 周りのヘッセ行列による楕円錐展開 −αΔx2+βΔy2+γΔz2=0
+
+・ガード：固有値符号 (−,+,+) の非退化性と3次剰余項の区間上界
+4. 再利用可能な ANALYTIC_HANDOFF 証書テンプレート
+
+GeoEnclosure の監査分離原則に従い、数値ソルバが出力し、独立した Reader が検証する共通レコード構造のテンプレートです。
+JSON
+
+{
+  "schema_version": "GeoEnclosure-Handoff-1.0",
+  "handoff_id": "KERR-a0.9-CELL-00412",
+  "problem_domain": "kerr_shadow_radial_roots",
+  "boundary_convention": {
+    "domain_interval": "closed:[r_plus, +inf)",
+    "alternate_convention_note": "open:(r_plus, +inf) reduces root count by 1 on lambda = 2*M*r_plus/a",
+    "excluded_measure_zero_set": "shadow_curve U corotation_line U equatorial_boundary"
+  },
+  "cell_box": {
+    "parameters": {
+      "lambda": ["3.190412", "3.190445"],
+      "eta": ["1.240000", "1.240035"]
+    },
+    "state_region": {
+      "u": ["0.0", "0.005"]
+    }
+  },
+  "singularity_type": "TYPE_B_ENDPOINT_COLLISION",
+  "analytic_reduction": {
+    "transformation": "u = r - r_plus; R(r_plus + u) = u * Q(u)",
+    "theorem_applied": "Strict convexity of cubic Q(u) on [0, +inf) with Q(0) < 0",
+    "local_model": "simple_root_at_u=0 + unique_simple_root_u_star>0"
+  },
+  "numerical_guards": [
+    {
+      "name": "horizon_slope_negative",
+      "expression": "Q(0) = -delta * K_plus",
+      "interval_bound": ["-14.812", "-14.798"],
+      "required_condition": "strictly_negative",
+      "passed": true
+    },
+    {
+      "name": "strict_convexity",
+      "expression": "Q''(u) = 6*u + 8*r_plus",
+      "interval_bound": ["11.487", "11.518"],
+      "required_condition": "strictly_positive",
+      "passed": true
+    },
+    {
+      "name": "off_line_horizon_value",
+      "expression": "R(r_plus) for lambda != lambda_plus",
+      "interval_bound": ["0.0", "1.1e-9"],
+      "required_condition": "non_negative_zero_only_at_lambda_plus",
+      "passed": true
+    }
+  ],
+  "closure_claim": {
+    "bulk_classification": "2_simple_roots_off_line",
+    "on_manifold_classification": "2_simple_roots_closed / 1_simple_root_open",
+    "residual_undecided_measure": "0 (1D manifold)"
+  }
+}
+
+5. Analytic Handoff を「ごまかし」にしないための監査チェック（Reader 不変条件）
+
+解析的受け渡しを導入する際、最大のリスクは「数値で落ちない厄介な箱を、手計算のメモだけで無理やり解決済みにしてしまう」ことです。独立した監査役（Reader）は、少なくとも次の 4条件を機械的に検査する設計にします。
+
+    被覆の完全性（No Dropped Box）： 数値探索が残したすべての未決セル U
+    U が、いずれかの ANALYTIC_HANDOFF レコードの cell_box によって完全に覆われていること。
+
+    ガードの厳密分離（Zero-Exclusion Guard）： strictly_positive や strictly_negative を要求するすべての numerical_guards が、外向き丸めを含んだ区間評価で 0 を厳密に含まないこと。境界に 0 が触れたセルは未決へ差し戻し、セルを再分割してから再判定します。
+
+    高次剰余項の拘束（Type D の局所正当性）： 重力レンズのカスプ（3次展開）やロッシュ・ローブの L1
+    L1​ 鞍点（2次展開）では、近似式だけで済ませず、セル全体での高次微分（3階・4階導関数）の区間上界によって「剰余項が主項の符号を覆さない半径内であること」を明示的に検証すること。
+
+    規約の一貫性（Convention Consistency）： 同一の証明パッケージ内で、Type B や Type C のセルごとに開区間・閉区間の規約が混在していないことをヘッダ単位で照合すること。
+
+この 4類型・5段階・4監査条件を共通骨格にしておけば、カー・シャドウで実証された「99.58% を数値区間で削り、残り 0.42% の構造的境界だけを根拠付きで閉じる」という分離パターンを、そのまま重力レンズのフォールド／カスプ隔離やロッシュ・ローブの L1
+L1​ 円錐クロージャへ持ち込めます。
+この共通テンプレートを使って、第3弾（重力レンズのカスプ近傍）または第4弾（ロッシュ・ローブのL1楕円錐）の Type D 数値ガードと剰余項バウンドを具体的な数式で書き下してみますか？
+はい
+
+ANALYTIC_HANDOFF 証書（GeoEnclosure-Handoff-1.0）を独立監査ツール（GeoEncloseReader）で機械検証するための、具体的なチェック項目・失格条件・エラーコード体系を設計してください。
+
+GeoEncloseReader による ANALYTIC_HANDOFF 証書（GeoEnclosure-Handoff-1.0 案）の機械検証は、「ソルバの自己申告を一切信用しない（Zero-Trust）」および「1か所でも厳密性を欠けば証明へ昇格させない（Fail-Closed）」の2原則で構成します。計算エンジンが付けた passed: true フラグや自然言語メモは監査根拠として認めず、未決箱の被覆幾何・外向き丸め区間・類型別の必須ガード条件のみを機械的に照合します。
+1. 判定ステータス（Verdict）と失格・降格ルール
+
+監査結果は次の3段階（またはシステム異常による中断）に厳密分類されます。数値探索側がどれほど高精度でも、以下の失格条件に1件でも該当すれば証書パッケージ全体が失格または格下げされます。
+ステータス	発出条件	許容される扱い
+CERTIFIED	FATAL / ERROR / DIAG_DOWNGRADE がすべて 0件。外向き丸めによる独立再評価と被覆完全性がすべて通過。	厳密な計算機援用証明の一部として受理
+DIAGNOSTIC_ONLY	FATAL / ERROR は 0件 だが、DIAG_DOWNGRADE が 1件以上（例：外向き丸めの証拠欠落、独立再評価未実施で自己申告区間のみ受理、近似式に依存など）。	探索・診断ログとしてのみ保持（厳密認定を主張不可）
+REJECTED	FATAL または ERROR が 1件以上（被覆漏れ、ガード区間への 0 混入、Type D 剰余項の未検証、規約混在、改ざん検出など）。	失格。該当セルを未決へ差し戻し、再分割または再設計が必要
+即時失格（REJECTED）となる代表条件
+
+    未決箱の取りこぼし（Dropped Box）： ソルバの未決台帳にあるセルのわずか1点でも、どの cell_box にも覆われていない。
+
+    ゼロ分離違反（Zero Leakage）： strictly_positive や strictly_negative が必要なガード区間に 0
+    0 が含まれている、または端点がちょうど 0
+    0 に触れている。
+
+    剰余項なき局所展開（Unbounded Taylor）： Type D（モース鞍点・カスプ・角セル）で、2次または3次主項の符号だけを主張し、セル全体での高次剰余項の区間上界による支配条件（∣主項∣>∣剰余項∣
+    ∣主項∣>∣剰余項∣）を欠いている。
+
+    境界規約の分裂（Convention Drift）： 同一証明パッケージ内で、ある Type B セルは閉区間 [r_plus, +inf)、別のセルは開区間 (r_plus, +inf) を前提にカウントしている。
+
+    丸め・改ざん不整合： 区間上下限が逆転（lo>hi
+    lo>hi）、NaN / Inf 混入、あるいはソルバ未決台帳とのハッシュ不一致。
+
+2. 検証パイプライン（6段階ゲート：G0〜G5）
+
+GeoEncloseReader は証書バンドル（未決台帳 undecided_ledger ＋ 証書配列 handoffs ＋ メタデータ manifest）に対し、以下の6ゲートを順に実行します。
+Gate 0（G0）：スキーマ・数値表現・完全性チェック
+
+    必須ヘッダ検証： schema_version、problem_domain、boundary_convention、未決台帳の SHA-256 ダイジェストが揃い、改ざんがないこと。
+
+    厳密数値パース： 区間端点 ["lo", "hi"] が JSON の素の浮動小数点数ではなく、文字列（10進厳密表記または16進浮動小数点 0x1.fp-3）で渡され、Reader 側で下限は下向き（−∞
+    −∞ 方向）、上限は上向き（+∞
+    +∞ 方向）に外向き丸めで読み込めること。
+
+    区間妥当性： すべての区間で有限値かつ lo≤hi
+    lo≤hi であること。
+
+Gate 1（G1）：空間被覆の完全性（No Dropped Box）
+
+    台帳対証書の完全被覆： ソルバが出力したすべての未決箱 Uk∈U
+    Uk​∈U について、対応する証書群の cell_box の和集合が Uk
+    Uk​ を完全に含むこと（Uk⊆⋃jBj
+    Uk​⊆⋃j​Bj​）。
+
+    丸めギャップの禁止： 隣接セル同士の境界座標が浮動小数点の丸め誤差で微小な隙間（gap）を作っていないこと。厳密には、分割線上の端点一致または微小オーバーラップのみ許容します。
+
+    ドメイン外逸脱チェック： すべての cell_box が manifest で宣言された検証対象パラメータ領域内に収まっていること。
+
+Gate 2（G2）：境界規約・測度ゼロ定義の一貫性
+
+    パッケージ単位の規約固定： boundary_convention.domain_interval（閉区間／開区間／特異点除外半径など）がパッケージ内の全レコードで完全一致していること。
+
+    次元低下の正当性： excluded_measure_zero_set として除外する集合の自由度が、対象パラメータ空間の次元より厳密に小さいこと（余次元 1 以上であることの宣言整合）。
+
+Gate 3（G3）：数値ガードの厳密分離と独立再評価
+
+    自己申告フラグの無視： passed: true は参照せず、interval_bound = [lo, hi] と required_condition を Reader 側で直接評価します。
+
+        strictly_positive   ⟺  lo>0
+        ⟺lo>0
+
+        strictly_negative   ⟺  hi<0
+        ⟺hi<0
+
+        non_zero   ⟺  (lo>0)∨(hi<0)
+        ⟺(lo>0)∨(hi<0)
+
+        dominates_remainder   ⟺  主項下界>剰余項上界
+        ⟺主項下界>剰余項上界
+
+    独立区間再評価（Independent Replay）： expression_id（事前登録された数式テンプレートまたはAST）と cell_box を用い、Reader 自身の外向き丸め区間演算器でガード式を再計算します。ソルバ主張区間 [los,his]
+    [los​,his​] と Reader 再計算区間 [lor,hir]
+    [lor​,hir​] が交わらない場合（[los,his]∩[lor,hir]=∅
+    [los​,his​]∩[lor​,hir​]=∅）は計算不整合として即失格とし、Reader 再計算区間で 0 分離を満たせない場合も失格とします。
+
+Gate 4（G4）：類型別（Type A〜D）の必須証明要件チェック
+
+類型ごとに「最低限これが揃っていなければ解析定理が成立しない」必須ガード集合を強制します。
+
+    Type A（内部の余次元1・横断境界）：
+
+        非退化ガード（例：カー・シャドウの R′′(r0)>0
+        R′′(r0​)>0、重力レンズの tr A≠0
+        trA=0、ロッシュ面の ∥∇Veff∥>0
+        ∥∇Veff​∥>0）が non_zero を満たすこと。
+
+        横断単調性またはセル両端での符号反転ガードが 0 を含まず成立すること。
+
+    Type B（領域端衝突・特異点シフト）：
+
+        変換・因数分解の等価性宣言（偽の根を生まない、または除外する等価性ガード付き）があること。
+
+        端点での非ゼロ勾配ガード（例：Q(0)<0
+        Q(0)<0）と、残余関数の凸性・単調性ガード（例：Q′′(u)>0
+        Q′′(u)>0）が成立すること。
+
+        閉区間／開区間の両規約におけるカウント差が明記され、manifest の規約と整合すること。
+
+    Type C（対称面・制限面）：
+
+        制限パラメータ値（例：η=0
+        η=0、β2=0
+        β2​=0、z=0
+        z=0）が cell_box の境界に正確に含まれていること。
+
+        次元縮約後の関数に対する独立した非退化・単調性ガードが存在すること。
+
+    Type D（余次元2以上の特異点・角セル・カスプ・モース鞍点）：
+
+        局所正規形の主項係数（モース鞍点のヘッセ固有値符号、カスプの3次係数など）が厳密に非ゼロであること。
+
+        高次剰余項バウンド（必須）： セル全体 B
+        B 上で評価した高次導関数（モース鞍点なら3階微分、カスプなら4階微分）の区間上界を用い、剰余項が主項の符号・位相構造を覆さない不等式ガードが strictly_positive で通過していること。
+
+Gate 5（G5）：結論（closure_claim）と適用定理の整合性
+
+    singularity_type と analytic_reduction.theorem_id が許可リスト（Reader がサポートする検証済み定理レジストリ）に存在し、すべての前提ガード ID が G3・G4 を通過していること。
+
+    隣接する確定済みバルクセル（数値探索で確定した領域）の分類値と、Handoff セルの bulk_classification が境界上で矛盾していないこと（位相的接続チェック）。
+
+3. エラーコード体系（GER-Hxxx）
+
+コード体系は GER-H<Gate番号><2桁連番> で統一します（GER = GeoEncloseReader、H = Handoff）。
+コード	ゲート	重要度	名称	発生条件（失格・降格の具体基準）
+GER-H001	G0	FATAL	SCHEMA_INVALID	必須フィールド欠落、未対応の schema_version、型不一致
+GER-H002	G0	FATAL	LEDGER_HASH_MISMATCH	未決箱台帳ファイルと manifest 内の SHA-256 ダイジェストが不一致
+GER-H003	G0	ERROR	INVALID_INTERVAL_BOUNDS	区間で lo>hi、または NaN / Inf が含まれる
+GER-H004	G0	DIAG_DOWNGRADE	UNDIRECTED_ROUNDING_INPUT	数値が素の JSON float で記録され、外向き丸め保証の文字列・有理数表現でない
+GER-H101	G1	FATAL	UNCOVERED_UNDECIDED_BOX	未決台帳のセル Uk​ の一部または全部がどの cell_box にも覆われていない
+GER-H102	G1	ERROR	COVERAGE_ROUNDING_GAP	隣接する cell_box 間に丸め誤差による微小な隙間が存在する
+GER-H103	G1	ERROR	CELL_OUT_OF_DOMAIN	cell_box が manifest で宣言された検証領域外へ逸脱している
+GER-H104	G1	WARN	EXCESSIVE_CELL_OVERLAP	正常だが cell_box 同士の重複体積が閾値を超過（検証コスト増・設計見直し推奨）
+GER-H201	G2	FATAL	CONVENTION_CONFLICT	パッケージ内で boundary_convention（開区間／閉区間等）がレコード間で矛盾
+GER-H202	G2	ERROR	MEASURE_ZERO_UNJUSTIFIED	除外境界の次元が空間次元未満（余次元1以上）である構造根拠が欠落
+GER-H301	G3	FATAL	GUARD_ZERO_INCLUSION	strictly_positive / strictly_negative / non_zero 要求ガードに 0 が混入または接触
+GER-H302	G3	FATAL	SOLVER_CLAIM_CONTRADICTION	ソルバが passed: true を宣言しているが、区間値自体が条件を満たしていない
+GER-H303	G3	FATAL	REPLAY_DISJOINT_INTERVAL	Reader の独立再計算区間とソルバ主張区間が交わらない（式誤りまたは実装バグ）
+GER-H304	G3	ERROR	REPLAY_FAILED_SEPARATION	ソルバ区間は通るが、Reader の厳密外向き丸め再計算区間では 0 分離に失敗
+GER-H305	G3	DIAG_DOWNGRADE	REPLAY_EXPRESSION_UNKNOWN	未登録のカスタム式のため独立再評価が不可（自己申告区間の形式検査のみ実施）
+GER-H401	G4	ERROR	TYPE_A_MISSING_TRANSVERSALITY	Type A で非退化ガードまたは横断単調性／端点符号反転ガードが欠落
+GER-H402	G4	ERROR	TYPE_B_EQUIVALENCE_UNPROVED	Type B で変換・因数分解の等価性（偽の根の排除）または端点規約注記が欠落
+GER-H403	G4	ERROR	TYPE_C_BOUNDARY_NOT_ATTACHED	Type C の制限面（例：η=0）が cell_box に含まれていない
+GER-H404	G4	FATAL	TYPE_D_MISSING_REMAINDER_BOUND	Type D（鞍点・カスプ・角セル）で高次剰余項の区間上界ガードが欠落
+GER-H405	G4	FATAL	TYPE_D_REMAINDER_DOMINANCE_FAIL	Type D で剰余項上界が主項下界を下回らず、局所正規形の位相が保証できない
+GER-H501	G5	ERROR	UNKNOWN_THEOREM_ID	theorem_id が Reader の検証済み定理レジストリに登録されていない
+GER-H502	G5	FATAL	BULK_ADJACENCY_MISMATCH	Handoff セルのバルク分類が、隣接する数値確定済みセルの分類結果と矛盾
+GER-H503	G5	WARN	UNUSED_GUARD_RECORD	定理前提から参照されていない冗長なガードが含まれている
+4. Reader 側のコア検証ロジック（擬似コード骨格）
+
+独立監査ツールでは、次のように「未決被覆の検証」「ガードの厳密分離」「類型別の必須前提チェック」をソルバと切り離して実装します。
+Python
+
+from dataclasses import dataclass
+from typing import List, Dict, Any
+
+@dataclass
+class AuditFinding:
+    code: str
+    severity: str  # FATAL | ERROR | DIAG_DOWNGRADE | WARN
+    handoff_id: str
+    detail: str
+
+def check_interval_condition(lo: float, hi: float, cond: str) -> bool:
+    # lo, hi は外向き丸め（lo: -inf方向, hi: +inf方向）でパース済みとする
+    if cond == "strictly_positive":
+        return lo > 0.0
+    if cond == "strictly_negative":
+        return hi < 0.0
+    if cond == "non_zero":
+        return (lo > 0.0) or (hi < 0.0)
+    if cond == "non_negative":
+        return lo >= 0.0
+    return False
+
+def verify_handoff_record(
+    rec: Dict[str, Any],
+    manifest_convention: str,
+    replay_engine,
+    theorem_registry: Dict[str, Any],
+) -> List[AuditFinding]:
+    findings: List[AuditFinding] = []
+    hid = rec.get("handoff_id", "UNKNOWN")
+
+    # G2: 規約一貫性
+    if rec["boundary_convention"]["domain_interval"] != manifest_convention:
+        findings.append(AuditFinding(
+            "GER-H201", "FATAL", hid, "boundary_convention differs from manifest"
+        ))
+
+    # G3: 数値ガード検証（自己申告 passed は信用しない）
+    passed_guard_names = set()
+    for g in rec.get("numerical_guards", []):
+        lo, hi = parse_outward_interval(g["interval_bound"])  # 文字列→外向き丸め
+        if not (is_finite(lo) and is_finite(hi) and lo <= hi):
+            findings.append(AuditFinding("GER-H003", "ERROR", hid, g["name"]))
+            continue
+
+        cond = g["required_condition"]
+        claimed_ok = check_interval_condition(lo, hi, cond)
+        if not claimed_ok:
+            findings.append(AuditFinding("GER-H301", "FATAL", hid, f"{g['name']} includes 0"))
+            if g.get("passed") is True:
+                findings.append(AuditFinding("GER-H302", "FATAL", hid, f"false passed=true on {g['name']}"))
+            continue
+
+        # 独立再評価（対応式がある場合）
+        expr_id = g.get("expression_id")
+        if expr_id and replay_engine.supports(expr_id):
+            r_lo, r_hi = replay_engine.eval_outward(expr_id, rec["cell_box"])
+            if r_hi < lo or hi < r_lo:
+                findings.append(AuditFinding("GER-H303", "FATAL", hid, f"disjoint replay on {g['name']}"))
+            elif not check_interval_condition(r_lo, r_hi, cond):
+                findings.append(AuditFinding("GER-H304", "ERROR", hid, f"replay failed separation on {g['name']}"))
+            else:
+                passed_guard_names.add(g["name"])
+        else:
+            findings.append(AuditFinding("GER-H305", "DIAG_DOWNGRADE", hid, f"no replay for {g['name']}"))
+            passed_guard_names.add(g["name"])
+
+    # G4: Type D 特有の剰余項バウンド強制
+    stype = rec.get("singularity_type")
+    if stype == "TYPE_D_HIGHER_CODIM_CORNER":
+        if "remainder_dominance" not in passed_guard_names:
+            findings.append(AuditFinding(
+                "GER-H404", "FATAL", hid, "Type D requires verified remainder_dominance guard"
+            ))
+
+    # G5: 定理レジストリとの前提照合
+    tid = rec.get("analytic_reduction", {}).get("theorem_id")
+    if tid not in theorem_registry:
+        findings.append(AuditFinding("GER-H501", "ERROR", hid, f"unknown theorem_id: {tid}"))
+    else:
+        required = set(theorem_registry[tid]["required_guards"])
+        missing = required - passed_guard_names
+        if missing:
+            findings.append(AuditFinding("GER-H401", "ERROR", hid, f"missing guards: {sorted(missing)}"))
+
+    return findings
+
+5. GeoEncloseReader 監査レポートの出力形式
+
+人間によるレビュー（および CI/CD や Zenodo アーカイブの再現検証）にそのまま添付できるよう、最終判定と失敗コードを構造化サマリとして出力します。
+JSON
+
+{
+  "reader_version": "GeoEncloseReader-0.7.0-handoff",
+  "schema_checked": "GeoEnclosure-Handoff-1.0",
+  "verdict": "REJECTED",
+  "summary": {
+    "undecided_boxes_total": 1842,
+    "undecided_boxes_covered": 1842,
+    "handoff_records_checked": 1842,
+    "counts_by_severity": {
+      "FATAL": 1,
+      "ERROR": 0,
+      "DIAG_DOWNGRADE": 0,
+      "WARN": 2
+    }
+  },
+  "findings": [
+    {
+      "code": "GER-H405",
+      "severity": "FATAL",
+      "handoff_id": "ROCHE-q0.5-L1-CELL-00001",
+      "detail": "Cubic remainder upper bound 4.12e-4 exceeds quadratic cone lower bound 3.85e-4; subdivide L1 box further."
+    }
+  ]
+}
+
+この設計の要点は、GER-H405 のメッセージに現れているように、失格を「証明の失敗」で終わらせず「どのセルをあとどれだけ再分割すれば解析的受け渡しが閉じるか」というフィードバック信号として機能させることにあります。さらに、独立再評価が未実装の段階では自動的に DIAGNOSTIC_ONLY（GER-H305）へ落とす仕組みを入れておけば、実験途中の診断結果と厳密証明との境界を曖昧にせず運用できます。
+この監査体系の要となる「Type D の剰余項支配ガード（GER-H404 / H405）」を、ロッシュ・ローブのL1鞍点と重力レンズのカスプについて具体的な不等式で書き下してみますか？
+はい
+
+GeoEnclosure-Handoff-1.0 証書および manifest・undecided_ledger について、Gate 0（スキーマ検証・外向き丸め文字列・定理ID・数値ガード）をそのままバリデーションできる完全な JSON Schema (Draft 2020-12) を作成してください。
+
+GeoEnclosure-Handoff-1.0 の manifest・undecided_ledger・handoff_record、およびこれらを束ねた handoff_bundle の4形式すべてを単一ファイルで厳格検証できる JSON Schema (Draft 2020-12) の完全版です。
+
+トップレベルの artifact_kind によって対象スキーマを切り替え、すべてのオブジェクトで additionalProperties: false（Fail-Closed）を強制しています。数値区間には素の JSON 浮動小数点数を禁止して外向き丸め前提の厳密文字列表現のみを許可し、Type A〜D ごとの必須ガード条件（Type D の剰余項バウンドなど）も if / then と contains で Gate 0 段階から早期検出します。
+1. 完全版 JSON Schema（geoenclosure-handoff-1.0.schema.json）
+JSON
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geoenclosure.org/schemas/handoff-1.0.schema.json",
+  "title": "GeoEnclosure-Handoff-1.0 Gate 0 Validation Schema",
+  "description": "Strict Fail-Closed JSON Schema (Draft 2020-12) for validating GeoEnclosure manifest, undecided_ledger, handoff_record, and handoff_bundle artifacts at Gate 0.",
+  "type": "object",
+  "required": ["schema_version", "artifact_kind"],
+  "properties": {
+    "schema_version": {
+      "const": "GeoEnclosure-Handoff-1.0"
+    },
+    "artifact_kind": {
+      "enum": [
+        "manifest",
+        "undecided_ledger",
+        "handoff_record",
+        "handoff_bundle"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "artifact_kind": { "const": "manifest" } },
+        "required": ["artifact_kind"]
+      },
+      "then": { "$ref": "#/$defs/ManifestDocument" }
+    },
+    {
+      "if": {
+        "properties": { "artifact_kind": { "const": "undecided_ledger" } },
+        "required": ["artifact_kind"]
+      },
+      "then": { "$ref": "#/$defs/UndecidedLedgerDocument" }
+    },
+    {
+      "if": {
+        "properties": { "artifact_kind": { "const": "handoff_record" } },
+        "required": ["artifact_kind"]
+      },
+      "then": { "$ref": "#/$defs/HandoffRecordDocument" }
+    },
+    {
+      "if": {
+        "properties": { "artifact_kind": { "const": "handoff_bundle" } },
+        "required": ["artifact_kind"]
+      },
+      "then": { "$ref": "#/$defs/HandoffBundleDocument" }
+    }
+  ],
+  "$defs": {
+    "ExactScalarString": {
+      "title": "Exact Finite Scalar String",
+      "description": "Finite scalar serialized as an exact decimal, C99/IEEE-754 hex float, or exact rational string. Raw JSON numbers, NaN, and Infinity are forbidden.",
+      "type": "string",
+      "oneOf": [
+        {
+          "title": "DecimalString",
+          "pattern": "^[+-]?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$"
+        },
+        {
+          "title": "HexFloatString",
+          "pattern": "^[+-]?0[xX](?:[0-9a-fA-F]+(?:\\.[0-9a-fA-F]*)?|\\.[0-9a-fA-F]+)[pP][+-]?[0-9]+$"
+        },
+        {
+          "title": "RationalString",
+          "pattern": "^[+-]?[0-9]+/[1-9][0-9]*$"
+        }
+      ]
+    },
+    "ClosedInterval": {
+      "title": "Outward-Rounded Closed Interval [lo, hi]",
+      "description": "Two-element tuple [lo, hi] of ExactScalarString. Ordering lo <= hi must additionally be checked by Reader after outward-directed parsing.",
+      "type": "array",
+      "prefixItems": [
+        { "$ref": "#/$defs/ExactScalarString" },
+        { "$ref": "#/$defs/ExactScalarString" }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "Sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._:-]{1,127}$"
+    },
+    "TheoremId": {
+      "description": "Registered theorem identifier in GeoEncloseReader (e.g., THM-KERR-COROTATION_CUBIC-V1).",
+      "type": "string",
+      "pattern": "^THM-[A-Z0-9]+-[A-Z0-9_]+-V[0-9]+$"
+    },
+    "ExpressionId": {
+      "description": "Registered expression identifier for independent outward-rounded replay (e.g., EXPR-KERR-Q0_SLOPE-V1).",
+      "type": "string",
+      "pattern": "^EXPR-[A-Z0-9]+-[A-Z0-9_]+-V[0-9]+$"
+    },
+    "AxisIntervalMap": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/ClosedInterval"
+      }
+    },
+    "CellBox": {
+      "type": "object",
+      "required": ["parameters"],
+      "properties": {
+        "parameters": { "$ref": "#/$defs/AxisIntervalMap" },
+        "state_region": { "$ref": "#/$defs/AxisIntervalMap" }
+      },
+      "additionalProperties": false
+    },
+    "BoundaryConvention": {
+      "type": "object",
+      "required": [
+        "convention_id",
+        "domain_interval",
+        "endpoint_inclusion",
+        "excluded_measure_zero_set",
+        "excluded_set_codimension"
+      ],
+      "properties": {
+        "convention_id": { "$ref": "#/$defs/Identifier" },
+        "domain_interval": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "endpoint_inclusion": {
+          "enum": [
+            "closed",
+            "open",
+            "half_open_left",
+            "half_open_right",
+            "punctured"
+          ]
+        },
+        "excluded_measure_zero_set": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "excluded_set_codimension": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alternate_convention_note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "additionalProperties": false
+    },
+    "ArtifactRef": {
+      "type": "object",
+      "required": ["path", "sha256", "record_count"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "sha256": { "$ref": "#/$defs/Sha256Hex" },
+        "record_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "SolverMetadata": {
+      "type": "object",
+      "required": ["name", "version", "interval_library", "rounding_guarantee"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "interval_library": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "rounding_guarantee": {
+          "enum": ["directed_outward_hw", "directed_outward_mpfr", "exact_rational"]
+        },
+        "git_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SingularityType": {
+      "enum": [
+        "TYPE_A_TRANSVERSE_CODIM1",
+        "TYPE_B_ENDPOINT_COLLISION",
+        "TYPE_C_SYMMETRY_BOUNDARY",
+        "TYPE_D_HIGHER_CODIM_CORNER"
+      ]
+    },
+    "NumericalGuard": {
+      "type": "object",
+      "required": [
+        "name",
+        "role",
+        "expression_id",
+        "expression",
+        "interval_bound",
+        "required_condition",
+        "rounding_mode"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "role": {
+          "enum": [
+            "non_degeneracy",
+            "transversality",
+            "sign_flip",
+            "endpoint_slope",
+            "convexity_monotonicity",
+            "equivalence",
+            "remainder_dominance",
+            "auxiliary"
+          ]
+        },
+        "expression_id": { "$ref": "#/$defs/ExpressionId" },
+        "expression": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "interval_bound": { "$ref": "#/$defs/ClosedInterval" },
+        "required_condition": {
+          "enum": [
+            "strictly_positive",
+            "strictly_negative",
+            "non_zero",
+            "non_negative",
+            "non_positive",
+            "dominates_remainder"
+          ]
+        },
+        "rounding_mode": {
+          "const": "outward"
+        },
+        "passed": {
+          "description": "Informational solver flag only; GeoEncloseReader must never trust this flag without re-checking interval_bound and replay.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AnalyticReduction": {
+      "type": "object",
+      "required": [
+        "theorem_id",
+        "transformation",
+        "theorem_applied",
+        "local_model"
+      ],
+      "properties": {
+        "theorem_id": { "$ref": "#/$defs/TheoremId" },
+        "transformation": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "theorem_applied": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "local_model": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "equivalence_note": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "restricted_parameter_plane": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "remainder_order": { "type": "integer", "minimum": 2 }
+      },
+      "additionalProperties": false
+    },
+    "ClosureClaim": {
+      "type": "object",
+      "required": [
+        "bulk_classification",
+        "on_manifold_classification",
+        "residual_undecided_measure",
+        "residual_codimension"
+      ],
+      "properties": {
+        "bulk_classification": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "on_manifold_classification": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "residual_undecided_measure": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "residual_codimension": { "type": "integer", "minimum": 1 },
+        "adjacent_bulk_classes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "ManifestDocument": {
+      "title": "GeoEnclosure-Handoff-1.0 Manifest",
+      "type": "object",
+      "required": [
+        "schema_version",
+        "artifact_kind",
+        "package_id",
+        "created_utc",
+        "problem_domain",
+        "ambient_dimension",
+        "parameter_domain",
+        "boundary_convention",
+        "solver_metadata",
+        "undecided_ledger_ref",
+        "handoff_collection_ref"
+      ],
+      "properties": {
+        "schema_version": { "const": "GeoEnclosure-Handoff-1.0" },
+        "artifact_kind": { "const": "manifest" },
+        "package_id": { "$ref": "#/$defs/Identifier" },
+        "created_utc": { "type": "string", "format": "date-time" },
+        "problem_domain": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ambient_dimension": { "type": "integer", "minimum": 1 },
+        "parameter_domain": { "$ref": "#/$defs/AxisIntervalMap" },
+        "boundary_convention": { "$ref": "#/$defs/BoundaryConvention" },
+        "solver_metadata": { "$ref": "#/$defs/SolverMetadata" },
+        "undecided_ledger_ref": { "$ref": "#/$defs/ArtifactRef" },
+        "handoff_collection_ref": { "$ref": "#/$defs/ArtifactRef" },
+        "notes": { "type": "string", "maxLength": 2000 }
+      },
+      "additionalProperties": false
+    },
+    "UndecidedBoxEntry": {
+      "type": "object",
+      "required": ["box_id", "cell_box", "reason_code"],
+      "properties": {
+        "box_id": { "$ref": "#/$defs/Identifier" },
+        "cell_box": { "$ref": "#/$defs/CellBox" },
+        "reason_code": {
+          "enum": [
+            "SIGN_CONTAINS_ZERO",
+            "JACOBIAN_SINGULAR",
+            "ENDPOINT_ROOT_COLLISION",
+            "MAX_SUBDIVISION_DEPTH",
+            "PARAMETER_BOUNDARY_HIT"
+          ]
+        },
+        "subdivision_depth": { "type": "integer", "minimum": 0 },
+        "adjacent_bulk_classes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "UndecidedLedgerDocument": {
+      "title": "GeoEnclosure-Handoff-1.0 Undecided Box Ledger",
+      "type": "object",
+      "required": [
+        "schema_version",
+        "artifact_kind",
+        "package_id",
+        "total_boxes",
+        "boxes"
+      ],
+      "properties": {
+        "schema_version": { "const": "GeoEnclosure-Handoff-1.0" },
+        "artifact_kind": { "const": "undecided_ledger" },
+        "package_id": { "$ref": "#/$defs/Identifier" },
+        "total_boxes": { "type": "integer", "minimum": 0 },
+        "boxes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/UndecidedBoxEntry" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "HandoffRecordDocument": {
+      "title": "GeoEnclosure-Handoff-1.0 Analytic Handoff Certificate",
+      "type": "object",
+      "required": [
+        "schema_version",
+        "artifact_kind",
+        "handoff_id",
+        "package_id",
+        "covered_box_ids",
+        "problem_domain",
+        "boundary_convention",
+        "cell_box",
+        "singularity_type",
+        "analytic_reduction",
+        "numerical_guards",
+        "closure_claim"
+      ],
+      "properties": {
+        "schema_version": { "const": "GeoEnclosure-Handoff-1.0" },
+        "artifact_kind": { "const": "handoff_record" },
+        "handoff_id": { "$ref": "#/$defs/Identifier" },
+        "package_id": { "$ref": "#/$defs/Identifier" },
+        "covered_box_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/Identifier" }
+        },
+        "problem_domain": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "boundary_convention": { "$ref": "#/$defs/BoundaryConvention" },
+        "cell_box": { "$ref": "#/$defs/CellBox" },
+        "singularity_type": { "$ref": "#/$defs/SingularityType" },
+        "analytic_reduction": { "$ref": "#/$defs/AnalyticReduction" },
+        "numerical_guards": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/NumericalGuard" }
+        },
+        "closure_claim": { "$ref": "#/$defs/ClosureClaim" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "singularity_type": { "const": "TYPE_A_TRANSVERSE_CODIM1" } },
+            "required": ["singularity_type"]
+          },
+          "then": {
+            "allOf": [
+              {
+                "properties": {
+                  "numerical_guards": {
+                    "contains": {
+                      "properties": { "role": { "const": "non_degeneracy" } },
+                      "required": ["role"]
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "numerical_guards": {
+                    "contains": {
+                      "properties": {
+                        "role": { "enum": ["transversality", "sign_flip"] }
+                      },
+                      "required": ["role"]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": { "singularity_type": { "const": "TYPE_B_ENDPOINT_COLLISION" } },
+            "required": ["singularity_type"]
+          },
+          "then": {
+            "properties": {
+              "boundary_convention": {
+                "required": ["alternate_convention_note"]
+              },
+              "analytic_reduction": {
+                "required": ["equivalence_note"]
+              },
+              "numerical_guards": {
+                "contains": {
+                  "properties": { "role": { "const": "endpoint_slope" } },
+                  "required": ["role"]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "singularity_type": { "const": "TYPE_C_SYMMETRY_BOUNDARY" } },
+            "required": ["singularity_type"]
+          },
+          "then": {
+            "properties": {
+              "analytic_reduction": {
+                "required": ["restricted_parameter_plane"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "singularity_type": { "const": "TYPE_D_HIGHER_CODIM_CORNER" } },
+            "required": ["singularity_type"]
+          },
+          "then": {
+            "allOf": [
+              {
+                "properties": {
+                  "analytic_reduction": {
+                    "required": ["remainder_order"]
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "numerical_guards": {
+                    "contains": {
+                      "properties": { "role": { "const": "non_degeneracy" } },
+                      "required": ["role"]
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "numerical_guards": {
+                    "contains": {
+                      "properties": {
+                        "role": { "const": "remainder_dominance" },
+                        "required_condition": {
+                          "enum": ["dominates_remainder", "strictly_positive"]
+                        }
+                      },
+                      "required": ["role", "required_condition"]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "HandoffBundleDocument": {
+      "title": "GeoEnclosure-Handoff-1.0 Self-Contained Verification Bundle",
+      "type": "object",
+      "required": [
+        "schema_version",
+        "artifact_kind",
+        "manifest",
+        "undecided_ledger",
+        "handoffs"
+      ],
+      "properties": {
+        "schema_version": { "const": "GeoEnclosure-Handoff-1.0" },
+        "artifact_kind": { "const": "handoff_bundle" },
+        "manifest": { "$ref": "#/$defs/ManifestDocument" },
+        "undecided_ledger": { "$ref": "#/$defs/UndecidedLedgerDocument" },
+        "handoffs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/HandoffRecordDocument" }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
+
+2. 設計上の重要ポイント（Draft 2020-12 準拠）
+
+    外向き丸め前提の厳密スカラー型（ExactScalarString）： 素の JSON number を禁止し、10進指数文字列・C99 16進浮動小数点（例："0x1.921fb54442d18p+1"）・厳密有理数（例："355/113"）の3形式だけを許容します。これにより、NaN や Infinity、暗黙の最近接丸めによる精度劣化を Gate 0 で遮断できます。なお、実験途中のログで素の float や rounding_mode: "unverified" を DIAGNOSTIC_ONLY（GER-H004）として受け入れたい場合は、この厳密スキーマを CERTIFIED モード用とし、診断モードのみ別パーサで緩和するのが安全です。
+
+    prefixItems + items: false による厳密タプル検証： Draft 2020-12 の仕様に従い、区間 [lo, hi] を配列型 items ではなく prefixItems で定義しています。
+
+    類型別ガードの早期強制（allOf + if / then + contains）： Type A の非退化・横断ガード、Type B の規約注記・等価性注記・端点勾配ガード、Type C の制限面宣言、Type D の remainder_order と remainder_dominance ガードを、すべて Gate 0 段階で機械的に検出できます。なお、Type A・D のように同一配列へ複数の contains 条件を課す場合は、Draft 2020-12 の規則上 allOf で配列制約を分割しています。
+
+    additionalProperties: false と条件付き必須の両立： equivalence_note や restricted_parameter_plane などの条件付き項目を親の properties 側に事前宣言したうえで、if / then からは required のみを課しているため、未知フィールドの混入を許さず Fail-Closed を維持できます。
+
+3. JSON Schema（静的 Gate 0）と Reader（動的チェック）の責務境界
+
+JSON Schema は純粋な構造・正規表現バリデータであるため、数値の大小比較やファイル間ハッシュ照合は直後の Reader 実行段階へ引き継ぎます。
+チェック項目	JSON Schema (Gate 0 静的検証)	GeoEncloseReader (動的検証・エラーコード)
+必須項目・未知項目・型・schema_version	完全検証	失敗を GER-H001 (FATAL) へ写像
+外向き丸め文字列形式・NaN/Inf 排除	完全検証（ExactScalarString）	素の float 検出時に GER-H004 (DIAG_DOWNGRADE) へ分岐可能
+theorem_id / expression_id の命名規約	完全検証（正規表現）	レジストリ実在確認（GER-H305 / GER-H501）
+類型別（Type A〜D）の必須ガード存在	完全検証（if/then + contains）	ガード値の 0 分離と独立再評価（GER-H301〜H405）
+区間順序 lo≤hi の数値検証	対象外（文字列比較不可）	外向き丸めパース直後に検証（GER-H003）
+SHA-256 照合・total_boxes == len(boxes)	対象外（ファイル外・動的長）	台帳読込時に照合（GER-H002）
+未決箱の完全被覆・規約の一貫性	対象外（レコード横断計算）	Gate 1・Gate 2 で検証（GER-H101, GER-H201）
+4. Python での Gate 0 バリデーション実行例
+
+Python の jsonschema（4.18 以降）を使うと、上記スキーマをそのまま Draft202012Validator に渡して Gate 0 を実行できます。Draft 2020-12 では format: "date-time" がデフォルトで検証されないため、FormatChecker() を明示的に渡します。
+Python
+
+import json
+from pathlib import Path
+from jsonschema import Draft202012Validator, FormatChecker
+
+schema = json.loads(Path("geoenclosure-handoff-1.0.schema.json").read_text(encoding="utf-8"))
+validator = Draft202012Validator(schema, format_checker=FormatChecker())
+
+def run_gate0_schema_check(artifact_path: Path) -> list[dict]:
+    instance = json.loads(artifact_path.read_text(encoding="utf-8"))
+    findings = []
+    for err in sorted(validator.iter_errors(instance), key=lambda e: list(e.path)):
+        path_str = ".".join(str(p) for p in err.absolute_path) or "<root>"
+        code = "GER-H001"
+        if "remainder_dominance" in err.message or "remainder_order" in err.message:
+            code = "GER-H404"
+        elif "ExactScalarString" in str(err.schema.get("title", "")):
+            code = "GER-H003"
+        findings.append({
+            "code": code,
+            "severity": "FATAL",
+            "path": path_str,
+            "message": err.message,
+        })
+    return findings
+
+このスキーマをリポジトリに配置しておけば、manifest.json・undecided_ledger.json・各 handoff_*.json のいずれもコミット前や CI 上で単一コマンドにより Gate 0 検査にかけられ、その後に GeoEncloseReader の数値・幾何ゲート（G1〜G5）へ安全に渡せます。
