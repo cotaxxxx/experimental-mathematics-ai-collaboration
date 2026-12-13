@@ -44,3 +44,9 @@
 
 - 監査 `CHAT_AUDIT_EXPERIMENT_3_1_RESULTS_20261214.md`（29cd7f9）を受けて、**3-1 の結果を採用し、短報へ進む.**
 - 短報は英語が正本（2-2 と同じ）。漏れの件は短報の「ずれの記録」に chat の誤りとして書く。
+
+## 裁定：短報の表題（Judge、2026-12-14 07:1x JST、ボタン、chat の推奨どおり）
+
+- 表題は今の案のまま：**GeoEnclosure Experiment 3-1: Steady States of a Cooled Stirred-Tank Reactor — Two Independent Bundles Draw the Same Map, Including a Band with Five States**。
+- 副題は査読 3 の直しの後の文（76e2728）：The first use of the GeoEnclosure software package on a problem whose answer its user did not know; the two bundles agree on every cell that both count.
+- 文献 [3] は著者（C. A. Pikios、博士論文、ヒューストン大学、1977）が分かったので残す。残すか落とすかの判断は不要になった。
