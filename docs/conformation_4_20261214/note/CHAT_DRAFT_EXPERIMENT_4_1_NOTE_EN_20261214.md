@@ -108,5 +108,5 @@ GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) under the a
 
 [1] K. Furuta, GeoEnclosure research note, Zenodo, doi:10.5281/zenodo.24421364.
 [2] D. Gruzman, A. Karton, J. M. L. Martin, Performance of ab initio and density functional methods for conformational equilibria of CnH2n+2 alkane isomers (n = 2–8), arXiv:0907.3110 (2009).
-[3] J. Zheng, T. Yu, E. Papajak, I. M. Alecu, S. L. Mielke, D. G. Truhlar, Practical methods for including torsional anharmonicity in thermochemical calculations on complex molecules: the internal-coordinate multi-structural approximation, Phys. Chem. Chem. Phys. 13 (2011) 10885–10907.
+[3] J. Zheng, T. Yu, E. Papajak, I. M. Alecu, S. L. Mielke, D. G. Truhlar, Practical methods for including torsional anharmonicity in thermochemical calculations on complex molecules: the internal-coordinate multi-structural approximation, Phys. Chem. Chem. Phys. 13 (2011) 10885–10907, doi:10.1039/C0CP02644A.
 [4] I. Membrillo-Solis, M. Pirashvili, L. Steinberg, J. Brodzki, J. G. Frey, Topology and geometry of molecular conformational spaces and energy landscapes, arXiv:1907.07770 (2019).
