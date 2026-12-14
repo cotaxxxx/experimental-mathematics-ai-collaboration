@@ -107,3 +107,9 @@ chat の推奨はどちらも同じだった。
 ## 追記：1.0 の系列 4 の範囲（Judge、2026-12-14 10:50 JST）
 
 - 系列 4 は 4 本：4-1 立体配座、4-2 量子もつれ、4-3 シュレーディンガー方程式の固有値問題、4-4 量子カオス。**1.0 はこの 4 本すべてで完成。** 07:14 の「系列 4 は 4-1・4-2 で完成」を置き換える。詳しくは `../conformation_4_20261214/JUDGE_RULING_SERIES_4_CONFORMATION_20261214.md`。
+
+## 裁定：Claude Code の役（Judge、2026-12-14 11:34 JST、ボタン。chat の推奨「系列 4 に取っておく」とは違う）
+
+- Judge：「明日16時codeが復帰」→ **Claude Code はソフト開発を手伝う。**
+- 分担（chat の案）：コードと `package/README.md` の警告の節は Astra。Claude Code は部品の外側（SECURITY.md、CITATION.cff、CHANGELOG、Issue の型）、文書とコードの突き合わせ、main への合流の下見。依頼：`REQUEST_CLAUDE_CODE_GE_RELEASE_PREP_0_3_0_20261214.md`。
+- 角度の試験の Claude は前回と同じく新しい会話（事前登録のまま）。
