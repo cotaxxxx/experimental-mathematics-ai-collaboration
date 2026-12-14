@@ -63,3 +63,7 @@
 ## 裁定：4-1 検算の束（Muse v1）の本番を研究 PC で流す（Judge、2026-12-14 17:3x JST、ボタン、chat の推奨どおり）
 
 - 監査 `CHAT_AUDIT_MUSE_EXPERIMENT_4_1_CHECK_V1_20261214.md`（受け入れ）。依頼 `REQUEST_DIG_EXPERIMENT_4_1_CHECK_FULL_20261214.md`。結果は封をしたまま（報告はハッシュと時間だけ）。突き合わせの台本 `chat_checks/compare_4_1.py`（SHA-256 `8d0fd8e0af57fbd49907381d04e3e5ee87101f30710d67fa547d05238bb517fc`）は、どの本番の結果より前に commit 済み（0ec1899）。
+
+## 4-4 の保留が解けた・4-5 を足す（Judge、2026-12-14 21:28 JST）
+
+- 「4-4入れて4-5総評入れよう」：4-4（量子カオス）は 1.0 に入れる。4-5 は系列 4 の総評（新しい計算なし）。12/25 の「GeoEnclosure 1.0 まとめ」に入る（`../ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md`）。
