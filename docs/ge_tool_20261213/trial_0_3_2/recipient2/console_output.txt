@@ -1,0 +1,196 @@
+GeoEnclosure sin(x) = x/3 offline trial
+Started UTC: 2026-12-14T22:53:04.033744+00:00
+Command: ["/workspace/scratch/6c80ef5f9136/run_tasks.py", "/workspace/scratch/6c80ef5f9136/input/geoenclosure-0.3.2.zip", "--out", "/workspace/scratch/6c80ef5f9136/sin_x_run"]
+Python: 3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]
+Archive: /workspace/scratch/6c80ef5f9136/input/geoenclosure-0.3.2.zip
+Archive SHA-256: 055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596
+README.md SHA-256: 3956f2d2bfb4c5d8a1618a34a54ad67b3634929a7dba036e324c177823cc6ad1
+API.md SHA-256: e497c6f92c4ef9d51cd07335ab7886540f2290717a40caa31cb9e44e6a80129d
+LEDGER_FORMAT.md SHA-256: d232207412c7d14b0fc08788df6a8c9fccf08ebfaac6f91a7c30ae495b0f5f9d
+Selected backend: stdlib
+No installation or network access is performed by this script.
+
+SELFTEST BEGIN 2026-12-14T22:53:04.035698+00:00
+BACKEND stdlib
+test_angle_endpoint_rounding (__main__.Tests.test_angle_endpoint_rounding) ... ok
+test_angle_exact (__main__.Tests.test_angle_exact) ... ok
+test_angle_extrema (__main__.Tests.test_angle_extrema) ... ok
+test_angle_grammar (__main__.Tests.test_angle_grammar) ... ok
+test_angle_grid (__main__.Tests.test_angle_grid) ... ok
+test_angle_limits (__main__.Tests.test_angle_limits) ... ok
+test_angle_monotone (__main__.Tests.test_angle_monotone) ... ok
+test_angle_near_critical_points (__main__.Tests.test_angle_near_critical_points) ... ok
+test_angle_reject_legacy (__main__.Tests.test_angle_reject_legacy) ... ok
+test_angle_replay (__main__.Tests.test_angle_replay) ... ok
+test_backend_mismatch (__main__.Tests.test_backend_mismatch) ... ok
+test_budget_order (__main__.Tests.test_budget_order) ... ok
+test_classifier_chdir (__main__.Tests.test_classifier_chdir) ... ok
+test_contact_and_pivot (__main__.Tests.test_contact_and_pivot) ... ok
+test_equal_volume_duplicate (__main__.Tests.test_equal_volume_duplicate) ... ok
+test_exact_negation_across_precisions (__main__.Tests.test_exact_negation_across_precisions) ... ok
+test_exact_zero (__main__.Tests.test_exact_zero) ... ok
+test_exp_log_close_to_grid (__main__.Tests.test_exp_log_close_to_grid) ... ok
+test_exp_log_exact (__main__.Tests.test_exp_log_exact) ... ok
+test_exp_log_grammar (__main__.Tests.test_exp_log_grammar) ... ok
+test_exp_log_limits (__main__.Tests.test_exp_log_limits) ... ok
+test_exp_log_monotone (__main__.Tests.test_exp_log_monotone) ... ok
+test_exp_log_replay (__main__.Tests.test_exp_log_replay) ... ok
+test_fixed_width_fraction (__main__.Tests.test_fixed_width_fraction) ... ok
+test_interval_corners (__main__.Tests.test_interval_corners) ... ok
+test_json_ascii_integer (__main__.Tests.test_json_ascii_integer) ... ok
+test_json_duplicate_key (__main__.Tests.test_json_duplicate_key) ... ok
+test_json_exponent (__main__.Tests.test_json_exponent) ... ok
+test_json_negative_zero (__main__.Tests.test_json_negative_zero) ... ok
+test_json_nonfinite (__main__.Tests.test_json_nonfinite) ... ok
+test_json_unpaired_surrogate (__main__.Tests.test_json_unpaired_surrogate) ... ok
+test_last_call_split (__main__.Tests.test_last_call_split) ... ok
+test_legacy_reject_new_syntax_and_states (__main__.Tests.test_legacy_reject_new_syntax_and_states) ... ok
+test_legacy_replay (__main__.Tests.test_legacy_replay) ... ok
+test_missing_header_stops (__main__.Tests.test_missing_header_stops) ... ok
+test_missing_leaf (__main__.Tests.test_missing_leaf) ... ok
+test_non_integral_fraction (__main__.Tests.test_non_integral_fraction) ... ok
+test_pickle_interval_and_box (__main__.Tests.test_pickle_interval_and_box) ... ok
+test_pickle_result_records (__main__.Tests.test_pickle_result_records) ... ok
+test_pickle_revalidates_bounds (__main__.Tests.test_pickle_revalidates_bounds) ... ok
+test_precision_and_sqrt (__main__.Tests.test_precision_and_sqrt) ... ok
+test_probe_validation_and_freezing (__main__.Tests.test_probe_validation_and_freezing) ... ok
+test_rationals (__main__.Tests.test_rationals) ... ok
+test_raw_hash_and_whitespace (__main__.Tests.test_raw_hash_and_whitespace) ... ok
+test_replay_mismatch (__main__.Tests.test_replay_mismatch) ... ok
+test_section_8 (__main__.Tests.test_section_8) ... ok
+test_split_after_budget (__main__.Tests.test_split_after_budget) ... ok
+test_state_and_interval_replay (__main__.Tests.test_state_and_interval_replay) ... ok
+test_strict_fields (__main__.Tests.test_strict_fields) ... ok
+test_summary_tamper (__main__.Tests.test_summary_tamper) ... ok
+test_tiling (__main__.Tests.test_tiling) ... ok
+test_unique_and_no_root (__main__.Tests.test_unique_and_no_root) ... ok
+test_unregistered_exclusion_and_header_first (__main__.Tests.test_unregistered_exclusion_and_header_first) ... ok
+test_user_errors_propagate (__main__.Tests.test_user_errors_propagate) ... ok
+test_v02_exp_log (__main__.Tests.test_v02_exp_log) ... ok
+test_v02_replay (__main__.Tests.test_v02_replay) ... ok
+test_v030_replay (__main__.Tests.test_v030_replay) ... ok
+test_v031_replay (__main__.Tests.test_v031_replay) ... ok
+test_verify_backend_type (__main__.Tests.test_verify_backend_type) ... ok
+test_version_mismatch (__main__.Tests.test_version_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 0.377s
+
+OK
+FAILURES 0
+SELFTEST EXIT STATUS: 0
+SELFTEST END 2026-12-14T22:53:04.699376+00:00
+Package imported directly from: /workspace/scratch/6c80ef5f9136/input/geoenclosure-0.3.2.zip/geoenclosure/ledger.py
+Precision bits: 128
+Fixed anchors (radians): -3, -17/8, -5/4, -3/8, 0, 1/2, 11/8, 9/4, 25/8, 4
+Probe 0: F(X) = sin(X) - X/3
+Probe 1: F'(X) = cos(X) - 1/3
+Probe 2: F(-3)
+Probe 3: F(-17/8)
+Probe 4: F(-5/4)
+Probe 5: F(-3/8)
+Probe 6: F(0)
+Probe 7: F(1/2)
+Probe 8: F(11/8)
+Probe 9: F(9/4)
+Probe 10: F(25/8)
+Probe 11: F(4)
+[master (root-commit) 9eb6512] Register pilot header and classifier before calculation
+ 3 files changed, 402 insertions(+)
+ create mode 100644 pilot_header.jsonl
+ create mode 100644 run_tasks.py
+ create mode 100644 source_zip_sha256.txt
+PREREGISTRATION: {"commit": "9eb6512afe4d990135d18660b3b2345e5e310d56", "commit_time": "2026-12-15T07:53:04+09:00", "header_matches_git": true, "header_sha256": "a81f00aabbf8bb4200350c9e29c3710a86743adfb58487ddcf1481e906e5c998", "run": "pilot", "script_matches_git": true, "script_sha256": "847fb0d2efbcae446170bb060731b558463646be93bf9907d6983f1ca390f616"}
+
+COVER BEGIN: pilot 2026-12-14T22:53:04.772372+00:00
+COVER END: pilot elapsed_seconds= 0.008309
+Exact registered first-line match: True
+PACKAGE CHECK: {"all_leaves_selected": [0, 1, 2, 3], "replay_status_counts": {"INTERVAL_MATCH": 48}, "structure_accounting_hash": "PASS", "tiling_leaves": 4, "tiling_splits": 3, "tiling_volume": "7/2"}
+Checker scope: observations and accounting; it does not rerun or validate the classifier.
+LEAF 0: box=[['-3', '-5/4']] depth=1 decision=DECIDED label=roots=1 reason_code=ANSWER; roots=1: F(-3) is POS, F(-17/8) is NEG, and F'(X) is NEG; continuity gives an interior root, strict monotonicity gives uniqueness
+LEAF 1: box=[['-5/4', '-13/16']] depth=3 decision=NO_SOLUTION label=None reason_code=NO_SOLUTION; NO_SOLUTION: 0 is outside the recorded interval F(X)
+LEAF 2: box=[['-13/16', '-3/8']] depth=3 decision=NO_SOLUTION label=None reason_code=NO_SOLUTION; NO_SOLUTION: 0 is outside the recorded interval F(X)
+LEAF 3: box=[['-3/8', '1/2']] depth=2 decision=DECIDED label=roots=1 reason_code=ANSWER; roots=1: F(0) is exactly zero, 0 is strictly interior, and F'(X) is POS
+RESULT: {"budget": 31, "budget_fraction": "7/31", "calls": 7, "elapsed_seconds": 0.008308626000143704, "evidence_grade": "DIAGNOSTIC_ONLY", "ledger_sha256": "75cd5b54923a887c67604b3b9e4355366f29082354142d0bae4999fa15401ffb", "max_leaf_depth": 3, "replay_status_counts": {"INTERVAL_MATCH": 48}, "root_boxes": [[["-3", "-5/4"]], [["-3/8", "1/2"]]], "root_count_kind": "total", "roots": 2, "run": "pilot", "totals": {"claimed": {"leaf_fraction": "1", "leaves": 4, "volume": "7/2", "volume_fraction": "1"}, "excluded": {"leaf_fraction": "0", "leaves": 0, "volume": "0", "volume_fraction": "0"}, "total": {"leaf_fraction": "1", "leaves": 4, "volume": "7/2", "volume_fraction": "1"}, "undecided": {"leaf_fraction": "0", "leaves": 0, "volume": "0", "volume_fraction": "0"}}}
+
+PACKAGE-GENERATED CLAIMS BEGIN
+# GeoEnclosure 0.3
+
+    problem = Pilot: sin(x) = x/3 on [-3, 1/2]
+    formula = F(x) = sin(x) - x/3; F'(x) = cos(x) - 1/3; x in radians. Probes: F(X), F'(X), then F(q) in this exact anchor order: -3, -17/8, -5/4, -3/8, 0, 1/2, 11/8, 9/4, 25/8, 4. No reduction is used.
+    axis 0 = x [-3,1/2]
+    claim = Count all real zeros of F in this closed position interval. A roots=1 leaf has a strictly signed derivative and either an exact-zero interior anchor or opposite strict signs at two distinct anchors within the leaf. NO_SOLUTION requires a strict F(X) sign, or a strict derivative and equal strict signs at both actual endpoints. Sum positive leaf counts only as a total if excluded and undecided are both zero; otherwise the sum is only a lower bound.
+    boundaries = Include both endpoints of the original domain and every leaf. Shared faces belong to both interval enclosures. Count a root only if strictly inside its leaf; NO_SOLUTION applies to the entire closed leaf. Any unresolved possible boundary root remains undecided at the stated stopping limit.
+    singularities = F is smooth throughout this domain. A derivative interval containing zero does not establish singularity or absence of roots; split or leave undecided.
+    excluded = なし
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 7 / 31
+    limits = Maximum outer midpoint-bisection depth 4, root at depth 0, only axis 0. At most one interval residual test, one interval derivative test, and ten fixed-anchor residual tests per classifier call. Inner search and its call limit: なし. No new anchors or precision changes during a run. If still inconclusive at the depth cap, return UNDECIDED/DEPTH. Driver budget exhaustion produces UNDECIDED/BUDGET.
+    backend = stdlib
+    ledger_sha256 = 75cd5b54923a887c67604b3b9e4355366f29082354142d0bae4999fa15401ffb
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 4 | 1 | 7/2 | 1 |
+| 除外 excluded | 0 | 0 | 0 | 0 |
+| 未決 undecided | 0 | 0 | 0 | 0 |
+| 全体 total | 4 | 1 | 7/2 | 1 |
+
+## 内訳
+
+    主張 claimed DECIDED ANSWER 2 21/8 3/4 roots=1
+    主張 claimed NO_SOLUTION NO_SOLUTION 2 7/8 1/4 -
+PACKAGE-GENERATED CLAIMS END
+
+FULL-RUN LIMIT SELECTION: {"budget": 63, "maximum_depth": 8, "pilot_undecided_leaves": 0, "rule": "budget=max(63,4*pilot_calls+1); depth=max(8,pilot_max_leaf_depth+2)"}
+[master 56e12dd] Register main header and classifier before calculation
+ 1 file changed, 1 insertion(+)
+ create mode 100644 main_header.jsonl
+PREREGISTRATION: {"commit": "56e12ddf14b5dc89014f856d920c4f08082b00ac", "commit_time": "2026-12-15T07:53:04+09:00", "header_matches_git": true, "header_sha256": "ce245014c0db97a97f144f729bb6df841ccabd584fd3ac0c6a9f57edaa87770c", "run": "main", "script_matches_git": true, "script_sha256": "847fb0d2efbcae446170bb060731b558463646be93bf9907d6983f1ca390f616"}
+
+COVER BEGIN: main 2026-12-14T22:53:04.817097+00:00
+COVER END: main elapsed_seconds= 0.012716
+Exact registered first-line match: True
+PACKAGE CHECK: {"all_leaves_selected": [0, 1, 2, 3, 4, 5, 6], "replay_status_counts": {"INTERVAL_MATCH": 84}, "structure_accounting_hash": "PASS", "tiling_leaves": 7, "tiling_splits": 6, "tiling_volume": "7"}
+Checker scope: observations and accounting; it does not rerun or validate the classifier.
+LEAF 0: box=[['-3', '-5/4']] depth=2 decision=DECIDED label=roots=1 reason_code=ANSWER; roots=1: F(-3) is POS, F(-17/8) is NEG, and F'(X) is NEG; continuity gives an interior root, strict monotonicity gives uniqueness
+LEAF 1: box=[['-5/4', '-13/16']] depth=4 decision=NO_SOLUTION label=None reason_code=NO_SOLUTION; NO_SOLUTION: 0 is outside the recorded interval F(X)
+LEAF 2: box=[['-13/16', '-3/8']] depth=4 decision=NO_SOLUTION label=None reason_code=NO_SOLUTION; NO_SOLUTION: 0 is outside the recorded interval F(X)
+LEAF 3: box=[['-3/8', '1/2']] depth=3 decision=DECIDED label=roots=1 reason_code=ANSWER; roots=1: F(0) is exactly zero, 0 is strictly interior, and F'(X) is POS
+LEAF 4: box=[['1/2', '11/8']] depth=3 decision=NO_SOLUTION label=None reason_code=NO_SOLUTION; NO_SOLUTION: 0 is outside the recorded interval F(X)
+LEAF 5: box=[['11/8', '9/4']] depth=3 decision=NO_SOLUTION label=None reason_code=NO_SOLUTION; NO_SOLUTION: 0 is outside the recorded interval F(X)
+LEAF 6: box=[['9/4', '4']] depth=2 decision=DECIDED label=roots=1 reason_code=ANSWER; roots=1: F(9/4) is POS, F(25/8) is NEG, and F'(X) is NEG; continuity gives an interior root, strict monotonicity gives uniqueness
+RESULT: {"budget": 63, "budget_fraction": "13/63", "calls": 13, "elapsed_seconds": 0.01271590299984382, "evidence_grade": "DIAGNOSTIC_ONLY", "ledger_sha256": "1ceadf1706f89e3c261403a44e27e75dd0714b9136322332af44911548f8dd23", "max_leaf_depth": 4, "replay_status_counts": {"INTERVAL_MATCH": 84}, "root_boxes": [[["-3", "-5/4"]], [["-3/8", "1/2"]], [["9/4", "4"]]], "root_count_kind": "total", "roots": 3, "run": "main", "totals": {"claimed": {"leaf_fraction": "1", "leaves": 7, "volume": "7", "volume_fraction": "1"}, "excluded": {"leaf_fraction": "0", "leaves": 0, "volume": "0", "volume_fraction": "0"}, "total": {"leaf_fraction": "1", "leaves": 7, "volume": "7", "volume_fraction": "1"}, "undecided": {"leaf_fraction": "0", "leaves": 0, "volume": "0", "volume_fraction": "0"}}}
+
+PACKAGE-GENERATED CLAIMS BEGIN
+# GeoEnclosure 0.3
+
+    problem = sin(x) = x/3 on the closed interval [-3, 4]
+    formula = F(x) = sin(x) - x/3; F'(x) = cos(x) - 1/3; x in radians. Probes: F(X), F'(X), then F(q) in this exact anchor order: -3, -17/8, -5/4, -3/8, 0, 1/2, 11/8, 9/4, 25/8, 4. No reduction is used.
+    axis 0 = x [-3,4]
+    claim = Count all real zeros of F in this closed position interval. A roots=1 leaf has a strictly signed derivative and either an exact-zero interior anchor or opposite strict signs at two distinct anchors within the leaf. NO_SOLUTION requires a strict F(X) sign, or a strict derivative and equal strict signs at both actual endpoints. Sum positive leaf counts only as a total if excluded and undecided are both zero; otherwise the sum is only a lower bound.
+    boundaries = Include both endpoints of the original domain and every leaf. Shared faces belong to both interval enclosures. Count a root only if strictly inside its leaf; NO_SOLUTION applies to the entire closed leaf. Any unresolved possible boundary root remains undecided at the stated stopping limit.
+    singularities = F is smooth throughout this domain. A derivative interval containing zero does not establish singularity or absence of roots; split or leave undecided.
+    excluded = なし
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 13 / 63
+    limits = Maximum outer midpoint-bisection depth 8, root at depth 0, only axis 0. At most one interval residual test, one interval derivative test, and ten fixed-anchor residual tests per classifier call. Inner search and its call limit: なし. No new anchors or precision changes during a run. If still inconclusive at the depth cap, return UNDECIDED/DEPTH. Driver budget exhaustion produces UNDECIDED/BUDGET.
+    backend = stdlib
+    ledger_sha256 = 1ceadf1706f89e3c261403a44e27e75dd0714b9136322332af44911548f8dd23
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 7 | 1 | 7 | 1 |
+| 除外 excluded | 0 | 0 | 0 | 0 |
+| 未決 undecided | 0 | 0 | 0 | 0 |
+| 全体 total | 7 | 1 | 7 | 1 |
+
+## 内訳
+
+    主張 claimed DECIDED ANSWER 3 35/8 5/8 roots=1
+    主張 claimed NO_SOLUTION NO_SOLUTION 4 21/8 3/8 -
+PACKAGE-GENERATED CLAIMS END
+
+Completed UTC: 2026-12-14T22:53:04.851011+00:00
+Final result: 3 total roots; DIAGNOSTIC_ONLY
+RUN STATUS: SUCCESS
