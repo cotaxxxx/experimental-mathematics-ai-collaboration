@@ -52,10 +52,14 @@ Use of AI: package and primary bundle by ChatGPT (OpenAI) under the author's dir
 
 ## 上げるファイル（3 個）
 
-正の束の本番の出力（Dig の zip）を受け取ってから作る。作ったら、ここに大きさ・SHA-256・MD5 を書く。
+正の束の本番の出力は Dig の zip（`3336b2eb…8c09`、05:19 JST に受領、中の 8 ファイルは記録の一覧と一致）から入れた。組み立ては 2 回して同じバイト。展開して全ファイルのハッシュが合い、同梱の突き合わせの台本で食い違い 0 を再現。
 
 | ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
 |---|---:|---|---|
-| `GeoEnclosure_Experiment_4-1_EN.md` | （作成後） | | |
-| `GeoEnclosure_Experiment_4-1_package_v1.0.zip` | （作成後） | | |
-| `GeoEnclosure_Experiment_4-1_figure_1.zip` | （作成後） | | |
+| `GeoEnclosure_Experiment_4-1_EN.md` | 19,773 B | `ec462d6870fcbd343feb9e0e93416743273fe5a740e4a41b7b9321cff9ddc0b5` | `f405e8d6c7548f029f8525ea9b2e32ec` |
+| `GeoEnclosure_Experiment_4-1_package_v1.0.zip` | 1,591,397 B | `4218080dcaca961d9042fd62d18847e4888be11397163832780a877ab9506d99` | `852e41ced52b221396947da0b5d6bea5` |
+| `GeoEnclosure_Experiment_4-1_figure_1.zip` | 75,511 B | `a30070df75e76f70a9cc85b6fc63bc52cb6b970b635bc82c90d52632681ad74f` | `530616760bd7bbc98a2f28733c8821bb` |
+
+- 短報は一式の zip の `note/` のものと同じバイト（図へのリンクは `../figure/figure_4_1_en.png`）。下書きの印「DRAFT for review」を外しただけ。
+- 一式の zip の中身の一覧（111 ファイル）は `PACKAGE_4-1_v1.0_SHA256SUMS.txt`。投稿票・この一覧・日本語の参考訳は束に入れない。
+- 図の zip は PNG を包んだもの（無圧縮、SHA256SUMS と MD5SUMS 入り）。

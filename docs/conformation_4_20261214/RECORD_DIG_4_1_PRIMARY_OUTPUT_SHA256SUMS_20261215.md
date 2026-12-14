@@ -14,3 +14,8 @@ c503eab6f4b6adacbb79a6e8d3eb854292cae1e12345b0f0dae1f55a28d82d28  ./independent/
 ```
 
 - 8 ファイルとも、本番の記録（`RECORD_DIG_EXPERIMENT_4_1_PRIMARY_FULL_20261214.md`）のハッシュと一致。二つの `cells.csv` は、突き合わせに使った `results/primary_bundle_*_cells.csv` と一致。
+
+## zip の受領（05:19 JST、Judge がこのチャットに添付）
+
+- `conformation-4-1-primary-full-output-20261214.zip`、928,434 B、SHA-256 `3336b2eb00794ef3c02016637e41852f45952913b018b9399065ac0e13f38c09`。9 ファイル（出力 8 ＋ `SHA256SUMS.txt`）を `primary_full/` の下に収録。
+- chat が新しい空のフォルダで展開し、`sha256sum -c` 8/8 OK、一覧は上の記録と一致。この中身を公開の一式の `results/primary_full/` に入れる。
