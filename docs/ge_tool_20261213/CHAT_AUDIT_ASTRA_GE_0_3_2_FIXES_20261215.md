@@ -22,3 +22,10 @@
 1. Dig：`REQUEST_DIG_GE_0_3_2_REBUILD_20261215.md`。一致したら、角度の試験の材料のハッシュを `PREREG_COLD_START_TRIAL_GE_V0_1_20261213.md` に書き足す。
 2. CHANGELOG の 0.3.1・0.3.2 の項（文案は報告にある）を 12/24 の合流で入れる。合流の下見は 10bfc1e に対して行う。
 3. 直しの差分は小さく、chat が読んで漏れがないことを確かめたので、Codex の三度目の確認は頼まない（Judge が望めば頼む）。
+
+## 研究 PC での作り直し：PASS（Dig、2026-12-15 07:35 JST 完了、記録 `RECORD_DIG_GE_0_3_2_REBUILD_PASS_20261215.md`）
+
+- bwrap（ネットワークなし）で 2 回作り、ZIP `055a5336…3596`（275,411 B）と wheel `028f41c2…74e1`（107,692 B）が 2 回とも一致。LICENSE はバイト一致。
+- ZIP からの自己試験 60 件：Python 3.12.16 の stdlib・arb、3.14.4 の stdlib で FAILURES 0、終了 0、skip 0。ビルドの試験 3 件 OK。
+- 角度の試験の材料として `/home/daybreak/GE_COLD_START_TRIAL_MATERIALS/geoenclosure-0.3.2.zip`（読み取り専用、隣に SHA-256 と出所の記録）に保管。
+- **0.3.2 は 12/25 に出す版として確定。**

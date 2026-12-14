@@ -112,3 +112,9 @@ Return: ledger.jsonl, CLAIMS.md, your script, the full console output, and a lis
 ## 追記：題 4 の材料を 0.3.2 に替える（2026-12-15 07:1x JST、Judge の裁定）
 
 - 0.3.1 の再確認で普通の使い方の外の 2 件が見つかり、0.3.2 で直す（`CHAT_AUDIT_CODEX_GE_0_3_1_RECHECK_20261215.md`）。12/25 に出すのは 0.3.2。06:5x の追記の「0.3.1 の ZIP」は「0.3.2 の ZIP」と読み替える。ハッシュは Dig が研究 PC で作り直して一致を確かめた値をここに追記してから使う。渡す文の zip の名前も `geoenclosure-0.3.2.zip` にする。
+
+## 追記：題 4 の材料の確定（2026-12-15 07:4x JST）
+
+- 材料：**`geoenclosure-0.3.2.zip`（10bfc1e、275,411 B、SHA-256 `055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596`）**。Dig が研究 PC で 2 回作り直して一致（`RECORD_DIG_GE_0_3_2_REBUILD_PASS_20261215.md`）。保管：研究 PC の `/home/daybreak/GE_COLD_START_TRIAL_MATERIALS/geoenclosure-0.3.2.zip`。
+- 受け手：ChatGPT、Gemini、Claude の 3 者、それぞれ新しい会話。渡す文は 22:5x の追記の文で、最初の文の zip の名前だけ `geoenclosure-0.3.2.zip` にする。
+- 受け手に渡す前に、zip の SHA-256 が上の値と一致することを確かめる。
