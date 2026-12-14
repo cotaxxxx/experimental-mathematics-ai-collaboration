@@ -1,0 +1,216 @@
+Without a network connection or pip, place the ZIP itself on PYTHONPATH to run on stdlib. From the directory holding the ZIP, use PYTHONPATH=geoenclosure-0.3.2.zip python -S -m geoenclosure.selftest --backend stdlib. Alternatively, in Python use
+import sys
+sys.path.insert(0, "geoenclosure-0.3.2.zip")
+from geoenclosure import box, check, cover, enclose, krawczyk, ledger, read
+
+Isolated Python. With python -I, Python ignores PYTHONPATH. In a POSIX shell, pass the path of the trusted ZIP explicitly. Use its actual filename if the attachment was renamed. This example also works with a path containing spaces.
+python -I - "./geoenclosure-0.3.2.zip" <<'PY'
+from pathlib import Path
+import runpy
+import sys
+
+archive = Path(sys.argv[1]).resolve(strict=True)
+sys.path.insert(0, str(archive))
+sys.argv = ["geoenclosure.selftest", "--backend", "stdlib"]
+runpy.run_module("geoenclosure.selftest", run_name="__main__")
+PY
+
+The 60 self-tests exercise the package using built-in examples and temporary directories. The pickle regression tests restore only trusted data created in memory by the tests. Use the JSON Lines ledger to exchange results across versions. Success requires a final FAILURES 0 and exit status 0. Repeating the suite for another task runs the same checks. Test your own equations, reductions, boundary rules and classifier separately.
+For Arb, run these commands from the source root.
+python -m pip install '.[arb]'
+python -m geoenclosure.selftest --backend arb
+
+If the target Python lacks pip or ensurepip, use a different compatible Python with pip, or use uv directly. Choose one of the following commands with a fresh local target directory. Use a wheel compatible with the target interpreter and platform.
+python_with_pip -m pip install --target ./flintlib --only-binary=:all: --no-deps python-flint==0.9.0
+uv pip install --python /path/to/target/python --target ./flintlib --only-binary :all: --no-deps python-flint==0.9.0
+
+Then run PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-0.3.2.zip" /path/to/target/python -S -m geoenclosure.selftest --backend arb. Both approaches keep the installed files in the working directory. Replace python_with_pip and /path/to/target/python with the appropriate interpreter paths.
+python -m pip install . has no external dependencies. python -B build_backend.py builds a ZIP and a wheel in dist/ and prints their SHA-256 digests. The build uses only the standard library. It refuses symbolic links at the output directory or archive name, then resolves the output directory for both staging and replacement. It replaces an existing regular archive only after the new one is complete. The package has not been published to PyPI.
+backend="auto" prefers Arb. A wrong pinned version or unreadable FLINT version stops the run before classification. backend="stdlib" never imports flint. Keep the backend fixed during computation. Parallel runs that change Arb settings are outside the contract.
+The ledger always records precision_bits. On stdlib, changing it leaves exact rational calculations unchanged. It sets the grid spacing for irrational results of sqrtp, exp, logp, sin, cos and atan. On arb it sets the working precision, which can affect even the enclosure of a rational input.
+Exponential and natural logarithm
+Both backends support enclose.exp on [−1024,1024] and enclose.logp on strictly positive intervals. The interval calls raise ValueError outside these domains. Here is a small example using the pure Python backend.
+from geoenclosure import enclose as en
+
+with en.precision(4, backend="stdlib"):
+    print(en.exp(en.interval(-1, 1)).bounds())       # [5/16, 11/4]
+    print(en.logp(en.interval("1/2", 2)).bounds())   # [-3/4, 3/4]
+
+The stdlib grid has fixed spacing 2^−p. A very small exponential may have lower bound zero. Increase p if you need a strictly positive bound for a subsequent logarithm. API §2 explains how integer calculations certify the grid endpoints.
+The probes ["exp",u] and ["logp",u] record out-of-domain inputs as "EXP_RANGE" and "LOG_DOMAIN". Use logp as the operation name. There is no log alias.
+Angles in radians
+How many solutions does sin(θ) = 1/2 have on [0,1]? Check the signs of the residual at the endpoints and the sign of its derivative, cos(θ), over the entire interval.
+from geoenclosure import enclose as en
+from geoenclosure.read import Sign, sign
+
+with en.precision(32, backend="stdlib"):
+    half = en.point("1/2")
+    left = sign(en.sin(en.point(0)) - half)
+    right = sign(en.sin(en.point(1)) - half)
+    slope = sign(en.cos(en.interval(0, 1)))
+    if (left, right, slope) == (Sign.NEG, Sign.POS, Sign.POS):
+        print("Exactly one solution in [0,1].")
+
+Continuity gives existence and the positive derivative gives uniqueness. On a wider interval, en.sin and en.cos include interior extrema. For example, en.sin(en.interval(1, 2)) has upper bound 1 because the interval contains π/2. Both calls require inputs in [−1024,1024] and raise ValueError outside it. en.atan accepts any finite interval and returns the principal arctangent in radians.
+The writer emits geoenclosure/0.3. Use ["sin",u], ["cos",u] and ["atan",u] in the header for replay. Sine and cosine probes outside the allowed range yield "TRIG_RANGE". A state supplies no evidence about solutions. The verifier reads 0.1 (including published Experiment 2-2 ledgers), 0.2 and
+
+
+
+```python?code_reference&code_event_index=3
+import subprocess, sys
+
+res = subprocess.run(
+    [sys.executable, "-m", "geoenclosure.selftest", "--backend", "stdlib"],
+    cwd="pkg",
+    capture_output=True,
+    text=True
+)
+print("EXIT CODE:", res.returncode)
+print(res.stdout)
+if res.stderr:
+    print("STDERR:", res.stderr)
+
+
+Register the header first. These commands assume new files in the root of your working repository. Make a new registration if the declaration changes.
+python -c 'from problem import header, ledger; open("header.jsonl", "xb").write(ledger.header_bytes(header))'
+git add -- header.jsonl problem.py
+git commit -m "Register the problem and header before calculation" -- header.jsonl problem.py
+git log -1 --format='%H %cI' -- header.jsonl
+git show HEAD:header.jsonl | python -c 'import sys, hashlib; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())'
+
+Set GE_REGISTRATION to the 40-digit commit ID recorded above. Compare the Git blob with the planned header including the terminal LF. If running on a different machine, transfer the exact registered line with the code and perform the same comparison first.
+import os
+import subprocess
+from problem import header, classify, ledger, cover
+from geoenclosure import check
+
+ref = os.environ["GE_REGISTRATION"]
+registered = subprocess.check_output(["git", "show", ref + ":header.jsonl"])
+if registered != ledger.header_bytes(header):
+    raise ValueError("The registered header differs from the planned run")
+summary = cover.run(header, classify, out="result")
+report = check.verify("result", leaves=[0], backend=header.backend)
+print(summary.claimed, summary.excluded, summary.undecided)
+print(report.replay)
+
+run validates all required fields and writes the header before the first classifier call. It requires a new output directory. An exception leaves partial files. On success, it rereads the records, checks the tiling and summary, and completes ledger.jsonl and CLAIMS.md.
+Interpreting counts and volumes
+Outer classification counts are comparable only within the same problem definition. Moving a position search or other work inside one classify call can make the outer count look smaller. Specify inner call and depth limits and the unit they apply to in limits. Enforce them in the problem code. The outer budget also charges one call for a split at an internal node. On exhaustion, every unvisited box remains undecided with reason BUDGET.
+ * NO_SOLUTION is a claimed answer. Use EXCLUDED only if the entire box falls within a predeclared exclusion.
+ * check.verify("result") checks structure and accounting using only the two files and rational arithmetic. This works even if Arb is absent. Structure-only verification returns rational quantities as Fraction values.
+ * leaves=[...] replays just the selected observations with the same backend, precision and, for Arb, both versions. It distinguishes INTERVAL_MATCH from STATE_MATCH and reports NOT_EVALUATED for unvisited leaves. Review the validity of the classification and the truth of exclusion conditions separately.
+Report the fraction of the budget used as summary.calls / summary.budget. For example, 47 / 5,000 means 0.94% used and 99.06% unused.
+Singular roots and tangencies
+Consider all real solutions of F1 = x² + y² − 2 = 0 and F2 = xy − 1 = 0 in [−2, 2]². The Jacobian determinant 2(x² − y²) vanishes at the points of tangency. There are two ways to handle these roots.
+Keep unresolved leaves. If the Krawczyk test is inconclusive, split further or leave the box undecided. Record the immediate reason for stopping. We recommend cover.UNDECIDED("DEPTH") if the depth cap prevents another split, even when Krawczyk also returned UNKNOWN. Use cover.UNDECIDED("SINGULARITY") if a singularity check stops the search earlier. An inconclusive Krawczyk test alone cannot establish singularity. If every other leaf is NO_SOLUTION, the claim is that there are no solutions outside the undecided leaves. The ledger gives no root count for those leaves.
+Watch the midpoints. Bisecting [−2, 2] gives a cut at 0, then bisecting [0, 2] gives a cut at 1. Doing this on both axes puts (1, 1) at a vertex shared by four leaves. Further bisection cannot make it an interior point. You can shift the initial box if you still cover the original domain and account for any added region, or change what you measure as below. Moving the grid alone cannot cure a singular Jacobian.
+Change what you measure by an exact reduction. Since F1 − 2F2 = (x − y)², every real solution has x = y = t and t² = 1. Conversely, either value t = ±1 gives a solution (t,t) of both equations. On a box X × Y, the possible t values lie in the intersection I of X and Y. Split at x = 0. The two intersections are [−2, 0] and [0, 2]. On each, t² − 1 is strictly monotone with opposite signs at the endpoints. Each box therefore has one interior root, for a total of two.
+When constructing the header, put the identity and reduced equation in problem.formula. State in conventions that each diagonal root maps to one solution, both halves include x = 0 and neither root lies on that face. Include the reduced quantities in problem.probes for replay.
+x, y = ["axis", 0], ["axis", 1]
+diagonal = ["clip", x, y]
+probes = [["sub", x, y], diagonal, ["sub", ["sq", diagonal], ["q", "1"]]]
+
+The caller must justify the reduction in both directions. Numerical replay by check.verify reproduces the recorded observations. It cannot establish the equivalence of the equations or the classifier's reasoning.
+Common patterns
+Recover the bisection depth
+classify(tile) receives only a Box. Each split halves one side, so the ratio of the original width to the current width on each axis is an exact power of two. Sum the exponents to get the depth, starting at zero. Use depth(header.domain, tile) inside the classifier.
+def depth(domain, tile):
+    level = 0
+    for (a, b), (lo, hi) in zip(domain.bounds, tile.bounds, strict=True):
+        ratio = (b - a) / (hi - lo)
+        n = int(ratio)
+        if n < 1 or ratio != n or n & (n - 1):
+            raise ValueError("Expected a power-of-two width ratio")
+        level += n.bit_length() - 1
+    return level
+
+When can you add root counts?
+| What the boxes partition | How to read roots=k |
+|---|---|
+| Position space for one fixed problem | Add the counts under the interior-root rule below. The sum is the total only when both excluded and undecided leaf counts are zero. Otherwise it is a lower bound from the counted leaves. |
+| Parameter space for a family of problems | Never add counts across cells. Each k applies separately at every parameter in that cell, including shared faces. Two adjacent cells with roots=2 still describe two roots per parameter. |
+For position boxes, assign roots=k only after establishing that the closed leaf has exactly k roots and all are strictly inside it. For example, KStatus.UNIQUE_ROOT requires a strictly interior Krawczyk image and a contraction bound below 1. Use NO_SOLUTION only when the entire closed leaf is root-free. If a root may lie on a shared face, leave the affected leaves undecided until ownership is resolved.
+CLAIMS.md summarizes leaves and volumes. To count roots, use summary from cover.run or check.verify("result").summary. Each group in summary.breakdown can represent several leaves. Multiply its roots=k value by the number of leaves in that group. NO_SOLUTION contributes zero.
+import re
+
+roots = 0
+for (decision, reason, label), group in summary.breakdown.items():
+    if decision == "DECIDED":
+        match = re.fullmatch(r"roots=([1-9][0-9]*)", label)
+        if match is None:
+            raise ValueError("Expected a positive root count")
+        roots += int(match[1]) * group.leaves
+complete = summary.excluded.leaves == 0 and summary.undecided.leaves == 0
+print("Total roots" if complete else "Lower bound from counted leaves", roots)
+
+Registration and scope
+Offline use. The ZIP includes this guide, API.md, LEDGER_FORMAT.md and the registered headers under prereg/. The GitHub links document the history. To check a run offline, keep its registered header and classifier, compare the planned header bytes, then use the ledger and summary together for verification. The example headers describe the package tests and acceptance runs. Create a fresh header for your own problem.
+The 0.3.2 registration fixes ten self-test headers before calculation. Only package_version changed from 0.3.1. The 0.3.2 reader accepts 0.3.0, 0.3.1 and 0.3.2 under ledger format 0.3.
+The 0.3.1 registration fixes the ten self-test headers before calculation. Only package_version changed from 0.3.0. Ledger format 0.3 covers both packages.
+The 0.3.0 registration fixes five self-test headers per backend, covering the linear example, arithmetic, exp/logp and the angle probes at 4 and 32 bits. The three Worked Example 1 headers per backend cover full, small-mass and near-equal. Both files put Arb first. Full runs require separate authorization on the research PC.
+Historical stage E
+The stage E registration fixes the 0.2 headers for self-tests and Worked Example 1. Each file contains three headers per backend, Arb first and stdlib second. The self-tests use the linear example, the original operations and the exponential/logarithm probes. The mass cases use full, small-mass and near-equal in that order. The full ranges are reserved for the research PC after authorization. Use the 0.2 snapshot or the 0.1 snapshot to reproduce the earlier registrations and builds.
+Historical stage 2
+The linear example uses x − 3/8 on [0, 1] to exercise all three accounting categories. The operation tests check interval arithmetic, empty intersections and domain errors. Both sets of original 0.1 headers are included as prereg/selftest_*.jsonl and prereg/probes_*.jsonl. The self-tests do not run the full acceptance problems. The initial estimate for 2-1 is subject to revision after small-scale measurements.
+Obtaining and checking a copy
+The GeoEnclosure research note identifies the project. Until the package has a separate release DOI, compare the full commit and the SHA-256 of the ZIP or wheel with the build report. Version 0.3.2 alone cannot distinguish builds.
+For a published release, use the DOI of the specific version and keep a copy of the SHA-256 from its Zenodo record. Zenodo permits limited corrections. If the digests differ, stop and check the source. A match indicates the same bytes as the reference file. It cannot establish authorship or correctness.
+Prefer a verified ZIP or wheel because building from source runs build_backend.py. Treat a copy whose modules behave differently from warning 12 as unofficial. The optional Arb dependency and your own Python code run with your privileges. Python's -I option alone does not sandbox a script.
+Reporting problems
+Report errors and security problems through GitHub Issues. Describe the affected component and potential impact without posting exploit instructions. Reports are welcome, but the author has no obligation to respond or provide a fix.
+Licenses
+The code is licensed under the MIT License. The full text, including the “AS IS” warranty disclaimer and limitation of liability, is in LICENSE at the ZIP root and in geoenclosure-0.3.2.dist-info/licenses/LICENSE in the wheel. The documents under package/ are licensed under CC BY 4.0.
+Modified versions are welcome. Please use a different name or version label, identify your changes and avoid presenting the output as coming from the official package. This naming request is voluntary.
+
+
+
+```python?code_reference&code_event_index=5
+with open('pkg/API.md', 'r', encoding='utf-8') as f:
+    api = f.read()
+for line in api.splitlines():
+    if line.startswith('#'):
+        print(line)
+
+
+All results below are DIAGNOSTIC_ONLY under geoenclosure/0.3 (package 0.3.2, stdlib backend, precision_bits=128, ledger_sha256=63dd9c4de4f8642b19524e9dc16ea2fadcec9a3462a75330ce2e92b2c6109ff8). The self-test passed (60 tests, FAILURES 0), the header was written to header.jsonl before calculation, the cover completed in 17 / 200 calls (8.50%), and check.verify passed structure, accounting, SHA-256, and full leaf replay (INTERVAL_MATCH on both probes for all 9 leaves).
+Result Summary (Claimed, Excluded, Undecided)
+Domain: x \in [-3, 4] (radians), total volume 7.
+| Category | Leaves | Leaf Fraction | Volume | Volume Fraction | Reasons / Details |
+|---|---|---|---|---|---|
+| 主張 claimed | 9 | 1 | 7 | 1 | 3 leaves DECIDED (ANSWER, roots=1, volume 35/16 = 5/16 of domain); 6 leaves NO_SOLUTION (NO_SOLUTION, volume 77/16 = 11/16 of domain) |
+| 除外 excluded | 0 | 0 | 0 | 0 | なし (no exclusions declared or applied) |
+| 未決 undecided | 0 | 0 | 0 | 0 | None |
+| 全体 total | 9 | 1 | 7 | 1 | — |
+ * Claimed root count: 3 real solutions of \sin x = x/3 in [-3, 4] (strictly interior to their respective leaves, certified by KStatus.UNIQUE_ROOT on [-3, -17/8], [-3/8, 1/2], and [9/4, 43/16]). Because excluded.leaves == 0 and undecided.leaves == 0 and the cover partitions a single position space under the strict-interior rule, the sum of roots=1 across the 3 DECIDED leaves gives a total of 3 under the stated DIAGNOSTIC_ONLY assumptions.
+ * Claimed root-free regions: 6 leaves ([-17/8, -5/4], [-5/4, -3/8], [1/2, 11/8], [11/8, 9/4], [43/16, 25/8], [25/8, 4]), each certified NO_SOLUTION by interval sign exclusion of F(x) = \sin x - x/3 or KStatus.NO_ROOT.
+ * Excluded / Undecided: None (0 leaves, 0 volume).
+CLAIMS.md
+# GeoEnclosure 0.3
+
+    problem = Solutions of sin(x) = x/3 on [-3, 4]
+    formula = F(x) = sin(x) - x/3 (x in radians), F'(x) = cos(x) - 1/3
+    axis 0 = x [-3,4]
+    claim = Count the real solutions of sin(x) = x/3 (x in radians) in the closed interval [-3, 4].
+    boundaries = Closed domain [-3, 4]. Assign roots=1 only when Krawczyk certifies a strictly interior unique root (KStatus.UNIQUE_ROOT); assign NO_SOLUTION only when interval enclosure of F(x) excludes 0 or Krawczyk returns KStatus.NO_ROOT.
+    singularities = No singular roots expected; any leaf still unresolved at max_depth=20 is left UNDECIDED with reason DEPTH.
+    excluded = なし
+    evidence_grade = DIAGNOSTIC_ONLY
+    calls = 17 / 200
+    limits = max_depth=20 (outer bisection depth)
+    backend = stdlib
+    ledger_sha256 = 63dd9c4de4f8642b19524e9dc16ea2fadcec9a3462a75330ce2e92b2c6109ff8
+
+| 区分 | 葉数 | 葉数比 | 体積 | 体積比 |
+|---|---:|---:|---:|---:|
+| 主張 claimed | 9 | 1 | 7 | 1 |
+| 除外 excluded | 0 | 0 | 0 | 0 |
+| 未決 undecided | 0 | 0 | 0 | 0 |
+| 全体 total | 9 | 1 | 7 | 1 |
+
+## 内訳
+
+    主張 claimed DECIDED ANSWER 3 35/16 5/16 roots=1
+    主張 claimed NO_SOLUTION NO_SOLUTION 6 77/16 11/16 -
+
+ledger.jsonl
+{"type":"header","format":"geoenclos
