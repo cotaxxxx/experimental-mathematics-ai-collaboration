@@ -1,0 +1,40 @@
+{
+ "both": {
+  "1/2/1": 764,
+  "4/8/4": 1682,
+  "9/18/9": 1300
+ },
+ "check_hist": {
+  "1/2/1": 764,
+  "4/8/4": 1682,
+  "9/18/9": 1300
+ },
+ "check_reasons": {
+  "DEGENERATE": 2,
+  "SIGN": 348
+ },
+ "conflict": [],
+ "euler_violations": [],
+ "key": {
+  "boundary_cells": 346,
+  "check_agree": 3746,
+  "check_disagree": [],
+  "check_on_boundary": [],
+  "positive_agree": 3750,
+  "positive_disagree": [],
+  "positive_on_boundary": []
+ },
+ "neither": 346,
+ "only_check": {},
+ "only_positive": {
+  "9/18/9": 4
+ },
+ "positive_hist": {
+  "1/2/1": 764,
+  "4/8/4": 1682,
+  "9/18/9": 1304
+ },
+ "positive_reasons": {
+  "BOUNDARY": 346
+ }
+}
