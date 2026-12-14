@@ -59,3 +59,7 @@
 
 - 設計 `DESIGN_EXPERIMENT_4_1_20261214.md`（d4cf9cf）を承認。依頼 `REQUEST_MUSE_EXPERIMENT_4_1_CHECK_20261214.md`、`REQUEST_ASTRA_EXPERIMENT_4_1_PRIMARY_20261214.md`（6c22c4d）を出す。
 - Muse に渡すのは設計書と Muse への依頼書だけ。Astra は β 版が固まりしだい着手。
+
+## 裁定：4-1 検算の束（Muse v1）の本番を研究 PC で流す（Judge、2026-12-14 17:3x JST、ボタン、chat の推奨どおり）
+
+- 監査 `CHAT_AUDIT_MUSE_EXPERIMENT_4_1_CHECK_V1_20261214.md`（受け入れ）。依頼 `REQUEST_DIG_EXPERIMENT_4_1_CHECK_FULL_20261214.md`。結果は封をしたまま（報告はハッシュと時間だけ）。突き合わせの台本 `chat_checks/compare_4_1.py`（SHA-256 `8d0fd8e0af57fbd49907381d04e3e5ee87101f30710d67fa547d05238bb517fc`）は、どの本番の結果より前に commit 済み（0ec1899）。
