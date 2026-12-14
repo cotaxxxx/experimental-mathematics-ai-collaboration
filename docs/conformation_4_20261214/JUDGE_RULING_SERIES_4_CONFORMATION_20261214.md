@@ -67,3 +67,11 @@
 ## 4-4 の保留が解けた・4-5 を足す（Judge、2026-12-14 21:28 JST）
 
 - 「4-4入れて4-5総評入れよう」：4-4（量子カオス）は 1.0 に入れる。4-5 は系列 4 の総評（新しい計算なし）。12/25 の「GeoEnclosure 1.0 まとめ」に入る（`../ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md`）。
+
+## 裁定：4-1 の短報を承認（Judge、2026-12-15 04:57 JST）
+
+- 「通読済　承認」：日本語の参考訳を通読し、短報（c48e56d の版、査読 2 本を反映）と表題を承認。
+  - 表題：GeoEnclosure Experiment 4-1: A Conformation Map of a Chain with Two Torsion Angles — Coupling Creates Bands with Five and Seven Minima, and the Two Bundles Agree on Every Cell That Both Count
+  - 副題：The first full use of the angle operations of the GeoEnclosure software package (beta 0.3.0); minima − saddles + maxima = 0 was checked on every counted cell
+- 封をした答えの控えを開ける：`ANSWER_KEY_EXPERIMENT_4_1.md`（SHA-256 b6305057…b02d）と台本 `chat_checks/make_answer_key_4_1.py`（008fe53c…f666）。どちらも 12-14 の記録のハッシュと一致。
+- 次：Dig に正の束の本番の出力を zip にしてもらい、3-1 と同じ形で Zenodo の束を作る。投稿は 12/17 の予定。
