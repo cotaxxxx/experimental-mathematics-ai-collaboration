@@ -75,3 +75,14 @@
   - 副題：The first full use of the angle operations of the GeoEnclosure software package (beta 0.3.0); minima − saddles + maxima = 0 was checked on every counted cell
 - 封をした答えの控えを開ける：`ANSWER_KEY_EXPERIMENT_4_1.md`（SHA-256 b6305057…b02d）と台本 `chat_checks/make_answer_key_4_1.py`（008fe53c…f666）。どちらも 12-14 の記録のハッシュと一致。
 - 次：Dig に正の束の本番の出力を zip にしてもらい、3-1 と同じ形で Zenodo の束を作る。投稿は 12/17 の予定。
+
+## 裁定：4-2 の設計を承認、依頼を出す（Judge、2026-12-15 08:5x JST、ボタン、chat の推奨どおり）
+
+- 設計 `DESIGN_EXPERIMENT_4_2_20261215.md`（714fa2b）を承認。依頼 `REQUEST_ASTRA_EXPERIMENT_4_2_PRIMARY_20261215.md`、`REQUEST_MUSE_EXPERIMENT_4_2_CHECK_20261215.md` を出す。部品は 0.3.2（10bfc1e）。
+
+## 4-2 の答えの控えの封（chat、2026-12-15 09:0x JST）
+
+- 答え合わせの模型（N = |01⟩⟨01|）の区画ごとの答え。chat の台本で、有理数の Bernstein の上下限（区画を最大 6 段まで 4 分割）で分類を厳密に示し、示せない区画には厳密な証拠（区画の中で式が 0 になる点、または符号の違う 2 点）を求めた。証拠のない区画は 0。
+- 台本 `make_answer_key_4_2.py` SHA-256 `f79dc45174fc16bfe6b4c5cb50e99cdfe6e5f95a7165bcaf9f998a1094e59574`。
+- 控え `ANSWER_KEY_4_2_CHECK_MODEL.csv` SHA-256 `9c796fdd5a88f0cc31e8fd22f42ad3a1042ec4c4eafd86c50131548c41439925`（4,096 区画）。
+- どちらも両方の本番が終わるまで記録に入れず、作り手にも渡さない。数の内訳も開けるときまで書かない。
