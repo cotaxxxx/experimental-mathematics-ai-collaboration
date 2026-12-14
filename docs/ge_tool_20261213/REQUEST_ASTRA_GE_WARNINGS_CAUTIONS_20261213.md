@@ -100,3 +100,16 @@ GE ではすでに次が成り立っている（説明書に一文で明記す�
 
 - 誤りや脆弱性の連絡先は **GitHub の Issues**（https://github.com/cotaxxxx/GeoEnclosure/issues）。個人の連絡先は書かない。
 - README に一文：Report errors or security problems through the Issues of the GitHub repository named in the Zenodo record. Reports are welcome; the author has no obligation to respond or fix, consistent with the no-liability statement.
+
+## 追記 7：β 版（12/15）に入れるもの（2026-12-14 20:3x JST、chat）
+
+Claude Code の突き合わせ（枝 `claude-code/ge-release-prep-0-3-0-20261215`、`RELEASE_PREP/DOC_CODE_CHECK.md`）の注意 5 件を受けて、警告の節と一緒に次を β 版に入れてください。**部品のコード（`geoenclosure/*.py`）は変えません。版は 0.3.0 のまま。**
+
+1. LEDGER_FORMAT §7：`logp(exp(−1024))` が `LOG_DOMAIN` になるのは stdlib の場合だけで、arb では有限の区間になる、と明記。
+2. API.md の `check.verify`：重複した番号は `ValueError`、範囲外の番号は `CheckError`（`ValueError` の下位）と書き分ける。
+3. LEDGER_FORMAT §8：題と版が合わない CLAIMS.md は、一般の「summary or ledger SHA-256 mismatch」の文言で拒否される、と一行。
+4. `build_backend.py`：リポジトリの `LICENSE`（MIT）を ZIP と wheel に入れる。ZIP と wheel の SHA-256 を報告。
+5. README の「Warnings and cautions」（依頼の本体と追記 1〜6）。Claude Code の `SECURITY.md`（上の枝）と言い分が食い違わないようにする。
+6. `package/` の文書は CC BY 4.0（Judge 裁定）。README の最後のライセンスの一文をそれに合わせる。
+
+報告：commit、ZIP と wheel の SHA-256、自己試験（stdlib と arb）、変えたファイルの一覧。β 版の commit はこれで固まる（4-1 の正の束はこの commit を使う）。
