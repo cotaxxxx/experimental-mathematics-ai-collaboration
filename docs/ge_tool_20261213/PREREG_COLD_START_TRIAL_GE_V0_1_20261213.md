@@ -108,3 +108,7 @@ Return: ledger.jsonl, CLAIMS.md, your script, the full console output, and a lis
 - 外部のソフト査読（`CHAT_AUDIT_CODEX_GE_SOFTWARE_REVIEW_0_3_0_20261215.md`）で 0.3.0 に不具合 5 件が見つかり、0.3.1（`6bc8748`）で直した。12/25 に出すのは 0.3.1 なので、出す版そのものを試す。07:12 の承認（0.3.0、`8737db29…`）はこれで取り消す。
 - 材料は **`geoenclosure-0.3.1.zip`（6bc8748、SHA-256 `9ffe8f969adf13351235010778b40041d704241cada59830e94b0ae422657816`）**。Dig が研究 PC で作り直して一致を確かめてから使う（`REQUEST_DIG_GE_0_3_1_REBUILD_20261215.md`）。
 - 渡す文は上のまま、最初の文の `geoenclosure-0.3.0.zip` だけを `geoenclosure-0.3.1.zip` にする。受け手は、この査読をした AI（Codex）を除いた、何も知らない AI 3 体。
+
+## 追記：題 4 の材料を 0.3.2 に替える（2026-12-15 07:1x JST、Judge の裁定）
+
+- 0.3.1 の再確認で普通の使い方の外の 2 件が見つかり、0.3.2 で直す（`CHAT_AUDIT_CODEX_GE_0_3_1_RECHECK_20261215.md`）。12/25 に出すのは 0.3.2。06:5x の追記の「0.3.1 の ZIP」は「0.3.2 の ZIP」と読み替える。ハッシュは Dig が研究 PC で作り直して一致を確かめた値をここに追記してから使う。渡す文の zip の名前も `geoenclosure-0.3.2.zip` にする。
