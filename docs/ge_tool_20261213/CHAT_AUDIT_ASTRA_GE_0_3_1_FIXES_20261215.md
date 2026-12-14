@@ -37,3 +37,9 @@
 
 - 角度の試験は 0.3.1 の ZIP（`9ffe8f96…`）で行う（`PREREG_COLD_START_TRIAL_GE_V0_1_20261213.md` の追記）。
 - Codex に 0.3.1 の直しの確認を頼む（`REQUEST_CODEX_GE_0_3_1_RECHECK_20261215.md`）。
+
+## 研究 PC での作り直し：PASS（Dig、2026-12-15 06:52 JST 完了、記録 `RECORD_DIG_GE_0_3_1_REBUILD_PASS_20261215.md`）
+
+- bwrap（ネットワークなし）で 2 回作り、ZIP `9ffe8f96…7816`（259,050 B）と wheel `342e8575…4965`（102,568 B）が 2 回とも一致。ZIP と wheel の LICENSE は最上位の LICENSE とバイト一致。
+- ZIP からの自己試験 56 件：Python 3.12.16 の stdlib・arb、3.14.4 の stdlib で FAILURES 0、終了 0。ビルドの試験 1 件 OK。Python 3.10 は研究 PC に無く未実行（3.10 は Codex の再確認で合格）。
+- この作り直しは 0.3.2 の裁定（07:1x）より前に流れていた。0.3.1 の確認の記録として残す。12/25 に出すのは 0.3.2 で、0.3.2 は改めて作り直しを頼む。
