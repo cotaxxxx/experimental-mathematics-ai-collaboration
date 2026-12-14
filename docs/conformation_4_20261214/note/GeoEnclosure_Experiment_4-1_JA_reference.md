@@ -99,7 +99,7 @@ E は二つの角の入れ替えと、両方の反転で変わらない。(0, 0)
 
 ## 9　再現
 
-正の束：`cotaxxxx/GeoEnclosure`、枝 `astra/conformation-4-1-20261215` の 2aa84cb（登録 2f3badd、部品 β 版 b744520）。検算の束、区画の表、突き合わせの台本、監査の地図、記録：`cotaxxxx/experimental-mathematics-ai-collaboration`、`docs/conformation_4_20261214/`。
+正の束：`cotaxxxx/GeoEnclosure`、枝 `astra/conformation-4-1-20261215` の 2aa84cb（登録 2f3badd、部品 β 版 b744520）。検算の束、区画の表、突き合わせの台本、監査の地図、記録：`cotaxxxx/experimental-mathematics-ai-collaboration`、`docs/conformation_4_20261214/`。固定した入口は、この短報と一緒に公開する再現の一式で、その `SHA256SUMS.txt` がすべてのファイルを並べる：検算の束の zip とその SHA-256、四つの区画の表、突き合わせの台本と流し方、開けた答えと事前に登録したハッシュ、正の束の本番の台帳、検算の束の共通部分の逃げ道についての監査の評価（§8）。
 
 ## AI の使用
 

@@ -98,7 +98,7 @@ It does not show that these counts hold for a real molecule, and odd counts prod
 
 ## 9　Reproduction
 
-Primary bundle: `cotaxxxx/GeoEnclosure`, branch `astra/conformation-4-1-20261215` at 2aa84cb (registration 2f3badd; package beta b744520). Check bundle, cell tables, comparison script, audit map and records: `cotaxxxx/experimental-mathematics-ai-collaboration`, `docs/conformation_4_20261214/`.
+Primary bundle: `cotaxxxx/GeoEnclosure`, branch `astra/conformation-4-1-20261215` at 2aa84cb (registration 2f3badd; package beta b744520). Check bundle, cell tables, comparison script, audit map and records: `cotaxxxx/experimental-mathematics-ai-collaboration`, `docs/conformation_4_20261214/`. The fixed entry point is the reproduction package published with this note, whose `SHA256SUMS.txt` lists every file: the check bundle archive and its SHA-256, the four cell tables, the comparison script and how to run it, the unsealed answer with its pre-registered hash, the primary bundle's full-run ledgers, and the audit's assessment of the check bundle's intersection fallback (§8).
 
 ## Use of AI
 
