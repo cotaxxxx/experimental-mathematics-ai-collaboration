@@ -54,3 +54,8 @@
 - **答えの控え（κ = 0）は封をする.** ハッシュだけを記録し、両方の本番が終わるまで、作り手にも中身を渡さない。
   - `ANSWER_KEY_EXPERIMENT_4_1.md` SHA-256 `b6305057f545f4910198c99e7876d79353233e8b00c2109b1675c312a335b02d`
   - 作った台本 `make_answer_key_4_1.py` SHA-256 `008fe53c55435c1377e1faa6a9211d5422f421cf5221bc19ab9d9bc9d4f5f666`
+
+## 裁定：4-1 の設計を承認、依頼を出す（Judge、2026-12-14 12:5x JST、ボタン、chat の推奨どおり）
+
+- 設計 `DESIGN_EXPERIMENT_4_1_20261214.md`（d4cf9cf）を承認。依頼 `REQUEST_MUSE_EXPERIMENT_4_1_CHECK_20261214.md`、`REQUEST_ASTRA_EXPERIMENT_4_1_PRIMARY_20261214.md`（6c22c4d）を出す。
+- Muse に渡すのは設計書と Muse への依頼書だけ。Astra は β 版が固まりしだい着手。
