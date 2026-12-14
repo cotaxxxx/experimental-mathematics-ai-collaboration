@@ -102,3 +102,9 @@ Return: ledger.jsonl, CLAIMS.md, your script, the full console output, and a lis
 - 材料は **`geoenclosure-0.3.0.zip`（8a27cbe、SHA-256 `8737db29196411b5364944914350c471026b67bdb3efdba735d6581b6bf8157e`）**。Dig の確認（`RECORD_DIG_GE_PACKAGE_0_3_0_PASS_20261213.md`）済み。12-13 23:2x の「警告の節を入れた zip に差し替える」は、この承認で取り消す。
 - 理由：警告の節は説明書きを足すだけで、計算の中身は変わらない。試験で見えたつまずきは、警告の節に入れて直せる。
 - 受け手・題・渡す文は上の追記（22:5x）のまま。受け手に渡す前に、zip の SHA-256 が上の値と一致することを確かめる。
+
+## 追記：題 4 の材料を 0.3.1 に替える（2026-12-15 06:5x JST、Judge の裁定、ボタン、chat の推奨どおり）
+
+- 外部のソフト査読（`CHAT_AUDIT_CODEX_GE_SOFTWARE_REVIEW_0_3_0_20261215.md`）で 0.3.0 に不具合 5 件が見つかり、0.3.1（`6bc8748`）で直した。12/25 に出すのは 0.3.1 なので、出す版そのものを試す。07:12 の承認（0.3.0、`8737db29…`）はこれで取り消す。
+- 材料は **`geoenclosure-0.3.1.zip`（6bc8748、SHA-256 `9ffe8f969adf13351235010778b40041d704241cada59830e94b0ae422657816`）**。Dig が研究 PC で作り直して一致を確かめてから使う（`REQUEST_DIG_GE_0_3_1_REBUILD_20261215.md`）。
+- 渡す文は上のまま、最初の文の `geoenclosure-0.3.0.zip` だけを `geoenclosure-0.3.1.zip` にする。受け手は、この査読をした AI（Codex）を除いた、何も知らない AI 3 体。

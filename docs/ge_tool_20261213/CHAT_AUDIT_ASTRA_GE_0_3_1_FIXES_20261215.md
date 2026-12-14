@@ -32,3 +32,8 @@
 
 1. Dig：`REQUEST_DIG_GE_0_3_1_REBUILD_20261215.md`。
 2. 合流の下見を 6bc8748 に対してやり直す（12/24 の前）。
+
+## 裁定（Judge、2026-12-15 06:5x JST、ボタン 2 問、どちらも chat の推奨どおり）
+
+- 角度の試験は 0.3.1 の ZIP（`9ffe8f96…`）で行う（`PREREG_COLD_START_TRIAL_GE_V0_1_20261213.md` の追記）。
+- Codex に 0.3.1 の直しの確認を頼む（`REQUEST_CODEX_GE_0_3_1_RECHECK_20261215.md`）。
