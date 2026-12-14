@@ -1,0 +1,111 @@
+7m 43s考えました
+
+The completed ledger supports a total of 3 solutions of \(\sin x=x/3\) on the closed interval \([-3,4]\), at evidence grade DIAGNOSTIC_ONLY. The entire interval was decided: nothing was excluded and nothing remains undecided.
+
+Files
+
+Complete download: 
+
+The archive contains all requested files, the original input ZIP, the separately registered headers, the pilot results, the local Git registration history, and SHA-256 checksums.
+
+File	Contents
+
+ledger.jsonl	Main run’s header and all seven leaf records, exactly as written by the package
+CLAIMS.md	Unmodified package-generated summary
+run_tasks.py	Executed script: self-test, registration, pilot, full cover, and checker replay
+console_output.txt	Full, unabridged console output
+	Every documentation issue and encountered constraint, with resolutions
+	Detailed interpretation, verification results, identifiers, and reproduction instructions
+
+
+What is claimed, excluded, and undecided
+
+In this one-dimensional problem, the package’s “volume” is interval length, with denominator \(4-(-3)=7\).
+
+Category	Leaves	Leaf fraction	Length	Length fraction
+
+Claimed	7	1	7	1
+Excluded	0	0	0	0
+Undecided	0	0	0	0
+Total	7	1	7	1
+
+
+The seven claimed leaves comprise three roots=1 leaves and four NO_SOLUTION leaves. As the documentation specifies, absence of solutions belongs to claimed, not excluded.
+
+No exclusion was declared. There are no undecided reasons to report because neither the depth cap nor the call budget prevented completion.
+
+Reasons for all seven decisions
+
+Define
+
+\[
+F(x)=\sin x-\frac{x}{3},
+\qquad
+F'(x)=\cos x-\frac13.
+\]
+
+Every sign below comes from a recorded interval enclosure.
+
+Leaf	Closed interval	Decision	Recorded evidence
+
+0	\([-3,-5/4]\)	One root	\(F'(X)<0\), \(F(-3)>0\), and \(F(-17/8)<0\)
+1	\([-5/4,-13/16]\)	No solution	The entire enclosure \(F(X)\) is strictly negative
+2	\([-13/16,-3/8]\)	No solution	The entire enclosure \(F(X)\) is strictly negative
+3	\([-3/8,1/2]\)	One root, \(x=0\)	\(F'(X)>0\), and \(F(0)\) is exactly \([0,0]\), with \(0\) strictly inside the leaf
+4	\([1/2,11/8]\)	No solution	The entire enclosure \(F(X)\) is strictly positive
+5	\([11/8,9/4]\)	No solution	The entire enclosure \(F(X)\) is strictly positive
+6	\([9/4,4]\)	One root	\(F'(X)<0\), \(F(9/4)>0\), and \(F(25/8)<0\)
+
+
+For the negative and positive roots, the opposite signs give existence by continuity, and the strictly negative derivative gives uniqueness throughout the corresponding closed leaf. For the middle root, the exact value at zero gives existence, and the strictly positive derivative gives uniqueness.
+
+Thus the recorded observations locate the three roots in
+
+\[
+\boxed{\left(-3,-\frac{17}{8}\right),\qquad \{0\},\qquad
+\left(\frac94,\frac{25}{8}\right).}
+\]
+
+Every counted root is strictly inside its leaf. The leaves cover the original closed interval without gaps, and the remaining leaves are root-free including their endpoints. With no excluded or undecided leaves, the documented position-space counting rule permits adding the three counts.
+
+Execution and verification
+
+I used only the supplied ZIP and its included documentation for the mathematical work. No web search or package installation was performed.
+
+Check or setting	Result
+
+Python	3.12.16
+Backend	stdlib; python-flint was unavailable
+Precision	128 bits
+Package self-test, run first	60 tests passed; FAILURES 0; exit status 0
+Registration	Classifier and exact header bytes committed locally before each cover
+Header identity	Registered bytes matched the ledger’s first line exactly
+Full-cover calls	13 / 63, approximately 20.63% of the budget
+Maximum leaf depth	4, below the registered cap of 8
+Package checker	Passed structure, tiling, accounting, and summary/hash checks
+Numerical replay	All 7 leaves selected; all 84 observations returned INTERVAL_MATCH
+
+
+A separately registered pilot on \([-3,1/2]\) also completed and passed replay; its outputs are retained separately in the archive.
+
+The checker’s scope matters: it reproduces recorded observations and checks accounting; it does not validate the classifier’s mathematical reasoning. I also had each leaf assessed separately from its recorded rational intervals. That assessment found all seven decisions supported, but did not independently reimplement the package’s trigonometric arithmetic. The result therefore retains the documented DIAGNOSTIC_ONLY grade.
+
+Documentation issues and blockers
+
+There was one practical documentation/API limitation, and no unresolved blocker or execution failure.
+
+The README’s endpoint-sign example does not translate directly into adaptive replay expressions: the documented probe grammar has no operation for extracting the current leaf’s lower endpoint, upper endpoint, or midpoint. It also has no direct Krawczyk-result probe.
+
+I resolved this by registering ten fixed rational evaluation points before computation, alongside \(F(X)\) and \(F'(X)\). The successful root decisions use only those recorded points, so their existence evidence is included in the checker’s replay.
+
+The notes also record the details that required care but were clear in the documentation: the ordinary self-test versus the release acceptance matrix, caller-enforced depth limits, the distinction between replay and decision validation, the fixed summary format, and the difference between leaf counts and root counts. The missing optional dependency was handled by the documented standard-library fallback.
+
+Main ledger SHA-256
+
+1ceadf1706f89e3c261403a44e27e75dd0714b9136322332af44911548f8dd23
+
+To reproduce from the extracted archive in a fresh directory:
+
+python3 -I -S run_tasks.py geoenclosure-0.3.2.zip --out reproduction
+
+The -S option preserves the standard-library backend by preventing site packages from being loaded.
