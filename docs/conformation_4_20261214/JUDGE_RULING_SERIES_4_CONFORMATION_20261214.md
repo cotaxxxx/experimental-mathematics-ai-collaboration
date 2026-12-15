@@ -126,3 +126,7 @@
 ## 裁定：4-3 検算の束（Muse v2）の本番を承認（Judge、2026-12-15 14:2x JST、ボタン、chat の推奨どおり）
 
 - 監査 `CHAT_AUDIT_MUSE_EXPERIMENT_4_3_CHECK_V2_20261215.md`（受け入れ）。依頼 `REQUEST_DIG_EXPERIMENT_4_3_CHECK_FULL_20261215.md`。zip `0bf066c5…6968`。
+
+## 4-3：両方の本番が終わり、封を開ける（chat、2026-12-15 14:4x JST）
+
+- 検算の束（Muse v2）の本番 14:27:55 JST 完了。答えの控えと台本の封を開け、ハッシュが 12:5x の記録と一致することを確かめた。正の束の記録と CSV も手元の封から記録に入れた。結果：`CHAT_AUDIT_EXPERIMENT_4_3_RESULTS_20261215.md`（食い違い 0）。

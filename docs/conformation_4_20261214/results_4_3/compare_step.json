@@ -1,0 +1,50 @@
+{
+ "model": "step",
+ "both_counted": 3549,
+ "conflicts": [],
+ "primary_only": {
+  "1": 75,
+  "0": 39,
+  "2": 61,
+  "3": 33,
+  "4": 13,
+  "5": 3
+ },
+ "check_only": {},
+ "neither": 323,
+ "N_both_counted": {
+  "0": 1286,
+  "1": 1376,
+  "2": 433,
+  "3": 304,
+  "4": 126,
+  "5": 24
+ },
+ "primary_counts": {
+  "0": 1325,
+  "UNDECIDED": 323,
+  "1": 1451,
+  "2": 494,
+  "3": 337,
+  "4": 139,
+  "5": 27
+ },
+ "primary_reasons_undecided": {
+  "BOUNDARY": 323
+ },
+ "primary_monotone_violations": [],
+ "check_counts": {
+  "0": 1286,
+  "UNDECIDED": 547,
+  "1": 1376,
+  "2": 433,
+  "3": 304,
+  "4": 126,
+  "5": 24
+ },
+ "check_reasons_undecided": {
+  "BOUNDARY": 521,
+  "SIGN": 26
+ },
+ "check_monotone_violations": []
+}
