@@ -122,3 +122,7 @@
 - Dig の本番は 13:00:45 JST に完了、終了 0（記録の SHA-256 `a651d59b…28af`）。cells.csv：本題 `a323b8ae…291e`、答え合わせ `9779fa91…d02b`（Dig の記録と一致）。
 - **検算の束（Muse v2）の本番がまだなので、Dig の記録と CSV はリポジトリに入れず、chat の手元の封のフォルダに置く**（区画の内訳が書いてあるため）。ハッシュだけをここに記録する。
 - 突き合わせの台本 `chat_checks/compare_4_3.py` を、検算の束の本番の結果より前に commit する（この commit）。
+
+## 裁定：4-3 検算の束（Muse v2）の本番を承認（Judge、2026-12-15 14:2x JST、ボタン、chat の推奨どおり）
+
+- 監査 `CHAT_AUDIT_MUSE_EXPERIMENT_4_3_CHECK_V2_20261215.md`（受け入れ）。依頼 `REQUEST_DIG_EXPERIMENT_4_3_CHECK_FULL_20261215.md`。zip `0bf066c5…6968`。
