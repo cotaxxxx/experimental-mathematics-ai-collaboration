@@ -32,3 +32,7 @@
 ## 次
 
 Judge の採否：v2 の直しを Muse に頼むか、v1 のまま研究 PC で流すか。
+
+## 裁定：v2 で直してもらう（Judge、2026-12-15 12:5x JST、ボタン、chat の推奨どおり）
+
+- 依頼 `REQUEST_MUSE_EXPERIMENT_4_3_CHECK_V2_FIX_20261215.md`。v1 は研究 PC で流さない。
