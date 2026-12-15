@@ -140,3 +140,7 @@
 - 4-2：「GeoEnclosure Experiment 4-2: An Entanglement Map of Two Qubits with Coloured Noise — Two Independent Bundles Give the Same Class on All 8,192 Cells and Reproduce the Sealed Closed Form」
 - 4-3：「GeoEnclosure Experiment 4-3: The Number of Bound States of a Stepped Quantum Well over a Whole Parameter Plane — Two Independent Bundles Agree on Every Cell That Both Count, and the Primary Bundle Reproduces the Sealed Closed Form on Every Cell」
 - 査読は 4-1 と同じく、Judge が日本語の参考訳と図を他の AI に渡す。査読の記録は `note_4_2/REVIEW_LOG_4_2_*.md`、`note_4_3/REVIEW_LOG_4_3_*.md`。
+
+## 4-2 の題の変更（2026-12-15 16:2x JST）
+
+Codex の査読で本題にも境の閉じた式があると分かり（chat が確かめた）、事後の照合で未決の位置まで全区画で一致した。Judge の裁定：題を査読者の案に変える（「Codex 案の題に変える」。chat の推奨は題を据え置き、本文で事後の照合として区別する案だった）。日本語：「独立した二つの束が未決を含む 8,192 区画すべてで一致し、両模型の境の式とも一致した」。本文では、本題の式による照合は封をしていない事後のものと明記する。
