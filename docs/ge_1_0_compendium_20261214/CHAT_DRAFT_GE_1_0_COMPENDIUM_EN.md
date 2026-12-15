@@ -31,6 +31,10 @@ This compendium gathers the records published between November and December 2026
 ### 1.1　GeoEnclosure: A Methodology of Interval Enclosure and Sign Determination Based on Structure (v1.0)
 doi:10.5281/zenodo.24421364 (2026-11-21)
 
+**Measure.** The quantity to test and the form of its expression, chosen by working backwards from the conclusion (an elementary two-variable example, and the quantities of the research record on a volume-preserving family of spheroids).  
+**Enclose.** That quantity, with interval arithmetic over boxes.  
+**Read.** A sign is decided when the enclosure excludes 0; on a box with a true zero the whole box cannot be shown strictly positive or negative, and the test switches to transversality at the zero (a record of 186 boxes).
+
 **Abstract.** In computer-assisted proofs, once a candidate or a strategy has been found, the checking stage, the verification over a wide parameter region, easily becomes the bottleneck, all the more now that AI makes candidates easy to obtain. This note organizes, as GeoEnclosure, a methodology that works backwards from the desired conclusion and re-chooses the quantity to verify and the form of its expression to fit the structure of the problem. Its basic operations are three: decide what to measure, enclose the values, read the signs. With an elementary two-variable example and the research record on a volume-preserving family of spheroids, it shows that the same region yields different information depending on the quantity tested. In particular, on a box that contains a true zero, however finely it is subdivided, the whole box cannot be shown strictly positive or strictly negative, and a different kind of test, transversality at the zero, is needed in principle; this is confirmed on a record of 186 boxes. Verification conditions, two levels (A1, A2), scope and limits are also given.
 
 ---
@@ -42,25 +46,45 @@ On problems whose answer is known on paper, a naive version and a GeoEnclosure v
 ### 2.1　Worked Example 1: Lagrange points (10 bands undecided in 470 s; all 13 bands covered in 0.08 s)
 doi:10.5281/zenodo.25006930 (2026-12-09)
 
+**Measure.** Not the gradient itself but the equations with y and μ(1 − μ) factored out: off the axis the polynomials Q₁ = r₁² − 1, Q₂ = r₂² − 1; on the axis φ(x) = Ω_x(x, 0) and φ′.  
+**Enclose.** Q₁, Q₂, φ and φ′ over boxes in each band of μ, with outward interval arithmetic.  
+**Read.** The signs of Q₁, Q₂ give the off-axis zeros (the two triangle vertices); φ′ > 0 and the signs of φ at the ends of each interval give the three points on the axis (L₃, L₁, L₂).
+
 **Abstract.** That the circular restricted three-body problem has exactly five Lagrange points was recounted over the whole mass-ratio range μ ∈ [10⁻⁴, 1/2]. The naive version, enclosing the gradient directly, reached the test budget undecided on 10 of 13 bands (11,168,459 tests, 470.4 s). The GeoEnclosure version, with the equations rearranged by symmetry and factorization, covered all 13 bands (5,370 tests, 0.08 s). The difference lies not in computer speed or box size but in whether the degeneracy at small μ was pushed through by subdivision or removed first by rearranging the equations. An independent check by another maker did not finish within its budget; that fact and its reason are recorded.
 
 ### 2.2　Worked Example 2: The Roche limit (lost the first round, won the rematch)
 doi:10.5281/zenodo.25021789 (2026-12-10)
+
+**Measure.** The equilibrium expression h and the stationarity expression φ_b h_c − φ_c h_b (Lagrange multipliers); the maximum of μ is where both vanish.  
+**Enclose.** The integrals of the index symbols, bracketed by 3-point Gauss (lower) and 4-point Lobatto (upper) rules, over boxes in (b, c). The losing version enclosed two integrals separately before subtracting; the corrected one subtracted at the corner points of a box.  
+**Read.** If the enclosure of either expression excludes 0, the box holds no maximum; around the maximum a two-dimensional Krawczyk test gives one box with exactly one zero.
 
 **Abstract.** The smallest distance at which a satellite survives tides (the Roche limit) was found as the point where μ is largest along the Roche sequence, and that this maximum is unique, with an enclosure of its value, was checked in three versions. The naive version covered (41,112 tests). The GeoEnclosure version as preregistered enclosed two integrals separately before subtracting, ran out of budget with 431,529 boxes undecided, and **lost to the naive version**. The version corrected to subtract at the corner points of a box covered in 969 tests, about 1/42 of the naive version. Because the losing version was kept and run under the same conditions, the cause of the loss could be narrowed to one. μ_max ∈ [0.09009299710, 0.09009299714]; distance coefficient ∈ [2.45517564465, 2.45517564488].
 
 ### 2.3　Worked Example 3: The number of images of a gravitational lens (removing the centre from the equation won)
 doi:10.5281/zenodo.25046672 (2026-12-10)
 
+**Measure.** The angular quantity Φ with the centre r eliminated, its derivative Φ′, and ρ; the search moves from the plane to the circle and the singularity x/r leaves the formulas.  
+**Enclose.** Over dyadic arcs of the circle times parameter boxes; cos and sin from a table built only with half-angle formulas.  
+**Read.** Arcs where the sign of Φ is decided are Z±; where it is not but the sign of Φ′ is, M±. A run of M arcs between Z arcs of opposite signs holds exactly one zero; the sign of ρ on each run is read, and the runs with ρ > 0 are the images.
+
 **Abstract.** For a singular isothermal sphere with external shear γ, the number of images (4, 2, 3, 1) and the fact that a three-image region appears only for γ > 1/3 were recounted on boxes. The table was derived on paper separately by two makers. The GeoEnclosure version, measuring an angle equation with the centre r eliminated, covered the plane γ ∈ [1/4, 1/2] in 563,852 tests and the axes around γ = 1/3 in 1,874,392. The naive version, enclosing the lens equation as written, reached the cap of 67,108,864 tests, leaving 21.1 % (plane) and 73.0 % (axes) outside the bands undecided. The naive version stalled at sources for which one image comes close to the centre.
 
 ### 2.4　Worked Example 4: The order in which Roche lobes open (only one version reached the ends)
 doi:10.5281/zenodo.25047991 (2026-12-10)
 
+**Measure.** One-variable valley-shaped functions in distance form, in scaled coordinates (ρ = μ^{1/3}t near the lighter star, σ = 1 − μs outside the heavier), and the differences in forms without cancellation: C₁ − C₂ ≥ μΛ₁₂, C₃ − C₄ = μΨ₃, and C₂ − C₃ with (1 − 2μ) factored out.  
+**Enclose.** The natural interval extension over scaled coordinates times μ boxes.  
+**Read.** A box is read when the lower ends of Λ₁₂, Ψ₃ and the Ψ₂ (or h) form are all positive.
+
 **Abstract.** That the Roche lobes of a binary open in the order L₁ → L₂ → L₃ (Jacobi constants C₁ > C₂ > C₃ > C₄ = C₅ for 0 < μ < 1/2, and C₂ = C₃ at μ = 1/2) was recounted on boxes covering μ ∈ [0, 1/2], without excluding end bands; on boxes touching μ = 0, the part with μ > 0 was tested. The GeoEnclosure version, measuring the differences divided by μ or by (1 − 2μ), covered both ends in 572 tests. The naive version reached the cap of 67,108,864 tests and did not reach the thin parts μ < 3.2 × 10⁻⁸ and within 5.5 × 10⁻¹² of 1/2. In the middle, away from both ends, both covered, with about 130 to 590 times fewer tests for the GeoEnclosure version.
 
 ### 2.5　Worked Example 5: The shadow of a black hole (two outside, but one on a single straight line)
 doi:10.5281/zenodo.25049180 (2026-12-10)
+
+**Measure.** Using that R is linear in η = β², the edge value m(a, α) for each (a, α) column, in a form without 1/a; no bisection in β.  
+**Enclose.** A lower bound L of the edge value (ρ_c bracketed between two points, mean-value form) and an upper bound U (the value at one point).  
+**Read.** If U − L ≤ 5/16 the column is closed: β² ≤ L − 1/16 is inside the shadow (0 roots), U + 1/16 ≤ β² outside (2 roots). Roots are not counted; the count is read from the lemma on paper.
 
 **Abstract.** For a Kerr black hole viewed edge-on from the equatorial plane, the roots (turning points) outside the horizon of the radial function R(r) of light traced back from each point of the screen were counted: 0 inside the shadow, 2 outside, but on the line α = −2r₊/a (a > 0, outside the shadow), where the value at the horizon R(r₊) = (2r₊ + aα)² vanishes, one root sits on the horizon and the count on the open interval is 1. This line was found by two makers deriving on paper without seeing each other's work, and was invisible to a check with random points. The condition itself is in the literature, but its consequence for counting the shadow is not written; it was raised as a gap in how the count is stated. The GeoEnclosure version covered in 3,089,598 tests (99.58 % of the volume read); the naive version reached the cap with 45 % unread.
 
@@ -75,25 +99,43 @@ On problems whose answer is not proved, or is withheld from the solvers, two bun
 #### 3.1　Experiment 1-1: N = 4 as the answer check; N = 6 has three classes (with assumptions)
 doi:10.5281/zenodo.25084628 (2026-12-11; published under the title "Experiment 1")
 
+**Measure.** The equilibrium equations of the satellites, on configurations on a mirror axis (for N = 4, one variable of type V and two of type E); the naive version uses the N − 1 angles left after fixing one satellite at 0.  
+**Enclose.** Boxes on an integer grid of 2⁻⁴⁸ turn, with outward interval arithmetic.  
+**Read.** Boxes whose enclosure excludes 0 are discarded; the Krawczyk condition gives boxes with exactly one root (root certificates); classes are told apart by disjoint intervals of the largest gap.
+
 **Abstract.** The equilibria (central configurations) of N small satellites of equal mass on one circular orbit around a primary were counted, one class for configurations equal up to rotation, reflection and relabelling. N = 4 (three classes, proved by Albouy and Fu) served as the answer check, and N = 6 was counted. Every implementation found 3 classes for N = 4 and the same 3 classes for N = 6 (the regular hexagon, and classes whose largest gap is about 92° and about 199°), with 0 undecided in the ledgers. The GeoEnclosure version, lowering the search dimension by reflection symmetry, needed about 9.5 times fewer tests for N = 4 and about 74 times fewer for N = 6. To avoid relying on an external lower bound, the maker of the check bundle derived the gap bound 2π/(3N) on paper. The first full run of the check bundle discarded the regular hexagon by mistake; the disagreement between the two bundles found it.
 
 #### 3.2　Experiment 1-2: Is N = 7 exhausted by five classes?
 doi:10.5281/zenodo.25110440 (2026-12-12)
+
+**Measure.** The same equations on mirror-axis configurations (three variables a, b, c of chart O); the naive version uses six angles.  
+**Enclose.** As in 1-1 (boxes on an integer grid, outward interval arithmetic).  
+**Read.** As in 1-1 (exclusion, root certificates, classes by the largest gap).
 
 **Abstract.** The same model for N = 7. The naive version (six dimensions) did not finish within the cap of 524,288 tests; the GeoEnclosure version (three dimensions, on the reflection axis) reached 5 classes in 6,765 tests (the regular heptagon and 4 classes whose largest gap is about 69.3°, 179.4°, 60.55° and 60.39°), with 0 undecided; the ratio exceeds 77. The angle implementation of the check bundle, which does not assume reflection symmetry, reached the same 5 classes. Following an external reviewer, the audit also checked the parts the check bundle pruned (2,642,509 slabs).
 
 #### 3.3　Experiment 1-3: N = 8, how many are found without giving candidates?
 doi:10.5281/zenodo.25113435 (2026-12-12)
 
+**Measure.** The same equations on mirror-axis configurations (three variables of chart V, four of chart E); the naive version uses seven angles. No candidates given.  
+**Enclose.** As in 1-1.  
+**Read.** As in 1-1.
+
 **Abstract.** From this note on, no bundle was given candidate solutions or the number of classes; every search started from the empty set. The GeoEnclosure version (12,750 tests) and the two implementations of the check bundle (no reflection assumption) reached, without candidates, the same 3 classes (the regular octagon and classes whose largest gap is about 92.30° and about 157.01°), each with 0 undecided. The naive version could not certify the regular octagon within the cap of 524,288 tests; the ratio exceeds 41.1. The audit checked the pruned parts as well (2,423,028 slabs).
 
 #### 3.4　Experiment 1-4: N = 9, when the support of reflection symmetry runs out
 doi:10.5281/zenodo.25114965 (2026-12-12)
 
+**Measure.** The same equations restricted to reflection-symmetric solutions, on four variables of chart O, (0, a, b, c, d, 1 − d, 1 − c, 1 − b, 1 − a); the naive version uses eight angles.  
+**Enclose.** As in 1-1.  
+**Read.** As in 1-1.
+
 **Abstract.** Since the theorem on reflection symmetry reaches only N = 8, the GeoEnclosure version restricted its search to reflection-symmetric solutions (diagnosing Z_sym ⊂ Z) and certified a single class, the regular nonagon, in 6,207 tests. The angle implementation of the check bundle, without the reflection assumption, covered the whole domain and also reached the regular nonagon alone. The naive version certified no class within 524,288 tests, and the gap implementation of the check bundle stopped at a memory wall (about 26 GiB). Whether the only central configuration for N = 9 is the regular nonagon (problem 14 of Albouy, Cabral and Santos) was left open.
 
 #### 3.5　Experiment 1-5: Review of series 1
 doi:10.5281/zenodo.25119593 (2026-12-12)
+
+**Measure.** No new quantity; it rereads 1-1 to 1-4, where the two versions differed only in the variables and ranges searched (what was measured).
 
 **Abstract.** The four notes covering N = 4, 6, 7, 8 and 9 were reread in one form: two versions differing only in their set-up (the variables and ranges searched), an independent check by another maker, the audit's rereading and the record of failures. Four lessons: (1) with a set-up that lowers the dimension, the difference in tests widened with N; from N = 7 the naive version did not finish within the cap, while the GeoEnclosure version closed up to N = 9 within 13,000 tests. (2) The point where the theorem supporting the set-up runs out, N = 8, became visible. (3) Each stage of checking found a different kind of error (the two-bundle comparison found a maker's error, the prepublication review a hole in the audit, the audit a mismatch between preregistration and code, comparison with the OS logs an "abnormal termination with exit code 0"). (4) Where the work stopped could be recorded as well.
 
@@ -102,10 +144,18 @@ doi:10.5281/zenodo.25119593 (2026-12-12)
 #### 3.6　Experiment 2-1: The two-bar truss and the lens of two galaxies have the same equation
 doi:10.5281/zenodo.25141560 (2026-12-13)
 
+**Measure.** The force-balance equations on the plane of apex positions (x, y); the GeoEnclosure setting adds the force in elliptic coordinates (t = (r + s)/2, v = (r − s)/2) and a direction formula, and in ① narrows the range by the ±20 % length condition.  
+**Enclose.** The force by both the elliptic and the direction formula, taking their intersection.  
+**Read.** Boxes whose force enclosure excludes 0 are discarded, Krawczyk gives boxes with exactly one root, and equilibria are counted cell by cell.
+
 **Abstract.** A load P was applied to two bars joined in a shallow arch (supports (±1, 0), height 1/5); the rectangle of loads was split into 64 × 64 cells and the number of equilibria was checked cell by cell, ① within strains of ±20 % (answer check: one or three) and ② on the whole plane except the supports. The first round of three versions with different set-ups stopped at the same cells. In a rematch with a revised common rule for search and certification, under the same cap, the undecided cells fell from 1,276 to 236 in ① and from 2,472 to 531–542 in ②, and cells with four equilibria were certified in ②. Where several routes gave a count, they disagreed on 0 cells. As a remark for researchers, the equilibrium equation divided by 2 is the lens equation of two singular isothermal spheres.
 
 #### 3.7　Experiment 2-2: Changing what to measure gave a full run in about three minutes
 doi:10.5281/zenodo.25152915 (2026-12-13)
+
+**Measure.** A single bounded, closed one-parameter equation G, with the apex written by its distance to a support and one direction [c : d], on branches by the sign of an auxiliary quantity T (T ≠ 0).  
+**Enclose.** At most three chart–branch combinations, each split into 256 fixed closed sectors (Arb at 128 bits).  
+**Read.** Roots are counted by signs on the sectors; admissible roots (T ≠ 0, m > 1 and so on) correspond one-to-one to equilibria; a cell is undecided if a solution with T = 0 cannot be excluded.
 
 **Abstract.** On the same truss and cells as 2-1, what was measured was changed. The apex was written by its distance to a support and one direction, which turns the equilibrium into a single bounded, closed one-parameter equation; on the branch with the auxiliary quantity T ≠ 0, admissible roots correspond one-to-one to equilibria. Built with software package v0.1, all cells were run in about three minutes in Python and Arb. ① 3,704 cells were counted (392 undecided) and ② 3,376 (56 with four equilibria, 720 undecided), with 0 disagreements on the cells counted by both this and the published 2-1 (① 3,704, ② 3,234). In ②, 142 cells undecided in 2-1 were newly classified: of the 530 cells left undecided by every route of 2-1, 142 were classified, and the undecided cells of the two together fell to 388.
 
@@ -113,6 +163,10 @@ doi:10.5281/zenodo.25152915 (2026-12-13)
 
 #### 3.8　Experiment 3-1: Two independent bundles drew the same map, including a band of five
 doi:10.5281/zenodo.25185387 (2026-12-14)
+
+**Measure.** One equation F in the temperature θ, reduced exactly from three (solutions in 0 < θ < 45); the primary bundle uses the slope at zeros F′ = (1 + β)(θH − 1).  
+**Enclose.** On each temperature strip, the enclosures of X and Y are first shrunk with the identity that holds at zeros, then θH − 1 is enclosed (Arb at 128 bits).  
+**Read.** A strict sign of θH − 1 fixes the direction in which zeros cross; a run of strips with one direction holds at most one zero, decided by the signs of F at its ends.
 
 **Abstract.** The number of steady states of the consecutive exothermic reactions A → B → C in a cooled stirred tank was counted on 64 × 64 cells of the plane t = ln Da ∈ [−12, −2], β ∈ [0, 5/2]. The answer check is the single reaction A → B, whose count and boundary are known in closed form. Both bundles reduced the three equations exactly to one equation in temperature and counted by separate arguments. The primary bundle, built with the software package (0.2.0), and the check bundle, written without seeing the package, disagreed on 0 of the 3,708 cells both counted (one steady state 2,821, three 572, five 315). In the answer check, the primary bundle left undecided exactly the 193 cells that the closed-form boundary appears to touch and agreed with the formula elsewhere (a floating-point diagnosis). A band of five crosses the region of three. This was the first use of the package on a problem whose answer its user did not know.
 
@@ -125,15 +179,27 @@ doi:10.5281/zenodo.25185387 (2026-12-14)
 #### 3.9　Experiment 4-1: A conformation map of a chain with two torsion angles (coupling creates bands with five and seven minima)
 doi:10.5281/zenodo.25210756 (2026-12-14)
 
+**Measure.** Stationary points of the energy with each angle written as its cosine and the sign of its sine (rewritten in T = c₁ + c₂, P = c₁c₂), and degeneracy of the Hessian.  
+**Enclose.** Gradient and Hessian over the cell (Arb at 128 bits); representatives isolated exactly in rational arithmetic at the cell centre and checked on the original equations by two-dimensional Krawczyk.  
+**Read.** That no stationary point degenerates anywhere in the cell, and the numbers of minima, saddles and maxima; minima − saddles + maxima = 0 on every counted cell.
+
 **Abstract.** A chain with two torsion angles (like n-pentane) was placed on the torus with the shape-only energy E = V(φ₁) + V(φ₂) − κ sin φ₁ sin φ₂ (three-term torsion of OPLS type), and the numbers of minima (stable shapes), saddles and maxima were counted for every point of each of 64 × 64 cells of the coefficient plane (u, v) ∈ [−8, 8] × [−4, 4]. Main model: coupling κ = 1/2; answer check: κ = 0 (counts in closed form, sealed before any result). The primary bundle, built with the software package (beta 0.3.0, Arb at 128 bits), and the check bundle, written without seeing the package, disagreed on 0 of the cells both counted (main 2,862, answer check 3,746). In the answer check, the primary bundle counted all 3,750 cells with a constant closed-form count, all as the formula says, and left undecided exactly the 346 cells the boundary touches. With coupling, bands with 5 minima (5/14/9) and 7 minima (7/11/4), which no product can give, appear in pairs with mirror bands in which minima and maxima are exchanged. On every counted cell, minima − saddles + maxima = 0. Measuring cosines and sine signs rather than the angles themselves avoided enclosing the irrational period 2π in a box.
 
 #### 3.10　Experiment 4-2: An entanglement map of two qubits with coloured noise
 doi:10.5281/zenodo.25231482 (2026-12-15)
 
+**Measure.** Not eigenvalues but det ρ^{T_B} and the seven principal minors of W = U − sI.  
+**Enclose.** Those polynomials over each cell of (p, q), on two backends (standard library and Arb).  
+**Read.** det ρ^{T_B} < 0 means entangled; a negative principal minor means CHSH violated. When the signs are constant over every state in the cell, its class is recorded.
+
 **Abstract.** Two qubits ρ = pΦ⁺ + (1 − p)[qN + (1 − q)I/4] were classified, for every state in each of 64 × 64 closed cells of (p, q) ∈ [0, 1]², as not entangled, entangled without CHSH violation, or CHSH-violating, by the signs of det ρ^{T_B} and of the principal minors of W = U − sI only; no eigenvalue or root is computed. Main model: noise N = |+0⟩⟨+0|; answer check: N = |01⟩⟨01| (closed form sealed before any result). The primary bundle, built with software package 0.3.2 and run on both backends (byte-identical tables), and the check bundle, written without seeing the package, gave the same status and class on all 8,192 cells (7,881 counted, 311 undecided). The main model was counted on 3,938 cells (96.1 %) and the answer check on 3,943 (96.3 %), agreeing with the sealed formula on every cell. The main map was made without knowing its boundaries; closed forms were derived in review after the runs. Checked against them (not sealed), every counted cell is right and the 158 undecided cells are exactly those a boundary crosses. Noise along |+0⟩ moves both boundaries to smaller p.
 
 #### 3.11　Experiment 4-3: The number of bound states of a stepped quantum well over a whole parameter plane
 doi: (to be entered after publication)
+
+**Measure.** Not the inside of a cell but the number of bound states at its two corners (by operator monotonicity N does not decrease in R or w, so two corners decide the cell); a continuous phase at the corners.  
+**Enclose.** The phase at the corners with interval arithmetic (Arb; sqrt, exp, sin, cos).  
+**Read.** Equal counts at the two corners give that count for every point of the cell; different counts leave it undecided (a cell where a new state appears).
 
 **Abstract.** For a quantum well with left wall w²V, a flat floor of width 1/2, a step σV and right wall V, the number N of bound states was counted for every point of each of 64 × 64 cells of (R, w) ∈ [0, 16] × [0, 1]. Main model: step σ = 1/4; answer check: no step, σ = 0 (closed form sealed before any result). The primary bundle, built with software package 0.3.2, proves by operator monotonicity that N does not decrease in R or in w, reduces each cell to two corners, and counts at the corners with a continuous phase. The check bundle, written without seeing the package, counts roots on pieces of an angle variable. The two entirely different measurements disagreed on 0 of the cells both counted (main 3,549, answer check 3,521). The primary bundle counted 92.1 % of the main plane, every one of its undecided cells being a cell where a new state appears, and reproduced the sealed formula on every cell of the answer check. A count formula for the main model was derived in review after the runs; checked against it (not sealed; a rewriting of the primary bundle's own derivation), it agrees on every cell. The step never raises the count (a theorem by the min–max principle); on cells counted in both models the count is equal or lower by exactly one.
 
@@ -142,6 +208,30 @@ doi: (to be entered after publication)
 ## 4　Summary
 
 The 5 worked examples and 11 experiments differ in subject and field but were made in the same way. Read together, they show the following.
+
+### 4.0　What was measured, enclosed and read
+
+Before any conclusion: what each record measured, what it enclosed, and which signs it read.
+
+| Record | Measured | Enclosed | Signs read |
+|---|---|---|---|
+| Research note 1.1 | The quantity and form chosen backwards from the conclusion | Interval arithmetic over boxes | Signs of the enclosure; transversality on boxes with a zero |
+| WE1 Lagrange points | Equations with y and μ(1 − μ) factored out (Q₁, Q₂, φ) | Boxes in bands of μ | Signs of Q₁, Q₂; φ′ > 0 and signs of φ at the ends |
+| WE2 Roche limit | Equilibrium and stationarity expressions | Integrals bracketed by Gauss and Lobatto; the corrected version subtracts at corners | Exclusion if either excludes 0; the maximum by 2-D Krawczyk |
+| WE3 Lens | The angular quantity Φ with the centre eliminated, Φ′, ρ | Arcs of the circle × parameter boxes | Signs of Φ and Φ′ isolate zeros; the sign of ρ counts images |
+| WE4 Roche lobes | Differences divided by μ or (1 − 2μ) (Λ₁₂, Ψ₃, Ψ₂) | Scaled coordinates × μ boxes | All lower ends positive: the order holds |
+| WE5 Black-hole shadow | The edge value m(a, α) per column (no 1/a) | Lower and upper bounds of the edge value | β² against the bounds: inside or outside |
+| 1-1 N = 4, 6 | Equilibrium equations on mirror-axis configurations | Boxes on an integer grid | Exclusion, Krawczyk root certificates, largest gap for classes |
+| 1-2 N = 7 | Three variables of chart O | As in 1-1 | As in 1-1 |
+| 1-3 N = 8 | Charts V (3) and E (4) | As in 1-1 | As in 1-1 |
+| 1-4 N = 9 | Four variables of chart O (symmetric only) | As in 1-1 | As in 1-1 |
+| 1-5 Review | (Review of 1-1 to 1-4) | — | — |
+| 2-1 Two-bar truss | Force equations on the apex plane | Intersection of the elliptic and direction formulas | Exclusion; roots by Krawczyk |
+| 2-2 Two-bar truss | One-parameter equation in distance and direction | 256 fixed sectors | Roots by sector signs; undecided if T = 0 cannot be excluded |
+| 3-1 Stirred tank | One equation in temperature and its slope at zeros | Temperature strips (shrunk by the identity at zeros) | Sign of θH − 1 for direction; signs of F at run ends |
+| 4-1 Conformations | Stationary points with cosines and sine signs | Gradient and Hessian over the cell | Non-degeneracy; numbers of minima, saddles, maxima |
+| 4-2 Entanglement | det ρ^{T_B} and principal minors of W | Polynomials over the cell (two backends) | det < 0: entangled; a negative minor: CHSH |
+| 4-3 Bound states | The count at two corners of a cell (monotonicity) | A continuous phase at the corners | Equal corners decide; different corners: undecided |
 
 ### 4.1　What to measure decided the result
 
