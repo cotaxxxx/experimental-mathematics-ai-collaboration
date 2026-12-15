@@ -11,6 +11,8 @@ Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043.
 
 GeoEnclosure is a way of working built from existing theory. **Decide what to measure, enclose the values with interval arithmetic, read the signs, sort every region into claimed, excluded or undecided, and record each decision in a ledger.** It is not a new theory of interval analysis. Every component already exists; what GeoEnclosure insists on is a design, including how the result will be checked, fixed and shown before any computation (design supervision, as in building).
 
+**Origin.** GeoEnclosure was found in dialogue with AI, in the course of a global study of a volume-preserving family of spheroids (the author, 2026-12-16). The research note (1.1) organizes the method using that study's records as an example.
+
 **Aim.** That researchers and students in many fields try it on their own problems. In the author's words, that is the maker's reward (2026-12-15: 「狙いは各研究者及び学生がいろいろ調べて見る　これが製作者名利よ」). The worked examples and experiments collected here are meant as models for that.
 
 This compendium gathers the records published between November and December 2026. Each chapter gives the abstract and the DOI; the full texts are in the zip of this record. No result is claimed as a mathematical proof. The evidence grade is DIAGNOSTIC_ONLY (a diagnosis by interval arithmetic).
