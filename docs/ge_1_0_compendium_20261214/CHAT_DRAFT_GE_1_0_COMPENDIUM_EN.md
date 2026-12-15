@@ -13,8 +13,6 @@ GeoEnclosure is a way of working built from existing theory. **Decide what to me
 
 **Origin.** GeoEnclosure was found in dialogue with AI, in the course of a global study of a volume-preserving family of spheroids (the author, 2026-12-16). The research note (1.1) organizes the method using that study's records as an example.
 
-**Aim.** That researchers and students in many fields try it on their own problems. In the author's words, that is the maker's reward (2026-12-15: 「狙いは各研究者及び学生がいろいろ調べて見る　これが製作者名利よ」). The worked examples and experiments collected here are meant as models for that.
-
 This compendium gathers the records published between November and December 2026. Each chapter gives the abstract and the DOI; the full texts are in the zip of this record. The date given with each DOI is the date Zenodo displays (UTC). No result is claimed as a mathematical proof. The evidence grade is DIAGNOSTIC_ONLY (a diagnosis by interval arithmetic).
 
 | Part | Content | Items |
