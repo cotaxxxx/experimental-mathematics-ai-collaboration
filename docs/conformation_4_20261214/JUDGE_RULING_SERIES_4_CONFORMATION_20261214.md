@@ -105,3 +105,7 @@
 - 台本 `make_answer_key_4_3.py` SHA-256 `87a1010884118b2c8b8b404bc42c0f63a24532d227a7e455581c5f86e648beea`。
 - 控え `ANSWER_KEY_4_3_CHECK_MODEL.csv` SHA-256 `988147a1d4d9fbe94cc8a3c9d85e0b53d24e96038046ecc9a6a18c4b76c7c021`（4,096 区画）。
 - どちらも両方の本番が終わるまで記録に入れず、作り手にも渡さない。
+
+## 裁定：4-3 正の束の本番を承認（Judge、2026-12-15 13:0x JST、ボタン、chat の推奨どおり）
+
+- Astra の枝 `astra/stepped-well-4-3-20261215` @ `4f75504`。監査 `CHAT_AUDIT_ASTRA_EXPERIMENT_4_3_PRIMARY_20261215.md`（受け入れ）。依頼 `REQUEST_DIG_EXPERIMENT_4_3_PRIMARY_FULL_20261215.md`。検算の束（Muse）は v2 を待つ。
