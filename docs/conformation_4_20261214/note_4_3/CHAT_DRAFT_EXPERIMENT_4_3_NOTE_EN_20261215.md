@@ -6,7 +6,7 @@
 Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043. Related:
 - GeoEnclosure research note doi:10.5281/zenodo.24421364
 - Experiment 4-1 doi:10.5281/zenodo.25210756
-- Experiment 4-2 (published with this series)
+- Experiment 4-2 doi:10.5281/zenodo.25231482
 
 ## Summary
 
