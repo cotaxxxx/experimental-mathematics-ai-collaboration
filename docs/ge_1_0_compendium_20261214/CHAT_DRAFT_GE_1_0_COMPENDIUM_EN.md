@@ -23,6 +23,7 @@ This compendium gathers the records published between November and December 2026
 | 2 | Worked examples (problems whose answer is known on paper; a naive version and a GeoEnclosure version side by side) | 5 |
 | 3 | Experiments (problems whose answer is unknown or withheld; bundles by different makers side by side) | 4 series, 11 notes |
 | 4 | Summary | 1 |
+| 5 | Corrections and additions (to the published records) | 1 |
 | Appendix | The GeoEnclosure software package 0.3.2 | 1 |
 
 ---
@@ -185,6 +186,21 @@ The author's view: "This cannot be done, however far AI advances, without joint 
 ### Closing
 
 The principle of GeoEnclosure is like the vacuum tube: it will remain as times change (the author, 2026-12-15). The software components will be replaced with the times, and the AIs that use them will be new. The way of working — decide what to measure, enclose the values, read the signs, record each decision in a ledger — will remain without being replaced.
+
+---
+
+## 5　Corrections and additions (to the published records)
+
+Published records are not given new versions; errors and omissions found after publication are reported together in this compendium (the author, 2026-12-16). In no item do the computations, bundles or results of the full runs change.
+
+| # | Record | As published | Correction or addition |
+|---|---|---|---|
+| 1 | Experiments 1-1 and 1-2 (Version 1.0) | Eight omissions and misstatements found after publication | Listed in §11 of 1-5, "Corrections to 1-1 and 1-2 (Version 1.0)". In short: how to read the ratio (the effect of lowering the dimension is mixed with the effect of the fraction of the starting box that satisfies the ordering condition); the inclusion for class marks was stated the wrong way round (correctly: "the image of the box is contained in the certificate box of a root of some class"); the lemma is used for N ≥ 3; breakdowns of leaves and tests; the starting ranges and bisection rules of the check bundle; that the caps matched the preregistration; and a post-publication audit of the pruned parts (0 slabs that could not be checked) |
+| 2 | Experiment 4-1 | "The angle operations of the package were used in full runs for the first time … with no defect found" (beta 0.3.0) | True at the time of 4-1. A later external software review found defects in 0.3.0, fixed in 0.3.1 and 0.3.2. The only one that could make an enclosure miss the true value is an overflow with fractions whose parts are fixed-width integers; neither 4-1 nor any earlier published run used such fractions (the audit checked the code of each run). The results of 4-1 do not change |
+| 3 | Title of Experiment 1-1 | The Zenodo title is "Experiment 1" | After the series were numbered it is called 1-1; the Zenodo title is not changed |
+| 4 | Dates given with the DOIs | The date Zenodo displays (UTC) | It can differ by one day from the publication date in Japan (for example, 4-1 is shown as 2026-12-14 and was published on 2026-12-15 in Japan) |
+
+That errors and omissions were found in published records afterwards is itself part of the record of this way of working.
 
 ---
 
