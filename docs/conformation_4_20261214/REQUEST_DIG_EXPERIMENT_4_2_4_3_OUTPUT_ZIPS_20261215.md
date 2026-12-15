@@ -17,3 +17,9 @@
 報告：二つの zip のファイル名・SHA-256・大きさ・中のファイル数、手順 2〜4 の結果。**二つの zip と .zip.sha256 を Judge に渡す。**
 
 （Zenodo の 4-2 の下書きは Judge が作成済み。予約 DOI は短報にも zip にも書かない。）
+
+## 受領（chat、2026-12-15 18:56〜18:57 JST）
+
+- 4-2 正の束：`entanglement-4-2-primary-full-output-20261215.zip` 1,758,687 B、SHA-256 `6584aacc1def73743c61c52eb18f840d74b003aa2716782d663ce28f756ef5e3`（Dig の報告と一致）。中の `SHA256SUMS` で全ファイル OK。区画の表 4 本は c4a4ef47…（plus0、両 backend）、91cee0a3…（zero1、両 backend）で公開済みの表と同じ。
+- 4-3 正の束：`stepped-well-4-3-primary-full-output-20261215.zip` 3,805,995 B、SHA-256 `33b3bbb2193cc8e15f00bbc786784c5261ac9c648b720717f2c2d6dab0b060ae`（一致）。中の `SHA256SUMS` で全ファイル OK。表は a323b8ae…（step）、9779fa91…（flat）で公開済みと同じ。台帳 efb8163e…（step）、918216dc…（flat）。
+- 4-3 検算の束 版 2：`stepped-well-4-3-check-v2-full-output-20261215.zip` 20,234 B、SHA-256 `db20b3036b7b5d2875828ddf2e01d3354c1d62777e815f68c3e7d33512d2cdaf`（`.zip.sha256` と一致）。表 2 本は 3345fc43…、c4443ee7… で公開済みと同じ。
