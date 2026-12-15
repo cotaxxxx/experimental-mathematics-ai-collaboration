@@ -134,3 +134,9 @@
 ## 4-2：突き合わせ完了（chat、2026-12-15 15:0x JST）
 
 - 正の束の cells.csv（plus0・zero1、stdlib）を受領し、記録のハッシュと一致。結果：`CHAT_AUDIT_EXPERIMENT_4_2_RESULTS_20261215.md`（両模型の全区画で両束が一致、答え合わせは控えとも全区画一致）。
+
+## 裁定：4-2・4-3 の短報（通読済）を査読にかける。題は今の案（Judge、2026-12-15 15:4x JST、ボタン 2 問、chat の推奨どおり）
+
+- 4-2：「GeoEnclosure Experiment 4-2: An Entanglement Map of Two Qubits with Coloured Noise — Two Independent Bundles Give the Same Class on All 8,192 Cells and Reproduce the Sealed Closed Form」
+- 4-3：「GeoEnclosure Experiment 4-3: The Number of Bound States of a Stepped Quantum Well over a Whole Parameter Plane — Two Independent Bundles Agree on Every Cell That Both Count, and the Primary Bundle Reproduces the Sealed Closed Form on Every Cell」
+- 査読は 4-1 と同じく、Judge が日本語の参考訳と図を他の AI に渡す。査読の記録は `note_4_2/REVIEW_LOG_4_2_*.md`、`note_4_3/REVIEW_LOG_4_3_*.md`。
