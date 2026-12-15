@@ -39,7 +39,7 @@ Each state is sorted into three classes: **SEP** (not entangled), **ENT** (entan
 
 **The two bundles gave the same status and the same class on every one of the 8,192 cells.** The primary bundle's two backends gave byte-identical cell tables.
 
-**The whole plane, not samples.** Each counted cell is a statement about every state in it, infinitely many, not about sample points. The class of every state is shown on 96.1 % of the plane for the main model (3,938 cells) and 96.3 % for the check model (3,943 cells). The remaining cells are not a gap left by chance: they are the cells a boundary crosses, and in the check model they coincide exactly with the cells the sealed closed form says a boundary touches. A closed form covers a plane at once but exists only for special noise (X form, or a product); a floating-point plot covers any family but only at its sample points. Here the main model has no closed form, and its plane is covered with the same certainty as the check model's.
+**The whole plane, not samples.** Each counted cell is a statement about every state in it, infinitely many, not about sample points. The class of every state is shown on 96.1 % of the plane for the main model (3,938 cells) and 96.3 % for the check model (3,943 cells). The remaining cells are not a gap left by chance: they are the cells a boundary crosses. In the main model the audit found, inside each of the 158 undecided cells, two points with different classes, in exact rational arithmetic (§6); in the check model they coincide exactly with the cells the sealed closed form says a boundary touches. A closed form covers a plane at once but exists only for special noise (X form, or a product); a floating-point plot covers any family but only at its sample points. Here the main model has no closed form, and its plane is covered with the same certainty as the check model's.
 
 **Answer check.** The closed-form answer for the check model was computed by the audit cell by cell with exact rational bounds and sealed by a SHA-256 fixed before any result. Both bundles reproduced it on all 4,096 cells: every cell where the class is constant was counted with the right class, and exactly the 153 cells that a boundary touches were left undecided.
 
@@ -73,13 +73,13 @@ with u = w − t², v = pt in the main model and u = 1 − p² − (p − t)², 
 
 ## 3　The two bundles
 
-**Primary bundle.** For each cell, the eight quantities (det ρ^{T_B} and the seven principal minors) are enclosed with the package's interval operations in the registered order, and their signs are read. If no class is shown, the longer side (p on ties) is halved, depth first, up to depth 14 and at most 511 box tests per cell; if two children give different classes, the cell is undecided. The ledger records the eight enclosures on the whole cell for replay; the inner search is recorded separately. The method, classifier and the eight ledger headers (two models × two backends, plus pilots) were committed before any cell was computed.
+**Primary bundle.** For each cell, the eight quantities (det ρ^{T_B} and the seven principal minors) are enclosed with the package's interval operations in the registered order, and their signs are read. If no class is shown, the longer side (p on ties) is halved, depth first, up to depth 14 and at most 511 box tests per cell; if two children give different classes, the cell is undecided. The ledger records the eight enclosures on the whole cell for replay; the inner search is recorded separately. The method and the ledger headers (two models × two backends, plus the pilots) were committed first (7b67b98), then the classifier (f0645b6) and the pilot records (9b0b3ef), all before the full run.
 
 **Check bundle.** The determinant is expanded by permutations and the minors by direct products into exact rational polynomials. On each box, both a Bernstein enclosure and a monomial enclosure (each monomial is increasing in p, q ≥ 0) are computed and intersected; an empty intersection stops the run. Cells are bisected in both axes up to depth 12, with at most 20,000 boxes per cell.
 
 ## 4　How the run came about
 
-The audit fixed the models and the plane before any computation, after a floating-point preview showed three regions in both models. The closed-form answer for the check model was sealed by its SHA-256 (and the script that made it by its own). The check bundle was run in full first and its results were held sealed until the primary bundle had finished; the check bundle's archive was kept out of the public repository until then. The audit's comparison script was committed before any full result. Each full run was approved by the Judge and run once on the research PC.
+The audit fixed the models and the plane before any computation, after a floating-point preview showed three regions in both models. The closed-form answer for the check model was sealed by its SHA-256 (and the script that made it by its own). The check bundle's archive was fixed by its SHA-256 before the primary bundle's full run, and the full run of the check bundle used that same archive. The primary bundle was run in full first and the check bundle after it; the check bundle's archive and the sealed answer were kept out of the public repository until both had finished. The audit's comparison script was committed before any full result. Each full run was approved by the Judge and run once on the research PC.
 
 ## 5　Results
 
@@ -90,6 +90,7 @@ The table in the Summary gives the comparison; the classes on the cells counted 
 - **Answer check (sealed).** As in the Summary: both bundles reproduced the sealed closed form on every cell of the check model.
 - **Two backends.** The primary bundle's standard-library and Arb runs gave byte-identical cell tables and search traces for both models.
 - **Formulas.** The audit rebuilt det ρ^{T_B}, T, W and all seven principal minors from the density matrices symbolically and found them equal to the primary bundle's factorised expressions for both models.
+- **Undecided cells of the main model.** For each of the 158 undecided cells, the audit evaluated the factorised expressions at the 17 × 17 rational points of a grid on the closed cell in exact rational arithmetic and found at least two classes in every one, so a boundary passes through each. The same evaluation at the centre of every counted cell agreed with the bundles' class.
 - **Built-in check.** No box showed det ρ^{T_B} > 0 with a negative principal minor.
 - **Ledgers.** Each full run of the primary bundle replayed all eight observations on every leaf (131,072 observations, all INTERVAL_MATCH) and checked the cell table against the ledger before finishing.
 
@@ -108,7 +109,7 @@ It does not show a new physical effect. Mixtures of an entangled state with prod
 
 ## 9　Reproduction
 
-Primary bundle: `cotaxxxx/GeoEnclosure`, branch `astra/entanglement-4-2-20261215` at 9b0b3ef (registration 7b67b98; package 0.3.2 at 10bfc1e). Check bundle, cell tables, sealed answer and its script, comparison script and records: `cotaxxxx/experimental-mathematics-ai-collaboration`, `docs/conformation_4_20261214/`. The fixed entry point is the reproduction package published with this note, whose `SHA256SUMS.txt` lists every file.
+Primary bundle: `cotaxxxx/GeoEnclosure`, branch `astra/entanglement-4-2-20261215` at 9b0b3ef (registration 7b67b98, classifier f0645b6; package 0.3.2 at 10bfc1e). Check bundle, cell tables, sealed answer and its script, comparison script and records: `cotaxxxx/experimental-mathematics-ai-collaboration`, `docs/conformation_4_20261214/`. The fixed entry point is the reproduction package published with this note, whose `SHA256SUMS.txt` lists every file.
 
 ## Use of AI
 
