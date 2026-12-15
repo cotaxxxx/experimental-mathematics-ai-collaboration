@@ -94,3 +94,14 @@
 ## 裁定：4-2 正の束の本番を承認（Judge、2026-12-15 09:37 JST「承認」）
 
 - Astra の枝 `astra/entanglement-4-2-20261215` @ `9b0b3ef`。承認は chat の監査の前に出されたので、監査 `CHAT_AUDIT_ASTRA_EXPERIMENT_4_2_PRIMARY_20261215.md` の合格（09:4x）をもって有効とした。依頼 `REQUEST_DIG_EXPERIMENT_4_2_PRIMARY_FULL_20261215.md`。
+
+## 裁定：4-3 の設計を承認、依頼を出す（Judge、2026-12-15 12:4x JST、ボタン、chat の推奨どおり）
+
+- 設計 `DESIGN_EXPERIMENT_4_3_20261215.md`（33ce52b、下見の図 `preview_4_3.png`）を承認。依頼 `REQUEST_ASTRA_EXPERIMENT_4_3_PRIMARY_20261215.md`、`REQUEST_MUSE_EXPERIMENT_4_3_CHECK_20261215.md`。部品は 0.3.2（10bfc1e）。
+
+## 4-3 の答えの控えの封（chat、2026-12-15 12:5x JST）
+
+- 答え合わせの模型（σ = 0）の区画ごとの束縛状態の数。x = R w + arcsin w が R と w のどちらにも増えることを使い、区画の左下と右上の角の値（60 桁、余裕 10⁻⁵⁰）の間に (n − ½)π が入るかで決めた。あいまいな区画は 0。
+- 台本 `make_answer_key_4_3.py` SHA-256 `87a1010884118b2c8b8b404bc42c0f63a24532d227a7e455581c5f86e648beea`。
+- 控え `ANSWER_KEY_4_3_CHECK_MODEL.csv` SHA-256 `988147a1d4d9fbe94cc8a3c9d85e0b53d24e96038046ecc9a6a18c4b76c7c021`（4,096 区画）。
+- どちらも両方の本番が終わるまで記録に入れず、作り手にも渡さない。
