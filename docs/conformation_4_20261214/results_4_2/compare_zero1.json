@@ -1,0 +1,69 @@
+{
+ "model": "zero1",
+ "backend_status_class_differ": [],
+ "backend_reason_differ": 0,
+ "both_counted": 3943,
+ "conflicts": [],
+ "primary_only": {},
+ "check_only": {},
+ "neither": 153,
+ "classes_both_counted": {
+  "SEP": 1278,
+  "ENT": 1513,
+  "BELL": 1152
+ },
+ "primary_class_counts": {
+  "SEP": 1278,
+  "UNDECIDED": 153,
+  "ENT": 1513,
+  "BELL": 1152
+ },
+ "primary_reasons_undecided": {
+  "DEPTH": 153
+ },
+ "check_class_counts": {
+  "SEP": 1278,
+  "UNDECIDED": 153,
+  "ENT": 1513,
+  "BELL": 1152
+ },
+ "check_reasons_undecided": {
+  "SIGN": 153
+ },
+ "fixed_boundary_cells": {
+  "(21, 0)": {
+   "primary": [
+    "UNDECIDED",
+    ""
+   ],
+   "check": [
+    "UNDECIDED",
+    ""
+   ]
+  },
+  "(45, 0)": {
+   "primary": [
+    "UNDECIDED",
+    ""
+   ],
+   "check": [
+    "UNDECIDED",
+    ""
+   ]
+  },
+  "(0, 63)": {
+   "primary": [
+    "UNDECIDED",
+    ""
+   ],
+   "check": [
+    "UNDECIDED",
+    ""
+   ]
+  }
+ },
+ "primary_vs_key_wrong_or_overclaim": [],
+ "primary_vs_key_key_counted_but_undecided": 0,
+ "check_vs_key_wrong_or_overclaim": [],
+ "check_vs_key_key_counted_but_undecided": 0
+}

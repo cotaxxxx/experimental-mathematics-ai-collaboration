@@ -1,0 +1,65 @@
+{
+ "model": "plus0",
+ "backend_status_class_differ": [],
+ "backend_reason_differ": 0,
+ "both_counted": 3938,
+ "conflicts": [],
+ "primary_only": {},
+ "check_only": {},
+ "neither": 158,
+ "classes_both_counted": {
+  "SEP": 925,
+  "ENT": 1630,
+  "BELL": 1383
+ },
+ "primary_class_counts": {
+  "SEP": 925,
+  "UNDECIDED": 158,
+  "ENT": 1630,
+  "BELL": 1383
+ },
+ "primary_reasons_undecided": {
+  "DEPTH": 158
+ },
+ "check_class_counts": {
+  "SEP": 925,
+  "UNDECIDED": 158,
+  "ENT": 1630,
+  "BELL": 1383
+ },
+ "check_reasons_undecided": {
+  "SIGN": 158
+ },
+ "fixed_boundary_cells": {
+  "(21, 0)": {
+   "primary": [
+    "UNDECIDED",
+    ""
+   ],
+   "check": [
+    "UNDECIDED",
+    ""
+   ]
+  },
+  "(45, 0)": {
+   "primary": [
+    "UNDECIDED",
+    ""
+   ],
+   "check": [
+    "UNDECIDED",
+    ""
+   ]
+  },
+  "(0, 63)": {
+   "primary": [
+    "UNDECIDED",
+    ""
+   ],
+   "check": [
+    "UNDECIDED",
+    ""
+   ]
+  }
+ }
+}
