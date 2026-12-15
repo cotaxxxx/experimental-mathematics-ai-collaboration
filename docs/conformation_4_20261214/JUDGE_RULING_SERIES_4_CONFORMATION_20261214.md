@@ -86,3 +86,7 @@
 - 台本 `make_answer_key_4_2.py` SHA-256 `f79dc45174fc16bfe6b4c5cb50e99cdfe6e5f95a7165bcaf9f998a1094e59574`。
 - 控え `ANSWER_KEY_4_2_CHECK_MODEL.csv` SHA-256 `9c796fdd5a88f0cc31e8fd22f42ad3a1042ec4c4eafd86c50131548c41439925`（4,096 区画）。
 - どちらも両方の本番が終わるまで記録に入れず、作り手にも渡さない。数の内訳も開けるときまで書かない。
+
+## 裁定：4-2 検算の束（Muse v1）の本番を承認（Judge、2026-12-15 09:1x JST、ボタン、chat の推奨どおり）
+
+- 監査 `CHAT_AUDIT_MUSE_EXPERIMENT_4_2_CHECK_V1_20261215.md`（受け入れ）。依頼 `REQUEST_DIG_EXPERIMENT_4_2_CHECK_FULL_20261215.md`。結果は封をしたまま（報告はハッシュと時間だけ）。zip（`cf477ad6…6dd`）は正の束の本番が終わるまでリポジトリに入れない。
