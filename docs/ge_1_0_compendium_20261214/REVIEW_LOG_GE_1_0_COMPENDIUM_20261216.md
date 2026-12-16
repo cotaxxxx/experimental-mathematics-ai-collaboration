@@ -59,3 +59,4 @@
 
 - 日本語：著者の文のとおり。「GeoEnclosure原理」は「GeoEnclosure の原理」とした（助詞を一つ補っただけ）。前の「GE の原理は真空管である。時代が進んでも残る（著者、2026-12-15）」は外した。
 - 英語："The principle of GeoEnclosure is simple. … is universal because it is simple."
+- 続けて（著者、08:45、ボタン「結びだけ」）：結びの「部品のソフト」を「道具のソフト」に（英語 "software components" を "software tools" に）。ほかの「部品」はそのまま。

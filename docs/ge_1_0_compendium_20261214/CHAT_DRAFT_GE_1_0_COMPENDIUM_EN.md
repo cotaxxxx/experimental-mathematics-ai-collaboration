@@ -300,7 +300,7 @@ The author's view: "This cannot be done, however far AI advances, without joint 
 
 ### Closing
 
-The principle of GeoEnclosure is simple. The software components will be replaced with the times, and the AIs that use them will be new. The way of working — decide what to measure, enclose the values, read the signs, record each decision in a ledger — is universal because it is simple.
+The principle of GeoEnclosure is simple. The software tools will be replaced with the times, and the AIs that use them will be new. The way of working — decide what to measure, enclose the values, read the signs, record each decision in a ledger — is universal because it is simple.
 
 ---
 
