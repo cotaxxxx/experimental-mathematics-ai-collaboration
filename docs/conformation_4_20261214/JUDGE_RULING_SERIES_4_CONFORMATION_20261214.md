@@ -287,3 +287,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 5-1 を公開（Judge、2026-12-16 21:1x JST）
 
 - Zenodo：doi:10.5281/zenodo.25285312（全版共通 25285311）。プレビューで Gutzwiller の種類を Journal article に直してから公開。記録：`../billiard_5_1_20261215/note_5_1/RECORD_EXPERIMENT_5_1_PUBLISHED.md`。12/16 の裁定（間に合えば入れる）により、GE 1.0 のまとめに系列 5・3.12 として入れた。
+
+## 5-2 の突き合わせ（chat、2026-12-16 21:3x JST）
+
+- 封を開けた。監査：`../kicked_rotor_5_2_20261216/CHAT_AUDIT_EXPERIMENT_5_2_RESULTS_20261216.md`。両方が数えた区画（本題 1,896、答え合わせ 3,779）で 6 つの数の食い違い 0。答え合わせでは正の束が封の答えを全 4,096 区画で再現し、検算の束は言い過ぎ 0。zip は Dig が非公開リポジトリ `cotaxxxx/geoenclosure-5-2-sealed-delivery-20261216` 経由で渡した（ハッシュ一致）。

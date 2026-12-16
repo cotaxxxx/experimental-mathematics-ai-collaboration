@@ -1,0 +1,36 @@
+{
+ "both_counted": 3779,
+ "conflicts": [],
+ "primary_only": 189,
+ "check_only": 0,
+ "neither": 128,
+ "primary_tuples": {
+  "1/1/0/0/1/1": 820,
+  "1/1/0/1/1/0": 3148
+ },
+ "primary_identity_violations": [],
+ "primary_undecided_reasons": {
+  "BOUNDARY": 1,
+  "SIGN": 127
+ },
+ "check_tuples": {
+  "1/1/0/0/1/1": 761,
+  "1/1/0/1/1/0": 3018
+ },
+ "check_identity_violations": [],
+ "check_undecided_reasons": {
+  "BOUNDARY": 317
+ },
+ "primary_vs_key": {
+  "agree_counted": 3968,
+  "overclaims": 0,
+  "undecided_where_key_counts": 0,
+  "key_counted": 3968
+ },
+ "check_vs_key": {
+  "agree_counted": 3779,
+  "overclaims": 0,
+  "undecided_where_key_counts": 189,
+  "key_counted": 3968
+ }
+}
