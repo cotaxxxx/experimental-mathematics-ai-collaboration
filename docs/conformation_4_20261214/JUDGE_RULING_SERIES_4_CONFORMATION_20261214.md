@@ -213,3 +213,11 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 4-3 を公開（Judge、2026-12-16 19:00 JST ごろ）
 
 - Zenodo：doi:10.5281/zenodo.25281607（全版共通 25281606）。プレビューで関連資料 1 行の関係を Is documented by に直してから公開。記録：`note_4_3/RECORD_EXPERIMENT_4_3_PUBLISHED.md`。系列 4（4-1〜4-3）はすべて公開済み。
+
+## 5-1 正の束の本番を Dig が完了（2026-12-16 15:35〜18:10 JST、報告を Judge 経由で受領）
+
+- 承認 65a9fc2 を確認してから、9d34abf で開始。ソース 22 件・見出し 4 件のハッシュ一致、計算用の 17 ファイルは e5fbb83 から差分なし。ホスト daybreak-works、Python 3.13.14、GeoEnclosure 0.3.2、stdlib、bwrap・ネットワークなし。各 1 回、full と verify の終了コードはすべて 0、verify は両模型とも PASS（4,096 葉、区間照合 20,480 件）。
+- 本題：数えた 3,448、未決 648（full 3,624 秒、verify 3,028 秒）。`main/cells.csv` SHA-256 `8e09a040bf9b19236de165d6dfa821c8338f4948e36682473ce03eb24944d313`。
+- 答え合わせ：数えた 3,702、未決 394（full 1,514 秒、verify 1,157 秒）。`check/cells.csv` SHA-256 `f2e0aa910ca002e5056072bfdbbee7dc36b5468b6749e6d3dd8a45ff50a4bf49`。
+- 全出力 zip `astra_primary_5_1_full_output_9d34abf.zip`（217,593,156 B、48 ファイル）SHA-256 `004f46f700f50b8b40f3717210d7c53bed9495f0427cfee273492a730728ef1b`。
+- これで両方の本番が終わった。封をした答えの控えと検算の束の記録は、突き合わせの後にリポジトリへ入れる。
