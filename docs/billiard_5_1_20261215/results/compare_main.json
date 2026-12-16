@@ -1,0 +1,30 @@
+{
+ "both_counted": 3283,
+ "conflicts": [],
+ "primary_only": 165,
+ "check_only": 100,
+ "neither": 548,
+ "primary_triples": {
+  "0/2/2": 55,
+  "1/1/0": 1539,
+  "1/2/1": 36,
+  "2/2/0": 1815,
+  "3/3/0": 3
+ },
+ "primary_invariant_violations": [],
+ "primary_undecided_reasons": {
+  "BOUNDARY": 467,
+  "SIGN": 181
+ },
+ "check_triples": {
+  "0/2/2": 68,
+  "1/1/0": 1543,
+  "1/2/1": 37,
+  "2/2/0": 1735
+ },
+ "check_invariant_violations": [],
+ "check_undecided_reasons": {
+  "BOUNDARY": 573,
+  "SIGN": 140
+ }
+}
