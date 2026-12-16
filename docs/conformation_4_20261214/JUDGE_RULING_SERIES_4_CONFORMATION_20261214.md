@@ -275,3 +275,11 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 
 - 受領 zip は SHA-256 `4bb464a8…efac` と一致、内部 7 件一致。daybreak-works、Python 3.14.4、bwrap 0.11.1、ネットワークなし。tests 18 件成功、本題・答え合わせとも 4,096 行、終了コード 0（本題 76 秒、答え合わせ 19 秒）。各 1 回、新しい部品なし。
 - `cells_main.csv` SHA-256 `670d0c5ea383f93572737ba7eb06f902a98687bcf2db02a630a982f4416df4ac`、`cells_check.csv` SHA-256 `4473946ff442b4dc87bf45146d9fbe001f3997f1bcf51d196503c503e950beb6`、受渡し zip `1f492e1d30c241ad976f2c32cce20e5abc8b963f44a8e43c190283ddcf0c8b17`（22,476 B）。内訳は封のまま。正の束の本番が終わるまで、chat は中身を開かない。
+
+## 5-2 正の束の本番を Dig が完了（2026-12-16 21:1x JST、報告を Judge 経由で受領）
+
+- 追加裁定 f615793 を確認、568f9ae、直した照合で計算のファイルの差なし、事前登録のハッシュ 5 件一致、0.3.2 の差なし。daybreak-works、Python 3.13.14、arb、python-flint 0.9.0、FLINT 3.6.0、bwrap。承認 e7f04eb。各 1 回、終了コード 0、読み直し PASS。
+- 本題：探索 170 秒、読み直し 97 秒。`main/cells.csv` SHA-256 `d95d16fccc161329400575bca179d8798ca4dae1510c56e7cc2749f0b6b762e4`。
+- 答え合わせ：探索 56 秒、読み直し 29 秒。`check/cells.csv` SHA-256 `0a466a7c3b99a9d260a2f1eaeb99d35fca829805de00968481b419e28c18eaac`。
+- 全出力 zip `astra_primary_5_2_full_output_568f9ae.zip`（18,967,517 B、14 ファイル）SHA-256 `ee3321ed7d3850adc60e30a323b7d5af66a40669188e71aaa3153f09960083ca`。
+- これで両方の本番が終わった。二つの zip が届いたら封を開けて突き合わせる。
