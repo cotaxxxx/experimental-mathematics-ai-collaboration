@@ -22,5 +22,9 @@ def orbits(a,b,c):
         kind='h' if g1*g2>1 else ('i' if g1*g2<0 else 'e')
         out.append((round(t,4),w,kind,round(g1,4),round(g2,4)))
     return out
-for a,b in [(0.09,-0.02),(0.09,-0.024),(0.07,-0.02),(0.095,-0.01),(0.08,-0.016)]:
-    print(a,b,orbits(a,b,0.02))
+if __name__ == "__main__":
+    # Floating-point probe (chat), not evidence. Prints every case quoted in the note (section 6).
+    cases = [(0.09, -0.02, 0.0), (0.09, -0.02, 0.02), (0.09, -0.024, 0.02), (0.07, -0.02, 0.02), (0.08, -0.016, 0.02),
+             (0.095, -0.01, 0.02), (1/1280, -1/2560, 0.02), (0.015, 0.024, 0.02), (0.005, -0.0235, 0.02)]
+    for a, b, c in cases:
+        print(a, b, c, orbits(a, b, c))
