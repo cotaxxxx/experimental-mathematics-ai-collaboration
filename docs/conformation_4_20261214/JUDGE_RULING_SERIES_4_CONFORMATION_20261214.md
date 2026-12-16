@@ -229,3 +229,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 5-1 の短報：Codex の査読を待つ（Judge、2026-12-16 19:35 JST）
 
 - 「codexを待ちます」。査読は Astra、Claude Code、Muse の 3 本を反映済み（`../billiard_5_1_20261215/note_5_1/REVIEW_LOG_5_1_20261216.md`）。Codex の査読の後に題を決め、一式を作る。
+
+## 5-1 の題は今のまま（Judge、2026-12-16 19:4x JST、ボタン「今のまま」、chat の推奨どおり）
+
+- 査読 4 本（Astra、Claude Code、Muse、Codex）を反映済み。題は「GeoEnclosure Experiment 5-1: Bouncing-Ball Orbits of a Convex Billiard over a Whole Parameter Plane — Two Independent Bundles Agree on Every Cell That Both Count, and Neither Overclaims against the Sealed Closed Form」、副産物は副題に置く。次は公開の一式と投稿票。
