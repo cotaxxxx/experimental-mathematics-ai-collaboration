@@ -291,3 +291,8 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 5-2 の突き合わせ（chat、2026-12-16 21:3x JST）
 
 - 封を開けた。監査：`../kicked_rotor_5_2_20261216/CHAT_AUDIT_EXPERIMENT_5_2_RESULTS_20261216.md`。両方が数えた区画（本題 1,896、答え合わせ 3,779）で 6 つの数の食い違い 0。答え合わせでは正の束が封の答えを全 4,096 区画で再現し、検算の束は言い過ぎ 0。zip は Dig が非公開リポジトリ `cotaxxxx/geoenclosure-5-2-sealed-delivery-20261216` 経由で渡した（ハッシュ一致）。
+
+## 5-2 の題：形を保ち事実だけ直す（Judge、2026-12-16 21:5x JST、ボタン「形を保ち事実だけ直す」、chat の推奨どおり）
+
+- Codex と Claude Code の査読で、題・副題の 4 か所の事実の誤りが指摘された（「平面全体」→ パラメータの正方形 [0, 2]²、「封をした閉じた式」→ 封をした区画ごとの答え、「10 の区域」→ 10 種類の数の組、「反転双曲型があるとき奇数」→ 偶奇が反転双曲型の固定点の数と同じ）。
+- 裁定：題の組み立ては保ち、この 4 か所だけを直す。題は "GeoEnclosure Experiment 5-2: Fixed Points and Period-2 Orbits of a Kicked Rotor with a Second Harmonic over the Parameter Square [0, 2]² — Two Independent Bundles Agree on Every Cell That Both Count, and the Primary Bundle Reproduces the Sealed Cell-by-Cell Answer for c = 0"。

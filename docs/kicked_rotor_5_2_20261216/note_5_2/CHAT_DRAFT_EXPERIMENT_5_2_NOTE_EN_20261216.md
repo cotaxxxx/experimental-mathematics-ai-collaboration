@@ -1,5 +1,5 @@
-# GeoEnclosure Experiment 5-2: Fixed Points and Period-2 Orbits of a Kicked Rotor with a Second Harmonic over a Whole Parameter Plane — Two Independent Bundles Agree on Every Cell That Both Count, and the Primary Bundle Reproduces the Sealed Closed Form on Every Cell
-## Ten regions of fixed-point and orbit counts, and two index identities — which make the number of period-2 orbits odd exactly where an inverse-hyperbolic fixed point exists — holding on every counted cell; with the sine, cosine and arctangent of the GeoEnclosure software package 0.3.2 on the Arb backend
+# GeoEnclosure Experiment 5-2: Fixed Points and Period-2 Orbits of a Kicked Rotor with a Second Harmonic over the Parameter Square [0, 2]² — Two Independent Bundles Agree on Every Cell That Both Count, and the Primary Bundle Reproduces the Sealed Cell-by-Cell Answer for c = 0
+## Ten count tuples on the counted cells, and two index identities, which give the number of period-2 orbits the parity of the number of inverse-hyperbolic fixed points, holding on every counted cell; with the sine, cosine and arctangent of the GeoEnclosure software package 0.3.2 on the Arb backend
 
 2026-12-1x · DAYBREAK · Version 1.0 · **draft for review**
 
