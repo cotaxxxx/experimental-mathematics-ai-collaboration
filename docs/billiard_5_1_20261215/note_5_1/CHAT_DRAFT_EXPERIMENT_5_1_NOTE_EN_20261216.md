@@ -1,7 +1,7 @@
 # GeoEnclosure Experiment 5-1: Bouncing-Ball Orbits of a Convex Billiard over a Whole Parameter Plane — Two Independent Bundles Agree on Every Cell That Both Count, and Neither Overclaims against the Sealed Closed Form
 ## A small third-order distortion brings in inverse-hyperbolic orbits, a six-orbit corner and a wide wedge in which 176 cells are undecided in both bundles — counted with the width function, interval Newton and the sine, cosine, arctangent and square root of the GeoEnclosure software package 0.3.2
 
-2026-12-1x · DAYBREAK · Version 1.0 · **draft for review**
+2026-12-16 · DAYBREAK · Version 1.0
 
 Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043. Related:
 - GeoEnclosure research note doi:10.5281/zenodo.24421364
@@ -122,7 +122,7 @@ The package contains the note, Figure 1 with its script, the primary bundle (Geo
 
 ## Use of AI
 
-GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) under the author's direction; check bundle by Muse (Meta) without seeing the package or the primary bundle; research-PC runs by a separate ChatGPT conversation; design of the experiment, audit, comparison, probe and draft by Claude (Anthropic). Decisions and responsibility rest with the author.
+GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) under the author's direction; check bundle by Muse (Meta) without seeing the package or the primary bundle; research-PC runs by a separate ChatGPT conversation; design of the experiment, audit, comparison, probe and draft by Claude (Anthropic); reviews of the note by ChatGPT (OpenAI, in the conversation that built the primary bundle), Claude Code (Anthropic), Muse (Meta) and Codex (OpenAI), the last also showing that the vertical orbit of the main model has g < −1/200, which the audit re-derived and checked (§6). Decisions and responsibility rest with the author.
 
 ## References
 

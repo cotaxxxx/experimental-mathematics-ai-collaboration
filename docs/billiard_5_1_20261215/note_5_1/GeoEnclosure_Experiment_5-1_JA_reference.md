@@ -1,7 +1,7 @@
 # GeoEnclosure 実験数学 5-1：凸なビリヤード台の往復軌道を、パラメータの平面全体で — 独立した二つの束は両方が数えたすべての区画で一致し、どちらも封をした閉じた式に対して言い過ぎがない
 ## 小さな 3 次の歪みが、反転双曲型の軌道、往復軌道 6 本の角、176 区画が両方の束で未決の広いくさびを生む — 幅の関数、区間 Newton 法、GeoEnclosure ソフト 0.3.2 の sin・cos・atan・平方根で数えた
 
-2026-12-1x · DAYBREAK · 版 1.0（英語版が正本。これは参考訳） · **査読用の下書き**
+2026-12-16 · DAYBREAK · 版 1.0（英語版が正本。これは参考訳）
 
 著者：古田勝士（DAYBREAK）、ORCID 0009-0005-3129-8043。関連：
 - GeoEnclosure 研究ノート doi:10.5281/zenodo.24421364
@@ -122,7 +122,7 @@ GeoEnclosure は既存の理論から組み立てた仕事の進め方である�
 
 ## AI の利用
 
-GeoEnclosure ソフトと正の束は ChatGPT（OpenAI）が著者の指示で作った。検算の束は Muse（Meta）が、ソフトも正の束も見ずに作った。研究 PC での実行は別の ChatGPT の会話。実験の設計、監査、突き合わせ、下見、下書きは Claude（Anthropic）。判断と責任は著者にある。
+GeoEnclosure ソフトと正の束は ChatGPT（OpenAI）が著者の指示で作った。検算の束は Muse（Meta）が、ソフトも正の束も見ずに作った。研究 PC での実行は別の ChatGPT の会話。実験の設計、監査、突き合わせ、下見、下書きは Claude（Anthropic）。短報の査読は ChatGPT（OpenAI、正の束を作った会話）、Claude Code（Anthropic）、Muse（Meta）、Codex（OpenAI）で、最後のものは本題の縦の軌道が g < −1/200 であることも示し、監査が導き直して確かめた（§6）。判断と責任は著者にある。
 
 ## 文献
 
