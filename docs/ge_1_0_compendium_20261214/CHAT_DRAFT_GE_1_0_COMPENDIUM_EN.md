@@ -300,7 +300,7 @@ The author's view: "This cannot be done, however far AI advances, without joint 
 
 ### Closing
 
-The principle of GeoEnclosure is like the vacuum tube: it will remain as times change (the author, 2026-12-15). The software components will be replaced with the times, and the AIs that use them will be new. The way of working — decide what to measure, enclose the values, read the signs, record each decision in a ledger — will remain without being replaced.
+The principle of GeoEnclosure is simple. The software components will be replaced with the times, and the AIs that use them will be new. The way of working — decide what to measure, enclose the values, read the signs, record each decision in a ledger — is universal because it is simple.
 
 ---
 
