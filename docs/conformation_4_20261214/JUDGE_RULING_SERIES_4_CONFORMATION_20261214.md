@@ -283,3 +283,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 - 答え合わせ：探索 56 秒、読み直し 29 秒。`check/cells.csv` SHA-256 `0a466a7c3b99a9d260a2f1eaeb99d35fca829805de00968481b419e28c18eaac`。
 - 全出力 zip `astra_primary_5_2_full_output_568f9ae.zip`（18,967,517 B、14 ファイル）SHA-256 `ee3321ed7d3850adc60e30a323b7d5af66a40669188e71aaa3153f09960083ca`。
 - これで両方の本番が終わった。二つの zip が届いたら封を開けて突き合わせる。
+
+## 5-1 を公開（Judge、2026-12-16 21:1x JST）
+
+- Zenodo：doi:10.5281/zenodo.25285312（全版共通 25285311）。プレビューで Gutzwiller の種類を Journal article に直してから公開。記録：`../billiard_5_1_20261215/note_5_1/RECORD_EXPERIMENT_5_1_PUBLISHED.md`。12/16 の裁定（間に合えば入れる）により、GE 1.0 のまとめに系列 5・3.12 として入れた。

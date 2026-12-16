@@ -1,5 +1,5 @@
 # GeoEnclosure 1.0 Compendium
-## Decide what to measure. Enclose the values. Read the signs. — A research note, five worked examples, four series of experiments and a software package
+## Decide what to measure. Enclose the values. Read the signs. — A research note, five worked examples, five series of experiments and a software package
 
 2026-12-25 (planned) · DAYBREAK · Version 1.0 (the English text is authoritative; a Japanese reading copy accompanies it)
 
@@ -19,7 +19,7 @@ This compendium gathers the records published between November and December 2026
 |---|---|---:|
 | 1 | Research note | 1 |
 | 2 | Worked examples (problems whose answer is known on paper; a naive version and a GeoEnclosure version side by side) | 5 |
-| 3 | Experiments (problems whose answer is unknown or withheld; bundles by different makers side by side) | 4 series, 11 notes |
+| 3 | Experiments (problems whose answer is unknown or withheld; bundles by different makers side by side) | 5 series, 12 notes |
 | 4 | Summary | 1 |
 | 5 | Corrections and additions (to the published records) | 1 |
 | Appendix | The GeoEnclosure software package 0.3.2 | 1 |
@@ -203,11 +203,24 @@ doi:10.5281/zenodo.25281607 (2026-12-16)
 
 **Abstract.** For a quantum well with left wall w²V, a flat floor of width 1/2, a step σV and right wall V, the number N of bound states was counted for every point of each of 64 × 64 cells of (R, w) ∈ [0, 16] × [0, 1]. Main model: step σ = 1/4; answer check: no step, σ = 0 (closed form sealed before any result). The primary bundle, built with software package 0.3.2, proves by operator monotonicity that N does not decrease in R or in w, reduces each cell to two corners, and counts at the corners with a continuous phase. The check bundle, written without seeing the package, counts roots on pieces of an angle variable. The two entirely different measurements disagreed on 0 of the cells both counted (main 3,549, answer check 3,521). The primary bundle counted 92.1 % of the main plane, every one of its undecided cells being a cell where a new state appears, and reproduced the sealed formula on every cell of the answer check. A count formula for the main model was derived in review after the runs; checked against it (not sealed; a rewriting of the primary bundle's own derivation), it agrees on every cell. The step never raises the count (a theorem by the min–max principle); on cells counted in both models the count is equal or lower by exactly one.
 
+### Series 5　The classical skeleton of quantum chaos
+
+**Preface to the series.** The central statistics of quantum chaos (the spacing of levels) are not a sign read over a cell. So the fifth series makes no quantum computation and counts, over whole parameter planes, the number and stability of short periodic orbits — the classical skeleton.
+
+#### 3.12　Experiment 5-1: Bouncing-ball orbits of a convex billiard over a whole parameter plane
+doi:10.5281/zenodo.25285312 (2026-12-16)
+
+**Measure.** The stationary points of the width W(θ) = h(θ) + h(θ + π) of the table in direction θ (one-to-one with bouncing-ball orbits); the type from the signs of W″ = R₁ + R₂ − W and (R₁ − W)(R₂ − W).  
+**Enclose.** Support angles by interval Newton; W′, W″ and (R₁ − W)(R₂ − W) over bands of θ × parameter boxes (sine, cosine, arctangent, square root; stdlib at 128 bits). Convexity first, as a polynomial in x = cos φ.  
+**Read.** Bands where W′ has a strict sign are excluded. On a group of remaining bands with one strict sign of W″, W′ is monotone and the neighbours' signs decide one zero or none; the type must be one on the whole group. A break of n_h = n_e + n_i stops the run.
+
+**Abstract.** The bouncing-ball (period-2) orbits of the table r(φ) = 1 + a cos 2φ + b cos 4φ + c cos 3φ were counted by linear-stability type (elliptic, hyperbolic, inverse hyperbolic) on 64 × 64 closed cells of (a, b) ∈ [0, 1/10] × [−1/40, 1/40], for every point in a cell; main model c = 1/50, answer check c = 0 (closed form sealed before any result). Both bundles measured the width (named in the design as a check), so what is independent is the implementation. On every cell that both count (main 3,283, answer check 3,625) there is no conflict, and against the sealed answer neither bundle overclaims (the primary bundle counts 3,702 of the 3,767 countable cells). At c = 1/50, triples appear that the answer check cannot have: (0, 2, 2) with two inverse-hyperbolic orbits, (1, 2, 1), and six orbits (3, 3, 0) next to the origin (primary bundle only). In a lower-right wedge 176 cells are undecided in both bundles. In review, the main model's vertical orbit was shown to have g < −1/200 on the whole plane (confirmed independently by the audit), so there g² is small but not zero.
+
 ---
 
 ## 4　Summary
 
-The 5 worked examples and 11 experiments differ in subject and field but were made in the same way. Read together, they show the following.
+The 5 worked examples and 12 experiments differ in subject and field but were made in the same way. Read together, they show the following.
 
 ### 4.0　What was measured, enclosed and read
 
@@ -232,10 +245,11 @@ Before any conclusion: what each record measured, what it enclosed, and which si
 | 4-1 Conformations | Stationary points in the cosine and the sign of the sine | Degeneracy curve over the cell; gradient and Hessian at the centre | Non-degeneracy; numbers of minima, saddles, maxima |
 | 4-2 Entanglement | det ρ^{T_B} and principal minors of W | Polynomials over the cell (two backends) | D > 0: not entangled; D < 0 with 3 leading minors positive: entangled; D < 0 with any of 7 minors negative: CHSH |
 | 4-3 Bound states | The count at the lower-left and upper-right corners (monotonicity) | At the corners: π, oscillation arguments, left and right solution values at the middle, matching expression | Zero counts and the matching sign give each corner's count; equal corners decide; different or uncertified: undecided |
+| 5-1 Bouncing-ball orbits | Stationary points of the width W(θ) (one-to-one with the orbits) | W′, W″ and (R₁ − W)(R₂ − W) over bands of θ × parameter boxes; supports by interval Newton | Exclusion by the sign of W′; one zero or none on groups with one sign of W″; type from the signs of W″ and (R₁ − W)(R₂ − W) |
 
 ### 4.1　What to measure decided the result
 
-The speed and certainty of GeoEnclosure were decided, before any computer, by the choice of what to measure. Five patterns appear in the records: ① divide out the known zeros and singularities first (in Worked Example 1, symmetry and factorization turned 470 s into 0.08 s; in Worked Example 4, differences divided by μ or (1 − 2μ) needed 572 tests where the naive version hit its cap of 67 million); ② turn the question into signs (in 4-2, a determinant and principal minors made eigenvalues unnecessary); ③ change the variables (in 2-2, distance and direction gave a full run in about three minutes; in 4-1, the cosine and the sign of the sine; in Worked Example 3, the angle equation without the centre); ④ reduce the number of equations (in 3-1, three equations to one in temperature); ⑤ use monotonicity to reduce the points to test (in 4-3, two corners per cell). It is like checking that a floor is level: one does not measure the height of every point, one chooses a spirit level.
+The speed and certainty of GeoEnclosure were decided, before any computer, by the choice of what to measure. Five patterns appear in the records: ① divide out the known zeros and singularities first (in Worked Example 1, symmetry and factorization turned 470 s into 0.08 s; in Worked Example 4, differences divided by μ or (1 − 2μ) needed 572 tests where the naive version hit its cap of 67 million); ② turn the question into signs (in 4-2, a determinant and principal minors made eigenvalues unnecessary); ③ change the variables (in 2-2, distance and direction gave a full run in about three minutes; in 4-1, the cosine and the sign of the sine; in Worked Example 3, the angle equation without the centre; in 5-1, the width, which turned the two-dimensional problem of chords meeting the wall at right angles into the stationary points of one function on a circle); ④ reduce the number of equations (in 3-1, three equations to one in temperature); ⑤ use monotonicity to reduce the points to test (in 4-3, two corners per cell). It is like checking that a floor is level: one does not measure the height of every point, one chooses a spirit level.
 
 **How to find it.** What to measure is the hardest part for a newcomer. Put these questions to your own problem in order. ① Can the conclusion be turned into a question about the sign of some quantity (a number, existence, an order, a type)? ② Where does something always vanish, or become singular, and can that be divided out first? ③ Does a change of variables make the range bounded and closed, or remove a period or a centre? ④ Can the number of equations be reduced? ⑤ Is something monotone, so that fewer points need testing? If nothing is found, look first with floating point at where the signs are not decided; the places that stay undecided are the clue to measuring something else. These questions can also be handed to an AI as they are, to think them through together; many of the quantities measured in this compendium were found in such dialogue.
 
@@ -264,6 +278,7 @@ The GeoEnclosure method applies across fields (the author, 2026-12-15); the work
 | Molecules | 4-1 (conformations) | Minima, saddles, maxima |
 | Quantum information | 4-2 (entanglement) | Regions of entanglement and CHSH violation |
 | Quantum mechanics | 4-3 (stepped well) | Numbers of bound states |
+| Classical mechanics (the skeleton of quantum chaos) | 5-1 (convex billiard) | Numbers and types of bouncing-ball orbits |
 
 Whatever the field, the procedure is the same: decide from known theory what to measure, enclose the values with interval arithmetic and read the signs, sort the whole parameter plane, without leaving a cell, into shown, excluded and undecided, record it in a ledger, and check it with an independent bundle and a sealed answer. It is like building: whatever the type of building, the procedure of survey, drawings, inspection records and third-party inspection is the same.
 
@@ -323,4 +338,4 @@ Decisions and responsibility rest with the author (Katsushi Furuta). The work wa
 - **Full runs on the research PC**: a separate ChatGPT (OpenAI) conversation.
 - **External software review**: Codex (OpenAI).
 - **Design, audit, comparison, drafts of the notes and of this compendium**: Claude (Anthropic).
-- **Reviews of the series-4 notes**: Muse (Meta), Claude Code (Anthropic), Codex (OpenAI).
+- **Reviews of the series-4 and series-5 notes**: Muse (Meta), Claude Code (Anthropic), Codex (OpenAI); for 5-1 also the ChatGPT (OpenAI) conversation that built the primary bundle.
