@@ -1,7 +1,7 @@
 # GeoEnclosure Experiment 5-2: Fixed Points and Period-2 Orbits of a Kicked Rotor with a Second Harmonic over the Parameter Square [0, 2]² — Two Independent Bundles Agree on Every Cell That Both Count, and the Primary Bundle Reproduces the Sealed Cell-by-Cell Answer for c = 0
 ## Ten count tuples on the counted cells, and two index identities, which give the number of period-2 orbits the parity of the number of inverse-hyperbolic fixed points, holding on every counted cell; with the sine, cosine and arctangent of the GeoEnclosure software package 0.3.2 on the Arb backend
 
-2026-12-1x · DAYBREAK · Version 1.0 · **draft for review**
+2026-12-17 · DAYBREAK · Version 1.0
 
 Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043. Related:
 - GeoEnclosure research note doi:10.5281/zenodo.24421364
@@ -109,11 +109,11 @@ It shows that two bundles with different formulations agree on every cell that b
 
 ## 9　Reproduction
 
-The package contains the note, Figure 1 with its script, the primary bundle (GeoEnclosure branch astra/kicked-rotor-5-2-20261216 at 568f9ae) with the package source 0.3.2 as run, the primary bundle's full-run output with its ledgers, the check bundle (versions 1 and 2) and its full-run tables, all cell tables, the comparison and answer-key scripts with the answer and their outputs, and the design, rulings, requests, audits and review log.
+The package contains the note, Figure 1 with its script, the primary bundle (GeoEnclosure branch astra/kicked-rotor-5-2-20261216 at 568f9ae) with the package source 0.3.2 as run, the primary bundle's full-run output with its ledgers, the check bundle (versions 1 and 2) and its full-run tables, all cell tables, the comparison and answer-key scripts with the answer and their outputs, the audit's floating-point preview scripts (given to neither maker), and the design, rulings, requests, audits and review log.
 
 ## Use of AI
 
-GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) under the author's direction; check bundle by Muse (Meta) without seeing the package or the primary bundle; research-PC runs by a separate ChatGPT conversation; design of the experiment, audit, comparison and draft by Claude (Anthropic). Decisions and responsibility rest with the author.
+GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) under the author's direction; check bundle by Muse (Meta) without seeing the package or the primary bundle; research-PC runs by a separate ChatGPT conversation; design of the experiment, audit, comparison and draft by Claude (Anthropic); reviews of the note by Codex (OpenAI), Claude Code (Anthropic), Muse (Meta, given the note only) and ChatGPT (OpenAI, in the conversation that built the primary bundle). Decisions and responsibility rest with the author.
 
 ## References
 
@@ -122,6 +122,6 @@ GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) under the a
 3. S. Fishman, D. R. Grempel and R. E. Prange, Chaos, quantum recurrences, and Anderson localization, Phys. Rev. Lett. 49, 509 (1982). doi:10.1103/PhysRevLett.49.509
 4. J. M. Greene, A method for determining a stochastic transition, J. Math. Phys. 20, 1183 (1979).
 5. M. Mugnaine, B. B. Leal, I. L. Caldas, A. M. Ozorio de Almeida and R. L. Viana, Isochronous bifurcations in a two-parameter twist map, Phys. Rev. E 110, 024206 (2024). doi:10.1103/PhysRevE.110.024206
-6. M. Mugnaine, R. L. Viana, A. M. Ozorio de Almeida, Y. Elskens and I. L. Caldas, Isochronous bifurcations dependence on the driving mode phase shift in two-harmonic standard maps, arXiv:2505.00179 (2025).
+6. M. Mugnaine, R. L. Viana, A. M. Ozorio de Almeida, Y. Elskens and I. L. Caldas, Dependence of isochronous bifurcations on the driving-mode phase shift in two-harmonic standard maps, Phys. Rev. E 112, 034216 (2025). doi:10.1103/6v36-6h3s (arXiv:2505.00179)
 7. GeoEnclosure research note. doi:10.5281/zenodo.24421364
 8. GeoEnclosure Experiment 5-1. doi:10.5281/zenodo.25285312
