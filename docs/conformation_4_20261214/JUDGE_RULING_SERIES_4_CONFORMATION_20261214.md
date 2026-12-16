@@ -233,3 +233,14 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 5-1 の題は今のまま（Judge、2026-12-16 19:4x JST、ボタン「今のまま」、chat の推奨どおり）
 
 - 査読 4 本（Astra、Claude Code、Muse、Codex）を反映済み。題は「GeoEnclosure Experiment 5-1: Bouncing-Ball Orbits of a Convex Billiard over a Whole Parameter Plane — Two Independent Bundles Agree on Every Cell That Both Count, and Neither Overclaims against the Sealed Closed Form」、副産物は副題に置く。次は公開の一式と投稿票。
+
+## 5-2 を今から設計、間に合えば 1.0 に（Judge、2026-12-16 20:07〜 JST）
+
+- 「5-2」→ ボタン「今から設計・間に合えば入れる」（chat の推奨どおり）。12/23 までに公開できたら GE 1.0 のまとめに入れる。
+
+## 5-2 の設計の承認（Judge、2026-12-16 20:3x JST、ボタン「承認して依頼」、chat の推奨どおり）
+
+- 設計：`../kicked_rotor_5_2_20261216/DESIGN_EXPERIMENT_5_2_20261216.md`（トーラスの写像 p′ = p + f(θ)、θ′ = θ + p′、f = K sin θ + L cos θ + c sin 2θ、本題 c = 3/2、答え合わせ c = 0、(K, L) ∈ [0, 2]² の 64 × 64 区画、固定点と周期 2 の軌道を型ごとに数える。検算 f_h = f_e + f_i、n_h = n_e + n_i − f_i）。
+- 封：答え合わせの答えの控え `ANSWER_KEY_5_2_CHECK_MODEL.csv` の SHA-256 は `eb77a7556120055aeea29aff6ac408f705bd92619211fd4c1f4ba9b833ddc6ee`（生成台本 `chat_checks/make_answer_key_5_2.py`、SHA-256 `2475ab7cf18c7c8c08326e60e43908959f9b9f278ec7b9cda8674ca5c35d7c8a`）。控えはリポジトリの外。内訳の数は書かない。
+- 突き合わせの台本 `chat_checks/compare_5_2.py`（SHA-256 `dd708233ca901038c2a6a0b1bcb28be4fe379461bfa40d763b5e8c2fcacc80c5`）を、どちらの本番の結果よりも前に commit する（この commit）。
+- 本題の浮動小数点の下見は chat の手元（リポジトリの外）だけに置き、公開しない。
