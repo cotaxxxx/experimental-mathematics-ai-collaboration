@@ -1,6 +1,6 @@
 # Zenodo 投稿票：GeoEnclosure 実験数学 5-2（第 2 高調波を加えた蹴られた回転子の固定点と周期 2 の軌道）
 
-2026-12-17 · Claude（監査）が用意。**投稿するのは Judge。** DOI は新しく予約してよいが、短報と zip には書き入れない。
+2026-12-17 · Claude（監査）が用意（Codex の再査読を反映した版）。**投稿するのは Judge。** DOI は新しく予約してよいが、短報と zip には書き入れない。
 
 ## 入力する項目
 
@@ -55,8 +55,8 @@ Use of AI: GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) 
 
 | ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
 |---|---:|---|---|
-| `GeoEnclosure_Experiment_5-2_EN.md` | 24,256 B | `02b67621eeae569117224514c788aa1e1de194cfad7ff4a8db1613e6494c54b8` | `1d678b2e029b022bc8df88faa0b2ebe7` |
-| `GeoEnclosure_Experiment_5-2_package_v1.0.zip` | 20,042,566 B | `517b258cc095377edc885dad82329671a00205e5628a4c3f867aa99ef15c3b75` | `62c5aa7c46ea35d8afb6d235dcf23836` |
+| `GeoEnclosure_Experiment_5-2_EN.md` | 24,308 B | `699596b8a33d28463515ec71e76ac986b604bc45cda8e73259e7df324a9fb262` | `d70f770138f2c214653538022c7baa13` |
+| `GeoEnclosure_Experiment_5-2_package_v1.0.zip` | 20,043,026 B | `addf8508c045fe8a7131bf0d25ea719f94544d0a08e484aad0932500a0b79cbf` | `40bac24c4e3cfe9872ad2bebaa1f0f30` |
 | `GeoEnclosure_Experiment_5-2_figure_1.zip` | 137,605 B | `bea9dcfc932341f03423a5cc7f68c54fd647348be92b81dca3c3af30022c70e7` | `6655b62e0f5ff8bb6c72340ed4251011` |
 
 - 短報は一式の zip の `note/` のものと同じバイト（図へのリンクは `../figure/figure_5_2_en.png`）。
