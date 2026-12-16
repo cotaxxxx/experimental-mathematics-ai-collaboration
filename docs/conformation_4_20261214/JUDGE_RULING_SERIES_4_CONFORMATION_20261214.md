@@ -270,3 +270,8 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 - Dig は依頼書第 2 項の照合（`git diff b135f6f 568f9ae -- examples/kicked-rotor-5-2/*.py`）で差分を見つけ、本番の前に止まった（数値計算は 0 回）。差分は試しの後に 568f9ae で足された `test_smoke.py`（保存した試しを読むだけの試験。本番のコードからは読まれない）の追加だけ。chat が確かめた。
 - 原因は chat の依頼書の書き方（すべての `.py` を対象にした）。正しい条件は「計算に使うファイルが b135f6f から変わっていない」。逸脱として記録する。
 - 裁定：`git diff b135f6f 568f9ae -- 'examples/kicked-rotor-5-2/*.py' ':!examples/kicked-rotor-5-2/test_smoke.py'` が空なら、照合の続き（見出しのハッシュ）から進めてよい。承認 e7f04eb はそのまま。
+
+## 5-2 検算の束（Muse 版 2）の本番を Dig が完了（2026-12-16 21:0x JST、報告を Judge 経由で受領）
+
+- 受領 zip は SHA-256 `4bb464a8…efac` と一致、内部 7 件一致。daybreak-works、Python 3.14.4、bwrap 0.11.1、ネットワークなし。tests 18 件成功、本題・答え合わせとも 4,096 行、終了コード 0（本題 76 秒、答え合わせ 19 秒）。各 1 回、新しい部品なし。
+- `cells_main.csv` SHA-256 `670d0c5ea383f93572737ba7eb06f902a98687bcf2db02a630a982f4416df4ac`、`cells_check.csv` SHA-256 `4473946ff442b4dc87bf45146d9fbe001f3997f1bcf51d196503c503e950beb6`、受渡し zip `1f492e1d30c241ad976f2c32cce20e5abc8b963f44a8e43c190283ddcf0c8b17`（22,476 B）。内訳は封のまま。正の束の本番が終わるまで、chat は中身を開かない。
