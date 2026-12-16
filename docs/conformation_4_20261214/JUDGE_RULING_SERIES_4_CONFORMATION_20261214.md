@@ -244,3 +244,9 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 - 封：答え合わせの答えの控え `ANSWER_KEY_5_2_CHECK_MODEL.csv` の SHA-256 は `eb77a7556120055aeea29aff6ac408f705bd92619211fd4c1f4ba9b833ddc6ee`（生成台本 `chat_checks/make_answer_key_5_2.py`、SHA-256 `2475ab7cf18c7c8c08326e60e43908959f9b9f278ec7b9cda8674ca5c35d7c8a`）。控えはリポジトリの外。内訳の数は書かない。
 - 突き合わせの台本 `chat_checks/compare_5_2.py`（SHA-256 `dd708233ca901038c2a6a0b1bcb28be4fe379461bfa40d763b5e8c2fcacc80c5`）を、どちらの本番の結果よりも前に commit する（この commit）。
 - 本題の浮動小数点の下見は chat の手元（リポジトリの外）だけに置き、公開しない。
+
+## 5-2 検算の束 版 1 を受領・監査（chat、2026-12-16 20:4x JST）
+
+- Muse の zip `5-2検算の束.zip` SHA-256 `90de8c6d11219a61645913d629624877abfd5d6de14f240da13c3fd4f9150c46`。正の束の本番が終わるまで、zip と監査の記録はリポジトリの外（sealed_5_2）に置き、ここにはハッシュだけを書く。
+- 監査の結論：方法は設計書の要件を満たす。Krawczyk に使う微分の式の掛け落とし 1 か所（必須）の直しを版 2 として依頼する。
+- Judge（20:5x JST、ボタン「版 2 で直してもらう」、chat の推奨どおり）。
