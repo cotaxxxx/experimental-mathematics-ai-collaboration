@@ -1,6 +1,6 @@
 # Zenodo 投稿票：GeoEnclosure 実験数学 5-2（第 2 高調波を加えた蹴られた回転子の固定点と周期 2 の軌道）
 
-2026-12-17 · Claude（監査）が用意（Codex の再査読を反映した版）。**投稿するのは Judge。** DOI は新しく予約してよいが、短報と zip には書き入れない。
+2026-12-17 · Claude（監査）が用意（Codex の再査読と Gemini の査読を反映した版）。**投稿するのは Judge。** DOI は新しく予約してよいが、短報と zip には書き入れない。
 
 ## 入力する項目
 
@@ -24,11 +24,11 @@ Model: the kicked rotor p′ = p + f(θ), θ′ = θ + p′ on the torus, with f
 
 Two bundles, two formulations: a primary bundle built with the GeoEnclosure software package 0.3.2 through its public interface reduces period two to one variable on two lifted circles and, near the diagonal, counts the zeros of a mean-value integral instead of dividing; a check bundle written without seeing the package keeps the two-dimensional system in mean and half-difference angles, counts at the cell centre with interval Krawczyk and excludes changes over the whole cell. Each full run was done once on a research PC, the check bundle's tables sealed until the primary run had finished.
 
-Results: the two bundles agree on every cell that both count (main 1,896, answer check 3,779; conflicts 0). The index identities f_h = f_e + f_i and n_h = n_e + n_i − f_i, from the Lefschetz numbers of the map and its square, hold on every counted cell of all four tables. On the answer check the primary bundle matched the sealed answer on all 4,096 cells in status and on all 3,968 counted cells in all six numbers; the check bundle overclaims nowhere. With the second harmonic, ten distinct tuples occur on the 3,551 cells counted by the primary bundle; the number of period-2 orbits has the parity of the number of inverse-hyperbolic fixed points, and the 1,464 cells with one such fixed point are exactly those with three period-2 orbits. The check bundle counted 74 % of the primary-counted cells without an inverse-hyperbolic fixed point but only 24 % of those with one; 1,655 cells are counted by the primary bundle alone. Deviations, including the audit's comparison of trial cells with the sealed table before the full runs, are recorded in the note.
+Results: the two bundles agree on every cell that both count (main 1,896, answer check 3,779; conflicts 0). The index identities f_h = f_e + f_i and n_h = n_e + n_i − f_i, from the Lefschetz numbers of the map and its square, hold on every counted cell of all four tables. On the answer check the primary bundle matched the sealed answer on all 4,096 cells in status and on all 3,968 counted cells in all six numbers; the check bundle overclaims nowhere. With the second harmonic, ten distinct tuples occur on the 3,551 cells counted by the primary bundle; the number of period-2 orbits has the parity of the number of inverse-hyperbolic fixed points, which a short argument given in review shows to be at most one on the whole square, undecided cells included; the 1,464 cells with one such fixed point are exactly those with three period-2 orbits. The check bundle counted 74 % of the primary-counted cells without an inverse-hyperbolic fixed point but only 24 % of those with one; 1,655 cells are counted by the primary bundle alone. Deviations, including the audit's comparison of trial cells with the sealed table before the full runs, are recorded in the note.
 
-Contents: the note (English), Figure 1 with its script, the primary bundle and the package source as run, the primary bundle's full-run output with its ledgers, the check bundle (versions 1 and 2) and its full-run tables, all cell tables, the comparison and answer-key scripts with the unsealed answer and outputs, the audit's floating-point preview scripts, and the design, rulings, requests, audits and review log.
+Contents: the note (English), Figure 1 with its script, the primary bundle and the package source as run, the primary bundle's full-run output with its ledgers, the check bundle (versions 1 and 2) and its full-run tables, all cell tables, the comparison and answer-key scripts with the unsealed answer and outputs, the grid check of the lemma, the audit's floating-point preview scripts, and the design, rulings, requests, audits and review log.
 
-Use of AI: GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) under the author's direction; check bundle by Muse (Meta) without seeing the package or the primary bundle; research-PC runs by a separate ChatGPT conversation; design of the experiment, audit, comparison and draft by Claude (Anthropic); reviews of the note by Codex (OpenAI), Claude Code (Anthropic), Muse (Meta, given the note only) and ChatGPT (OpenAI, in the conversation that built the primary bundle). Decisions and responsibility rest with the author.
+Use of AI: GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) under the author's direction; check bundle by Muse (Meta) without seeing the package or the primary bundle; research-PC runs by a separate ChatGPT conversation; design of the experiment, audit, comparison and draft by Claude (Anthropic); reviews of the note by Codex (OpenAI), Claude Code (Anthropic), Muse (Meta, given the note only), ChatGPT (OpenAI, in the conversation that built the primary bundle) and Gemini (Google), the last also giving the argument that there is at most one inverse-hyperbolic fixed point, which the audit re-derived. Decisions and responsibility rest with the author.
 ```
 
 ### Related works（1 行に識別子 1 個、10 行）
@@ -51,13 +51,13 @@ Use of AI: GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) 
 
 ## 上げるファイル（3 個）
 
-正の束の本番の出力は Dig の zip（`ee3321ed…83ca`、18,967,517 B）を、検算の束 版 2 の本番の表は zip（`1f492e1d…8b17`）を、どちらもそのまま入れた（一式の zip の中では zip と png は無圧縮で格納）。組み立ては 2 回して同じバイト。新しいフォルダに展開して全ファイルのハッシュ（136 件）が合い、同梱の台本で突き合わせの出力と答えの表を再現した（どちらもバイト単位で一致）。
+正の束の本番の出力は Dig の zip（`ee3321ed…83ca`、18,967,517 B）を、検算の束 版 2 の本番の表は zip（`1f492e1d…8b17`）を、どちらもそのまま入れた（一式の zip の中では zip と png は無圧縮で格納）。組み立ては 2 回して同じバイト。新しいフォルダに展開して全ファイルのハッシュ（137 件）が合い、同梱の台本で突き合わせの出力と答えの表を再現した（どちらもバイト単位で一致）。
 
 | ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
 |---|---:|---|---|
-| `GeoEnclosure_Experiment_5-2_EN.md` | 24,308 B | `699596b8a33d28463515ec71e76ac986b604bc45cda8e73259e7df324a9fb262` | `d70f770138f2c214653538022c7baa13` |
-| `GeoEnclosure_Experiment_5-2_package_v1.0.zip` | 20,043,026 B | `addf8508c045fe8a7131bf0d25ea719f94544d0a08e484aad0932500a0b79cbf` | `40bac24c4e3cfe9872ad2bebaa1f0f30` |
+| `GeoEnclosure_Experiment_5-2_EN.md` | 26,338 B | `0fd76fb2d7e44f47f827347f319e25488886b219b3647314414f5dc6681959a7` | `0a5a677989bbaedd007bc483bdef95b4` |
+| `GeoEnclosure_Experiment_5-2_package_v1.0.zip` | 20,047,514 B | `d35aa2e03ee257ea97d21bb84d98699659d042f543abf2f7971c6ef6a1542eaf` | `a39c317c36f7636befbaebda8e2277ae` |
 | `GeoEnclosure_Experiment_5-2_figure_1.zip` | 137,605 B | `bea9dcfc932341f03423a5cc7f68c54fd647348be92b81dca3c3af30022c70e7` | `6655b62e0f5ff8bb6c72340ed4251011` |
 
 - 短報は一式の zip の `note/` のものと同じバイト（図へのリンクは `../figure/figure_5_2_en.png`）。
-- 一式の zip の中身の一覧（137 ファイル）は `PACKAGE_5-2_v1.0_SHA256SUMS.txt`。
+- 一式の zip の中身の一覧（138 ファイル）は `PACKAGE_5-2_v1.0_SHA256SUMS.txt`。

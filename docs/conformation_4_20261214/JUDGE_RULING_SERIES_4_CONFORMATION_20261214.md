@@ -296,3 +296,8 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 
 - Codex と Claude Code の査読で、題・副題の 4 か所の事実の誤りが指摘された（「平面全体」→ パラメータの正方形 [0, 2]²、「封をした閉じた式」→ 封をした区画ごとの答え、「10 の区域」→ 10 種類の数の組、「反転双曲型があるとき奇数」→ 偶奇が反転双曲型の固定点の数と同じ）。
 - 裁定：題の組み立ては保ち、この 4 か所だけを直す。題は "GeoEnclosure Experiment 5-2: Fixed Points and Period-2 Orbits of a Kicked Rotor with a Second Harmonic over the Parameter Square [0, 2]² — Two Independent Bundles Agree on Every Cell That Both Count, and the Primary Bundle Reproduces the Sealed Cell-by-Cell Answer for c = 0"。
+
+## 5-2：f_i ≤ 1 の議論を §2 に補題として入れる（Judge、2026-12-17 07:3x JST、ボタン「§2 に短い補題として入れる」、chat の推奨どおり）
+
+- Gemini（Google）の査読が、c = 3/2、(K, L) ∈ [0, 2]² の全体（未決の区画も含む）で反転双曲型の固定点が高々 1 つであることを示した。chat が導き直して正しいと確かめ、81 × 81 の格子でも確かめた（`../kicked_rotor_5_2_20261216/chat_checks/fi_at_most_one_5_2.py`）。
+- 裁定：§2 に補題として入れ、要旨の「f_i が 0 か 1 は観察」を「§2 の議論から従う。残りは観察」に改める。「AI の利用」に Gemini と議論の出どころを書く。査読者が Gemini であることは Judge の答え（同じ時刻）による。
