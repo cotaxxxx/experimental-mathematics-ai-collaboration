@@ -1,0 +1,135 @@
+# GeoEnclosure Experiment 5-1: Bouncing-Ball Orbits of a Convex Billiard over a Whole Parameter Plane — Two Independent Bundles Agree on Every Cell That Both Count, and Neither Overclaims against the Sealed Closed Form
+## A small third-order distortion brings in inverse-hyperbolic orbits, a six-orbit corner and a wide wedge that neither bundle decides — counted with the width function, interval Newton and the sine, cosine, arctangent and square root of the GeoEnclosure software package 0.3.2
+
+2026-12-1x · DAYBREAK · Version 1.0 · **draft for review**
+
+Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043. Related:
+- GeoEnclosure research note doi:10.5281/zenodo.24421364
+- Experiment 4-1 doi:10.5281/zenodo.25210756
+- Experiment 4-2 doi:10.5281/zenodo.25231482
+- Experiment 4-3 doi:10.5281/zenodo.25281607
+
+## Summary
+
+GeoEnclosure is a way of working built from existing theory: **decide what to measure**, **enclose the values with interval arithmetic**, **read the signs**, and **sort** every region into claimed, excluded or undecided, recording every decision in a ledger. This note is the first report of the fifth series of GeoEnclosure Experiments (the classical side of quantum chaos). No count is claimed as proved. Evidence grade DIAGNOSTIC_ONLY.
+
+**Problem.** A point particle moves freely inside a plane convex table and reflects at the wall. The table is
+
+  r(φ) = 1 + a cos 2φ + b cos 4φ + c cos 3φ
+
+in polar coordinates. A **bouncing-ball orbit** (period 2) runs back and forth along a chord that meets the wall at right angles at both ends (a double normal). With chord length L and radii of curvature R₁, R₂ at the ends, put g_k = 1 − L/R_k. The orbit is **elliptic** (stable) if 0 < g₁g₂ < 1, **hyperbolic** if g₁g₂ > 1 and **inverse hyperbolic** (unstable, with reflection) if g₁g₂ < 0 — the same condition as the stability of a two-mirror optical resonator [5]. The plane (a, b) ∈ [0, 1/10] × [−1/40, 1/40] is cut into 64 × 64 closed cells. A cell is **counted** only if, for every (a, b) in it, the table is strictly convex and the numbers of elliptic, hyperbolic and inverse-hyperbolic orbits form one triple (n_e, n_h, n_i), with no orbit at g₁g₂ = 0 or 1; otherwise it is undecided. **Main model** c = 1/50 (a three-fold distortion that breaks the central symmetry). **Answer check** c = 0: for a centrally symmetric table every bouncing-ball orbit passes through the centre, and the triple has a closed form — (1, 1, 0) where |b| < a/4 and (2, 2, 0) where |b| > a/4 (§2).
+
+**Two bundles, two implementations of one quantity.** A bundle is an independent implementation together with its records (code, committed headers, ledgers or cell tables). Both bundles had the same design and no answer. Both measured the **width** W(θ) of the table in the direction θ — the design named it as a check (§2) — so the quantity is shared; the implementations are not.
+- The **primary bundle** used the GeoEnclosure software package 0.3.2 through its public interface only (stdlib backend at 128 bits for the full runs; both backends in the trials). It encloses W′ and W″ on bands of θ over a whole parameter box, groups the bands where W′ may vanish, proves that W′ is monotone on each group and reads the end signs, so that each group holds exactly one orbit or none for every parameter in the box.
+- The **check bundle** was written without seeing the package, the primary bundle or its documents (binary64 with outward rounding; its own sine and cosine). It counts at the centre of a cell with interval Newton, and over the whole cell shows that no orbit can appear, vanish or change type.
+
+**Results** (research PC, one run each):
+
+| | main c = 1/50 | answer check c = 0 |
+|---|---:|---:|
+| counted by both | 3,283 | 3,625 |
+| **conflicts** | **0** | **0** |
+| primary bundle: counted / undecided | 3,448 / 648 | 3,702 / 394 |
+| check bundle: counted / undecided | 3,383 / 713 | 3,633 / 463 |
+| n_h = n_e + n_i, n_h ≥ 1 violated | 0 in both | 0 in both |
+| overclaims against the sealed answer | — | **0 in both** |
+
+**Answer check.** The closed-form triples were computed by the audit cell by cell in exact rationals and sealed by a SHA-256 fixed before any result; 3,767 cells have a constant triple and 329 are touched by a boundary. **Neither bundle counted any cell wrongly.** The primary bundle counted 3,702 of the 3,767 (98.3 %), the check bundle 3,633 (96.4 %); every other cell was left undecided, on the safe side.
+
+**What appears (a by-product of the exploration).** In the main model the answer check's boundary |b| = a/4 survives with a small bend (Figure 1b). Three triples appear that the answer check cannot have: (0, 2, 2), with two inverse-hyperbolic orbits, in a band along the top edge (55 cells in the primary bundle, 68 in the check bundle); (1, 2, 1) in the lower left corner (36 and 37); and (3, 3, 0), six bouncing-ball orbits, in three cells next to the origin (primary bundle only). In the lower right, a wedge of 245 cells is undecided in the primary bundle, and 176 of them in the check bundle as well; a floating-point probe, which is not evidence, finds there a vertical orbit with g₁g₂ = g² close to 0 and a horizontal orbit with g₁g₂ near 1 (§6). These are observations of the map. The relation n_h = n_e + n_i is not: it holds for every table (§2), and both bundles stopped if any counted cell broke it; none did.
+
+**What this shows about the method.** The decisive step was again what to measure. Counting chords that meet the wall at right angles is a two-dimensional problem with a degenerate diagonal; the width turns it into the stationary points of one function on a circle, with no diagonal and no division by a small angle, and its second derivative W″ = R₁ + R₂ − W gives the stability almost for free. The sine, cosine, arctangent and square root of the package were used together in one full run, with no numerical defect found.
+
+![Figure 1](figure_5_1/figure_5_1_en.png)
+
+**Figure 1.** Bouncing-ball orbits of the table r = 1 + a cos 2φ + b cos 4φ + c cos 3φ over the plane (a, b). Each small square is one of the 64 × 64 closed cells; colours give the triple (n_e, n_h, n_i) of elliptic, hyperbolic and inverse-hyperbolic orbits; dark grey is undecided. The white dashed lines are |b| = a/4. (a) Answer check c = 0, primary bundle. The white dotted line 9a − 33b = 1 is where the vertical orbit has g = 0 (g₁g₂ = g² touches 0 without changing the type, so the cells it touches are undecided by definition). (b) Main model c = 1/50, primary bundle. (c) Main model, the two bundles compared: light grey, same triple in both; green, counted by the primary bundle only (165); blue, counted by the check bundle only (100); dark grey, undecided in both (548). No cell was counted by both with different triples.
+
+## 1　Place of this note
+
+Series 1–4 tested the method on celestial mechanics, structures, chemical engineering, molecular shape and quantum wells [6–9]. Series 5 turns to quantum chaos. Its central statistics — the spacing of energy levels — are not a sign read over a cell, so 5-1 measures the classical skeleton instead: periodic orbits. In semiclassical theory the density of quantum levels is a sum over classical periodic orbits [1], and eigenfunctions of quantum billiards show "scars" along unstable periodic orbits [2]. Bouncing-ball orbits are the shortest periodic orbits of a billiard. Tables deformed from the circle by low Fourier terms have long served as examples of the passage from regular to chaotic motion [3, 4]; the stability of 2-periodic orbits of convex billiards has been studied in detail beyond the linear condition used here [10]. **No quantum computation is made, and nothing about levels, eigenfunctions or real devices is claimed.** What 5-1 tests is whether an explorer who is not a specialist can map the number and type of these orbits over a whole plane, with two independent bundles, and lose nothing on the way.
+
+## 2　What is measured
+
+**Width.** For a direction θ, the support function h(θ) is the largest value of x·(cos θ, sin θ) on the table, and W(θ) = h(θ) + h(θ + π) is the distance between the two supporting lines with normal ±θ. If z₁ and z₂ are the points with outward normals θ and θ + π, then z₁ − z₂ = W u + W′ u^⊥, so **a bouncing-ball orbit is exactly a stationary point of W** on [0, π), and then L = W. Since h″ + h = R, **W″ = R₁ + R₂ − W**, and at an orbit
+
+  g₁g₂ = 1 − L W″/(R₁R₂) = (R₁ − L)(R₂ − L)/(R₁R₂).
+
+So a maximum of W (W″ < 0) is hyperbolic; a minimum is elliptic if (R₁ − L)(R₂ − L) > 0 and inverse hyperbolic if it is negative. On a circle a smooth function has as many maxima as minima, hence **n_h = n_e + n_i and n_h ≥ 1 on every counted cell** — a check that both bundles enforced by stopping, in the role played by minima − saddles + maxima = 0 in 4-1.
+
+**Convexity first.** The curvature numerator N = r² + 2r′² − r r″ must be positive. Both bundles prove N > 0 over every cell and every angle before counting, and stop if they cannot; neither stopped. Writing x = cos φ, the primary bundle encloses r and N as polynomials in x on a bisection of [−1, 1].
+
+**Symmetry.** The table is symmetric under φ → −φ, so W(−θ) = W(θ) and W(π − θ) = W(θ): θ = 0 (the horizontal orbit) and θ = π/2 (the vertical orbit) are always stationary, and every stationary point inside (0, π/2) has a mirror image in (π/2, π). Both bundles count on [0, π/2], weighting the two ends by 1 and interior points by 2.
+
+**Normal angle.** The normal direction of the point at polar angle φ is A(φ) = φ − arctan(r′/r), with A′ = N/(r² + r′²) > 0, so each θ has one support point φ(θ). Both bundles enclose φ(θ) by proving opposite strict signs at the ends of a candidate interval; floating point only proposes the candidate. Since r(φ + π) for c is r(φ) for −c, the opposite support point is the same problem with c replaced by −c.
+
+**Answer check.** For c = 0, r′ = −2 sin 2φ (a + 4b cos 2φ): the orbits through φ = 0 and φ = π/2 always exist, and two more appear where cos 2φ = −a/(4b) when |a| < 4|b|. At each, L = 2r, R = r²/(r − r″) and g₁ = g₂ = g = 2r″/r − 1, so g₁g₂ = g² ≥ 0 and there is no inverse-hyperbolic orbit. The result is (1, 1, 0) for |b| < a/4 and (2, 2, 0) for |b| > a/4. Cells that meet |b| = a/4 (orbits born) or the curve 9a − 33b = 1 (the vertical orbit at g = 0) are undecided.
+
+## 3　The two bundles
+
+**Primary bundle.** Each original cell is a parameter box; if it cannot be decided it is halved along a, b, a (depth at most 3, 15 attempts, a parent counted only if both children are counted with the same triple). In each box, t = θ/π ∈ [0, 1/2] is bisected (depth at most 9, 2,047 bands); a band is excluded when W′ has one strict sign; W′ is tightened by the mean value form W′(mid) + W″(band)·π(t − mid), and at the two ends by the exact zero there. Consecutive bands that are not excluded form a group; on a group W″ must have one strict sign, so W′ is monotone there and the strict signs of the excluded neighbours decide whether the group holds one orbit or none; the type must be the same on every band of the group. Intermediate enclosures are coarsened outward to a dyadic grid of 2⁻⁸⁰ to keep rational numerators small. The five quantities of the horizontal orbit (N at both ends, L, W″, g₁g₂) are the native observations of the ledger and must agree with the angular count; all other enclosures — supports, bands, groups — go to a companion certificate ledger, replayed by the bundle's verifier. Method, headers and trial cells were committed before any trial (716f34d), then the frozen source and both-backend headers (e5fbb83), the trials (9f48243) and the hand-over (9d34abf).
+
+**Check bundle.** Its own interval arithmetic rounds each operation outward by one unit in the last place; sine and cosine come from a table on a grid of π/16384 and a Taylor series with a remainder bound; the square root is the correctly rounded one widened by one unit. Over the whole cell, θ ∈ [0, π/2] is cut into 64 pieces and bisected (depth at most 12, at most 20,000 tests); each piece must show either W′ ≠ 0 over the cell or a strict sign of W″ with a strict type. If that fails, the cell is split 2 × 2 and then 4 × 4. Then, at the centre of the cell, candidates from a floating-point scan are confirmed one by one with interval Newton, and the rest of [0, π/2] is shown to contain no stationary point; a missed candidate makes this fail, so it cannot count wrongly. Version 1 was audited and two roundings were made outward in version 2 (§8).
+
+## 4　How the run came about
+
+The design was approved on 2026-12-15 and sent to both makers. A floating-point preview of the main model had been committed before approval; both makers were asked not to view it and both state they did not. 5-1 was put on hold that evening and resumed on 2026-12-16. Each bundle registered its method and 24 trial cells per model before computing. The primary bundle chose its trial cells on the two sides of |b| = a/4 and near the origin; its tables were byte-identical between the two backends. The check bundle's version 1 was audited by reading only; version 2 (outward rounding of the scaling by 3 and 9 and of the series divisions) gave byte-identical trial tables. The audit's comparison script was committed before either full result. After the Judge's approval (65a9fc2), the research PC ran each bundle once: the check bundle in 126 s (main) and 97 s (check model); the primary bundle in 3,624 s and 1,514 s, followed by its replay verifier, 3,028 s and 1,157 s, both PASS (4,096 leaves and 20,480 interval matches per model). All exit codes were 0.
+
+## 5　Results
+
+**Main model c = 1/50.**
+
+| triple (n_e, n_h, n_i) | primary bundle | check bundle |
+|---|---:|---:|
+| (1, 1, 0) | 1,539 | 1,543 |
+| (2, 2, 0) | 1,815 | 1,735 |
+| (1, 2, 1) | 36 | 37 |
+| (0, 2, 2) | 55 | 68 |
+| (3, 3, 0) | 3 | 0 |
+| undecided | 648 | 713 |
+
+Counted by both 3,283, with the same triple on every one; primary only 165 (mostly along the bent boundary, and the three (3, 3, 0) cells); check only 100 (at the edges of the top band and of the lower right wedge); undecided in both 548. The primary bundle gives a triple on 84.2 % of the plane, the check bundle on 82.6 %.
+
+**Answer check c = 0.** The primary bundle: (1, 1, 0) 1,872 and (2, 2, 0) 1,830 cells, undecided 394. The check bundle: (1, 1, 0) 1,876 and (2, 2, 0) 1,757, undecided 463. Counted by both 3,625 with no conflict; both agree with the sealed answer on every cell they count. Of the 329 cells the closed form leaves undecided, every one is undecided in both bundles.
+
+**Undecided reasons.** The primary bundle marks SIGN when a group's W″ has no strict sign and BOUNDARY when the type is not strict or the cover never leaves the ends; the check bundle uses BOUNDARY for failed exclusion and SIGN for a failed centre count. The words do not mean the same in the two bundles.
+
+## 6　Checks
+
+- **Invariant.** n_h = n_e + n_i with n_h ≥ 1 on every counted cell of all four tables.
+- **Sealed answer.** 0 overclaims in both bundles (§5). The comparison script (fc6f6d02…944b) and the sealed answer (9357ff18…01cc) are in the package.
+- **Replay.** The primary bundle's verifier replayed the native ledger and re-evaluated the companion certificate ledger for both models: PASS.
+- **Probe of the wedge (not evidence).** A floating-point script (`float_probe_5_1.py`) reproduces the closed form at c = 0 (for (a, b) = (0.09, −0.02), g = 0.528 on the vertical orbit). At c = 1/50 the same point gives g = −0.016 on the vertical orbit and g₁g₂ = 1.04 on the horizontal one; at (0.09, −0.024) the horizontal orbit is elliptic and a hyperbolic pair has appeared. So in the wedge the vertical orbit sits near g = 0, where g₁g₂ = g² is very small, next to the boundary where the horizontal orbit gives birth to a pair. Why the wedge is so wide is not settled here. The same probe gives six orbits (e, h, e, h, e, h in θ) at the centre of the cell (0, 31), (0, 2, 2) at (0.015, 0.024) and (1, 2, 1) at (0.005, −0.0235), in line with both bundles.
+
+## 7　What this shows and does not show
+
+It shows that two bundles written independently agree on every cell that both count, that neither counts a cell wrongly where the answer is known, and that the relation n_h = n_e + n_i holds wherever they count. It shows the shape of the map: where a three-fold distortion of size 1/50 brings in inverse-hyperbolic orbits and a sixth orbit. It does not show the boundaries of the main model as formulas, does not explain the wedge, and does not claim anything about quantum levels, eigenfunctions or real tables. The two bundles measured the same function W, chosen from the design's hint; their agreement tests the implementations, not the choice of quantity. Counted cells are statements about every (a, b) in the cell, made with interval arithmetic; they are not proofs, and the grade stays DIAGNOSTIC_ONLY.
+
+## 8　Record of deviations, failures and stopping points
+
+1. The floating-point preview of the main model (figure and script) entered the public repository before the design was approved. The makers were asked not to view it; the design text was cleared of its description.
+2. The audit wrote the two aggregate counts of the sealed answer (cells counted and undecided) into the ruling record that the primary maker was asked to read. The primary maker disclosed this in its registration; no cell answers or boundary positions were seen. The closed form is in the design, so the counts add little; still, the primary bundle is not described as blind to aggregate statistics. The counts were removed from the record on 2026-12-16 and remain in its history.
+3. The check bundle's version 1 rounded the scaling by 3 and 9 and three series divisions to nearest. Version 2 rounds them outward; its trial tables are byte-identical to version 1's.
+4. 5-1 was held on 2026-12-15 and resumed on 2026-12-16.
+5. The package's fixed probes cannot take observations that are found during the search, so the primary bundle records only the horizontal orbit in the native ledger; checking the whole count needs the companion ledger and the bundle's verifier as well. sin(x)/x near 0 was not exercised, because the width avoids the division.
+6. The primary bundle's own summary file keeps "verification: NOT_RUN" as written at generation; the PASS is in the execution records. The research PC adjusted its supervisor's count extraction after the check bundle's tests, reading the sealed logs again without rerunning anything.
+
+## 9　Reproduction
+
+The package contains the note, Figure 1 with its script, the primary bundle (GeoEnclosure branch astra/billiard-5-1-20261216 at 9d34abf) with the package source 0.3.2 as run, the primary bundle's full-run output with both ledgers and execution records, the check bundle (versions 1 and 2) and its full-run tables, all cell tables, the comparison and answer-key scripts with the answer and their outputs, the floating-point probe, and the rulings, requests, audits and review log.
+
+## Use of AI
+
+GeoEnclosure software package and primary bundle by ChatGPT (OpenAI) under the author's direction; check bundle by Muse (Meta) without seeing the package or the primary bundle; research-PC runs by a separate ChatGPT conversation; design of the experiment, audit, comparison, probe and draft by Claude (Anthropic). Decisions and responsibility rest with the author.
+
+## References
+
+1. M. C. Gutzwiller, Periodic orbits and classical quantization conditions, J. Math. Phys. 12, 343–358 (1971). doi:10.1063/1.1665596
+2. E. J. Heller, Bound-state eigenfunctions of classically chaotic Hamiltonian systems: scars of periodic orbits, Phys. Rev. Lett. 53, 1515 (1984). doi:10.1103/PhysRevLett.53.1515
+3. M. V. Berry, Regularity and chaos in classical mechanics, illustrated by three deformations of a circular 'billiard', Eur. J. Phys. 2, 91–102 (1981).
+4. M. Robnik, Classical dynamics of a family of billiards with analytic boundaries, J. Phys. A: Math. Gen. 16, 3971 (1983).
+5. H. Kogelnik and T. Li, Laser beams and resonators, Appl. Opt. 5, 1550–1567 (1966). doi:10.1364/AO.5.001550
+6. GeoEnclosure research note. doi:10.5281/zenodo.24421364
+7. GeoEnclosure Experiment 4-1. doi:10.5281/zenodo.25210756
+8. GeoEnclosure Experiment 4-2. doi:10.5281/zenodo.25231482
+9. GeoEnclosure Experiment 4-3. doi:10.5281/zenodo.25281607
+10. S. Oliffson Kamphorst and S. Pinto-de-Carvalho, The first Birkhoff coefficient and the stability of 2-periodic orbits on billiards, Experimental Mathematics 14(3), 299–306 (2005). arXiv:nlin/0410019
