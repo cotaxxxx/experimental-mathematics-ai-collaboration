@@ -321,3 +321,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## ソフトの呼び名を GeoEnclosure software 1.0 にする（Judge、2026-12-17 12:45 JST、ボタン「呼び名だけ 1.0」、chat の推奨どおり）
 
 - 版番号は 0.3.2 のまま、コードと ZIP（SHA-256 `055a5336…3596`）は変えない。GeoEnclosure 1.0 の登録での呼び名を「GeoEnclosure software 1.0」とし、ファイル名を `GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip` とする。
+
+## 5-2 を Zenodo で公開（Judge、2026-12-17 20:2x JST）
+
+- DOI `10.5281/zenodo.25306626`（全版共通 `10.5281/zenodo.25306625`）、Version 1.0、2026-12-17。記録は `../kicked_rotor_5_2_20261216/note_5_2/RECORD_EXPERIMENT_5_2_PUBLISHED.md`。総覧 §3.13 に DOI を記入した。
