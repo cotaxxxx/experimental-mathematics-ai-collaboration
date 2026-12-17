@@ -328,7 +328,7 @@ It applies when the question can be turned into the signs of continuous quantiti
 
 ### 5.6　Who decided what to measure
 
-"However far AI advances, there are things that can never be done without joint research by humans and AI" — this is a conviction the author holds about the relation between humans and AI in the research to come.
+"However far AI advances, there are things that cannot be done without joint research by humans and AI" — this is a conviction the author holds about the relation between humans and AI in the research to come.
 
 In these experiments, the first questions were asked by the human: which family to study; which range of the parameter plane to examine over its whole extent; what to use as the answer check; and where to stop the computation.
 
