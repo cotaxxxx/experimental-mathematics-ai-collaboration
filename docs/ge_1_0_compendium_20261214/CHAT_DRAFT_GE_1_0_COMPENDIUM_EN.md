@@ -1,5 +1,5 @@
 # GeoEnclosure 1.0 Compendium
-## Decide what to measure. Enclose the values. Read the signs. — A research note, five worked examples, five series of experiments and a software package
+## Decide what to measure. Enclose the values. Read the signs. — A research note, five worked examples, five series of experiments, two research papers and a software package
 
 2026-12-25 (planned) · DAYBREAK · Version 1.0 (the English text is authoritative; a Japanese reading copy accompanies it)
 
@@ -13,15 +13,16 @@ GeoEnclosure is a way of working built from existing theory. **Decide what to me
 
 **Origin.** GeoEnclosure was found in dialogue with AI, in the course of a global study of a volume-preserving family of spheroids (the author, 2026-12-16). The research note (1.1) organizes the method using that study's records as an example.
 
-This compendium gathers the records published between November and December 2026. Each chapter gives the abstract and the DOI; the full texts are in the zip of this record. The date given with each DOI is the date Zenodo displays (UTC). No result is claimed as a mathematical proof. The evidence grade is DIAGNOSTIC_ONLY (a diagnosis by interval arithmetic).
+This compendium gathers the records published between November and December 2026. Each chapter gives the abstract and the DOI; the full texts are in the zip of this record. The date given with each DOI is the date Zenodo displays (UTC). No result of the worked examples or experiments is claimed as a mathematical proof. Their evidence grade is DIAGNOSTIC_ONLY (a diagnosis by interval arithmetic). The two research papers are written as computer-assisted proofs; their scope and assumptions (the full-family classification of Paper I assumes six computational assertions C1–C6) are those stated in each paper.
 
 | Part | Content | Items |
 |---|---|---:|
 | 1 | Research note | 1 |
 | 2 | Worked examples (problems whose answer is known on paper; a naive version and a GeoEnclosure version side by side) | 5 |
 | 3 | Experiments (problems whose answer is unknown or withheld; bundles by different makers side by side) | 5 series, 13 notes |
-| 4 | Summary | 1 |
-| 5 | Corrections and additions (to the published records) | 1 |
+| 4 | Research (papers of the research on families of ellipsoids in which GeoEnclosure was found) | 2 |
+| 5 | Summary | 1 |
+| 6 | Corrections and additions (to the published records) | 1 |
 | Appendix | The GeoEnclosure software package 0.3.2 | 1 |
 
 ---
@@ -227,11 +228,39 @@ doi: (filled in after publication)
 
 ---
 
-## 4　Summary
+## 4　Research
 
-The 5 worked examples and 13 experiments differ in subject and field but were made in the same way. Read together, they show the following.
+The two papers of the author's research on families of ellipsoids, in the course of which GeoEnclosure was found. Unlike the notes of the worked examples and experiments, they are written as computer-assisted proofs; their scope and assumptions are those stated in each paper.
 
-### 4.0　What was measured, enclosed and read
+### Series 1　Stationary points of an angle energy on volume-preserving families of ellipsoids
+
+**Preface to the series.** For a convex body K and a point p inside it, the angle energy E_K(p) is the mean square, with respect to cone volume, of the angle between the line of sight from p to a boundary point and the outer normal there. It vanishes only when K is a ball centred at p, and measures how far K is from looking round when seen from p. On families that change shape at constant volume, the papers ask where its stationary points lie and where they enter or leave as the shape changes. GeoEnclosure was found in the course of this research, in dialogue with AI.
+
+#### 4.1　Research 1-1: The global proof for the volume-preserving family of spheroids (saddle pairs, a saddle circle, and nothing else)
+doi:10.5281/zenodo.24495446 (2026-11-24, Paper I)
+
+**Measure.** The stationary set of the angle energy over the whole range of the aspect ratio λ (λ < 1 oblate, λ = 1 sphere, λ > 1 prolate). Rotation turns an entire critical orbit (the equatorial circle) into one scalar root, and a fourth derivative in a tangential direction determines its radial crossing. The windows are bounded by changes in a central curvature sign and a boundary trace sign.  
+**Enclose.** The tangential fourth derivative by interval arithmetic (Arb), in two representations, on 731 equatorial boxes for aspect ratios from two to five; a second implementation encloses the same boxes with 1,043 terminal pieces.  
+**Read.** A negative upper bound gives strict radial monotonicity, which reduces the existence of a saddle circle to two endpoint signs. The full-family statement is read from six explicit finite computational assertions C1–C6 together with analytic endpoint estimates.
+
+**Abstract.** Where do the stationary points of the angle energy sit inside a spheroid, where do they enter or leave through the boundary, and is there anything else? Across all aspect ratios λ: besides the centre there is an axial pair of saddles for c_o < λ < b_o (about 0.408 to 0.644), an equatorial circle of saddles for b_p < λ < c_p (about 2.065 to 4.724), and nothing else. The pair reaches the poles at b_o; the circle enters from the boundary equator at b_p. Consequently an interior local minimizer exists exactly for c_o < λ < c_p, and there it is the centre alone. The bifurcation patterns themselves are classical; what does not follow from general bifurcation theory is where they occur, the boundary events and the absence of any further stationary component. The full-family classification is conditional on C1–C6; the oblate window λ ∈ [2/5, 33/50] has a separate verification record, and the sphere λ = 1 is proved analytically without computational input. Constrained minimizers on the boundary are not classified. A first box search left 21,254 of 31,340 boxes undecided; the assertions became checkable only after a reduction to one-dimensional problems. That method was published separately as GeoEnclosure.
+
+#### 4.2　Research 1-2: The family of triaxial ellipsoids (four threshold curves on the map of the angle energy)
+doi:10.5281/zenodo.24581453 (2026-11-27, Paper II)
+
+**Measure.** On the rectangle of shapes R = [1/4, 1] × [1, 7], with the middle semi-axis 1 and the others y ≤ 1 ≤ z, four quantities: the second derivatives A_y, A_x of the energy at the centre along the two axes other than the longest, and the derivatives T_y, T_x at the ends of these axes, taken from inside along the axis.  
+**Enclose.** Surface integrals without closed form, over boxes of shapes, by interval arithmetic in MPFR; exact rational ledgers and a checker independent of the numerical code.  
+**Read.** A strip with opposite signs on two faces and a monotone direction contains one graph of the zero set; strips are linked through shared faces; a crossing is caught by the Poincaré–Miranda theorem and made unique by a bound on slopes.
+
+**Abstract.** In R the zero set of each quantity is a single arc; the four arcs meet only at the two prolate threshold shapes on the edge y = 1 and at exactly one further point, an interior transversal crossing at y ≈ 0.6382, z ≈ 2.2966; the four thresholds of the spheroid case are end points of these arcs, the other two ends lying on the edge y = 1/4. Each arc is a threshold for stationary points: when the shape crosses it, exactly one pair of stationary points enters or leaves through the centre, or through a pair of opposite poles, and the side is determined (at the two prolate threshold shapes, one stationary circle enters or leaves instead of a pair). The proofs are computer-assisted and follow GeoEnclosure. The proof of the first statement closed in four runs (v1 to v4) with an unchanged numerical kernel, by changing the statement to be certified and not by adding precision. The number of stationary points in each region of the map is not determined.
+
+---
+
+## 5　Summary
+
+The 5 worked examples, 13 experiments and 2 research papers differ in subject and field but were made in the same way. Read together, they show the following.
+
+### 5.0　What was measured, enclosed and read
 
 Before any conclusion: what each record measured, what it enclosed, and which signs it read.
 
@@ -256,26 +285,28 @@ Before any conclusion: what each record measured, what it enclosed, and which si
 | 4-3 Bound states | The count at the lower-left and upper-right corners (monotonicity) | At the corners: π, oscillation arguments, left and right solution values at the middle, matching expression | Zero counts and the matching sign give each corner's count; equal corners decide; different or uncertified: undecided |
 | 5-1 Bouncing-ball orbits | Stationary points of the width W(θ) (one-to-one with the orbits) | W′, W″ and (R₁ − W)(R₂ − W) over bands of θ × parameter boxes; supports by interval Newton | Exclusion by the sign of W′; one zero or none on groups with one sign of W″; type from the signs of W″ and (R₁ − W)(R₂ − W) |
 | 5-2 Kicked rotor | Zeros of f (fixed points) and of the one-variable sum S_k = f(x) + f(y_k) ∈ 2πℤ (period two); near the diagonal the mean-value integral B | f, f′, S_k, P_k, B over bands of x × parameter boxes | Exclusion by strict sign; one zero or none on groups with one type and direction; type from the sign of the trace (2 + f′, P_k − 2) |
+| Research 1-1 Spheroids | Stationary set of the angle energy; rotation turns a circle into one scalar root; a tangential fourth derivative decides its radial crossing | The fourth derivative on 731 equatorial boxes (two representations; a second implementation with 1,043 pieces) | A negative upper bound gives radial monotonicity; the circle from two endpoint signs; the full family assumes C1–C6 |
+| Research 1-2 Triaxial ellipsoids | Centre second derivatives A_y, A_x and pole derivatives T_y, T_x | Surface integrals over boxes of shapes (MPFR, rational ledgers, independent checker) | Opposite face signs and a monotone direction give one arc; crossings by Poincaré–Miranda and a slope bound |
 
-### 4.1　What to measure decided the result
+### 5.1　What to measure decided the result
 
-The speed and certainty of GeoEnclosure were decided, before any computer, by the choice of what to measure. Five patterns appear in the records: ① divide out the known zeros and singularities first (in Worked Example 1, symmetry and factorization turned 470 s into 0.08 s; in Worked Example 4, differences divided by μ or (1 − 2μ) needed 572 tests where the naive version hit its cap of 67 million; in 5-2, the factor f/2 that vanishes on the diagonal was taken out as a mean-value integral rather than divided); ② turn the question into signs (in 4-2, a determinant and principal minors made eigenvalues unnecessary); ③ change the variables (in 2-2, distance and direction gave a full run in about three minutes; in 4-1, the cosine and the sign of the sine; in Worked Example 3, the angle equation without the centre; in 5-1, the width, which turned the two-dimensional problem of chords meeting the wall at right angles into the stationary points of one function on a circle); ④ reduce the number of equations (in 3-1, three equations to one in temperature; in 5-2, the two angle equations of period two to one equation in one variable); ⑤ use monotonicity to reduce the points to test (in 4-3, two corners per cell). It is like checking that a floor is level: one does not measure the height of every point, one chooses a spirit level.
+The speed and certainty of GeoEnclosure were decided, before any computer, by the choice of what to measure. Five patterns appear in the records: ① divide out the known zeros and singularities first (in Worked Example 1, symmetry and factorization turned 470 s into 0.08 s; in Worked Example 4, differences divided by μ or (1 − 2μ) needed 572 tests where the naive version hit its cap of 67 million; in 5-2, the factor f/2 that vanishes on the diagonal was taken out as a mean-value integral rather than divided); ② turn the question into signs (in 4-2, a determinant and principal minors made eigenvalues unnecessary); ③ change the variables (in 2-2, distance and direction gave a full run in about three minutes; in 4-1, the cosine and the sign of the sine; in Worked Example 3, the angle equation without the centre; in 5-1, the width, which turned the two-dimensional problem of chords meeting the wall at right angles into the stationary points of one function on a circle); ④ reduce the number of equations (in 3-1, three equations to one in temperature; in 5-2, the two angle equations of period two to one equation in one variable); ⑤ use monotonicity to reduce the points to test (in 4-3, two corners per cell; in Research 1-1, the existence of a circle to two endpoint signs). In Research 1-2, with the same numerical kernel, changing only the statement to be certified closed in minutes a proof that most of the computing time had not closed. It is like checking that a floor is level: one does not measure the height of every point, one chooses a spirit level.
 
 **How to find it.** What to measure is the hardest part for a newcomer. Put these questions to your own problem in order. ① Can the conclusion be turned into a question about the sign of some quantity (a number, existence, an order, a type)? ② Where does something always vanish, or become singular, and can that be divided out first? ③ Does a change of variables make the range bounded and closed, or remove a period or a centre? ④ Can the number of equations be reduced? ⑤ Is something monotone, so that fewer points need testing? If nothing is found, look first with floating point at where the signs are not decided; the places that stay undecided are the clue to measuring something else. These questions can also be handed to an AI as they are, to think them through together; many of the quantities measured in this compendium were found in such dialogue.
 
-### 4.2　Losses and failures worked as records
+### 5.2　Losses and failures worked as records
 
 In Worked Example 2, the GeoEnclosure version as preregistered lost to the naive version. Because the losing version was kept and set beside the corrected one under the same conditions, the cause (enclosing two integrals separately before subtracting) could be narrowed to one. In Experiment 1-1, the disagreement between the two bundles found the first full run of the check bundle discarding the regular hexagon. In 1-4, the theorem on reflection symmetry ran out at N = 8, and one implementation of the check bundle stopped at a memory wall; where the work stopped was recorded with the reason. In 4-3, committing the comparison script after receiving the primary bundle's record was written into the note as a deviation from the design. In 5-2, the audit's opening of the sealed answer before the full runs, to compare the trials, was written into the note as a deviation. Kept rather than erased, losses and failures became material for correcting the next design.
 
-### 4.3　Errors were found by each stage of checking, each of a different kind
+### 5.3　Errors were found by each stage of checking, each of a different kind
 
 As counted in the review of series 1 (1-5), the two-bundle comparison found a maker's error, the prepublication review a hole in the audit, the audit a mismatch between preregistration and code, and comparison with the OS logs an "abnormal termination with exit code 0". In series 4, reviews of three different kinds (rechecking the numbers, checking against the records, mathematics) each closed a different hole: checking against the records found a misstatement of the order of the full runs; the mathematical review found the overstatement "the main model has no closed form" and the boundary formulas found later. In series 5, mathematical reviews gave the bound on the vertical orbit in 5-1 and turned a property written as an observation in 5-2 (at most one inverse-hyperbolic fixed point) into a proof for the whole square. No stage could replace another.
 
-### 4.4　Where the tools did not reach
+### 5.4　Where the tools did not reach
 
 The naive versions reached their caps in Worked Examples 1, 3, 4 and 5 and in series 1, leaving thin parts and neighbourhoods of degeneracy unread. For N = 9 in series 1, the GeoEnclosure version restricted its search to reflection-symmetric solutions (the check bundle searched without that restriction), and whether the only central configuration is the regular nonagon was left open. Every map keeps a band of undecided cells where a boundary crosses. Finer cells make the band thinner but never remove it, as the research note's principle says: on a box that contains a true zero, the whole box cannot be shown strictly positive or strictly negative. Undecided cells also arise from coarse enclosures or the test budget, not only from true boundaries. The number of boxes grows exponentially with dimension. The cell maps in this compendium are of two-dimensional parameter planes. This differs from the dimension of the space searched for solutions: in series 1 the GeoEnclosure version reduced it by symmetry to at most four variables, and the implementations without the reflection assumption handled up to eight. This compendium does not compare GeoEnclosure with other tools (other interval-arithmetic tools or methods of validated numerics); the worked examples compare it only with a naive version of the same problem. No claim is made that it is faster or reaches further than other tools.
 
-### 4.5　It applies across fields
+### 5.5　It applies across fields
 
 The GeoEnclosure method applies across fields (the author, 2026-12-15); the worked examples and experiments here are the evidence.
 
@@ -288,13 +319,14 @@ The GeoEnclosure method applies across fields (the author, 2026-12-15); the work
 | Molecules | 4-1 (conformations) | Minima, saddles, maxima |
 | Quantum information | 4-2 (entanglement) | Regions of entanglement and CHSH violation |
 | Quantum mechanics | 4-3 (stepped well) | Numbers of bound states |
+| Geometry (shapes of ellipsoids) | Research 1-1, 1-2 (spheroids, triaxial ellipsoids) | Stationary points of the angle energy and the thresholds where they enter or leave |
 | Classical mechanics (the skeleton of quantum chaos) | 5-1 (convex billiard), 5-2 (kicked rotor) | Numbers and types of bouncing-ball orbits; of fixed points and period-2 orbits |
 
 Whatever the field, the procedure is the same: decide from known theory what to measure, enclose the values with interval arithmetic and read the signs, sort the whole parameter plane, without leaving a cell, into shown, excluded and undecided, record it in a ledger, and check it with an independent bundle and a sealed answer. It is like building: whatever the type of building, the procedure of survey, drawings, inspection records and third-party inspection is the same.
 
 It applies when the question can be turned into the signs of continuous quantities on boxes and the parameters are few (at present a two-dimensional plane). It is weak when the parameters grow and the number of cells grows exponentially, in problems dominated by probability or scatter in data, and when no good quantity to measure is found (in 2-2 a full run in about three minutes came only after changing what was measured). Both sides are written so that an AI reader can judge quickly whether its own problem fits.
 
-### 4.6　Who decided what to measure
+### 5.6　Who decided what to measure
 
 The author's view: "This cannot be done, however far AI advances, without joint research by humans and AI" (2026-12-15: 「これは AI がどんなに進化しても人間と AI の共同研究がないと出来ない」). The facts in the records: here, the design took shape through the exchange between the human's questions (which family, which plane, the whole of it, what serves as the answer check, where to stop) and the AI's transformations of the equations (rewriting into determinants, reduction by monotonicity and so on); reviews by another AI then added corrections, and formulas were found afterwards (4-2, 4-3). The view and the facts are written separately.
 
@@ -306,7 +338,7 @@ The software used as tools will be replaced with the times, and AI will go throu
 
 ---
 
-## 5　Corrections and additions (to the published records)
+## 6　Corrections and additions (to the published records)
 
 Published records are not given new versions; errors and omissions found after publication are reported together in this compendium (the author, 2026-12-16). In no item do the computations, bundles or results of the full runs change.
 
@@ -350,4 +382,5 @@ Decisions and responsibility rest with the author (Katsushi Furuta). The work wa
 - **Full runs on the research PC**: a separate ChatGPT (OpenAI) conversation.
 - **External software review**: Codex (OpenAI).
 - **Design, audit, comparison, drafts of the notes and of this compendium**: Claude (Anthropic).
+- **Research 1-1 and 1-2**: makers and reviewers as stated in the AI-use disclosure of each paper.
 - **Reviews of the series-4 and series-5 notes**: Muse (Meta), Claude Code (Anthropic), Codex (OpenAI); for 5-1 and 5-2 also the ChatGPT (OpenAI) conversation that built the primary bundle, and for 5-2 Gemini (Google).
