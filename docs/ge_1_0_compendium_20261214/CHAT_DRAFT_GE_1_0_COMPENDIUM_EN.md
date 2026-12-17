@@ -236,7 +236,7 @@ The two papers of the author's research on families of ellipsoids, in the course
 
 **Preface to the series.** For a convex body K and a point p inside it, the angle energy E_K(p) is the mean square, with respect to cone volume, of the angle between the line of sight from p to a boundary point and the outer normal there. It vanishes only when K is a ball centred at p, and measures how far K is from looking round when seen from p. On families that change shape at constant volume, the papers ask where its stationary points lie and where they enter or leave as the shape changes. GeoEnclosure was found in the course of this research, in dialogue with AI.
 
-#### 4.1　Research 1-1: The global proof for the volume-preserving family of spheroids, assuming C1–C6 (saddle pairs, a saddle circle, and nothing else)
+#### 4.1　Research 1-1: The global proof for the volume-preserving family of spheroids (saddle pairs, a saddle circle, and nothing else)
 doi:10.5281/zenodo.24495446 (2026-11-24, Paper I)
 
 **Measure.** The stationary set of the angle energy over the whole range of the aspect ratio λ (λ < 1 oblate, λ = 1 sphere, λ > 1 prolate). Rotation turns an entire critical orbit (the equatorial circle) into one scalar root, and a fourth derivative in a tangential direction determines its radial crossing. The windows are bounded by changes in a central curvature sign and a boundary trace sign.  
