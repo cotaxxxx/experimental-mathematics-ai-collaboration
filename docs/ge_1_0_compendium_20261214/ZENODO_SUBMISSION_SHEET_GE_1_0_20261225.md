@@ -33,7 +33,7 @@ Use of AI: decisions and responsibility rest with the author. Software package a
 
 ### Related works（1 行に識別子 1 個、23 行）
 
-関係は、Zenodo の選択肢に **Compiles** があればそれを、なければ **References** を使う（21 本とも同じ関係にそろえる）。種類は 21 本とも Publication / Working paper。
+関係は、Zenodo の選択肢に **Compiles** があればそれを、なければ **References** を使う（21 本とも同じ関係にそろえる）。種類は研究ノート・実例・実験の 19 本が Publication / Working paper、研究 1-1・1-2 の 2 本が Publication / Preprint（Zenodo の一覧の表示どおり）。
 
 | 関係 | 識別子 | Scheme | Resource type |
 |---|---|---|---|
@@ -56,12 +56,11 @@ Use of AI: decisions and responsibility rest with the author. Software package a
 | Compiles | 10.5281/zenodo.25281607（4-3） | DOI | Publication / Working paper |
 | Compiles | 10.5281/zenodo.25285312（5-1） | DOI | Publication / Working paper |
 | Compiles | 10.5281/zenodo.25306626（5-2） | DOI | Publication / Working paper |
-| Compiles | 10.5281/zenodo.24495446（研究 1-1） | DOI | Publication / Working paper |
-| Compiles | 10.5281/zenodo.24581453（研究 1-2） | DOI | Publication / Working paper |
+| Compiles | 10.5281/zenodo.24495446（研究 1-1） | DOI | Publication / Preprint |
+| Compiles | 10.5281/zenodo.24581453（研究 1-2） | DOI | Publication / Preprint |
 | Is supplemented by | https://github.com/cotaxxxx/GeoEnclosure/tree/software-1.0 | URL | Software |
 | Is documented by | https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/tree/main/docs/ge_1_0_compendium_20261214 | URL | Other |
 
-- 研究 1-1・1-2 の種類は、それぞれの Zenodo の記録の表示に合わせる（Working paper でなければ直す）。
 - GitHub の行は、12/24 にタグ `software-1.0` を付けてから入れる（付ける前はリンクが切れる）。
 
 ## 上げるファイル（3 個）
