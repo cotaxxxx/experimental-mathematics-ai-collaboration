@@ -337,3 +337,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## GE 1.0 総覧の日本語版を通読（Judge、2026-12-18 06:55 JST）
 
 - 「GeoEnclosure 1.0 総覧　通読済」。対象は 09c8150 の日本語版。
+
+## 総覧の英語版を Claude Code に照合させる（Judge、2026-12-18 06:5x JST、ボタン「Claude Code に照合させる」。chat の推奨は Codex）
+
+- 依頼文 `../ge_1_0_compendium_20261214/REQUEST_CLAUDE_CODE_JA_EN_CHECK_20261218.md`。
