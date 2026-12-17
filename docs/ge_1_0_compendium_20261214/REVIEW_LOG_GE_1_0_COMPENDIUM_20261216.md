@@ -119,3 +119,8 @@
 - `geoenclosure-0.3.2.zip`、275,411 B、SHA-256 `055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596`、MD5 `3d9a3d1b03233e9355ce6a89ccf5b3df`、32 項目。GeoEnclosure の枝 astra/ge-package-v0-1-20261213 の 10bfc1e から作ったもので、SHA-256 は Astra の組み立て、研究 PC の作り直し（RECORD_DIG_GE_0_3_2_REBUILD_PASS_20261215.md、bwrap 内で 2 回）と一致する。chat の手元の写しは、Astra のコードを動かさずに chat の台本で作り直したもの（2026-12-15）。
 - wheel（`geoenclosure-0.3.2-py3-none-any.whl`、SHA-256 `028f41c2…74e1`）は研究 PC にある。登録には ZIP を入れる（総覧の付録「入手」は ZIP で書いた）。
 - 登録用 ZIP の冷えた読み（ChatGPT、GPT-6.3 Astra pro、2026-12-17 12:41 JST、Judge 経由で受領）：添付の ZIP の SHA-256 は `055a5336…3596` で記録と一致。全ファイルの CRC 検査で破損なし、32 ファイル（本体 14、prereg 10、直下 8）。Python 3.12.16・stdlib で隔離モードの自己試験 60 件 PASS（FAILURES 0）。台帳仕様書の完全な例の構造と、stdlib での観測値の再現も PASS。Arb は依存を入れておらず未実施（研究 PC では 2026-12-15 に arb でも 60 件 PASS 済み）。設計の要点（主張・除外・未決を必ず残す、事前登録、元の分類器なしでの読み直し、判定の論法は利用者が別に確かめる）を正しく読んでいる。登録用 ZIP はこのまま使う。
+
+## ソフトの呼び名：GeoEnclosure software 1.0（著者、2026-12-17 12:44〜12:45 JST、ボタン「呼び名だけ 1.0」、chat の推奨どおり）
+
+- 中身は版番号 0.3.2 のまま（ZIP の SHA-256 `055a5336…3596` は変わらない）。GeoEnclosure 1.0 として総覧とともに公開するときの呼び名を「GeoEnclosure software 1.0」とする。
+- 総覧の部の表、付録の題と冒頭、「この総覧について」、付録「入手」に入れた（日英）。登録に上げるファイル名は `GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip`（名前だけ変えた。バイトは同じ）。

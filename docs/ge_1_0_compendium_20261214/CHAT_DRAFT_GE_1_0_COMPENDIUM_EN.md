@@ -13,7 +13,7 @@ GeoEnclosure is a way of working built from existing theory. **Decide what to me
 
 **Origin.** GeoEnclosure was found in dialogue with AI, in the course of a global study of a volume-preserving family of spheroids (the author, 2026-12-16). The research note (1.1) organizes the method using that study's records as an example.
 
-This compendium gathers the records published between November and December 2026. Each chapter gives the abstract and the DOI; the full texts are read from each record's DOI. This record holds the compendium and the GeoEnclosure software package 0.3.2. The date given with each DOI is the date Zenodo displays (UTC). No result of the worked examples or experiments is claimed as a mathematical proof. Their evidence grade is DIAGNOSTIC_ONLY (a diagnosis by interval arithmetic). The two research papers are written as computer-assisted proofs; their scope and assumptions (the full-family classification of Paper I assumes six computational assertions C1–C6) are those stated in each paper.
+This compendium gathers the records published between November and December 2026. Each chapter gives the abstract and the DOI; the full texts are read from each record's DOI. This record holds the compendium and GeoEnclosure software 1.0 (the software package, version number 0.3.2). The date given with each DOI is the date Zenodo displays (UTC). No result of the worked examples or experiments is claimed as a mathematical proof. Their evidence grade is DIAGNOSTIC_ONLY (a diagnosis by interval arithmetic). The two research papers are written as computer-assisted proofs; their scope and assumptions (the full-family classification of Paper I assumes six computational assertions C1–C6) are those stated in each paper.
 
 | Part | Content | Items |
 |---|---|---:|
@@ -23,7 +23,7 @@ This compendium gathers the records published between November and December 2026
 | 4 | Research (papers of the research on families of ellipsoids in which GeoEnclosure was found) | 2 |
 | 5 | Summary | 1 |
 | 6 | Corrections and additions (to the published records) | 1 |
-| Appendix | The GeoEnclosure software package 0.3.2 | 1 |
+| Appendix | GeoEnclosure software 1.0 (the software package, version number 0.3.2) | 1 |
 
 ---
 
@@ -361,9 +361,9 @@ That errors and omissions were found in published records afterwards is itself p
 
 ---
 
-## Appendix　The GeoEnclosure software package 0.3.2
+## Appendix　GeoEnclosure software 1.0 (the software package, version number 0.3.2)
 
-The main points of the released version of the software package used in the later worked examples and experiments. For details, the README, API.md and LEDGER_FORMAT.md shipped with the package are authoritative.
+GeoEnclosure software 1.0 is the name under which version number 0.3.2 of the software package, used in the later worked examples and experiments, is published with this compendium as GeoEnclosure 1.0. Its content is version 0.3.2 unchanged, the same that the records describe as computed with 0.3.2. Its main points follow. For details, the README, API.md and LEDGER_FORMAT.md shipped with the package are authoritative.
 
 - **Contents.** Seven components: `box` (intervals and boxes), `enclose` (enclosing the values of expressions), `read` (reading signs), `krawczyk` (a test that exactly one root exists), `cover` (dividing a region and sorting it into claimed, excluded and undecided), `ledger` (writing the ledger) and `check` (rereading and checking a ledger).
 - **Backends.** Arb (optional, python-flint 0.9.0) and a version using the Python standard library only; both enclose with outward rounding. Python 3.10 or later.
@@ -373,7 +373,7 @@ The main points of the released version of the software package used in the late
 - **14 warnings and 7 cautions.** In short: always quote claimed, excluded and undecided together; commit the header and classifier before computing; never read undecided as evidence of no root; read other people's ledgers and scripts first and run them only in isolation; what to measure is the user's choice.
 - **Self-test.** 60 tests: `python -m geoenclosure.selftest` (`--backend stdlib` for the standard library alone).
 - **History.** The beta 0.3.0 was given an external software review, and the defects found were fixed in 0.3.1 and 0.3.2. Of these, the one that makes an enclosure miss the true value was an overflow in fractions with fixed-width integer numerators and denominators. The audit examined the code of the published computations that used the package and recorded that no effect of this defect was found.
-- **Obtaining and checking.** From the ZIP included in the Zenodo record of this compendium, and from the GitHub repository (cotaxxxx/GeoEnclosure). The package has no DOI of its own; it is identified by the DOI of this compendium. Compare the SHA-256 of the ZIP with the value in this record.
+- **Obtaining and checking.** From the ZIP included in the Zenodo record of this compendium (`GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip`), and from the GitHub repository (cotaxxxx/GeoEnclosure). The package has no DOI of its own; it is identified by the DOI of this compendium. Compare the SHA-256 of the ZIP with the value in this record.
 - **Contact.** GitHub Issues.
 - **No warranty.** The package and documents come as is, without warranty. Whoever uses the output is responsible for checking it.
 - **Licences.** Code MIT; documents CC BY 4.0.
