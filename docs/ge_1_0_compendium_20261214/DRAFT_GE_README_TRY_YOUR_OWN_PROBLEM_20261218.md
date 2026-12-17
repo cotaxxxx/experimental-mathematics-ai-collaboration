@@ -4,7 +4,12 @@
 
 ---
 
-### 自分の問題で試す（AI と一緒に）
+### 自分の問題で試す
+
+**コードを書ける人.** ZIP を展開し、`python -m geoenclosure.selftest --backend stdlib` で自己試験（60 件）を通してから、同梱の README（警告 14 項と注意 7 項）と API.md を読んで、自分の台本を書く。動かすのに AI は要らない。
+
+**AI と一緒に（コードを書かない人も）.**
+
 
 1. AI に GeoEnclosure software 1.0 の ZIP（`GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip`）を添付する。添付できない AI には、同梱の README と API.md を貼る。
 2. 調べたいこと（どの式を、どの範囲で）を伝える。
@@ -14,7 +19,12 @@
 
 手元の ZIP は SHA-256 `055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596` と照らす。
 
-### Try your own problem (with an AI)
+### Try your own problem
+
+**If you write code.** Extract the ZIP, pass the self-test (`python -m geoenclosure.selftest --backend stdlib`, 60 tests), read the bundled README (14 warnings and 7 cautions) and API.md, and write your own script. No AI is needed.
+
+**With an AI (also if you do not write code).**
+
 
 1. Give an AI the ZIP of GeoEnclosure software 1.0 (`GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip`); if it cannot take attachments, paste the bundled README and API.md.
 2. Tell it what you want to examine (which equation, over which range).
