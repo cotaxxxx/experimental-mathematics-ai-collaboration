@@ -17,7 +17,7 @@
 | `GeoEnclosure_Experiment_5-1_package_v1.0.zip` | 227,732,478 B | `e814de680de5ec58586c2728376093fc2b824067bc11e2d93d8b2dcc07c47159` | `6b103fea44799aeb512f7230e35eb861` |
 | `GeoEnclosure_Experiment_5-1_figure_1.zip` | 121,248 B | `0bba0a83cd5777a70fd41f586d8e8cbf7844cd40256ab18dfa1d51acfe6733de` | `587da8ce17252fe52832ff5c7810f8fe` |
 
-パッケージ zip の中身の一覧は `PACKAGE_5-1_v1.0_SHA256SUMS.txt`（134 ファイル）。正の束の本番の出力は Dig の zip（`004f46f7…ef1b`）、検算の束 版 2 の本番の表は zip（`4b7bfd57…107d`）をそのまま入れた。
+パッケージ zip の中身の一覧は `PACKAGE_5-1_v1.0_SHA256SUMS.txt`（133 行。zip の中はこの一覧自身 `SHA256SUMS.txt` を足して 134 ファイル）。正の束の本番の出力は Dig の zip（`004f46f7…ef1b`）、検算の束 版 2 の本番の表は zip（`4b7bfd57…107d`）をそのまま入れた。
 
 ## chat が確かめたこと・確かめていないこと
 

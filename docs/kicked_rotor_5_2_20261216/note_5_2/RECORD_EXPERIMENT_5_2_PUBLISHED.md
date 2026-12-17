@@ -17,7 +17,7 @@
 | `GeoEnclosure_Experiment_5-2_package_v1.0.zip` | 20,047,514 B | `d35aa2e03ee257ea97d21bb84d98699659d042f543abf2f7971c6ef6a1542eaf` | `a39c317c36f7636befbaebda8e2277ae` |
 | `GeoEnclosure_Experiment_5-2_figure_1.zip` | 137,605 B | `bea9dcfc932341f03423a5cc7f68c54fd647348be92b81dca3c3af30022c70e7` | `6655b62e0f5ff8bb6c72340ed4251011` |
 
-パッケージ zip の中身の一覧は `PACKAGE_5-2_v1.0_SHA256SUMS.txt`（138 ファイル）。一式は 2 回作ってバイトが一致し、比較と答え合わせを一式の中身から再現した。
+パッケージ zip の中身の一覧は `PACKAGE_5-2_v1.0_SHA256SUMS.txt`（137 行。zip の中はこの一覧自身 `SHA256SUMS.txt` を足して 138 ファイル）。一式は 2 回作ってバイトが一致し、比較と答え合わせを一式の中身から再現した。
 
 ## chat が確かめたこと・確かめていないこと
 
