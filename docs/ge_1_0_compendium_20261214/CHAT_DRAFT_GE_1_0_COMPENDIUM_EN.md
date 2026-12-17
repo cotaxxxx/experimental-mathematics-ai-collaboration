@@ -296,7 +296,7 @@ The speed and certainty of GeoEnclosure were decided, before any computer, by th
 
 ### 5.2　Losses and failures worked as records
 
-In Worked Example 2, the GeoEnclosure version as preregistered lost to the naive version. Because the losing version was kept and set beside the corrected one under the same conditions, the cause (enclosing two integrals separately before subtracting) could be narrowed to one. In Experiment 1-1, the disagreement between the two bundles found the first full run of the check bundle discarding the regular hexagon. In 1-4, the theorem on reflection symmetry ran out at N = 8, and one implementation of the check bundle stopped at a memory wall; where the work stopped was recorded with the reason. In 4-3, committing the comparison script after receiving the primary bundle's record was written into the note as a deviation from the design. In 5-2, the audit's opening of the sealed answer before the full runs, to compare the trials, was written into the note as a deviation. Kept rather than erased, losses and failures became material for correcting the next design.
+In Worked Example 2, the GeoEnclosure version as preregistered lost to the naive version. Because the losing version was kept and set beside the corrected one under the same conditions, the cause (enclosing two integrals separately before subtracting) could be narrowed to one. In Experiment 1-1, the disagreement between the two bundles found the first full run of the check bundle discarding the regular hexagon. In 1-4, the theorem on reflection symmetry ran out at N = 8, and one implementation of the check bundle stopped at a memory wall; where the work stopped was recorded with the reason. In 4-3, committing the comparison script after receiving the primary bundle's record was written into the note as a deviation from the design. In every experiment from 4-1 to 5-2, moreover, the audit opened the sealed answer before the full runs to compare the answer-check trial cells, against the designs' rule that it stay closed until both full runs had ended; the 5-2 note records this as a deviation, the 4-2, 4-3 and 5-1 notes did not mention it, and section 6 reports it. Kept rather than erased, losses and failures became material for correcting the next design.
 
 ### 5.3　Errors were found by each stage of checking, each of a different kind
 
@@ -308,7 +308,7 @@ The naive versions reached their caps in Worked Examples 1, 3, 4 and 5 and in se
 
 ### 5.5　It applies across fields
 
-The GeoEnclosure method applies across fields (the author, 2026-12-15); the worked examples and experiments here are the evidence.
+The GeoEnclosure method applies across fields (the author, 2026-12-15); the worked examples and experiments here are examples of it.
 
 | Field | Worked examples and experiments | What was counted |
 |---|---|---|
@@ -348,6 +348,7 @@ Published records are not given new versions; errors and omissions found after p
 | 2 | Experiment 4-1 | "The angle operations of the package were used in full runs for the first time … with no defect found" (beta 0.3.0) | True at the time of 4-1. A later external software review found defects in 0.3.0, fixed in 0.3.1 and 0.3.2. Of the defects found in that review, the one that makes an enclosure miss the true value was an overflow in fractions with fixed-width integer numerators and denominators. The audit examined the code of the published computations that used the package and recorded that no effect of this defect was found. The published results of 4-1 do not change |
 | 3 | Title of Experiment 1-1 | The Zenodo title is "Experiment 1" | After the series were numbered it is called 1-1; the Zenodo title is not changed |
 | 4 | Dates given with the DOIs | The date Zenodo displays (UTC) | It can differ by one day from the publication date in Japan (for example, 4-1 is shown as 2026-12-14 and was published on 2026-12-15 in Japan) |
+| 5 | The sealed answers of Experiments 4-1 to 5-1 | The designs said the sealed answer would not be opened until both full runs had ended | In every one of them the audit opened the sealed answer before the full runs and compared it with both bundles' answer-check trial cells (no conflict and no overclaim in any). Neither the answer nor the comparison reached the makers. This was a deviation from the design. The 4-1 note reported the comparison without calling it a deviation; the 4-2, 4-3 and 5-1 notes did not mention it (the 5-2 note records it as a deviation). The comparison scripts and the answers' SHA-256 had been committed before the comparisons; no result changes |
 
 That errors and omissions were found in published records afterwards is itself part of the record of this way of working.
 
@@ -360,12 +361,12 @@ The main points of the released version of the software package used in the late
 - **Contents.** Seven components: `box` (intervals and boxes), `enclose` (enclosing the values of expressions), `read` (reading signs), `krawczyk` (a test that exactly one root exists), `cover` (dividing a region and sorting it into claimed, excluded and undecided), `ledger` (writing the ledger) and `check` (rereading and checking a ledger).
 - **Backends.** Arb (optional, python-flint 0.9.0) and a version using the Python standard library only; both enclose with outward rounding. Python 3.10 or later.
 - **Operations.** + − × ÷, abs, sq, sqrtp, exp, logp, sin, cos, atan. No tan, general power or further special functions. Angles in radians.
-- **Ledger.** JSON Lines, format 0.3. The 0.3.2 reader accepts ledgers of 0.3.0, 0.3.1 and 0.3.2 under format 0.3. Every result is DIAGNOSTIC_ONLY; passing a check does not make it a proof.
+- **Ledger.** JSON Lines; the writer emits format 0.3. The 0.3.2 verifier reads formats 0.1 (including the published ledgers of 2-2), 0.2 and 0.3 under their original rules. Every result is DIAGNOSTIC_ONLY; passing a check does not make it a proof.
 - **What rereading checks.** `check` inspects the structure and accounting of a ledger and replays the observations of selected leaves; it does not rerun the original classifier. Check the argument of the classifier separately, and compare the ledger with its published SHA-256.
 - **14 warnings and 7 cautions.** In short: always quote claimed, excluded and undecided together; commit the header and classifier before computing; never read undecided as evidence of no root; read other people's ledgers and scripts first and run them only in isolation; what to measure is the user's choice.
 - **Self-test.** 60 tests: `python -m geoenclosure.selftest` (`--backend stdlib` for the standard library alone).
 - **History.** The beta 0.3.0 was given an external software review, and the defects found were fixed in 0.3.1 and 0.3.2. Of these, the one that makes an enclosure miss the true value was an overflow in fractions with fixed-width integer numerators and denominators. The audit examined the code of the published computations that used the package and recorded that no effect of this defect was found.
-- **Obtaining and checking.** From the Zenodo record identified by its DOI, or the GitHub repository linked there (cotaxxxx/GeoEnclosure). Compare the SHA-256 of the ZIP or wheel with the value in the Zenodo record.
+- **Obtaining and checking.** From the GitHub repository (cotaxxxx/GeoEnclosure). The package has no DOI of its own yet; until it does, compare the commit and the SHA-256 of the ZIP or wheel with the build record, and afterwards with the value in its Zenodo record.
 - **Contact.** GitHub Issues.
 - **No warranty.** The package and documents come as is, without warranty. Whoever uses the output is responsible for checking it.
 - **Licences.** Code MIT; documents CC BY 4.0.
