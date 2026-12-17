@@ -341,3 +341,8 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 総覧の英語版を Claude Code に照合させる（Judge、2026-12-18 06:5x JST、ボタン「Claude Code に照合させる」。chat の推奨は Codex）
 
 - 依頼文 `../ge_1_0_compendium_20261214/REQUEST_CLAUDE_CODE_JA_EN_CHECK_20261218.md`。
+
+## ソフトの真正性：ハッシュとタグ（Judge、2026-12-18 07:5x JST、ボタン「ハッシュとタグ」、chat の推奨どおり）
+
+- 総覧の付録「入手と確かめ方」に ZIP の SHA-256 `055a5336…3596`（275,411 B）を書いた（日英）。
+- 12/24 に GeoEnclosure main へ 0.3.2 を合流させるとき、その commit に軽量でない注釈付きタグ `software-1.0` を付けて push する（付録に名前を書いたので、登録の前に必ず付ける）。電子署名は使わない。
