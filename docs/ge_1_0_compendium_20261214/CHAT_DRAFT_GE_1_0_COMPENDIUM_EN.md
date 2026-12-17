@@ -328,7 +328,13 @@ It applies when the question can be turned into the signs of continuous quantiti
 
 ### 5.6　Who decided what to measure
 
-The author's view: "This cannot be done, however far AI advances, without joint research by humans and AI" (2026-12-15: 「これは AI がどんなに進化しても人間と AI の共同研究がないと出来ない」). The facts in the records: here, the design took shape through the exchange between the human's questions (which family, which plane, the whole of it, what serves as the answer check, where to stop) and the AI's transformations of the equations (rewriting into determinants, reduction by monotonicity and so on); reviews by another AI then added corrections, and formulas were found afterwards (4-2, 4-3). The view and the facts are written separately.
+"However far AI advances, there are things that can never be done without joint research by humans and AI" — this is a conviction the author holds about the relation between humans and AI in the research to come.
+
+In these experiments, the first questions were asked by the human: which family to study; which range of the parameter plane to examine over its whole extent; what to use as the answer check; and where to stop the computation.
+
+To answer those questions, AI proposed, one after another, the quantities used for the decisions and the ways of writing the equations. In 4-2, deciding entanglement was turned into reading the signs of a determinant and of principal minors, without computing eigenvalues. In 4-3, by seeing a monotonicity, the examination of a whole cell was reduced to computations at two corners of the cell.
+
+Through this exchange, "what to measure, and how to check it" became clear. Reviews and corrections by other AIs then strengthened the argument. In 4-2 and 4-3, after the full runs, formulas for the boundaries of the main models were derived at the review stage.
 
 ### Closing
 
