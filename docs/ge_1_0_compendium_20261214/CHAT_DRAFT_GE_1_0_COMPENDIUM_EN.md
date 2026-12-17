@@ -340,7 +340,7 @@ Through this exchange, "what to measure, and how to check it" became clear. Revi
 
 The encounter with GeoEnclosure was thaumazein (θαυμάζειν) — the wonder said to be the beginning of knowledge.
 
-The principle of GeoEnclosure is very simple: decide what to measure, enclose the values in intervals, read the signs, and record each decision, one by one, in a ledger.
+Its principle is very simple: decide what to measure, enclose the values in intervals, read the signs, and record each decision, one by one, in a ledger.
 
 The software used as tools will be replaced with the times, and AI will go through generation after generation. Even so, this way of working does not change.
 
