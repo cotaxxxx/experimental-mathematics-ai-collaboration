@@ -346,3 +346,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 
 - 総覧の付録「入手と確かめ方」に ZIP の SHA-256 `055a5336…3596`（275,411 B）を書いた（日英）。
 - 12/24 に GeoEnclosure main へ 0.3.2 を合流させるとき、その commit に軽量でない注釈付きタグ `software-1.0` を付けて push する（付録に名前を書いたので、登録の前に必ず付ける）。電子署名は使わない。
+
+## GeoEnclosure の README に「自分の問題で試す」を足す（Judge、2026-12-18 08:02 JST、「いいね」）
+
+- Judge の手順 ①②（AI に調べたい事項を伝える、GeoEnclosure software 1.0 を渡す）に chat が ③〜⑤（何を測るかを決めて台本を固定、自分のパソコンで動かす、三つをそろえて読み別の AI で検算）を足した 5 段。下書き `../ge_1_0_compendium_20261214/DRAFT_GE_README_TRY_YOUR_OWN_PROBLEM_20261218.md`。12/24 の合流で GeoEnclosure main の README に入れる。
