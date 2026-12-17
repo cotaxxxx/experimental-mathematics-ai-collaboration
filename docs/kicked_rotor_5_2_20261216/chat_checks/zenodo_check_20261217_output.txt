@@ -1,0 +1,44 @@
+# Research PC output of zenodo_check_20261217.py (check.py sha256 5d5d2653e852bf45e0bb1a0bd01202b4000ead726f9568ad5490761652cb2209), started 2026-12-17 22:21 JST, pasted by the Judge 2026-12-18 02:38 JST
+== 4-3  record 25281607
+   title   : GeoEnclosure Experiment 4-3: The Number of Bound States of a Stepped Quantum Well over a Whole Param
+   date    : 2026-12-16 | version: 1.0 | type: Working paper
+   doi     : 10.5281/zenodo.25281607 | concept: 10.5281/zenodo.25281606
+   license : {'id': 'cc-by-4.0'} | keywords: 16 | related: 8
+   API OK : GeoEnclosure_Experiment_4-3_EN.md 21788 md5:cd06c9ea57ab3ec1642cddeeb7c43303
+      download OK 21788 sha256 b1c627ee7396
+   API OK : GeoEnclosure_Experiment_4-3_package_v1.0.zip 4866525 md5:46ecd554b3c80860029f2e0c58a0afcd
+      download OK 4866525 sha256 8e654e1a0838
+      zip: files 374, SHA256SUMS lines 373, mismatches 0
+   API OK : GeoEnclosure_Experiment_4-3_figure_1.zip 114683 md5:7f60c35465cb83f455f47fc644ea4cbd
+      download OK 114683 sha256 9dee9d7b7ae6
+   resolve : 10.5281/zenodo.25281607 -> 200 https://zenodo.org/records/25281607
+   resolve : 10.5281/zenodo.25281606 -> 200 https://zenodo.org/records/25281607
+== 5-1  record 25285312
+   title   : GeoEnclosure Experiment 5-1: Bouncing-Ball Orbits of a Convex Billiard over a Whole Parameter Plane 
+   date    : 2026-12-16 | version: 1.0 | type: Working paper
+   doi     : 10.5281/zenodo.25285312 | concept: 10.5281/zenodo.25285311
+   license : {'id': 'cc-by-4.0'} | keywords: 16 | related: 13
+   API OK : GeoEnclosure_Experiment_5-1_EN.md 27564 md5:2c136f8bc6acc682f8d5e8a2b28c1cff
+      download OK 27564 sha256 e1a82de665ec
+   API OK : GeoEnclosure_Experiment_5-1_package_v1.0.zip 227732478 md5:6b103fea44799aeb512f7230e35eb861
+      download OK 227732478 sha256 e814de680de5
+      zip: files 134, SHA256SUMS lines 133, mismatches 0
+   API OK : GeoEnclosure_Experiment_5-1_figure_1.zip 121248 md5:587da8ce17252fe52832ff5c7810f8fe
+      download OK 121248 sha256 0bba0a83cd57
+   resolve : 10.5281/zenodo.25285312 -> 200 https://zenodo.org/records/25285312
+   resolve : 10.5281/zenodo.25285311 -> 200 https://zenodo.org/records/25285312
+== 5-2  record 25306626
+   title   : GeoEnclosure Experiment 5-2: Fixed Points and Period-2 Orbits of a Kicked Rotor with a Second Harmon
+   date    : 2026-12-17 | version: 1.0 | type: Working paper
+   doi     : 10.5281/zenodo.25306626 | concept: 10.5281/zenodo.25306625
+   license : {'id': 'cc-by-4.0'} | keywords: 16 | related: 10
+   API OK : GeoEnclosure_Experiment_5-2_EN.md 26338 md5:0a5a677989bbaedd007bc483bdef95b4
+      download OK 26338 sha256 0fd76fb2d7e4
+   API OK : GeoEnclosure_Experiment_5-2_package_v1.0.zip 20047514 md5:a39c317c36f7636befbaebda8e2277ae
+      download OK 20047514 sha256 d35aa2e03ee2
+      zip: files 138, SHA256SUMS lines 137, mismatches 0
+   API OK : GeoEnclosure_Experiment_5-2_figure_1.zip 137605 md5:6655b62e0f5ff8bb6c72340ed4251011
+      download OK 137605 sha256 bea9dcfc9323
+   resolve : 10.5281/zenodo.25306626 NG HTTP Error 404: Not Found
+   resolve : 10.5281/zenodo.25306625 -> 200 https://zenodo.org/records/25306626
+SOMETHING NG
