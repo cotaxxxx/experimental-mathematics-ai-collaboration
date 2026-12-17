@@ -1,4 +1,4 @@
-# 下書き：GeoEnclosure の README に足す節「自分の問題で試す」（12/24 の合流で入れる）
+# 下書き：GeoEnclosure の README に足す節「自分の問題で試す」（2026-12-18 に main に入れた）
 
 2026-12-18 · Claude（監査）。Judge の手順（①調べたい事項を AI に伝える、②GeoEnclosure software 1.0 を AI に渡す）に、chat が ③〜⑤ を足した 5 段。Judge 承認「いいね」（08:02 JST）。
 

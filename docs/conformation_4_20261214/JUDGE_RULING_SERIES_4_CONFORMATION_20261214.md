@@ -350,3 +350,9 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## GeoEnclosure の README に「自分の問題で試す」を足す（Judge、2026-12-18 08:02 JST、「いいね」）
 
 - Judge の手順 ①②（AI に調べたい事項を伝える、GeoEnclosure software 1.0 を渡す）に chat が ③〜⑤（何を測るかを決めて台本を固定、自分のパソコンで動かす、三つをそろえて読み別の AI で検算）を足した 5 段。下書き `../ge_1_0_compendium_20261214/DRAFT_GE_README_TRY_YOUR_OWN_PROBLEM_20261218.md`。12/24 の合流で GeoEnclosure main の README に入れる。
+
+## GE 1.0 の登録を 2026-12-19（JST）に前倒し（Judge、2026-12-18 08:52 JST）
+
+- 「日本時間の19日に出します」。欧米のクリスマス休みの前に出す。総覧の頭書きを 2026-12-19（予定）に、投稿票を `ZENODO_SUBMISSION_SHEET_GE_1_0_20261219.md` に改めた。
+- 12/24 に予定していた合流を 12/18 に行った（chat）：GeoEnclosure main に 0.3.2（10bfc1e）を合流（65265c6）、続けて de07ccd で README（部品の行、「自分の問題で試す」、ライセンス）、`package/CHANGELOG.md`（0.3.0 beta〜0.3.2 を追記）、SECURITY.md・CITATION.cff・Issue の型（Claude Code の枝 7292489 から取り、0.3.2 に合わせた）、LICENSE-docs（`package/` の文書を CC BY 4.0、コードを MIT）。`package/` は CHANGELOG を除いて 10bfc1e とバイト一致（ZIP `055a5336…` の元）。
+- タグ `software-1.0` は chat の環境から push できなかった（403）。GitHub の画面で de07ccd に付ける必要がある（登録の前に）。

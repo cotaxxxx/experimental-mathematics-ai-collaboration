@@ -1,7 +1,7 @@
 # GeoEnclosure 1.0 Compendium
 ## Decide what to measure. Enclose the values. Read the signs. — A research note, five worked examples, five series of experiments, two research papers and a software package
 
-2026-12-25 (planned) · DAYBREAK · Version 1.0 (the English text is authoritative; a Japanese reading copy accompanies it)
+2026-12-19 (planned) · DAYBREAK · Version 1.0 (the English text is authoritative; a Japanese reading copy accompanies it)
 
 Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043.
 

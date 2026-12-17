@@ -1,6 +1,6 @@
 # Zenodo 投稿票：GeoEnclosure 1.0 総覧（総覧の英語正本・日本語版と GeoEnclosure software 1.0）
 
-2026-12-18 · Claude（監査）が用意した下書き。**投稿するのは Judge（2026-12-25 予定）。** DOI は新しく予約してよいが、総覧と ZIP には書き入れない。総覧の頭書きの「2026-12-25 (planned)」「（予定）」は、公開する日に chat が外して、ファイルのハッシュをこの票に書き入れる。
+2026-12-18 · Claude（監査）が用意した下書き。**投稿するのは Judge（2026-12-19 JST 予定）。** DOI は新しく予約してよいが、総覧と ZIP には書き入れない。総覧の頭書きの「2026-12-25 (planned)」「（予定）」は、公開する日に chat が外して、ファイルのハッシュをこの票に書き入れる。
 
 ## 入力する項目
 
@@ -61,7 +61,7 @@ Use of AI: decisions and responsibility rest with the author. Software package a
 | Is supplemented by | https://github.com/cotaxxxx/GeoEnclosure/tree/software-1.0 | URL | Software |
 | Is documented by | https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/tree/main/docs/ge_1_0_compendium_20261214 | URL | Other |
 
-- GitHub の行は、12/24 にタグ `software-1.0` を付けてから入れる（付ける前はリンクが切れる）。
+- GitHub の行は、タグ `software-1.0` が GitHub にできてから入れる（できる前はリンクが切れる）。タグは commit de07ccd に付ける。
 
 ## 上げるファイル（3 個）
 
