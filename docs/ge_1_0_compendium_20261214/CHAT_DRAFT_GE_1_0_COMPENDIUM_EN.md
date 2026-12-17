@@ -30,7 +30,7 @@ This compendium gathers the records published between November and December 2026
 ## 1　Research note
 
 ### 1.1　GeoEnclosure: A Methodology of Interval Enclosure and Sign Determination Based on Structure (v1.0)
-doi:10.5281/zenodo.24421364 (2026-11-21)
+doi:10.5281/zenodo.24421364 (2026-11-22)
 
 **Measure.** The quantity to test and the form of its expression, chosen by working backwards from the conclusion (an elementary two-variable example, and the quantities of the research record on a volume-preserving family of spheroids).  
 **Enclose.** That quantity, with interval arithmetic over boxes.  
