@@ -402,5 +402,6 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 
 ## 部品の修正はまだ出さない（Judge、2026-12-19 08:06 JST）
 
+- 方針：「いろいろ試してからね」。これからの実験で弱点を集め、まとめて直す。所見は `GE_FINDINGS_FROM_*` に足していく。
 - 0.4.0 の依頼書（`../series6_quantum_gravity_20261218/REQUEST_ASTRA_GE_PACKAGE_0_4_0_20261219.md`）は控えとして残す。Astra に渡す時期と、Zenodo に出すかどうかは、Judge が後で決める。
 - 公開中の部品は GeoEnclosure software 1.0（0.3.2）のまま。6-1 の短報も修正を約束しない（いまの下書きのとおり）。
