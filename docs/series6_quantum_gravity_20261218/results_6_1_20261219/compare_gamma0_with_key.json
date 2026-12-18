@@ -1,0 +1,47 @@
+{
+ "both_counted": 2880,
+ "conflicts": [],
+ "primary_only": 64,
+ "check_only": 832,
+ "neither": 320,
+ "primary_tuples": {
+  "0/0/0/1/0/0": 320,
+  "0/0/0/1/1/1": 320,
+  "0/1/1/1/1/0": 64,
+  "2/1/0/0/1/0": 2240
+ },
+ "primary_identity_violations": [],
+ "primary_undecided_reasons": {
+  "touches w=0": 64,
+  "P not separated from x_+": 128,
+  "M not separated from x_+": 64,
+  "H isolation failed (SIGN); M not separated from x_+; P not separated from x_+": 64,
+  "H isolation failed (SIGN); M isolation failed (SIGN); M root not separated from dC (A=0 or P=0)": 64,
+  "M root not separated from dC (A=0 or P=0)": 640,
+  "M root not separated from dC (A=0 or P=0); P isolation failed (SIGN)": 64,
+  "M isolation failed (SIGN)": 64
+ },
+ "check_tuples": {
+  "0/0/0/1/0/0": 320,
+  "0/0/0/1/1/1": 576,
+  "0/1/1/1/1/0": 448,
+  "2/1/0/0/1/0": 2368
+ },
+ "check_identity_violations": [],
+ "check_undecided_reasons": {
+  "W_ZERO_EDGE": 64,
+  "SIGN": 320
+ },
+ "primary_vs_key": {
+  "agree_counted": 2944,
+  "overclaims": 0,
+  "undecided_where_key_counts": 832,
+  "key_counted": 3776
+ },
+ "check_vs_key": {
+  "agree_counted": 3712,
+  "overclaims": 0,
+  "undecided_where_key_counts": 64,
+  "key_counted": 3776
+ }
+}

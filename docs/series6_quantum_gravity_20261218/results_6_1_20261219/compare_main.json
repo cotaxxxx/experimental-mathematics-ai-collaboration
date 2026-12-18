@@ -1,0 +1,41 @@
+{
+ "both_counted": 3083,
+ "conflicts": [],
+ "primary_only": 1,
+ "check_only": 595,
+ "neither": 417,
+ "primary_tuples": {
+  "0/0/0/1/0/0": 2388,
+  "0/0/0/1/1/1": 112,
+  "2/1/0/0/1/0": 584
+ },
+ "primary_identity_violations": [],
+ "primary_undecided_reasons": {
+  "touches w=0": 64,
+  "P not separated from x_+": 5,
+  "M not separated from x_+; P not separated from x_+": 19,
+  "M not separated from x_+": 35,
+  "H isolation failed (SIGN); M not separated from x_+; P not separated from x_+": 26,
+  "H isolation failed (SIGN); M isolation failed (SIGN); M not separated from x_+; P not separated from x_+": 36,
+  "H isolation failed (SIGN); M isolation failed (SIGN); M not separated from x_+": 3,
+  "H isolation failed (SIGN); M isolation failed (SIGN); P not separated from x_+": 12,
+  "H isolation failed (SIGN); M isolation failed (SIGN)": 20,
+  "H isolation failed (SIGN); M isolation failed (SIGN); M root not separated from dC (A=0 or P=0)": 3,
+  "M isolation failed (SIGN); M root not separated from dC (A=0 or P=0)": 118,
+  "M root not separated from dC (A=0 or P=0)": 486,
+  "M root not separated from dC (A=0 or P=0); P isolation failed (SIGN)": 101,
+  "M isolation failed (SIGN)": 80,
+  "M isolation failed (SIGN); M root not separated from dC (A=0 or P=0); P isolation failed (SIGN)": 4
+ },
+ "check_tuples": {
+  "0/0/0/1/0/0": 2556,
+  "0/0/0/1/1/1": 330,
+  "0/1/1/1/1/0": 168,
+  "2/1/0/0/1/0": 624
+ },
+ "check_identity_violations": [],
+ "check_undecided_reasons": {
+  "W_ZERO_EDGE": 64,
+  "SIGN": 354
+ }
+}
