@@ -356,3 +356,4 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 - 「日本時間の19日に出します」。欧米のクリスマス休みの前に出す。総覧の頭書きを 2026-12-19（予定）に、投稿票を `ZENODO_SUBMISSION_SHEET_GE_1_0_20261219.md` に改めた。
 - 12/24 に予定していた合流を 12/18 に行った（chat）：GeoEnclosure main に 0.3.2（10bfc1e）を合流（65265c6）、続けて de07ccd で README（部品の行、「自分の問題で試す」、ライセンス）、`package/CHANGELOG.md`（0.3.0 beta〜0.3.2 を追記）、SECURITY.md・CITATION.cff・Issue の型（Claude Code の枝 7292489 から取り、0.3.2 に合わせた）、LICENSE-docs（`package/` の文書を CC BY 4.0、コードを MIT）。`package/` は CHANGELOG を除いて 10bfc1e とバイト一致（ZIP `055a5336…` の元）。
 - タグ `software-1.0` は chat の環境から push できなかった（403）。GitHub の画面で de07ccd に付ける必要がある（登録の前に）。
+- 2026-12-18 15:5x JST、Judge が GitHub の画面でリリース「GeoEnclosure software 1.0」を公開し、タグ `software-1.0` ができた。chat が確かめた：タグは de07ccd を指し、main の先頭も de07ccd。説明は ZIP の SHA-256 を含む 3 行。添付ファイルなし。
