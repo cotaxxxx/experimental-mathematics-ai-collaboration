@@ -73,3 +73,24 @@
 - **SHA256SUMS.txt**
 
 報告の本文には、小さい試しの COUNTED と UNDECIDED の数を書いてよい（6-1 の結果は確定済みで、封はもうない）。
+
+## 5. 追記（08:2x JST）：無人で流す台本
+
+Dig の会話は、8 時間の往復を続けて見ていられない。そこで、監査が往復を自動で行う台本を作った。台本は標準ライブラリだけで書いてある。
+
+- **台本：** `ollama_trial/ollama_trial_6_1.py`（SHA-256 `f04d66f27e8a01a3d858fbe94ee1d70dfe6adb68d6e86a56a72abacb8fb1a013`）。監査が偽の Ollama で動作を確かめた。
+- **台本がすること：** §1 の段階（導出 → 登録 → コード → 小さい試し）を決まった文面で頼む。応答を全部 transcript.md に残す。コードは bwrap の中でだけ流し、エラーをそのまま返す。台本はコードを直さず、ヒントも足さない。§2 の上限で止まる。
+- **はじめの確かめ：** 隔離が働くこと（隔離の中で geoenclosure 0.3.2 が読めること）を先に確かめる。だめなら、モデルの試しを始めずに止まる。
+- **終わったとき：** 作業フォルダと同じ名前の zip を作り、その SHA-256 を表示する。
+
+Dig の手順：
+
+1. 部品の zip を新しいフォルダに展開する（README.md、API.md、LEDGER_FORMAT.md と geoenclosure/ のあるフォルダ。これが `--pkg`）。
+2. 新しい空の作業フォルダを作る。
+3. 端末を閉じても止まらないように、裏で流す。
+   ```
+   nohup python3 ollama_trial_6_1.py --work <空の作業フォルダ> --pkg <展開したフォルダ> \
+     --design DESIGN_EXPERIMENT_6_1_20261218.md --request REQUEST_GEMINI_EXPERIMENT_6_1_PRIMARY_20261219.md \
+     --model qwen2.5-coder:14b > trial_stdout.txt 2>&1 &
+   ```
+4. 終わったら（数時間後）、表示された zip とその SHA-256 を、Judge 経由で chat に渡す。途中経過の報告は要らない。
