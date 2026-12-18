@@ -373,3 +373,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 6-1 の設計を承認、依頼へ（Judge、2026-12-18 20:4x JST、ボタン「承認して依頼」、chat の推奨どおり）
 
 - 設計 `../series6_quantum_gravity_20261218/DESIGN_EXPERIMENT_6_1_20261218.md`（d5a71c0）。依頼 `REQUEST_ASTRA_EXPERIMENT_6_1_PRIMARY_20261218.md`、`REQUEST_MUSE_EXPERIMENT_6_1_CHECK_20261218.md`。答えの控えの封と突き合わせの台本は `CHAT_SEAL_EXPERIMENT_6_1_20261218.md`。
+
+## 6-1 検算の束（Muse 版 1）の本番を承認（Judge、2026-12-18 21:0x JST、ボタン「承認して流す」、chat の推奨どおり）
+
+- 監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_MUSE_EXPERIMENT_6_1_CHECK_V1_20261218.md`。依頼 `REQUEST_DIG_EXPERIMENT_6_1_CHECK_FULL_20261218.md`（結果は封をしたまま、Astra には渡さない）。
