@@ -389,3 +389,8 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 6-1 正の束（Gemini 版 2）を受け入れ、本番へ（Judge、2026-12-19 05:5x JST、ボタン「受け入れて本番へ」、chat の推奨どおり）
 
 - 監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_GEMINI_EXPERIMENT_6_1_PRIMARY_V2_20261219.md`（最終のコード `1b18356e…ecc3`、登録 `44bce543…e860`）。登録の文とコードの小さな差は監査に記録して済ませる。本番は 12/22 の再開後、検算の束と同じく Dig が研究 PC で一回だけ流す。zip 本体（報告の SHA-256 `fedb1ba4…6fc2`）を受け取り、照らしてから依頼を作る。
+
+## 6-1 の本番を 12/22 を待たずに流す（Judge、2026-12-19 06:1x〜06:2x JST）
+
+- 正の束（Gemini 版 2）：Judge の即時実行の承認で、Dig が研究 PC で開始した（`../series6_quantum_gravity_20261218/RECORD_DIG_EXPERIMENT_6_1_PRIMARY_RUN_20261219.md`）。
+- 検算の束（Muse 版 1）：ボタン「今、並べて流す」（chat の推奨どおり）。依頼は `REQUEST_DIG_EXPERIMENT_6_1_CHECK_FULL_20261218.md` のまま。
