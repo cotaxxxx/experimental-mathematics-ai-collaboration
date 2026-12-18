@@ -394,3 +394,8 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 
 - 正の束（Gemini 版 2）：Judge の即時実行の承認で、Dig が研究 PC で開始した（`../series6_quantum_gravity_20261218/RECORD_DIG_EXPERIMENT_6_1_PRIMARY_RUN_20261219.md`）。
 - 検算の束（Muse 版 1）：ボタン「今、並べて流す」（chat の推奨どおり）。依頼は `REQUEST_DIG_EXPERIMENT_6_1_CHECK_FULL_20261218.md` のまま。
+
+## 部品の弱点を 0.4.0 で直す、作り手は Astra（12/22 以降）（Judge、2026-12-19 08:0x JST、「部品も修正して」とボタン「Astra に頼む（12/22 以降）」。chat の推奨は「chat が書き Dig が試す」）
+
+- 所見 `../series6_quantum_gravity_20261218/GE_FINDINGS_FROM_6_1_20261219.md`。依頼 `../series6_quantum_gravity_20261218/REQUEST_ASTRA_GE_PACKAGE_0_4_0_20261219.md`。
+- 中身：動く根の窓の道具、軸だけの観測式への警告、説明書。台帳の形式は変えない。Zenodo に出すかは後で決める。
