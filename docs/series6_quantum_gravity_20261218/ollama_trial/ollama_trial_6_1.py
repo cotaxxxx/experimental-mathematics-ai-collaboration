@@ -128,10 +128,14 @@ def main():
     log = Log(args.work)
     docs = {n: open(p, encoding='utf-8').read() for n, p in (
         ('README.md', os.path.join(args.pkg, 'README.md')), ('API.md', os.path.join(args.pkg, 'API.md')),
-        ('LEDGER_FORMAT.md', os.path.join(args.pkg, 'LEDGER_FORMAT.md')),
         ('DESIGN_EXPERIMENT_6_1.md', args.design), ('REQUEST.md', args.request))}
+    # LEDGER_FORMAT.md (~9k tokens) is left out so that documents + registration + code + output fit num_ctx;
+    # API.md documents every public call. Rough token estimate: 4 ASCII chars or 1 other char per token.
+    est = sum(sum(1 for c in t if ord(c) < 128) / 4 + sum(1 for c in t if ord(c) >= 128) for t in docs.values())
+    if est > args.num_ctx - 12000:
+        sys.exit(f'documents too long for num_ctx: about {est:.0f} tokens')
     meta = {'start': now(), 'model': args.model, 'num_ctx': args.num_ctx, 'sandbox': args.sandbox,
-            'docs_sha256': {n: sha(t.encode()) for n, t in docs.items()}}
+            'docs_sha256': {n: sha(t.encode()) for n, t in docs.items()}, 'docs_tokens_estimate': round(est)}
     try:
         tags = json.loads(urllib.request.urlopen(args.url + '/api/tags', timeout=60).read())
         meta['ollama_models'] = [{k: m.get(k) for k in ('name', 'digest', 'size')} for m in tags.get('models', [])]
@@ -141,7 +145,8 @@ def main():
     system = ('You are the maker of the primary bundle of experiment 6-1. Use GeoEnclosure software 1.0 '
               '(package geoenclosure 0.3.2) through its public API only (what API.md documents; never import '
               'modules whose names start with an underscore). Standard library only; no network; nothing can be '
-              'installed. The documents follow.\n\n' +
+              'installed. LEDGER_FORMAT.md is not included (length); API.md documents every public call. '
+              'The documents follow.\n\n' +
               '\n\n'.join(f'===== {n} =====\n{t}' for n, t in docs.items()))
     # Preflight: the sandbox itself must work before any model code is judged.
     pre = os.path.join(args.work, 'preflight'); os.makedirs(pre)
