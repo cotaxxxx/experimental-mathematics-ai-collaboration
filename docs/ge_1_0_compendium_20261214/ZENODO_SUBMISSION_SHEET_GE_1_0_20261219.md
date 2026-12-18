@@ -9,7 +9,7 @@
 | Resource type | Publication / Working paper |
 | Title | GeoEnclosure 1.0 Compendium: Decide What to Measure, Enclose the Values, Read the Signs — A Research Note, Five Worked Examples, Five Series of Experiments, Two Research Papers and a Software Package |
 | Creators | Family name Furuta、Given names Katsushi（所属 DAYBREAK、ORCID 0009-0005-3129-8043） |
-| Publication date | 公開する日（総覧の頭書きと同じ日） |
+| Publication date | 2026-12-19 |
 | Version | 1.0 |
 | Languages | English、Japanese |
 | Licenses | CC BY 4.0、MIT |
@@ -61,7 +61,7 @@ Use of AI: decisions and responsibility rest with the author. Software package a
 | Is supplemented by | https://github.com/cotaxxxx/GeoEnclosure/tree/software-1.0 | URL | Software |
 | Is documented by | https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/tree/main/docs/ge_1_0_compendium_20261214 | URL | Other |
 
-- GitHub の行は、タグ `software-1.0` が GitHub にできてから入れる（できる前はリンクが切れる）。タグは commit de07ccd に付ける。
+- GitHub の行のタグ `software-1.0` は 2026-12-18 に Judge が付けた（de07ccd、chat 確認済み）。リンクは生きている。
 
 ## 上げるファイル（3 個）
 
