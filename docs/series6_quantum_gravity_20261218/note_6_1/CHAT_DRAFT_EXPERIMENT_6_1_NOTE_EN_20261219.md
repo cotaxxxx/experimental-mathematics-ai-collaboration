@@ -1,5 +1,5 @@
 # GeoEnclosure Experimental Mathematics 6-1: Horizons, light rings and circular orbits of a quantum-corrected black hole over the parameter plane (w, γ) ∈ [0, 8/5] × [0, 8] — two independent bundles agree on every cell both counted, and neither overclaims against the sealed answer for γ = 0
-## Four tuples of counts appear in the counted cells of the main model and form four bands ordered along w. The primary bundle was built with GeoEnclosure software 1.0 through its public API alone, by an AI that took no part in building the software
+## Four tuples of counts (one of them counted by the check bundle only) appear in the counted cells of the main model and form four bands ordered along w. The primary bundle was built with GeoEnclosure software 1.0 through its public API alone, by an AI that took no part in building the software
 
 2026-12-19 · DAYBREAK · draft (chat, English; intended as the canonical version)
 
@@ -22,7 +22,7 @@ This note is the first of the sixth series of GeoEnclosure experimental mathemat
 
   f(x) = 1 − 2x² / (x³ + w(x + γ)).
 
-The original paper derives γ = 9/2 but treats γ as a free parameter and gives the simpler case γ = 0 a section of its own (there the horizon disappears at w = 1). The mass sets w. Here γ varies too, and the plane (w, γ) ∈ [0, 8/5] × [0, 8] is divided into 64 × 64 closed cells.
+The original paper derives γ = 9/2 but treats γ as a free parameter and gives the simpler case γ = 0 a section of its own (there the horizon disappears at w = 1). The mass sets w. Here γ varies too, and the plane (w, γ) ∈ [0, 8/5] × [0, 8] is divided into 64 × 64 closed cells. Cell (i, j) (i, j = 0…63) is w ∈ [i/40, (i + 1)/40], γ ∈ [j/8, (j + 1)/8].
 
 The outer region D is x > x₊ (outside the outer horizon) when a horizon exists, and all of x > 0 otherwise. We count h over all of x > 0 and the other five in D:
 - **h**: number of horizons
@@ -47,6 +47,8 @@ A cell is **counted** only if, for every (w, γ) in it, the six numbers are each
 | violations of the light-ring identity (§2) | 0 in both | 0 in both |
 | sealed answer (3,776 counted) | — | overclaims 0 in both; agreement: primary 2,944, check 3,712 |
 
+An overclaim is a cell a bundle counted where the sealed answer is undecided or gives a different tuple.
+
 **Check model.** The audit computed the cell-by-cell answer from the closed form with exact arithmetic and sealed the table with a SHA-256 fixed before any result arrived: 3,776 counted, 320 undecided. In both bundles every counted cell equals the sealed answer; no cell is counted wrongly. What differs is coverage: where the answer counts, the check bundle left 64 cells undecided and the primary bundle 832. The sealed answer was opened only after both production runs had finished, and it was not compared with any trial (we did not repeat the deviation of 5-2, §8 item 4).
 
 **What we saw (by-products of exploration).** Only four tuples of the six numbers appear in the counted cells of the main model. They form four bands in order along w, separated by thin undecided strips (Fig. 1b):
@@ -57,7 +59,7 @@ A cell is **counted** only if, for every (w, γ) in it, the six numbers are each
 
 The larger γ, the further the band boundaries move toward smaller w. In the check model γ = 0 the same four bands are separated at w = 1, (9 + 6√3)/16 and (3 + 2√2)/4 (§2). In the row just above γ = 9/2, cells with w ≤ 7/40 are black holes and the next two cells are undecided. The reference value w ≈ 0.204 where the horizon disappears (corresponding to the original paper's Ω_cr(9/2) ≈ 0.20) lies inside those undecided cells (§5). Bands 2 and 3 are thin. The ordering of the bands is already known for similar regular black holes (§1).
 
-**What we learn about the method.** The check bundle counted 89.8 % of the main plane and the primary bundle 75.3 %. The primary bundle counted no cell of band 2 and left all of it undecided. In its first version the primary maker relied on the package's Krawczyk test. Where a root moves with the parameters and crosses a bisection point, that test did not pass. In version 2 the maker itself switched to windows built from signs and monotonicity (§3, §8).
+**What we learn about the method.** The check bundle counted 89.8 % of the main plane and the primary bundle 75.3 %. The primary bundle counted no cell of band 2 and left all of it undecided. In its first version the primary maker relied on the package's Krawczyk test. Where a root moves with the parameters and crosses a bisection point, that test did not pass. In version 2 the maker itself switched to windows built from signs and monotonicity (§3, §8). The design also asked that ledger observations include the quantities used in decisions, but the primary ledgers hold only the cell's w and γ. The package accepts a ledger whose probes are only axes; the intent to record decision quantities did not reach a maker using the package for the first time (§8, item 5).
 
 ![Figure 1](figure_6_1/figure_6_1_en.png)
 
@@ -131,7 +133,7 @@ The audit computed the six numbers exactly at a representative point of each int
 
 **Check bundle.**
 - **Count at the centre:** at the centre of a cell (or subcell), roots are isolated by interval bisection and the six numbers read off.
-- **Exclude change over the whole cell:** over the whole cell, subdivision of boxes in (x, w, γ) shows that none of the pairs (H, H′), (P, P′), (A, A′), (M, M′), (P, H), (A, H), (M, H), (M, A), (M, P) vanishes together. Hence the number and type of roots, and their membership in D and C, do not change within the cell.
+- **Exclude change over the whole cell:** over the whole cell, subdivision of boxes in (x, w, γ) shows that none of the pairs (H, H′), (P, P′), (A, A′), (M, M′), (P, H), (A, H), (M, H), (M, A), (M, P) vanishes together. The first four pairs exclude double roots, so the number and type of roots of each polynomial stay fixed within the cell. The other five ensure that no root crosses the boundaries of D or C (H = 0, A = 0, P = 0).
 - **Ends:** for x ≤ δ = w/(10(γ + 1)), analytic bounds show the signs. At the top: H for x ≥ 2, P and A for x ≥ 4, M for x ≥ 10.
 - **Interval arithmetic:** its own binary64 intervals, rounded outward with nextafter after every operation.
 - **Subdivision:** subcells up to 4 × 4 (in w only for the check model). Cells touching w = 0 are undecided.
@@ -182,7 +184,7 @@ Reasons for undecided cells:
 | 12–16 | w ∈ [3/10, 17/40] | band of unstable circular orbits |
 | ≥ 18 | w ≥ 9/20 | all stable |
 
-Cells 7, 8, 11 and 17 are undecided. As a reference, the audit computed the roots of the discriminants at γ = 9/2 in floating point: the horizon disappears at w ≈ 0.20409, the pair of light rings at w ≈ 0.29504, and the ISCO-type and OSCO-type points merge at w ≈ 0.44608. They lie inside the undecided cells 8, 11 and 17. The first agrees with Ω_cr(9/2) ≈ 0.20 of the original paper (its Ω = ω̃G₀/M² is our w). These values are references, not claims.
+Cells 7, 8, 11 and 17 are undecided. As a reference, the audit computed the roots of the discriminants at γ = 9/2 in floating point: the horizon disappears at w ≈ 0.20409, the pair of light rings at w ≈ 0.29503, and the ISCO-type and OSCO-type points merge at w ≈ 0.44608. They lie inside the undecided cells 8, 11 and 17. The first agrees with Ω_cr(9/2) ≈ 0.20 of the original paper (its Ω = ω̃G₀/M² is our w). These values are references, not claims.
 
 **Check model γ = 0:**
 
@@ -229,7 +231,7 @@ On physics we claim nothing about the correctness of quantum gravity, of renorma
 3. **How the primary registration was fixed.** In version 2 the maker's workspace timed out repeatedly, so the following were decided while looking at the small trial:
    - lower limits (x depth 18 → 16 → 12, evaluations 2,000 → 400, cell subdivision 3 → 2 levels per direction in the main model and 5 → 4 in the check model);
    - inheritance of signs in windows, and tightening of windows.
-   The design's "fix before computing" was applied as fixing before production (registration 44bce543…e860). The trial results were not compared with the sealed answer.
+   Parameters were thus tuned on the 24-cell pilot before REGISTRATION.md was frozen for the 4,096-cell production run (registration 44bce543…e860), without consulting the sealed answer. The design's "fix before computing" was applied as fixing before production.
 4. **Registration text versus code.** The primary registration says the sign of the derivative is evaluated over the whole window; the code inherits the signs of the joined intervals. The claim is the same and the method stronger.
 5. **Ledger probes.** The design asked that ledger observations include the quantities used in decisions. The primary probes are only the cell's w and γ, so replaying the ledger replays the cell boxes and nothing more.
 6. **Backend.** The design asked for trials on both stdlib and arb. The primary workspace had no python-flint, so trials ran on stdlib only, as did production.
@@ -260,10 +262,10 @@ Judgement and responsibility rest with the author.
 ## References
 
 1. A. Bonanno, M. Reuter, Renormalization group improved black hole spacetimes, Phys. Rev. D 62, 043008 (2000), arXiv:hep-th/0002196 (γ = 0 in §IV.F; Ω_cr(9/2) in Eq. (4.14)).
-2. A. Eichhorn, A. Held, Black holes in asymptotically safe gravity and beyond, arXiv:2212.09495 (2022).
-3. A. Platania, Black holes in asymptotically safe gravity, arXiv:2302.04272.
+2. A. Eichhorn, A. Held, Black holes in asymptotically safe gravity and beyond, in: Regular Black Holes: Towards a New Paradigm of Gravitational Collapse (Springer, 2023), doi:10.1007/978-981-99-1596-5_5, arXiv:2212.09495.
+3. A. Platania, Black holes in asymptotically safe gravity, in: Handbook of Quantum Gravity (Springer), arXiv:2302.04272.
 4. P. V. P. Cunha, E. Berti, C. A. R. Herdeiro, Light-ring stability for ultracompact objects, Phys. Rev. Lett. 119, 251102 (2017), arXiv:1708.04211.
 5. P. V. P. Cunha, C. A. R. Herdeiro, Stationary black holes and light rings, Phys. Rev. Lett. 124, 181101 (2020), arXiv:2003.06445.
-6. A. Eichhorn, A. Held, P.-V. Johannsen, Universal signatures of singularity-resolving physics in photon rings of black holes and horizonless objects, arXiv:2204.02429.
-7. A. Urmanov, H. Chakrabarty, D. Malafarina, Observational properties of regular black holes in Asymptotic Safety, arXiv:2504.12072.
-8. T. Berry, A. Simpson, M. Visser, Photon spheres, ISCOs, and OSCOs: Astrophysical observables for regular black holes with asymptotically Minkowski cores, arXiv:2008.13308.
+6. A. Eichhorn, A. Held, P.-V. Johannsen, Universal signatures of singularity-resolving physics in photon rings of black holes and horizonless objects, JCAP 2023(01), 043, arXiv:2204.02429.
+7. A. Urmanov, H. Chakrabarty, D. Malafarina, Observational properties of regular black holes in asymptotic safety, Eur. Phys. J. C 85 (2025), doi:10.1140/epjc/s10052-025-14377-6, arXiv:2504.12072.
+8. T. Berry, A. Simpson, M. Visser, Photon spheres, ISCOs, and OSCOs: Astrophysical observables for regular black holes with asymptotically Minkowski cores, Universe 7, 2 (2021), doi:10.3390/universe7010002, arXiv:2008.13308.

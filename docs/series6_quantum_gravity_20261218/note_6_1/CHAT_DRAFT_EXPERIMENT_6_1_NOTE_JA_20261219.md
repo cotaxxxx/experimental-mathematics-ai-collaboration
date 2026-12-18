@@ -1,5 +1,5 @@
 # GeoEnclosure 実験数学 6-1：量子補正を入れたブラックホールの地平線・光の輪・円軌道を、パラメータの平面 (w, γ) ∈ [0, 8/5] × [0, 8] で — 独立した二つの束は両方が数えたすべての区画で一致し、どちらも γ = 0 の封をした答えに対して言い過ぎがなかった
-## 本題の数えた区画に現れた 4 種類の数の組が、w の向きに並ぶ 4 つの帯をなすこと。正の束は、部品の作りに関わっていない AI が GeoEnclosure software 1.0 を公開の API だけで使って作った
+## 本題の数えた区画に現れた 4 種類の数の組（うち 1 種類は検算の束だけが数えた）が、w の向きに並ぶ 4 つの帯をなすこと。正の束は、部品の作りに関わっていない AI が GeoEnclosure software 1.0 を公開の API だけで使って作った
 
 2026-12-19 · DAYBREAK · 下書き（chat、日本語。英語版を正本にする予定）
 
@@ -22,7 +22,7 @@ GeoEnclosure は既存の理論から組み立てた仕事の進め方である�
 
   f(x) = 1 − 2x² / (x³ + w(x + γ))
 
-元の論文は γ = 9/2 を導きながら γ を自由なパラメータとして扱い、簡単な場合として γ = 0 にも節を立てている（そこでは地平線が消えるのが w = 1）。w は質量で決まる。ここでは γ も動かし、平面 (w, γ) ∈ [0, 8/5] × [0, 8] を 64 × 64 の閉じた区画に分ける。
+元の論文は γ = 9/2 を導きながら γ を自由なパラメータとして扱い、簡単な場合として γ = 0 にも節を立てている（そこでは地平線が消えるのが w = 1）。w は質量で決まる。ここでは γ も動かし、平面 (w, γ) ∈ [0, 8/5] × [0, 8] を 64 × 64 の閉じた区画に分ける。区画 (i, j)（i、j = 0…63）は w ∈ [i/40, (i + 1)/40]、γ ∈ [j/8, (j + 1)/8]。
 
 外の領域 D は、地平線があれば外側の地平線 x₊ より外、なければ x > 0 の全体とする。h は x > 0 の全体で、ほかの 5 つは D の中で、次の 6 つの数を数える。
 - **h**：地平線の数
@@ -57,7 +57,7 @@ GeoEnclosure は既存の理論から組み立てた仕事の進め方である�
 
 γ が大きいほど、帯の境は小さな w の側に寄る。答え合わせ γ = 0 では、同じ 4 つの帯の境が w = 1、(9 + 6√3)/16、(3 + 2√2)/4 になる（§2）。γ = 9/2 のすぐ上の行では、w ≤ 7/40 がブラックホールで、次の 2 区画は未決。地平線が消える参考値 w ≈ 0.204（元の論文の Ω_cr(9/2) ≈ 0.20 に当たる）は、その未決の区画の中にある（§5）。2 番目と 3 番目の帯は細い。帯の並びそのものは、似た正則ブラックホールですでに知られている（§1）。
 
-**方法について分かること.** 検算の束は本題の平面の 89.8 %、正の束は 75.3 % を数えた。正の束は 2 番目の帯を 1 区画も数えられず、そこをすべて未決として残した。正の束の作り手は最初の版で部品の Krawczyk 判定に頼った。根がパラメータで動いて二分の点をまたぐ所で、この判定は通らなかった。版 2 では、作り手自身が符号と単調性で窓を作る形に切り替えた（§3、§8）。
+**方法について分かること.** 検算の束は本題の平面の 89.8 %、正の束は 75.3 % を数えた。正の束は 2 番目の帯を 1 区画も数えられず、そこをすべて未決として残した。正の束の作り手は最初の版で部品の Krawczyk 判定に頼った。根がパラメータで動いて二分の点をまたぐ所で、この判定は通らなかった。版 2 では、作り手自身が符号と単調性で窓を作る形に切り替えた（§3、§8）。また設計は、台帳の観測式に判定に使った量を入れるよう求めていたが、正の束の台帳には区画の w と γ しか入らなかった。部品は、観測式が軸だけでも台帳として受け入れる。初めて部品を使う作り手に、判定量を記録する意図は伝わらなかった（§8 の 5）。
 
 ![図 1](figure_6_1/figure_6_1_ja.png)
 
@@ -131,7 +131,7 @@ Bonanno–Reuter の時空を、2 つのパラメータの平面全体で、地�
 
 **検算の束.**
 - **中心で数える：** 区画（または部分区画）の中心で、区間の二分により根を分けて 6 つの数を読む。
-- **区画全体で変化を除く：** 区画全体では、(H, H′)、(P, P′)、(A, A′)、(M, M′)、(P, H)、(A, H)、(M, H)、(M, A)、(M, P) が同時に 0 にならないことを、(x, w, γ) の箱の細分で示す。これで、区画の中で根の数・型・D と C への出入りが変わらない。
+- **区画全体で変化を除く：** 区画全体では、(H, H′)、(P, P′)、(A, A′)、(M, M′)、(P, H)、(A, H)、(M, H)、(M, A)、(M, P) が同時に 0 にならないことを、(x, w, γ) の箱の細分で示す。初めの 4 対は重根を除き、各多項式の根の数と型が区画の中で変わらないことを保証する。残りの 5 対は、根が D や C の境（H = 0、A = 0、P = 0）をまたがないことを保証する。
 - **端の扱い：** x ≤ δ = w/(10(γ + 1)) では解析的な上下界で符号を示す。上の端は H が x ≥ 2、P と A が x ≥ 4、M が x ≥ 10。
 - **区間演算：** binary64 の自前の区間で、演算ごとに nextafter で外向きに丸める。
 - **区画の分割：** 部分区画は最大 4 × 4（答え合わせは w の向きだけ）。w = 0 に触れる区画は未決。
@@ -182,7 +182,7 @@ Bonanno–Reuter の時空を、2 つのパラメータの平面全体で、地�
 | 12〜16 | w ∈ [3/10, 17/40] | 不安定な円軌道の帯 |
 | 18 以上 | w ≥ 9/20 | すべて安定 |
 
-間の 7、8、11、17 は未決。監査が γ = 9/2 の判別式の根を浮動小数点で求めた参考値は、地平線が消える w ≈ 0.20409、光の輪の対が消える w ≈ 0.29504、ISCO 型と OSCO 型が合わさる w ≈ 0.44608 だった。それぞれ未決の区画 8、11、17 の中にある。最初の値は、元の論文の Ω_cr(9/2) ≈ 0.20（Ω = ω̃G₀/M² がここの w）と合う。これらの値は参考で、主張ではない。
+間の 7、8、11、17 は未決。監査が γ = 9/2 の判別式の根を浮動小数点で求めた参考値は、地平線が消える w ≈ 0.20409、光の輪の対が消える w ≈ 0.29503、ISCO 型と OSCO 型が合わさる w ≈ 0.44608 だった。それぞれ未決の区画 8、11、17 の中にある。最初の値は、元の論文の Ω_cr(9/2) ≈ 0.20（Ω = ω̃G₀/M² がここの w）と合う。これらの値は参考で、主張ではない。
 
 **答え合わせ γ = 0：**
 
@@ -259,13 +259,13 @@ Bonanno–Reuter の時空を、2 つのパラメータの平面全体で、地�
 
 ## 文献
 
-（下書き：識別子は監査が検索で確かめた。版と頁は英語版で整える。）
+（識別子と書誌は監査が検索で確かめた。）
 
 1. A. Bonanno, M. Reuter, Renormalization group improved black hole spacetimes, Phys. Rev. D 62, 043008 (2000), arXiv:hep-th/0002196（γ = 0 は §IV.F、Ω_cr(9/2) は式 (4.14)）.
-2. A. Eichhorn, A. Held, Black holes in asymptotically safe gravity and beyond, arXiv:2212.09495 (2022).
-3. A. Platania, Black holes in asymptotically safe gravity, arXiv:2302.04272.
+2. A. Eichhorn, A. Held, Black holes in asymptotically safe gravity and beyond, in: Regular Black Holes: Towards a New Paradigm of Gravitational Collapse (Springer, 2023), doi:10.1007/978-981-99-1596-5_5, arXiv:2212.09495.
+3. A. Platania, Black holes in asymptotically safe gravity, in: Handbook of Quantum Gravity (Springer), arXiv:2302.04272.
 4. P. V. P. Cunha, E. Berti, C. A. R. Herdeiro, Light-ring stability for ultracompact objects, Phys. Rev. Lett. 119, 251102 (2017), arXiv:1708.04211.
 5. P. V. P. Cunha, C. A. R. Herdeiro, Stationary black holes and light rings, Phys. Rev. Lett. 124, 181101 (2020), arXiv:2003.06445.
-6. A. Eichhorn, A. Held, P.-V. Johannsen, Universal signatures of singularity-resolving physics in photon rings of black holes and horizonless objects, arXiv:2204.02429.
-7. A. Urmanov, H. Chakrabarty, D. Malafarina, Observational properties of regular black holes in Asymptotic Safety, arXiv:2504.12072.
-8. T. Berry, A. Simpson, M. Visser, Photon spheres, ISCOs, and OSCOs: Astrophysical observables for regular black holes with asymptotically Minkowski cores, arXiv:2008.13308.
+6. A. Eichhorn, A. Held, P.-V. Johannsen, Universal signatures of singularity-resolving physics in photon rings of black holes and horizonless objects, JCAP 2023(01), 043, arXiv:2204.02429.
+7. A. Urmanov, H. Chakrabarty, D. Malafarina, Observational properties of regular black holes in asymptotic safety, Eur. Phys. J. C 85 (2025), doi:10.1140/epjc/s10052-025-14377-6, arXiv:2504.12072.
+8. T. Berry, A. Simpson, M. Visser, Photon spheres, ISCOs, and OSCOs: Astrophysical observables for regular black holes with asymptotically Minkowski cores, Universe 7, 2 (2021), doi:10.3390/universe7010002, arXiv:2008.13308.
