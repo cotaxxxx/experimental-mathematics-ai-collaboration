@@ -40,3 +40,9 @@
 | 検算の束 | `cells_check.csv` | `5438420bf72690119a2e898d41410e54b70c2fd7e3ca3d9d53cd11d9f06bb1d1` |
 
 次の手順：成果物の zip を受け取り、このハッシュと照らしてから、封をした答えの控えを開けて突き合わせる。
+
+## 成果物の zip（Dig の報告、07:15 JST 受領）
+
+- 正の束 `exp6_1_primary_gemini_v2_results_20261219.zip`（`production_results` 全体、399,179 バイト）SHA-256 `cf4fb666b87b71943a387518d24616245e09427c48936541de057bf994173dc3`
+- 検算の束 `quantum-bh-6-1-check-results-20261219.zip`（`cells_main.csv`、`cells_check.csv`、18,641 バイト）SHA-256 `cb9cbc687d4026662da73ce42ad997453c4440699bbf31f306150c3e6ac32242`
+- どちらも zip の正常性検査は通った。研究 PC の `/home/daybreak/ダウンロード/` に置かれ、Judge が chat に添付する。
