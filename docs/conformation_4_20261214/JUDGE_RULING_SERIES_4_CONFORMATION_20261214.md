@@ -369,3 +369,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## GE 1.0 を Zenodo で公開（Judge、2026-12-18 19:5x JST）
 
 - DOI `10.5281/zenodo.25378300`（全版共通 `10.5281/zenodo.25378299`）、Version 1.0、2026-12-18。記録は `../ge_1_0_compendium_20261214/RECORD_GE_1_0_PUBLISHED.md`。GeoEnclosure main の README・CITATION.cff・SECURITY.md に DOI を書いた（37c4ad3）。
+
+## 6-1 の設計を承認、依頼へ（Judge、2026-12-18 20:4x JST、ボタン「承認して依頼」、chat の推奨どおり）
+
+- 設計 `../series6_quantum_gravity_20261218/DESIGN_EXPERIMENT_6_1_20261218.md`（d5a71c0）。依頼 `REQUEST_ASTRA_EXPERIMENT_6_1_PRIMARY_20261218.md`、`REQUEST_MUSE_EXPERIMENT_6_1_CHECK_20261218.md`。答えの控えの封と突き合わせの台本は `CHAT_SEAL_EXPERIMENT_6_1_20261218.md`。
