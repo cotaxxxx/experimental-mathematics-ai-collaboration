@@ -1,6 +1,6 @@
 # Zenodo 投稿票：GeoEnclosure 1.0 総覧（総覧の英語正本・日本語版と GeoEnclosure software 1.0）
 
-2026-12-18 · Claude（監査）が用意した下書き。**投稿するのは Judge（2026-12-19 JST 予定）。** DOI は新しく予約してよいが、総覧と ZIP には書き入れない。総覧の頭書きの「2026-12-25 (planned)」「（予定）」は、公開する日に chat が外して、ファイルのハッシュをこの票に書き入れる。
+2026-12-18 · Claude（監査）が用意した下書き。**投稿するのは Judge（2026-12-19 00:00 JST）。** 総覧の頭書きは 2026-12-19 に確定し、上げる 2 本を `GeoEnclosure_1.0_Compendium_EN.md`・`_JA.md` として同じフォルダに置いた（下書きの CHAT_DRAFT と同じ中身）。 DOI は新しく予約してよいが、総覧と ZIP には書き入れない。総覧の頭書きの「2026-12-25 (planned)」「（予定）」は、公開する日に chat が外して、ファイルのハッシュをこの票に書き入れる。
 
 ## 入力する項目
 
@@ -67,8 +67,8 @@ Use of AI: decisions and responsibility rest with the author. Software package a
 
 | ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
 |---|---:|---|---|
-| `GeoEnclosure_1.0_Compendium_EN.md` | 公開日に記入 | 公開日に記入 | 公開日に記入 |
-| `GeoEnclosure_1.0_Compendium_JA.md` | 公開日に記入 | 公開日に記入 | 公開日に記入 |
+| `GeoEnclosure_1.0_Compendium_EN.md` | 68,447 B | `a4079f2ee5503a9539c8b4561685a9b172ab5c980f56fb5a82cbb159e6e90bcf` | `ae05cafc2ade2515b3a520b07271a233` |
+| `GeoEnclosure_1.0_Compendium_JA.md` | 73,943 B | `4c4b227b3e4261bc6ca577b80c672e3725e6a487da0f2ddc3db2d6f6aa6d682b` | `e423b27ed07ae12a16862a515ac6388f` |
 | `GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip` | 275,411 B | `055a53360e608d067c0d60872e25d4397ca800e18df5061497fd794571a83596` | `3d9a3d1b03233e9355ce6a89ccf5b3df` |
 
 - ZIP は 12/15 に chat が作ったもので、研究 PC の作り直しとバイトが一致した。ChatGPT（6.3 Astra pro）の読み直しでハッシュ・CRC・自己試験 60/60（stdlib）を確認済み。
