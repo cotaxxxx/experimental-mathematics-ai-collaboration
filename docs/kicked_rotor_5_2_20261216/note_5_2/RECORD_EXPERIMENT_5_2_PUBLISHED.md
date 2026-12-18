@@ -23,7 +23,7 @@
 
 - 確かめた：公開前のプレビューの写真（20:05 JST ごろ）で、表題、著者、説明文（Use of AI まで）、版、種別、言語、キーワード 16 語、ライセンス 2 つ、3 ファイルの MD5、DOI、関連資料 10 行。短報のファイル名が `…_EN(2).md` になっていたことと、日付が 2026-12-16 だったことを直してもらい、直した後の写真（20:27 JST）で確認。公開後の一覧の写真（20:30 JST）で、一番上に December 17, 2026 (1.0)、Working paper、Open、表題。
 - 研究 PC で確かめた（2026-12-17 22:21 JST 開始、`../chat_checks/zenodo_check_20261217.py` と出力 `zenodo_check_20261217_output.txt`）：API の公開日 2026-12-17、版 1.0、Working paper、CC BY 4.0、キーワード 16、関連資料 10。3 ファイルの大きさと MD5 が一致し、取り直した SHA-256 も一致。zip の中は 138 ファイル（一覧 137 行と一覧自身）で食い違い 0。全版共通の DOI 25306625 は解決（200、記録 25306626 へ）。
-- 未解決：版の DOI 10.5281/zenodo.25306626 が doi.org で 404（公開から約 2 時間後の確認）。2026-12-18 02:41 JST にもう一度確かめても doi.org は 404、DataCite の API も「存在しない」（404）。版の DOI が DataCite にまだ登録されていない。 2026-12-18 19:03 JST（公開から約 23 時間）にも doi.org・DataCite の API とも 404。
+- 未解決：版の DOI 10.5281/zenodo.25306626 が doi.org で 404（公開から約 2 時間後の確認）。2026-12-18 02:41 JST にもう一度確かめても doi.org は 404、DataCite の API も「存在しない」（404）。版の DOI が DataCite にまだ登録されていない。 2026-12-18 19:03 JST（公開から約 23 時間）にも doi.org・DataCite の API とも 404。 同日 19:1x JST、Judge が Manage record → Edit → 何も変えずに Publish（New version は使っていない）。ページの Technical metadata が「Created December 17, 2026／Modified December 18, 2026」に変わったことを写真（19:11）で確認。版は 1.0 のまま。
 
 ## 経過
 
