@@ -39,3 +39,7 @@
 - 時間の見込みは、小さい試しから本題が 1〜2 時間、答え合わせが 20〜30 分。
 - 結果は、検算の束の本番と両方そろうまで封をしたまま扱う。
 - zip 本体を受け取ったら、SHA-256 と中の SHA256SUMS を照らしてから Dig に渡す。
+
+## zip 本体の受領（06:10 JST）
+
+Gemini はファイルを書き出せず、Judge が base64 の文字列で中継した。chat が復号した zip は 23,145 バイト、SHA-256 `fedb1ba4848418404ba06a36ca0bc3fc80b02b0380f26a302cf69a4f73f36fc2`（Gemini の報告と一致）。中の SHA256SUMS は 10 件すべて一致した。`exp6_1_solver.py` は、chat が写しから組み立て直して読んだもの（`1b18356e…ecc3`）とバイト単位で同じ。登録は `44bce543…e860`。Dig への依頼は `REQUEST_DIG_EXPERIMENT_6_1_PRIMARY_FULL_20261219.md`。
