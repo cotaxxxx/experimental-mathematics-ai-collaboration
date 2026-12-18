@@ -381,3 +381,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 6-1 の正の束の作り手を Gemini に（Judge、2026-12-19 05:2x JST、ボタン「正の束を Gemini に」、chat の推奨どおり）
 
 - Astra は利用の制限で導出の所で止まった（`../series6_quantum_gravity_20261218/CHAT_AUDIT_ASTRA_EXPERIMENT_6_1_PRIMARY_20261218.md`）。正の束を Gemini（Google）に替える。依頼 `REQUEST_GEMINI_EXPERIMENT_6_1_PRIMARY_20261219.md`。成果は zip で受け取り、本番は研究 PC（Dig、bwrap で隔離）。部品を作ったことのない AI が GE software 1.0 を使えるかの試しにもなる。
+
+## 6-1 正の束（Gemini 版 1）を版 2 で直してもらう（Judge、2026-12-19 05:3x JST、ボタン「版 2 で直してもらう」、chat の推奨どおり）
+
+- 監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_GEMINI_EXPERIMENT_6_1_PRIMARY_V1_20261219.md`（方法は正しい、未決が多すぎる）。依頼 `REQUEST_GEMINI_EXPERIMENT_6_1_PRIMARY_V2_20261219.md`。
