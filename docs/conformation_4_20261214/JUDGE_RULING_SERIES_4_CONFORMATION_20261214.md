@@ -365,3 +365,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## GE 1.0 の登録を 2026-12-18 に（Judge、2026-12-18 19:17 JST）
 
 - 「18日で出しましょう」。総覧の頭書きを 2026-12-18 に改め（日本語版の「·」の前の空白も英語版にそろえた）、上げる 2 本のハッシュを取り直し、投稿票を `ZENODO_SUBMISSION_SHEET_GE_1_0_20261218.md` に改めた。
+
+## GE 1.0 を Zenodo で公開（Judge、2026-12-18 19:5x JST）
+
+- DOI `10.5281/zenodo.25378300`（全版共通 `10.5281/zenodo.25378299`）、Version 1.0、2026-12-18。記録は `../ge_1_0_compendium_20261214/RECORD_GE_1_0_PUBLISHED.md`。GeoEnclosure main の README・CITATION.cff・SECURITY.md に DOI を書いた（37c4ad3）。
