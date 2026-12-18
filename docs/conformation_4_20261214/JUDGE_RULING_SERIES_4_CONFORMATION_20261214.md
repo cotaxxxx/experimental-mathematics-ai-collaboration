@@ -385,3 +385,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 6-1 正の束（Gemini 版 1）を版 2 で直してもらう（Judge、2026-12-19 05:3x JST、ボタン「版 2 で直してもらう」、chat の推奨どおり）
 
 - 監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_GEMINI_EXPERIMENT_6_1_PRIMARY_V1_20261219.md`（方法は正しい、未決が多すぎる）。依頼 `REQUEST_GEMINI_EXPERIMENT_6_1_PRIMARY_V2_20261219.md`。
+
+## 6-1 正の束（Gemini 版 2）を受け入れ、本番へ（Judge、2026-12-19 05:5x JST、ボタン「受け入れて本番へ」、chat の推奨どおり）
+
+- 監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_GEMINI_EXPERIMENT_6_1_PRIMARY_V2_20261219.md`（最終のコード `1b18356e…ecc3`、登録 `44bce543…e860`）。登録の文とコードの小さな差は監査に記録して済ませる。本番は 12/22 の再開後、検算の束と同じく Dig が研究 PC で一回だけ流す。zip 本体（報告の SHA-256 `fedb1ba4…6fc2`）を受け取り、照らしてから依頼を作る。
