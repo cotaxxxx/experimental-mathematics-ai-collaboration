@@ -414,3 +414,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 
 - 本題：Donà–Eichhorn–Percacci（arXiv:1311.2898、Phys. Rev. D 89, 084035）の式で、(N_S, N_D) の平面を区画に分ける。区画ごとに、G > 0 の固定点の数と臨界指数の符号・実か複素かを数える。
 - 答え合わせ：2 次で切った式（閉じた形）。作り手への依頼は、設計の承認の後に決める。
+
+## 6-2 の設計（下書き 1）を承認。正の束は Gemini、検算の束は Muse（Judge、2026-12-19 10:0x JST、ボタン「承認する」「正：Gemini、検算：Muse」、どちらも chat の推奨どおり）
+
+- 設計 `../series6_quantum_gravity_20261218/CHAT_DRAFT_DESIGN_EXPERIMENT_6_2_20261219.md`。封 `CHAT_SEAL_EXPERIMENT_6_2_20261219.md`。突き合わせの台本 `chat_checks/compare_6_2.py`。
