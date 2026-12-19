@@ -426,3 +426,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 6-2 検算の束（Muse 版 1）を版 2 で直してもらう（Judge、2026-12-19 11:5x JST、ボタン「版 2 で直してもらう」、chat の推奨どおり）
 
 - 監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_MUSE_EXPERIMENT_6_2_CHECK_V1_20261219.md`（方法は正しい。Krawczyk の kbox の外向きの丸めの穴）。依頼 `REQUEST_MUSE_EXPERIMENT_6_2_CHECK_V2_20261219.md`。
+
+## 6-2 正の束（Gemini 版 1）を版 2 で直してもらう（Judge、2026-12-19 12:0x JST、ボタン「版 2 で直してもらう」、chat の推奨どおり）
+
+- 監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_GEMINI_EXPERIMENT_6_2_PRIMARY_V1_20261219.md`。依頼 `REQUEST_GEMINI_EXPERIMENT_6_2_PRIMARY_V2_20261219.md`。
