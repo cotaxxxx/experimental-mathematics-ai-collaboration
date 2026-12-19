@@ -143,7 +143,7 @@ Neither bundle counted a value different from the answer, or any value where the
 - **Enclosures:** A and Δ″ are enclosed by the intersection of the mean-value form and the natural enclosure (its own code).
 - **e:** the sign of N_Φ(c) is read over the window × the cell.
 - **Subdivision:** a cell not decided is bisected alternately in w and γ, up to 4 levels. It is counted only if all sub-cells have the same tuple.
-- **Record:** `cover.run` made the ledgers, and `check.verify` checked the subdivision and accounting (called without selecting leaves, so the observation expressions were not replayed). The observation expressions are r₊ and P_A(r₊) (the quantity deciding k). The window for r* and Φ are not in the ledger.
+- **Record:** `cover.run` made the ledgers, and `check.verify` checked the subdivision and accounting (within the production run it was called without selecting leaves; the observation expressions were replayed separately after the run, §6). The observation expressions are r₊ and P_A(r₊) (the quantity deciding k). The window for r* and Φ are not in the ledger.
 
 **Checking bundle.**
 - **Interval arithmetic:** its own binary64 intervals, rounded outward with nextafter at every operation. Partial derivatives come from dual numbers with interval coefficients, and the intersection of the mean-value form and the natural enclosure is used.
@@ -221,7 +221,8 @@ All exit codes were 0. The tables were opened after their hashes were recorded a
   - **Checking the seal:** before opening, the hashes were confirmed to match the seal (answer 58259e35…, script 8116a791…, floating-point check script c4e07941…, its output 3dec5405…, log 7ff43204…, zip 20b2c317…). The comparison script (0966c48b…) was used as committed before the results were received.
   - **Checks after making it:** the sealed answer was compared at 549 points with a separate floating-point count, with 0 mismatches.
 - **Hashes:** the SHA-256 of the 4 tables, the 2 ledgers of the primary bundle and the 3 logs received matched the research PC's report.
-- **Ledgers:** the two ledgers of the primary bundle passed the structure and accounting checks of `check.verify` within the production run. The observation expressions were not replayed (no leaves selected). The `limits` in the headers match the registered limits.
+- **Ledgers:** the two ledgers of the primary bundle passed the structure and accounting checks of `check.verify` within the production run. The `limits` in the headers match the registered limits.
+- **Ledger replay:** after the production run, on the research PC, every leaf of the two ledgers was passed to `check.verify`, which recomputed the observation expressions with the component's interval arithmetic (the audit's script `ledger_replay_6_4.py`, component 0.4.0, stdlib, in isolation with the network cut). All 22,224 observation expressions of the 11,112 leaves (11,007 for the main model, 105 for the check model) matched the intervals in the ledgers (0 mismatches, 3 s). This shows that the ledgers are consistent with themselves; it is not an independent proof.
 - **Reproduction:** the small trials of both bundles were byte-identical in the makers' environments and on the research PC.
 
 ## 7　What this shows and what it does not
@@ -238,7 +239,7 @@ All exit codes were 0. The tables were opened after their hashes were recorded a
 - **The main model's answer:** there is no sealed answer for the main model, and agreement of two bundles is not a proof of correctness. The check model (γ = 0) does not test the terms of the model containing γ (2γw r³, −4γw r², 2γw² r and γ²w² in E, and wγ in S). Review 2 separately compared the table of boundaries by row with a floating-point computation and found no contradiction (for reference).
 - **Shared design:** the agreement and the check model test whether the implementations counted the design's Φ correctly. An error in the design's formula for Φ itself would not be found by either. The formula for Φ was checked by the Kerr values and by the two reviews (re-derivation with sympy and numerical checks).
 - **Limits of independence:** the parts added in component 0.4.0 were written by the same AI model family as the audit. The sealed answer was also made by the audit. For the main model, the checks outside the audit's family are the two bundles (§Use of AI). The floating-point checks of review 2 cited for reference in the text are also by the same model family as the audit.
-- **Reproducing the decisions:** the observation expressions in the primary bundle's ledgers are only the quantity deciding k; the r* window and the sign of Φ are not in the ledger. The ledger can check the subdivision, accounting and the quantity deciding k (only structure and accounting were checked in production), but checking the decisions on e requires rerunning the frozen code. The checking bundle has no ledger.
+- **Reproducing the decisions:** the observation expressions in the primary bundle's ledgers are only the quantity deciding k; the r* window and the sign of Φ are not in the ledger. The ledger can check the subdivision, accounting and the quantity deciding k, and the full replay did so (§6), but checking the decisions on e requires rerunning the frozen code. The checking bundle has no ledger.
 - **Near-extremal assumptions:** the flat-line condition Φ > 0 rests on the near-extremal expansion and on assumptions about the shape of the edge (caveats of §2). The bundles counted the sign of Φ, not the shape of the edge itself.
 
 **It claims nothing about physics:**
@@ -273,7 +274,7 @@ The package contains:
 - the primary bundle (registration, code, small trial, SOFTWARE_FINDINGS) and the component 0.4.0 zip used
 - the primary bundle's production tables, ledgers, CLAIMS and run.log
 - the checking bundle (design document, code, tests, small trial) and its production tables and logs
-- the sealed answer, the script that made it, the audit's floating-point check, the comparison script and its outputs
+- the sealed answer, the script that made it, the audit's floating-point check, the comparison script and its outputs, the ledger replay script and its output
 - the records of the design, rulings, requests, audits and the research PC
 
 ## Use of AI
