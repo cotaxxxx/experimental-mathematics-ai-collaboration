@@ -332,7 +332,7 @@ q = N_S + 2N_D − 48 と置く（固定点の数 n と区別する）。A ≠ 0
 - **検算の束：** Muse（Meta）が、部品も正の束も見ずに作った。
 - **研究 PC での実行：** 別の ChatGPT の会話。
 - **実験の設計、監査、答えの控え、突き合わせ、事後の確かめ、下書き：** Claude（Anthropic）。
-- **短報の査読：** 査読 1 と再査読は ChatGPT（OpenAI、6.2）、査読 2 は Claude Code（Anthropic）。（以後の査読は記録中）
+- **短報の査読：** 査読 1 と再査読は ChatGPT（OpenAI、6.2）、査読 2 は Claude Code（Anthropic）、査読 3 は Gemini（Google。正の束の作り手と同じ系統）。（以後の査読は記録中）
 
 判断と責任は著者にある。
 

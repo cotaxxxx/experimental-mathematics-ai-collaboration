@@ -35,7 +35,7 @@ Contents: the package (box, enclose, read, krawczyk, cover, ledger, check, roots
 
 Checking a copy: the SHA-256 of GeoEnclosure_software_1.1_geoenclosure-0.4.0.zip is bf9363c23b51ff9ede65b0a669b44400984ef1f04107e8ba1dd50f322d9b29c8 (311,802 bytes). It is the same file as geoenclosure-0.4.0.zip built from commit 9be6b4d of github.com/cotaxxxx/GeoEnclosure.
 
-Use of AI: decisions and responsibility rest with the author. Package 0.3.2 by ChatGPT (OpenAI) under the author's direction; the 0.4.0 additions, tests and documents by Claude (Anthropic) under the author's direction; outside reviews by Claude Code (Anthropic) and by a second AI reviewer; self-tests on the research PC by a separate ChatGPT conversation.
+Use of AI: decisions and responsibility rest with the author. Package 0.3.2 by ChatGPT (OpenAI) under the author's direction; the 0.4.0 additions, tests and documents by Claude (Anthropic) under the author's direction; two outside reviews, both by Claude Code (Anthropic); self-tests on the research PC by a separate ChatGPT conversation.
 ```
 
 ### Related works

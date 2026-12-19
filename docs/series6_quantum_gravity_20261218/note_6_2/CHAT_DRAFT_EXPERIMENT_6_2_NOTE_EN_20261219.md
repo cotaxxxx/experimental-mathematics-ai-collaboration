@@ -332,7 +332,7 @@ The package of records contains:
 - **Check bundle:** written by Muse (Meta), without seeing the package or the primary bundle.
 - **Runs on the research PC:** a separate ChatGPT conversation.
 - **Design of the experiment, audit, sealed answer, comparison, post-hoc checks and drafts:** Claude (Anthropic).
-- **Reviews of this note:** review 1 and its re-review by ChatGPT (OpenAI, 6.2); review 2 by Claude Code (Anthropic). (Further reviews to be recorded.)
+- **Reviews of this note:** review 1 and its re-review by ChatGPT (OpenAI, 6.2); review 2 by Claude Code (Anthropic); review 3 by Gemini (Google; the same system that made the primary bundle). (Further reviews to be recorded.)
 
 Decisions and responsibility rest with the author.
 

@@ -484,3 +484,9 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 - 試し 1〜4 の監査：`../series6_quantum_gravity_20261218/ollama_trial/CHAT_AUDIT_OLLAMA_TRIAL_*`。4 回とも小さい試しに届かなかった。
 - 続けるなら、30B 級以上のモデルか、GPU のある環境で。
 - 研究 PC のモデルはメモリから降ろしてよい。
+
+## 査読者の名前と、6-2 英語版の確かめ方（Judge、2026-12-19、ボタン）
+
+- **6-2 短報の査読 3：** Gemini（Google）。正の束の作り手と同じ系統なので、短報の「AI の利用」にそう書く。
+- **GE 0.4.0 の二つ目の査読（REVIEW_SECOND）：** Claude Code（Anthropic）。Zenodo 登録シートの Use of AI を「two outside reviews, both by Claude Code (Anthropic)」に直す。
+- **6-2 英語版（commit 2c82747）の次の確かめ：** ChatGPT 6.2 に日英の一致を見てもらう（chat の推奨は Muse に短報だけ渡す案だった）。
