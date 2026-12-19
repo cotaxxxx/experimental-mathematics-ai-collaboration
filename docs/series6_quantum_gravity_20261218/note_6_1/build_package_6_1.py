@@ -1,5 +1,5 @@
 # Build the Zenodo files of GeoEnclosure Experiment 6-1 (Version 1.0), byte-reproducibly.
-# Usage: python3 -I build_package_6_1.py <repo_docs_dir> <uploads_dir> <ge032_zip> <muse_v1_zip> <sealed_zip> <ge_repo> <out_dir>
+# Usage: python3 -I build_package_6_1.py <repo_docs_dir> <uploads_dir> <ge032_zip> <muse_v1_members_dir> <sealed_zip> <ge_repo> <out_dir>
 # Never runs bundle code. Inputs are checked against the SHA-256 recorded in the audit records.
 import sys, os, hashlib, zipfile, pathlib
 
@@ -46,7 +46,12 @@ for n in ("figure_6_1_en.png", "figure_6_1_ja.png", "make_figure_6_1.py"):
 F["primary/gemini_6_1_primary_v1.zip"] = want(UP / "e411f1ba-exp6_1_primary_gemini_20261219.zip", "37e17d24")
 F["primary/gemini_6_1_primary_v2.zip"] = want(DOCS.parent.parent / "send_6_1/exp6_1_primary_gemini_v2_20261219.zip", "fedb1ba4")
 F["primary/GeoEnclosure_software_1.0_geoenclosure-0.3.2.zip"] = want(GE032, "055a5336")
-F["check/muse_6_1_check_v1.zip"] = want(MUSE1, "b2c14755")
+# The v1 zip (b2c14755..., 16,966 B) is not at hand; its members are included, byte for byte as inside the zip,
+# with the research PC's member hashes (RECORD_DIG_6_1_CHECK_ZIP_MEMBERS_20261219.md). MUSE1 is the folder of the 8 members.
+for name, prefix in (("DESIGN.md", "08c2b2fa"), ("solver.py", "d27cea6c"), ("tests.py", "3a2b7f2c"),
+                     ("trial_main.csv", "45607042"), ("trial_check.csv", "4eed332b"), ("README.md", "a26bf6f2"),
+                     ("TRIAL.md", "d3e145c3"), ("SHA256SUMS.txt", "a1b1237e")):
+    F["check/muse_6_1_check_v1/quantum-bh-6-1-check/" + name] = want(MUSE1 / name, prefix)
 # full runs (hashes from RECORD_DIG_EXPERIMENT_6_1_RUNS)
 F["results/gemini_primary_main_cells.csv"] = want(R / "gemini_primary_main_cells.csv", "4955ef8b")
 F["results/gemini_primary_main_ledger.jsonl"] = want(UP / "98e4221f-production_main_stdlib_-_ledger.jsonl", "7273cb34")
@@ -70,7 +75,7 @@ for p in sorted(S6.glob("*.md")):
     if ("6_1" in p.name and "OLLAMA" not in p.name) or p.name.startswith("PLAN_SERIES_6"):
         F[A6 + p.name] = p.read_bytes()
 for p in sorted(N.iterdir()):
-    if p.is_file() and p.name.startswith(("REVIEW", "REQUEST_CHATGPT", "CHAT_DRAFT")):
+    if p.is_file() and p.name.startswith(("REVIEW", "REQUEST_CHATGPT", "REQUEST_DIG", "RECORD_DIG", "CHAT_DRAFT")):
         F[A6 + "note_6_1/" + p.name] = p.read_bytes()
 F["audit/conformation_4_20261214/JUDGE_RULING_SERIES_4_CONFORMATION_20261214.md"] = (DOCS / "conformation_4_20261214/JUDGE_RULING_SERIES_4_CONFORMATION_20261214.md").read_bytes()
 F["audit/ge_fix_log/GE_FIX_LOG.md"] = (DOCS / "ge_fix_log/GE_FIX_LOG.md").read_bytes()

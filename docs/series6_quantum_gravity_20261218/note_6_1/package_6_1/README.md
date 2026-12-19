@@ -13,7 +13,7 @@ This package holds everything behind the note `note/GeoEnclosure_Experiment_6-1_
 | `note/` | The note (English, authoritative) and a Japanese reference translation |
 | `figure/` | Figure 1 in English and Japanese, with the script that draws it from the cell tables in `results/` |
 | `primary/` | The primary bundle, versions 1 and 2, as received from its maker (Gemini), byte for byte; and the package it used, GeoEnclosure software 1.0 (package 0.3.2), byte for byte as published (doi:10.5281/zenodo.25378300) |
-| `check/` | The check bundle, version 1, as received from its maker (Muse), byte for byte |
+| `check/` | The check bundle, version 1, from its maker (Muse): the eight files of its zip, byte for byte as inside the zip. The zip itself (`quantum-bh-6-1-check-20261218.zip`, SHA-256 b2c14755…0ed8, 16,966 bytes) is not included; the research PC read the SHA-256 of each file inside it without unpacking, and they match (`audit/series6_quantum_gravity_20261218/note_6_1/RECORD_DIG_6_1_CHECK_ZIP_MEMBERS_20261219.md`) |
 | `results/` | The full-run cell tables of both bundles, the primary bundle's CLAIMS and ledgers, the comparison output (`compare_main.json`, `compare_gamma0_with_key.json`) and an earlier overview map |
 | `chat_checks/` | The sealed answer as sealed (`SEALED_6_1_answer_key.zip`) and opened, the script that generated it, and the comparison script |
 | `audit/` | Design, seal record, requests, audits, research-PC records, comparison record, review log, the Judge's rulings, the package fix log and findings |
