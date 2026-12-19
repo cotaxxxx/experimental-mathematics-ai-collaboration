@@ -503,3 +503,4 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 - **6-3 の設計（Judge、2026-12-19、ボタン）：** 下書き（a1b7adc）を承認。`DESIGN_EXPERIMENT_6_3_20261219.md` に改名した。
 - **6-3 の作り手（同）：** 正の束は Claude Code、検算の束は Muse（chat の推奨は正 Gemini だった）。Claude Code は部品 0.4.0 の外の査読をした系統なので、短報の「AI の利用」に書く。
 - **6-3 の部品の版（同、chat の推奨どおり）：** Judge が software 1.1 を公開してから、0.4.0 の公開版のバイトを正の束に渡す。
+- **software 1.1 の出し方（Judge、2026-12-19 19:2x JST）：** 「DOIは別にとらない」。chat が、公開した版には必ず DOI が付くこと、公開済みの 1.0 の「Edit published files」は使わないことを伝えたうえで、ボタンで「1.0 の New version」（chat の推奨どおり）。総覧 EN・JA と 0.3.2 の zip は同じバイトで引き継ぎ、0.4.0 の zip を足す。DOI は予約しない。投稿票は `../ge_software_1_1_20261219/ZENODO_SUBMISSION_SHEET_GE_1_1_NEW_VERSION_20261219.md`。同じ日の「ソフトだけの新しい登録」はこれで置き換える。
