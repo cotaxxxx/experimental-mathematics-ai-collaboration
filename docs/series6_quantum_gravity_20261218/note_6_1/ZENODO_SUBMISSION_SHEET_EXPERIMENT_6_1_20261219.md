@@ -1,6 +1,6 @@
 # Zenodo 投稿票：GeoEnclosure 実験数学 6-1（量子補正を入れたブラックホールの地平線・光の輪・円軌道を、パラメータの平面の区画ごとに数える）
 
-2026-12-19 · Claude（監査）が用意（下書き。日英一致の確かめの結果と、検算の束 版 1 の zip を受け取ってから、一式を組んでファイルの表を埋める）。**投稿するのは Judge。** 予約した DOI（10.5281/zenodo.25415507）は、短報と zip には書き入れない。
+2026-12-19 · Claude（監査）が用意（ChatGPT 6.2 の日英一致の確かめを反映した版）。**投稿するのは Judge。** 予約した DOI（10.5281/zenodo.25415507）は、短報と zip には書き入れない。
 
 ## 入力する項目
 
@@ -47,10 +47,21 @@ Use of AI: GeoEnclosure software by ChatGPT (OpenAI) under the author's directio
 
 ## 上げるファイル（3 個）
 
-（日英一致の確かめの直しを入れ、検算の束 版 1 の zip を受け取ってから、chat が一式を組んで埋める。）
+組み立ては監査の台本 `build_package_6_1.py`（一式の中にも `audit/` にある）で 2 回して、同じバイト。新しいフォルダに展開して全ファイルのハッシュ（60 件）が合い、検算の束の中の SHA256SUMS（7 件）も合った。一式の中身だけで、突き合わせの出力 2 本、答えの表、図 1 を作り直し、どれもバイト単位で一致した。束のコードは監査の環境では流していない。
 
 | ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
 |---|---:|---|---|
-| `GeoEnclosure_Experiment_6-1_EN.md` | — | — | — |
-| `GeoEnclosure_Experiment_6-1_package_v1.0.zip` | — | — | — |
-| `GeoEnclosure_Experiment_6-1_figure_1.zip` | — | — | — |
+| `GeoEnclosure_Experiment_6-1_EN.md` | 27,045 B | `620776cab10ae1251a52fe76226128ff99a1fb5ccbdf28b4c02674f9767b2d59` | `f50a9ee0d8ae394d4dbb0caf0c5ea90a` |
+| `GeoEnclosure_Experiment_6-1_package_v1.0.zip` | 1,135,029 B | `0b43f5546df26a7a068517750cfbb348babb80f2f103c95bf8e864c9671454bf` | `a815780ef31d461d19e60b399243e480` |
+| `GeoEnclosure_Experiment_6-1_figure_1.zip` | 77,092 B | `490db742c30e39f7d2645b7876f046ad0ecc71fd606a0f380db1624c8307c1de` | `19af87e6aab2a3a58057d6c7a513b611` |
+
+- 短報は一式の zip の `note/` のものと同じバイト（図へのリンクは `../figure/figure_6_1_en.png`）。下書きとの違いは、頭書きの「Version 1.0」と図へのリンクだけ。
+- 一式の zip の中身の一覧（61 ファイル）は `PACKAGE_6-1_v1.0_SHA256SUMS.txt`（60 行。zip の中はこの一覧自身 `SHA256SUMS.txt` を足して 61 ファイル）。
+- 正の束の zip 2 個と部品 0.3.2 の zip は、受け取ったバイトのまま入れた（ハッシュは監査の記録と一致）。検算の束は、zip の中身の 8 本を zip の中と同じ並びで入れた（研究 PC が zip の中から出したハッシュと一致。`RECORD_DIG_6_1_CHECK_ZIP_MEMBERS_20261219.md`）。
+
+## 公開の手順（Judge）
+
+1. いま開いている下書き（予約した DOI 10.5281/zenodo.25415507）に、上の 3 ファイルを上げ、プレビューで MD5 を照らす。
+2. 上の表どおりに欄を埋める。Description は枠の中をそのまま貼る。
+3. Publish（取り消せない）。
+4. 公開後、chat に知らせる。chat が `RECORD_EXPERIMENT_6_1_PUBLISHED.md` を書き、6-2 の短報の頭書きに 6-1 の DOI を足して 6-2 の一式を組み直す。
