@@ -509,3 +509,6 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 - **6-3 の部品（Judge、2026-12-19 19:33 JST）：** 「6-3は修正版で行きます」。chat が前提に置いた、未公開の 0.4.0（commit 9be6b4d の zip、bf9363c2…）を Claude Code に渡すことを、Judge が確かめた。
 - **6-1 の公開の準備（Judge、2026-12-19 19:5x–20:0x JST）：** Zenodo で 6-1 の下書きを作り、DOI を予約した（短報と zip には書かない）。査読 1 の査読者は ChatGPT（ボタン）。日英は「監査が洗ってから外にも頼む」（ボタン、chat の推奨どおり）で、ChatGPT 6.2 が全文を照らし、軽微な直しで一致。検算の束 版 1 は「研究 PC の元の zip を送る」（ボタン、chat の推奨どおり）。zip は添付できないので、研究 PC が zip の中の各ファイルのハッシュを出し、添付の 8 本と一致した。一式には中身の 8 本を入れる。
 - **6-1 を公開（Judge、2026-12-19 20:2x JST）：** doi:10.5281/zenodo.25415507（全版共通 25415506）。記録は `../series6_quantum_gravity_20261218/note_6_1/RECORD_EXPERIMENT_6_1_PUBLISHED.md`。プレビューで関連資料の「Is described by」を「Is documented by」に直してもらった。6-2 の頭書きと投稿票に 6-1 の DOI を入れ、6-2 の一式を組み直した。
+- **6-2 の公開（Judge、2026-12-19 22:3x JST）：** ボタン「Publish した」。DOI 10.5281/zenodo.25416800。記録は `series6_quantum_gravity_20261218/note_6_2/RECORD_EXPERIMENT_6_2_PUBLISHED.md`。
+- **6-3 の短報（Judge、2026-12-19 22:3x JST）：** ボタン「6-3 の短報を作る（推奨）」。両方の本番と答えの控えの突き合わせで食い違い 0 を受けて。
+- **6-3 の査読（Judge、ボタン、2026-12-20 に受領）：** 「ChatGPT 6.2 と Gemini（推奨）」。正の束・部品 0.4.0 の足した部分・監査がすべて Anthropic の系統なので、その外の二者に頼む。
