@@ -1,0 +1,32 @@
+{
+ "both_counted": 2781,
+ "conflicts": [],
+ "primary_only": 0,
+ "check_only": 1021,
+ "neither": 294,
+ "W_conflicts": [],
+ "primary_tuples": {
+  "0/0/0/0/0/0": 2642,
+  "1/1/0/0/0/0": 139
+ },
+ "primary_inconsistent": [],
+ "primary_identity_violations": [],
+ "primary_W_given": 2781,
+ "primary_undecided_reasons": {
+  "INNER_LIMIT": 943,
+  "BOUNDARY_ZERO_OR_LIMIT|INNER_LIMIT": 67,
+  "BOUNDARY_ZERO_OR_LIMIT": 305
+ },
+ "check_tuples": {
+  "0/0/0/0/0/0": 2707,
+  "1/1/0/0/0/0": 686,
+  "2/1/1/0/0/0": 409
+ },
+ "check_inconsistent": [],
+ "check_identity_violations": [],
+ "check_W_given": 3802,
+ "check_undecided_reasons": {
+  "BOUNDARY": 125,
+  "DEGENERACY": 169
+ }
+}

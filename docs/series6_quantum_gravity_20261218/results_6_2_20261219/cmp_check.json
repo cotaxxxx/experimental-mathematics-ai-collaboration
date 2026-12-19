@@ -1,0 +1,48 @@
+{
+ "both_counted": 2679,
+ "conflicts": [],
+ "primary_only": 501,
+ "check_only": 447,
+ "neither": 469,
+ "W_conflicts": [],
+ "primary_tuples": {
+  "0/0/0/0/0/0": 1892,
+  "1/1/0/0/0/0": 1288
+ },
+ "primary_inconsistent": [],
+ "primary_identity_violations": [],
+ "primary_W_given": 3180,
+ "primary_undecided_reasons": {
+  "INNER_LIMIT|TYPE_AMBIGUOUS": 10,
+  "TYPE_AMBIGUOUS": 169,
+  "INNER_LIMIT": 518,
+  "BOUNDARY_ZERO_OR_LIMIT|INNER_LIMIT": 103,
+  "BOUNDARY_ZERO_OR_LIMIT": 115,
+  "BOUNDARY_ZERO_OR_LIMIT|TYPE_AMBIGUOUS": 1
+ },
+ "check_tuples": {
+  "0/0/0/0/0/0": 1899,
+  "1/0/1/0/0/0": 192,
+  "1/1/0/0/0/0": 1035
+ },
+ "check_inconsistent": [],
+ "check_identity_violations": [],
+ "check_W_given": 3126,
+ "check_undecided_reasons": {
+  "DEGENERACY": 743,
+  "CENTER": 41,
+  "BOUNDARY": 186
+ },
+ "primary_vs_key": {
+  "agree_counted": 3090,
+  "overclaims": 90,
+  "undecided_where_key_counts": 712,
+  "key_counted": 3802
+ },
+ "check_vs_key": {
+  "agree_counted": 3036,
+  "overclaims": 90,
+  "undecided_where_key_counts": 766,
+  "key_counted": 3802
+ }
+}
