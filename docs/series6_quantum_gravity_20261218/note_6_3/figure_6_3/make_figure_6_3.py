@@ -46,7 +46,7 @@ for r, (pf, cf, title) in enumerate(rows):
                            Patch(fc='#d95f0e', label='地平線なし・光の輪の対 0/1/1/2/1/1（線と RN は 0/1/1/1/1/0）' if J else 'no horizon, light-ring pair 0/1/1/2/1/1 (lines, RN: 0/1/1/1/1/0)'),
                            Patch(fc='#1b9e77', label='光の輪なし・m₊ = 1 0/0/0/2/1/2（線と RN は 0/0/0/1/1/1）' if J else 'no light ring, m₊ = 1 0/0/0/2/1/2 (lines, RN: 0/0/0/1/1/1)'),
                            Patch(fc='#f3e7a1', label='光の輪なし・m₊ = 0 0/0/0/2/0/1（線と RN は 0/0/0/1/0/0）' if J else 'no light ring, m₊ = 0 0/0/0/2/0/1 (lines, RN: 0/0/0/1/0/0)'),
-                           Patch(fc='#d9d9d9', label='両方とも未決' if J else 'undecided by both')],
+                           Patch(fc='#d9d9d9', label='未決（上・中段は両方とも未決、下段は各行の未決）' if J else 'undecided (top, middle: by both; bottom: by that row)')],
                   loc='upper center', bbox_to_anchor=(0.5, 0.995), ncol=2, fontsize=8.5, framealpha=0.95)
         a1.legend(handles=[Patch(fc='#252525', label='両方が数えた（すべて一致）' if J else 'both counted (all agree)'),
                            Patch(fc='#7570b3', label='検算の束だけ' if J else 'checking bundle only'),
@@ -75,7 +75,7 @@ for c, (m, pf, cf, title, var, crit) in enumerate(lines):
     a.set_yticks([0.5, 1.5, 2.5])
     a.set_yticklabels(['検算の束', '正の束', '封をした答え'] if J else ['checking', 'primary', 'sealed key'])
     a.set_xlabel(var); a.set_title(f'{title}\n両方の束と封をした答え（食い違い 0）' if J else f'{title}\nboth bundles and the sealed key (0 conflicts)', fontsize=11)
-note = ('桃色の破線：境の値（答えの控えを作った正確な計算による。RN は q = 1、√(9/8)、√5/2。Hayward は ℓ ≈ 0.7698、0.9509、1.2279。Bardeen は g ≈ 0.7698、0.8587、0.9563）。'
+note = ('桃色の破線：境の値（封をした答えを作った正確な計算による。RN は q = 1、√(9/8)、√5/2。Hayward は ℓ ≈ 0.7698、0.9509、1.2279。Bardeen は g ≈ 0.7698、0.8587、0.9563）。'
         '\n各区画は幅 5/256。6 つの数は h/p_u/p_s/a/m₊/m₋。左の図の色は、検算の束が数えた所はその値、そうでなければ正の束の値。'
         if J else
         'Pink dashed lines: critical values from the exact computation behind the sealed key (RN q = 1, √(9/8), √5/2; Hayward ℓ ≈ 0.7698, 0.9509, 1.2279; Bardeen g ≈ 0.7698, 0.8587, 0.9563).'
