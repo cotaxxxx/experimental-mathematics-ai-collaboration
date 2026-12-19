@@ -69,3 +69,11 @@ A に合格したら、Ollama の試し 3 の終了を待ってから流す。3 
 
 - **結果：** 本題 24 区画の受け入れの試しは 17 秒で終わり、終了コードは 0。基準 (a) は満たした。
 - **残り：** (b) `verify=OK` と (c) n > 0 の COUNTED は、まだ照らしていない。
+
+## 記録：A の結果（Dig の報告、14:01 JST）：合格
+
+- **基準：** (a) 終了コード 0、(b) `verify=OK`、(c) COUNTED で n > 0 が 1 区画（CSV でも確認）。三つとも満たした。
+- **標準出力の最後の行：** `[dep_1loop / trial / workers=4] elapsed=16.68s | COUNTED=12/24 (n>0: 1), UNDECIDED=12 {'INNER_LIMIT': 9, 'BOUNDARY_ZERO_OR_LIMIT|INNER_LIMIT': 2, 'BOUNDARY_ZERO_OR_LIMIT': 1} | ledger_calls=427/2000 | ledger_sha256=6de4f39514c17551fe99be0ec9f7de88526bbe5c59cbe54bf260270c8a11fcc0 | verify=OK`
+- **成果物：** `trial_1loop.zip`、SHA-256 `4430f05f5369dd6f5317c6d1bf191b9f58db6358cc510bfff4803fcac89b4c4d`（研究 PC `/home/daybreak/EXP6_2_20261219_iT43eP/`）。
+- **監査の注記：** 基準 (c) は、流す前に固定した最低線である。本題で根のある区画を数えられたのは 24 区画のうち 1 区画で、未決の多くは INNER_LIMIT（9）だった。本番でも、本題では根のある区画の多くが未決になる見込みが高い。突き合わせでは、正の束が数えた区画での食い違いと過大な主張を見る。範囲の狭さは結果として記録する。基準は動かさない。
+- **次：** B（本番）は、Ollama の試し 3 が終わってから。
