@@ -454,3 +454,9 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 
 - 試し 2 の監査 `../series6_quantum_gravity_20261218/ollama_trial/CHAT_AUDIT_OLLAMA_TRIAL_2_6_1_20261219.md`。
 - 台本 v4（応答の長さの上限、流しながらの受け取り、入れ子の塊の取り出し）。モデルが読む文書と問いは試し 2 と同じ。依頼 `REQUEST_DIG_OLLAMA_EXPERIMENT_6_1_TRIAL_3_20261219.md`。
+
+## 6-2 正の束（Gemini 版 3）を条件付きで受け入れる（Judge、2026-12-19 13:5x JST、ボタン「条件付きで受け入れる」、chat の推奨どおり）
+
+- 対象：`exp6_2_primary_gemini_v3_20261219.zip`、SHA-256 `6d2fd38045ea84cf556665ed462528c7eda684d92e3feadac9c9f7024ff45517`。監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_GEMINI_EXPERIMENT_6_2_PRIMARY_V3_20261219.md`。
+- 条件：Dig が研究 PC で本題 24 区画の試しを流し、(a) 例外なし (b) `verify=OK` (c) n > 0 の COUNTED が 1 つ以上、を満たすこと。満たせば、Ollama の試し 3 の後に両方の束の本番へ進む。依頼 `REQUEST_DIG_EXPERIMENT_6_2_ACCEPTANCE_AND_PRODUCTION_20261219.md`。
+- 相対幅の条件（追記 4）は登録から抜けたまま。コードの条件は監査の記録 §4 に書き、登録の補いとする。
