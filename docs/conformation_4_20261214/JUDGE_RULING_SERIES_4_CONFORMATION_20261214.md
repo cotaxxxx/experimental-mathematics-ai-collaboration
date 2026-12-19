@@ -430,3 +430,8 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 6-2 正の束（Gemini 版 1）を版 2 で直してもらう（Judge、2026-12-19 12:0x JST、ボタン「版 2 で直してもらう」、chat の推奨どおり）
 
 - 監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_GEMINI_EXPERIMENT_6_2_PRIMARY_V1_20261219.md`。依頼 `REQUEST_GEMINI_EXPERIMENT_6_2_PRIMARY_V2_20261219.md`。
+
+## Ollama の試し 2：ヒント 1 枚を足して流し直す（Judge、2026-12-19 12:05 JST「ヒントを足して流し直す」）
+
+- 試し 1 の監査 `../series6_quantum_gravity_20261218/ollama_trial/CHAT_AUDIT_OLLAMA_TRIAL_6_1_20261219.md`。
+- 変えるのは文書 1 枚（`HINTS_COMMON_MISTAKES_GE_0_3_2.md`）だけ。依頼 `REQUEST_DIG_OLLAMA_EXPERIMENT_6_1_TRIAL_2_HINTS_20261219.md`。

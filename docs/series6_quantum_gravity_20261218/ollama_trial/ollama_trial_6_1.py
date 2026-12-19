@@ -7,7 +7,7 @@ code only inside bwrap, and returns the run's output verbatim. Stops at the limi
 
 Usage (research PC):
   python3 ollama_trial_6_1.py --work WORKDIR --pkg EXTRACTED_GE_DIR --design DESIGN.md \
-      --request REQUEST_GEMINI_V1.md [--model qwen2.5-coder:14b] [--hours 8]
+      --request REQUEST_GEMINI_V1.md [--hints HINTS.md] [--model qwen2.5-coder:14b] [--hours 8]
 WORKDIR must be a new empty folder. EXTRACTED_GE_DIR contains geoenclosure/, README.md, API.md,
 LEDGER_FORMAT.md (the unzipped GeoEnclosure_software_1.0 package).
 """
@@ -120,6 +120,7 @@ def main():
     ap.add_argument('--reply-timeout', type=int, default=1800); ap.add_argument('--run-timeout', type=int, default=1800)
     ap.add_argument('--stage-rounds', type=int, default=8); ap.add_argument('--total-rounds', type=int, default=30)
     ap.add_argument('--sandbox', choices=['bwrap', 'none'], default='bwrap')
+    ap.add_argument('--hints', default=None, help='optional extra document (common mistakes sheet), added after API.md')
     args = ap.parse_args()
     args.work, args.pkg = os.path.abspath(args.work), os.path.abspath(args.pkg)
     if os.listdir(args.work):
@@ -129,6 +130,10 @@ def main():
     docs = {n: open(p, encoding='utf-8').read() for n, p in (
         ('README.md', os.path.join(args.pkg, 'README.md')), ('API.md', os.path.join(args.pkg, 'API.md')),
         ('DESIGN_EXPERIMENT_6_1.md', args.design), ('REQUEST.md', args.request))}
+    if args.hints:  # trial 2: the only change is this one extra document
+        docs = {**{k: docs[k] for k in ('README.md', 'API.md')},
+                'HINTS_COMMON_MISTAKES.md': open(args.hints, encoding='utf-8').read(),
+                **{k: docs[k] for k in ('DESIGN_EXPERIMENT_6_1.md', 'REQUEST.md')}}
     # LEDGER_FORMAT.md (~9k tokens) is left out so that documents + registration + code + output fit num_ctx;
     # API.md documents every public call. Rough token estimate: 4 ASCII chars or 1 other char per token.
     est = sum(sum(1 for c in t if ord(c) < 128) / 4 + sum(1 for c in t if ord(c) >= 128) for t in docs.values())
