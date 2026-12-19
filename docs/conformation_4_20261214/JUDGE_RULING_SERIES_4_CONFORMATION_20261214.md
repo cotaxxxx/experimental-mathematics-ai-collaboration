@@ -467,3 +467,4 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 - 範囲：修正記録の #1（動く根の窓 `roots1d`）、#3（多項式の評価の補助）、#7（`Interval.midpoint`）。新しい道具の説明（API.md の節、CHANGELOG、版）は道具に含める。#2・#5（誤りの文言と警告）、#4・#6（説明書）は今回入れない（修正記録では「候補」のまま）。
 - chat は部品のコードを chat の環境で流さない。試験（selftest）は Dig が研究 PC で流す。Codex の査読を付ける。
 - Zenodo に GeoEnclosure software 1.1 として出すかどうかは、試験と査読のあとで Judge が決める（取り消せないため）。
+- 追記（15:3x JST、ボタン「入れる」、chat の推奨どおり）：0.4.0 の試験のために、研究 PC の専用フォルダへ python-flint==0.9.0 と Python 3.11・3.13 を入れることを承認。依頼 `../ge_software_1_1_20261219/REQUEST_DIG_GE_0_4_0_SELFTEST_20261219.md`。査読の依頼 `../ge_software_1_1_20261219/REQUEST_CODEX_REVIEW_GE_0_4_0_20261219.md`。
