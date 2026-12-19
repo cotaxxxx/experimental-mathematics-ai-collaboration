@@ -3,7 +3,7 @@
 Written by the audit (Claude) for the research PC. Standard library only. The harness never edits
 the model's code and never adds hints: it sends fixed prompts, saves every reply, runs the model's
 code only inside bwrap, and returns the run's output verbatim. Stops at the limits of the request
-(REQUEST_DIG_OLLAMA_EXPERIMENT_6_1_TRIAL_20261219.md; v4 for trial 3: streaming, num_predict, tolerant block extraction).
+(REQUEST_DIG_OLLAMA_EXPERIMENT_6_1_TRIAL_20261219.md; v4 for trial 3: streaming, num_predict, tolerant block extraction; v5 for trial 4: --pkg-version).
 
 Usage (research PC):
   python3 ollama_trial_6_1.py --work WORKDIR --pkg EXTRACTED_GE_DIR --design DESIGN.md \
@@ -153,6 +153,7 @@ def main():
     ap.add_argument('--num-ctx', type=int, default=32768); ap.add_argument('--hours', type=float, default=8)
     ap.add_argument('--reply-timeout', type=int, default=1800); ap.add_argument('--run-timeout', type=int, default=1800)
     ap.add_argument('--num-predict', type=int, default=8192, help='v4: cap on reply length in tokens')
+    ap.add_argument('--pkg-version', default='0.3.2', help='v5: expected geoenclosure version in --pkg')
     ap.add_argument('--stage-rounds', type=int, default=8); ap.add_argument('--total-rounds', type=int, default=30)
     ap.add_argument('--sandbox', choices=['bwrap', 'none'], default='bwrap')
     ap.add_argument('--hints', default=None, help='optional extra document (common mistakes sheet), added after API.md')
@@ -174,7 +175,7 @@ def main():
     est = sum(sum(1 for c in t if ord(c) < 128) / 4 + sum(1 for c in t if ord(c) >= 128) for t in docs.values())
     if est > args.num_ctx - 12000:
         sys.exit(f'documents too long for num_ctx: about {est:.0f} tokens')
-    meta = {'start': now(), 'model': args.model, 'num_ctx': args.num_ctx, 'num_predict': args.num_predict, 'harness': 'v4', 'sandbox': args.sandbox,
+    meta = {'start': now(), 'model': args.model, 'num_ctx': args.num_ctx, 'num_predict': args.num_predict, 'pkg_version': args.pkg_version, 'harness': 'v5', 'sandbox': args.sandbox,
             'docs_sha256': {n: sha(t.encode()) for n, t in docs.items()}, 'docs_tokens_estimate': round(est)}
     try:
         tags = json.loads(urllib.request.urlopen(args.url + '/api/tags', timeout=60).read())
@@ -182,8 +183,10 @@ def main():
         meta['ollama_version'] = json.loads(urllib.request.urlopen(args.url + '/api/version', timeout=60).read())
     except Exception as e:  # recorded, not fatal
         meta['ollama_info_error'] = repr(e)
-    system = ('You are the maker of the primary bundle of experiment 6-1. Use GeoEnclosure software 1.0 '
-              '(package geoenclosure 0.3.2) through its public API only (what API.md documents; never import '
+    pkg_line = ('Use GeoEnclosure software 1.0 (package geoenclosure 0.3.2)' if args.pkg_version == '0.3.2' else
+                f'Use the GeoEnclosure package geoenclosure {args.pkg_version} (the design and the request name package '
+                f'0.3.2; this trial uses {args.pkg_version}, whose README.md and API.md follow)')
+    system = ('You are the maker of the primary bundle of experiment 6-1. ' + pkg_line + ' through its public API only (what API.md documents; never import '
               'modules whose names start with an underscore). Standard library only; no network; nothing can be '
               'installed. LEDGER_FORMAT.md is not included (length); API.md documents every public call. '
               'The documents follow.\n\n' +
@@ -192,7 +195,7 @@ def main():
     pre = os.path.join(args.work, 'preflight'); os.makedirs(pre)
     rc, out, err = run(args, pre, ['python3', '-c', 'import geoenclosure; print(geoenclosure.__version__)'], 120)
     meta['preflight'] = {'exit': rc, 'stdout': out.strip(), 'stderr': err[-2000:]}
-    if rc != 0 or out.strip() != '0.3.2':
+    if rc != 0 or out.strip() != args.pkg_version:
         json.dump(meta, open(os.path.join(args.work, 'PREFLIGHT_FAILED.json'), 'w'), indent=1)
         sys.exit(f'sandbox preflight failed: {meta["preflight"]}')
     log.say('SYSTEM (documents; full text)', system)

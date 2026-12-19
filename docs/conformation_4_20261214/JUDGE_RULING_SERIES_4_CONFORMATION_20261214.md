@@ -474,3 +474,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 
 - 前提：研究 PC の自己試験は 4 通りとも PASS。GeoEnclosure の main は 9be6b4d。
 - 投稿票 `../ge_software_1_1_20261219/ZENODO_SUBMISSION_SHEET_GE_SOFTWARE_1_1_20261219.md`。投稿と公開は Judge が行う（取り消せない）。
+
+## Ollama の試し 4：部品 0.4.0、説明書だけ（Judge、2026-12-19 16:1x JST、「再度ollamaでテストします」とボタン「0.4.0 の説明書だけ」、chat の推奨どおり）
+
+- 依頼 `../series6_quantum_gravity_20261218/REQUEST_DIG_OLLAMA_EXPERIMENT_6_1_TRIAL_4_GE040_20261219.md`。台本 v5。文脈は 40,960（0.4.0 の説明書が 32,768 の枠に収まらないため）。
