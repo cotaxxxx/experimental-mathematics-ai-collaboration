@@ -1,5 +1,5 @@
-# GeoEnclosure Experimental Mathematics 6-4: Where Does a Black Hole Shadow Become Flat? — Rotating the Quantum-Corrected Model of 6-1 and Counting, Cell by Cell with Two Independent Bundles, Whether the Extremal Shadow Edge Has a Flat Line
-## The two bundles agree in every cell both counted, and neither counted a value different from the sealed answers for the check model. In the counted cells no flat line is visible at 45°, and the larger γ is, the more the region with a flat line shrinks toward small w. A wide region appears where a horizon exists but no flat line appears even at extremal spin
+# GeoEnclosure Experimental Mathematics 6-4: Where Does a Black Hole Shadow Become Flat? — In the Counted Cells, No Flat Line Is Visible at 45°
+## The quantum-corrected model of 6-1 was made to rotate, and two independent bundles counted, cell by cell, whether the extremal shadow edge has a flat line. They agree in every cell both counted, and neither counted a value different from the sealed answers for the check model. The larger γ is, the more the region with a flat line shrinks toward small w, and a wide region appears where a horizon exists but no flat line appears even at extremal spin
 
 2026-12-20 · DAYBREAK · English version (authoritative)
 
