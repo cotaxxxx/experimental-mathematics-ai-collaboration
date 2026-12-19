@@ -115,7 +115,7 @@ Narrow undecided bands separate the three regions. There a fixed point may cross
 **Asymptotic safety [2]:** a candidate for quantum gravity in which the gravitational couplings approach a nontrivial fixed point at high energies, making the theory complete in the ultraviolet.
 
 **Effect of matter:** adding matter moves the fixed point and can remove it.
-- DEP [1] used the functional renormalization group to map which numbers of scalars, fermions and gauge fields are compatible with a fixed point. The Standard Model and small extensions are compatible, while many grand-unified models are disfavoured [1, 3].
+- DEP [1] used the functional renormalization group to map which numbers of scalars, fermions and gauge fields are compatible with a fixed point. They reported that the Standard Model and small extensions are compatible, while many grand-unified models are disfavoured [1, 3].
 - In another truncation (f(R) with matter) the fixed point is unique and the map is drawn in closed form [4].
 
 **More than one fixed point** is not new in itself.
@@ -176,7 +176,7 @@ Let q = N_S + 2N_D − 48 (to distinguish it from the number n of fixed points).
 
 **Primary bundle (GeoEnclosure software 1.0, public API only).**
 - **Boundary:** the four edges of ∂B are bisected from 42 dyadic nodes in G̃ and u until at least one of β_G̃, β_Λ̃ has a strict sign (depth at most 14 per segment). The sign pairs are mapped to eight sectors, and W is the sum of sector differences.
-- **Roots:** B is bisected from 2 × 2 dyadic initial boxes along the axis of larger relative width. A box is excluded if some component of β excludes 0. On small boxes the package's `krawczyk.test` certifies UNIQUE_ROOT. Unresolved small boxes are retested as hulls of connected groups (up to 4 rounds).
+- **Roots:** B is bisected from 2 × 2 dyadic initial boxes along the axis of larger relative width. A box is excluded if the interval evaluation of some component of β excludes 0. On small boxes the package's `krawczyk.test` certifies UNIQUE_ROOT. Unresolved small boxes are retested as hulls of connected groups (up to 4 rounds).
 - **Types:** the root box is contracted by its Krawczyk image (up to 6 times; on stdlib the ends are rounded outwards to a 2⁻⁴⁰ grid), and the signs of det, tr and the discriminant are read over the whole cell. If undecided, the type is fixed at the cell centre; then the cell is split to depth 2 and, on each subcell, over the root box contracted again for that subcell, det and the discriminant (and tr for a complex pair) are shown to be nonzero.
 - **Cell splitting:** an undecided cell is split up to 2 levels. A cell is counted only if all subcells give the same combination.
 - **Limits and records:**
@@ -316,7 +316,7 @@ A counted cell is a statement, by interval arithmetic, about every (N_S, N_D) in
 
 ## 9　Reproduction
 
-The package of records contains:
+The package of records will contain:
 - this note, Figure 1 and its script;
 - the primary bundle, versions 1–3 (registration, code, small trials, SOFTWARE_FINDINGS), and the package used, 0.3.2 (GeoEnclosure software 1.0);
 - the primary bundle's production tables, ledgers and CLAIMS;
@@ -332,7 +332,7 @@ The package of records contains:
 - **Check bundle:** written by Muse (Meta), without seeing the package or the primary bundle.
 - **Runs on the research PC:** a separate ChatGPT conversation.
 - **Design of the experiment, audit, sealed answer, comparison, post-hoc checks and drafts:** Claude (Anthropic).
-- **Reviews of this note:** review 1 and its re-review by ChatGPT (OpenAI, 6.2); review 2 by Claude Code (Anthropic); review 3 by Gemini (Google; the same system that made the primary bundle). (Further reviews to be recorded.)
+- **Reviews of this note:** review 1 and its re-review by ChatGPT (OpenAI, 6.2); review 2 by Claude Code (Anthropic); review 3 by Gemini (Google; from the same AI model family as the maker of the primary bundle). (Further reviews to be recorded.)
 
 Decisions and responsibility rest with the author.
 
