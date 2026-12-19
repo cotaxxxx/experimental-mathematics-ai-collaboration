@@ -490,3 +490,4 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 - **6-2 短報の査読 3：** Gemini（Google）。正の束の作り手と同じ系統なので、短報の「AI の利用」にそう書く。
 - **GE 0.4.0 の二つ目の査読（REVIEW_SECOND）：** Claude Code（Anthropic）。Zenodo 登録シートの Use of AI を「two outside reviews, both by Claude Code (Anthropic)」に直す。
 - **6-2 英語版（commit 2c82747）の次の確かめ：** ChatGPT 6.2 に日英の一致を見てもらう（chat の推奨は Muse に短報だけ渡す案だった）。
+- **6-2 英語版の後半の照合（Judge、2026-12-19 17:3x JST、ボタン、chat の推奨どおり）：** 同じ査読者（ChatGPT 6.2）に、直した英語版（875335b）で全文を最後まで照らしてもらう。依頼は `REQUEST_CHATGPT_6_2_JA_EN_CHECK_ADDENDUM_1_20261219.md`。
