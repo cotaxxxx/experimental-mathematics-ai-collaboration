@@ -255,7 +255,7 @@ The package will contain:
 - **Check bundle:** built by Muse (Meta) without seeing the software or the primary bundle.
 - **Runs on the research PC:** another ChatGPT conversation.
 - **Design, audit, sealed answer, comparison and drafting:** Claude (Anthropic).
-- **Review of the note:** (to be completed).
+- **Reviews of the note:** review 1 by ChatGPT (OpenAI); review 2 by Muse (Meta); review 3 by Gemini (Google; from the same AI model family as the maker of the primary bundle); the check that the English and Japanese versions agree by ChatGPT (OpenAI, 6.2).
 
 Judgement and responsibility rest with the author.
 
