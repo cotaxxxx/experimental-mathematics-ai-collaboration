@@ -469,3 +469,8 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 - Zenodo に GeoEnclosure software 1.1 として出すかどうかは、試験と査読のあとで Judge が決める（取り消せないため）。
 - 追記（15:3x JST、ボタン「入れる」、chat の推奨どおり）：0.4.0 の試験のために、研究 PC の専用フォルダへ python-flint==0.9.0 と Python 3.11・3.13 を入れることを承認。依頼 `../ge_software_1_1_20261219/REQUEST_DIG_GE_0_4_0_SELFTEST_20261219.md`。査読の依頼 `../ge_software_1_1_20261219/REQUEST_CODEX_REVIEW_GE_0_4_0_20261219.md`。
 - 追記（15:31 JST、Judge「codexは使えないのでcodeに依頼します」）：0.4.0 の査読は Codex ではなく Claude Code に依頼する。依頼書は `../ge_software_1_1_20261219/REQUEST_CLAUDE_CODE_REVIEW_GE_0_4_0_20261219.md` に置き換えた。作り手と同じ系統のモデルなので、独立性は Codex より弱い。そのことを査読の記録に残す。
+
+## GeoEnclosure software 1.1（部品 0.4.0）を Zenodo に出す準備をする、形はソフトだけの新しい登録（Judge、2026-12-19 16:1x JST、ボタン「出す準備をする」「ソフトだけの新しい登録」。前者は chat の推奨「今は出さない」と異なる、後者は推奨どおり）
+
+- 前提：研究 PC の自己試験は 4 通りとも PASS。GeoEnclosure の main は 9be6b4d。
+- 投稿票 `../ge_software_1_1_20261219/ZENODO_SUBMISSION_SHEET_GE_SOFTWARE_1_1_20261219.md`。投稿と公開は Judge が行う（取り消せない）。
