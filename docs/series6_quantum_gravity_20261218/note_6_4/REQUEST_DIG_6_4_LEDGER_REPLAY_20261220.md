@@ -20,3 +20,20 @@
 
 台本の SHA-256：（下の行）
 `be58a8c4fad70a506bd625dbd143b696ec85aa40a59a5fc912c2bb64c87bfe5f`  ledger_replay_6_4.py
+
+## 追記（08:46 JST、Dig の指摘による起動方法の直し）
+
+上の手順 3 の起動の行は誤りだった。`python -I` は `PYTHONPATH` を無視するので、隔離した中で `geoenclosure` を読めない（Dig が実行の前の import の確かめで見つけた。再生の本体は流していない）。本番の 3 本は `-I` なしで流したので、この誤りは再生の依頼にだけある。
+
+直した起動（Dig の案のまま。`-I` を保ち、部品の場所を `sys.path` の先頭に明示して足す）：
+
+```bash
+python -I -B -c '
+import sys, runpy
+sys.path.insert(0, sys.argv.pop(1))
+sys.argv.pop(0)
+runpy.run_path(sys.argv[0], run_name="__main__")
+' "$GE" ledger_replay_6_4.py "$B/RESULT64" replay_6_4.json > replay_6_4.log 2>&1; echo "exit $?"
+```
+
+監査が読んで確かめたこと：pop の後の `sys.argv` は `[ledger_replay_6_4.py, $B/RESULT64, replay_6_4.json]` になり、台本が読む `sys.argv[1]`・`sys.argv[2]` は元の依頼と同じ。`run_path` にファイルを渡しても `sys.path` は変わらない。台本・台帳・部品・環境は元の依頼と同じで、台本の SHA-256（be58a8c4…）も変わらない。
