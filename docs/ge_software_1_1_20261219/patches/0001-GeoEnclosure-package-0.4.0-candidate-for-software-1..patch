@@ -1,0 +1,804 @@
+From edf41a0a364daaf22962d84cb1b86309bc44fd87 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 15:25:50 +0900
+Subject: [PATCH 1/3] GeoEnclosure package 0.4.0 (candidate for software 1.1):
+ roots1d, Interval.midpoint, powi, horner
+
+Fix log items 1, 3 and 7 from experiment 6-1 and the local-model trials.
+Ledger format unchanged; reader also accepts 0.3.2 explicitly.
+Self-test: 68 tests; headers in prereg/v040_selftests.jsonl; ledger
+digests stay pinned to the 0.3.2 bytes. Not run in the authoring
+environment; tests run on the research PC.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Rw8txkyfay5JRQsaMoYM5u
+---
+ package/API.md                      |  30 ++++-
+ package/CHANGELOG.md                |  12 +-
+ package/LEDGER_FORMAT.md            |   5 +-
+ package/README.md                   |  20 +--
+ package/geoenclosure/__init__.py    |   2 +-
+ package/geoenclosure/check.py       |   2 +-
+ package/geoenclosure/enclose.py     |  45 ++++++-
+ package/geoenclosure/roots1d.py     | 179 +++++++++++++++++++++++++++
+ package/geoenclosure/selftest.py    | 182 +++++++++++++++++++++++++---
+ package/prereg/v040_selftests.jsonl |  10 ++
+ package/pyproject.toml              |   2 +-
+ 11 files changed, 451 insertions(+), 38 deletions(-)
+ create mode 100644 package/geoenclosure/roots1d.py
+ create mode 100644 package/prereg/v040_selftests.jsonl
+
+diff --git a/package/API.md b/package/API.md
+index cd937e3..e98bfb6 100644
+--- a/package/API.md
++++ b/package/API.md
+@@ -1,8 +1,8 @@
+-# GeoEnclosure v0.3 public API
++# GeoEnclosure v0.4 public API
+ 
+ 2026-12-15 · Astra · [Angle design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/ea8217dc8554f6f4a4e2da1ac869b27cbf14ab75/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_TRIG_20261213.md) · [Exponential and logarithm design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/af81e18ae1bfbd555ccd5fe82140c812dd443e69/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_EXP_LOG_20261213.md)
+ 
+-**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.3.2`. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
++**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.4.0`. Version 0.4.0 adds `Interval.midpoint`, `powi`, `horner` (§2) and the module `roots1d` (§8). Records and their format are unchanged from 0.3.2 apart from `package_version`. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
+ 
+ - The primary backend `arb` uses the optional extra `geoenclosure[arb]`. Only this extra in `pyproject.toml` specifies `python-flint==0.9.0`. See [distribution information](https://pypi.org/project/python-flint/0.9.0/).
+ - The fallback `stdlib` is pure Python using only the standard library. The ZIP contains `geoenclosure/` at its root. Add the ZIP or its extracted directory to the Python search path to use it without a network connection, pip or additional C extensions. Importing the package never requires `flint`. Explicit `stdlib` selection does not import `flint`.
+@@ -59,7 +59,10 @@ The header records p even when every operation on `stdlib` is exact over the rat
+ | `from_box(box: Box) -> tuple[Interval, ...]` | Convert in header axis order. |
+ | `Interval.bounds() -> tuple[Q, Q]` | Return the stored lower and upper endpoints as exact rationals in that order. Each is a `flint.fmpq` on `arb` or a `fractions.Fraction` on `stdlib`. Any outward rounding already present in the interval is preserved. |
+ | `Interval` operations `+`, `-`, `*`, `/`, unary `-`, `abs` | Use intervals for operands. Pass constants via `point`. Raise `ZeroDivisionError` if the divisor contains zero. |
++| `Interval.midpoint() -> Q` | Exact rational midpoint `(lo + hi) / 2` of the stored endpoints, as returned by `bounds()` (0.4.0). For Arb any outward rounding of the endpoints is included. `Box.midpoint()` returns one such value per axis. |
+ | `sq(x: Interval) -> Interval` | Square using both endpoints and zero. For example, [−2,3] gives [0,9]. |
++| `powi(x: Interval, n: int) -> Interval` | Enclose xⁿ for a built-in integer n ≥ 0 from the endpoints (0.4.0). Odd n is monotone. Even n uses \|x\|, so [−2,3] gives [0,9] for n = 2. n = 0 gives [1,1]. Raise `TypeError` for a non-integer n (including `bool`) and `ValueError` for n < 0. |
++| `horner(coefficients: Sequence[Interval or QInput], x: Interval) -> Interval` | Enclose c₀ + c₁x + … + cₙxⁿ by Horner's rule, lowest degree first (0.4.0). A coefficient may be an `Interval`, for example one that depends on parameter intervals, or a QInput converted with `point`. The result encloses the polynomial for every x in the interval and every coefficient value, usually with some overestimation. Raise `ValueError` for no coefficients. |
+ | `sqrtp(x: Interval) -> Interval` | Enclose the square root by monotonicity for nonnegative lower bounds. Raise `ValueError` on any negative portion. Callers may explicitly clip first only when nonnegativity is independently established. |
+ | `exp(x: Interval) -> Interval` | Enclose the exponential on [−1024,1024]. Raise `ValueError` if either endpoint is outside this closed range. |
+ | `logp(x: Interval) -> Interval` | Enclose the natural logarithm. Raise `ValueError` if the lower endpoint is zero or negative. |
+@@ -86,6 +89,8 @@ On `stdlib`, input, bisection, volume, comparisons and the four arithmetic opera
+ | `logp` | Check a > 0. Use [down(ln(a)), up(ln(b))]. |
+ | `sin`, `cos` | Check a ≥ −1024 and b ≤ 1024. Use the endpoint images and critical points below. |
+ | `atan` | Use [down(atan(a)), up(atan(b))]. |
++| `powi` | Odd n: [down(aⁿ), up(bⁿ)]. Even n: the same from \|x\| = [c,d], with lower endpoint 0 when 0 ∈ x. |
++| `horner` | Composed of `*` and `+` as above. |
+ 
+ For a nonnegative reduced fraction u/v, if both u and v are squares, use `Fraction(math.isqrt(u), math.isqrt(v))` for both directions. Otherwise use only integer operations to compute `s = 1 << p` (2 to the power p) and `k = math.isqrt((u*s*s)//v)`. Use `Fraction(k,s)` for down and `Fraction(k+1,s)` for up. Since `k²v ≤ us² < (k+1)²v`, the bounds enclose the true value with rounding width at most 2^−p per endpoint. Matrix operations and Krawczyk tests use the same interval arithmetic.
+ 
+@@ -141,6 +146,7 @@ Both [0,1] and [−1,0] give `CONTAINS_ZERO`. Empty sets and nonfinite values re
+ - Enclose z as intervals for F. Evaluate `E = I − C J(X)`, `K = z − C F(z) + E(X − z)` and an upper bound on `q = max_i Σ_j sup |E_ij|` outwards. Compare endpoints against the original rational box X.
+ - If any component of K is strictly separated from X, return `KStatus.NO_ROOT`. If every component is strictly inside X and the upper bound on q is below 1, return `KStatus.UNIQUE_ROOT`. Otherwise return `KStatus.UNKNOWN`. Boundary contact alone establishes neither exclusion nor uniqueness.
+ - `KResult` has `status: KStatus`, `image` (the vector K) and `q_upper` (a rational upper bound on q). Only a stop at inversion sets the latter two to `None`. `UNKNOWN` supplies no conclusion of nonexistence. Uniqueness in one box alone cannot determine a global count.
++- A root that moves with interval parameters across a box face cannot give `UNIQUE_ROOT` in either box. In one variable, `roots1d.isolate` (§8) joins such neighbouring boxes into one window.
+ 
+ ## 5. `geoenclosure.cover` — box search
+ 
+@@ -174,7 +180,7 @@ Interval operations and auxiliary work inside `classify` consume no extra outer
+ | `Summary` | `claimed`, `excluded`, `undecided` and `total` are `Totals`. `breakdown` maps `(decision, reason_code, label)` to `Totals`. Also returns `calls: int`, `budget: int` and `ledger_sha256: str`. |
+ | `render_claims(header: Header, summary: Summary) -> str` | Copy `limits` and `backend` on separate lines and use bilingual category names in both table and breakdown. Return Markdown matching ledger §§6 and 8 including the final LF. |
+ 
+-The writer emits only `geoenclosure/0.3` with `package_version="0.3.2"`. For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
++The writer emits only `geoenclosure/0.3` with `package_version="0.4.0"`. For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
+ 
+ `cover.run` manages ordinary output through `ledger`. There is no entry point to inject handwritten leaves or summaries. Fix the header before classification, write leaves in order and check the entire record before completing `ledger.jsonl` and `CLAIMS.md`. A failure leaves incomplete records and returns no successful `Summary`.
+ 
+@@ -186,7 +192,7 @@ The writer emits only `geoenclosure/0.3` with `package_version="0.3.2"`. For `["
+ 
+ Duplicate indices (e.g. `leaves=[0, 0]`) and negative indices raise plain `ValueError` before the files are read. A nonnegative index past the last leaf raises `CheckError`, a subclass of `ValueError`, at the end of the ledger. Catch `ValueError` to handle both cases.
+ 
+-1. Accept `geoenclosure/0.3` with `package_version="0.3.2"`, `"0.3.1"` or `"0.3.0"`, `geoenclosure/0.2` with `package_version="0.2.0"` or `geoenclosure/0.1` with `package_version="0.1.0"`. Require the matching summary title. Before replay, reject `sin`, `cos`, `atan` and `TRIG_RANGE` in 0.1 and 0.2. In 0.1 also reject `exp`, `logp`, `EXP_RANGE` and `LOG_DOMAIN`. Check every nesting depth even for structure-only verification. Reject `log` and `tan` in all versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
++1. Accept `geoenclosure/0.3` with `package_version="0.4.0"`, `"0.3.2"`, `"0.3.1"` or `"0.3.0"`, `geoenclosure/0.2` with `package_version="0.2.0"` or `geoenclosure/0.1` with `package_version="0.1.0"`. Require the matching summary title. Before replay, reject `sin`, `cos`, `atan` and `TRIG_RANGE` in 0.1 and 0.2. In 0.1 also reject `exp`, `logp`, `EXP_RANGE` and `LOG_DOMAIN`. Check every nesting depth even for structure-only verification. Reject `log` and `tan` in all versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
+ 2. Recompute all three categories and the breakdown from leaves. Check sums over Q. Hash the original bytes with SHA-256 and compare the regenerated summary with the saved one. Never use the search's running totals as inputs.
+ 3. `backend=None` selects the header backend. Any other value must be a string (`TypeError` for a wrong type, `ValueError` for an unknown name). Explicit `"arb"` or `"stdlib"` differing from the header raises `CheckError`. Replaying selected leaves requires the recorded backend and precision. Arb additionally requires exact matches of both `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields must be null. Explain inability to reproduce with `CheckError`. Even identical endpoints from another backend cannot pass.
+ 4. Only when conditions match, re-evaluate expressions on the selected leaves. Never call the original `classify`, external files or search routine for replay. Report exact endpoint and state matches separately. Structure and accounting alone can be checked over Q and never count as successful numerical replay.
+@@ -195,6 +201,22 @@ Duplicate indices (e.g. `leaves=[0, 0]`) and negative indices raise plain `Value
+ 
+ `INTERVAL_MATCH` means the recomputed interval for a registered expression matches the recorded interval. Replay does not rerun the classifier. If two leaves exchange decisions without changing the totals or breakdown, updating the ledger hash in `CLAIMS.md` can make the edited pair pass replay of every leaf. To detect such edits, compare the SHA-256 of `ledger.jsonl` with the digest published independently for that run, for example on Zenodo. Classification reasoning and problem-specific mathematics remain subject to independent verification and review.
+ 
++## 8. `geoenclosure.roots1d` — root windows in one variable (0.4.0)
++
++`isolate(lo: QInput, hi: QInput, p, dp, *, max_depth: int, max_evals: int, tighten: int = 0) -> Roots1D`. The caller supplies `p(Interval) -> Interval` and `dp(Interval) -> Interval` enclosing a function of one variable and its derivative over an interval of x. When parameters vary over intervals, both must enclose the same parameter range, as for `krawczyk`. Correctness of both enclosures is the caller's responsibility. Call `isolate` inside `classify` or under `precision`; it uses the active backend.
++
++- Split [lo, hi] at rational midpoints, at most `max_depth` times along any path. Decide each piece from strict signs only. If p is strictly signed on the piece, it holds no root. Otherwise, if dp is strictly signed, p is strictly monotone: opposite strict signs of p at the two endpoint points give exactly one simple root inside, equal strict signs give none, and an endpoint sign containing zero leaves the piece open. Otherwise split, or leave the piece open at the depth limit.
++- Join neighbouring open pieces into one window. If every joined piece has the same strict sign of dp, decide the window from the signs of p at its outer endpoints as above. This counts a root that moves across a split point as the parameters vary.
++- `tighten` halves each window up to that many times while p keeps strict opposite signs at its endpoints. It stops early at a point where the sign of p is not strict.
++- Each call of p or dp counts as one evaluation, including tightening. Running out during tightening keeps the result complete.
++- Raise `ValueError` if strict signs of p and dp contradict each other, because at least one enclosure is wrong. Raise `TypeError` if p or dp returns a non-`Interval`. Wrong argument types and values raise as in §2.
++
++`Roots1D` has `complete: bool`, `windows: tuple[RootWindow, ...]`, `reason` and `evals: int`. `RootWindow` has exact rationals `lo < hi` and `slope`, `Sign.POS` or `Sign.NEG`, the sign of dp on the window. Windows are in increasing order. Their open interiors are disjoint, and neighbouring windows may share an endpoint, where p is nonzero.
++
++- **Complete.** For every parameter value, each window holds exactly one simple root in its open interior, p is nonzero at both endpoints of every window, and [lo, hi] holds no other root. `reason` is `None`.
++- **Incomplete.** `windows` is empty and nothing is claimed. `reason` is a ledger §4 code: `DEPTH` when a piece without a strict sign of dp reached the depth limit, `SIGN` when joined pieces have different signs of dp or a sign of p at a window endpoint contains zero (including a root at `lo` or `hi`), and `INNER_LIMIT` when `max_evals` ran out. Return `UNDECIDED` with this code, or split the box, in `classify`.
++- Double roots and tangencies never give a complete result. `isolate` runs outside the ledger's budget. State `max_depth` and `max_evals` in the header's `limits`.
++
+ ## Self-tests and acceptance scope
+ 
+ On each of Python 3.11 and 3.13, run `python -m geoenclosure.selftest --backend arb` and `python -m geoenclosure.selftest --backend stdlib`. Require `FAILURES 0` in all four combinations. The default `auto` reports the actual backend. Also check ZIP import without python-flint. Both acceptance problems use Arb as primary backend. Worked Example 1 must also pass over its entire range on `stdlib`. Produce separate ledgers per backend and replay each on the same backend.
+diff --git a/package/CHANGELOG.md b/package/CHANGELOG.md
+index 273664b..a040f88 100644
+--- a/package/CHANGELOG.md
++++ b/package/CHANGELOG.md
+@@ -1,6 +1,16 @@
+ # Changelog
+ 
+-Versions follow the `package_version` field written to each ledger header. The "Ledger format" line of each entry gives the format the writer emits and the formats the verifier (`geoenclosure.check`) reads at that version. Commit IDs refer to the branch `astra/ge-package-v0-1-20261213` of <https://github.com/cotaxxxx/GeoEnclosure>. Dates are given with each entry (JST).
++Versions follow the `package_version` field written to each ledger header. The "Ledger format" line of each entry gives the format the writer emits and the formats the verifier (`geoenclosure.check`) reads at that version. Commit IDs up to 0.3.2 refer to the branch `astra/ge-package-v0-1-20261213` of <https://github.com/cotaxxxx/GeoEnclosure>. Dates are given with each entry (JST).
++
++## 0.4.0 (2026-12-19) — candidate for GeoEnclosure software 1.1
++
++- Written by Claude (audit) on the Judge's ruling of 2026-12-19, from weaknesses that AI builders hit in experiment 6-1 and in the local-model trials (fix log items 1, 3 and 7). Not yet published.
++- New module `roots1d`: `isolate(lo, hi, p, dp, *, max_depth, max_evals, tighten=0)` returns root windows of a one-variable function with interval parameters, joining neighbouring open pieces so that a root moving across a split point can still be counted. Only a complete result claims anything.
++- `Interval.midpoint()` returns the exact rational midpoint of the stored endpoints, matching `Box.midpoint()`.
++- `enclose.powi(x, n)` encloses integer powers from the endpoints, and `enclose.horner(coefficients, x)` evaluates a polynomial with Interval or rational coefficients by Horner's rule.
++- Unchanged: every existing call, the ledger format and the bytes of records apart from `package_version`.
++- Self-test: 68 tests. The ten self-test headers are `prereg/v040_selftests.jsonl` (the 0.3.2 headers with `package_version` 0.4.0). Ledger digests stay pinned to the 0.3.2 bytes.
++- Ledger format: writes `geoenclosure/0.3`; reads `/0.1`, `/0.2` and `/0.3` under their original rules, accepting `package_version` 0.3.0, 0.3.1, 0.3.2 and 0.4.0 for `/0.3`.
+ 
+ ## 0.3.2 (2026-12-15) — published as GeoEnclosure software 1.0
+ 
+diff --git a/package/LEDGER_FORMAT.md b/package/LEDGER_FORMAT.md
+index 99970e2..317a927 100644
+--- a/package/LEDGER_FORMAT.md
++++ b/package/LEDGER_FORMAT.md
+@@ -32,17 +32,18 @@ A complete pair consists of `ledger.jsonl` and `CLAIMS.md`. The first file conta
+ 
+ ## 3. Header
+ 
+-Package 0.3.2 writes only format 0.3 with its own package version. A reader must accept all five pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
++Package 0.4.0 writes only format 0.3 with its own package version. A reader must accept all six pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
+ 
+ | `format` | `package_version` | First line of `CLAIMS.md` |
+ |---|---|---|
++| `geoenclosure/0.3` | `0.4.0` | `# GeoEnclosure 0.3` |
+ | `geoenclosure/0.3` | `0.3.2` | `# GeoEnclosure 0.3` |
+ | `geoenclosure/0.3` | `0.3.1` | `# GeoEnclosure 0.3` |
+ | `geoenclosure/0.3` | `0.3.0` | `# GeoEnclosure 0.3` |
+ | `geoenclosure/0.2` | `0.2.0` | `# GeoEnclosure 0.2` |
+ | `geoenclosure/0.1` | `0.1.0` | `# GeoEnclosure 0.1` |
+ 
+-The following line specifies the 0.3 header shape. Section 8 follows the same example through the last leaf.
++The examples in this document were written by package 0.3.2. A 0.4.0 record of the same run differs only in `package_version`. The following line specifies the 0.3 header shape. Section 8 follows the same example through the last leaf.
+ 
+ ```json
+ {"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.3.2","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
+diff --git a/package/README.md b/package/README.md
+index a003b72..e11060c 100644
+--- a/package/README.md
++++ b/package/README.md
+@@ -1,4 +1,4 @@
+-# GeoEnclosure 0.3.2
++# GeoEnclosure 0.4.0
+ 
+ - All output is **DIAGNOSTIC_ONLY**. The package records what interval enclosures establish under the stated assumptions. Passing self-tests or verification does not constitute a mathematical proof.
+ - **No liability.** The package and documents come as is, without warranty. You are responsible for checking any output you use. See [Licenses](#licenses).
+@@ -21,7 +21,7 @@
+ 10. **Inspect other people's classifiers and scripts first and run them only in isolation.** `check.verify` reads strict JSON Lines as data, never executes ledger contents and accepts no probes that name Python functions or modules.
+ 11. **[Get releases](#obtaining-and-checking-a-copy) from the Zenodo record identified by its DOI or the GitHub repository linked there.** Compare the ZIP or wheel SHA-256 with the value in **the Zenodo record**, since a file and a nearby hash can be replaced together.
+ 12. **The official `geoenclosure/` modules use only the standard library and optional `python-flint==0.9.0`.** They never open network connections, start other programs or evaluate strings as code, and write files only in the new `cover.run` output directory or the self-test's temporary directory.
+-13. **Cite and pin version `0.3.2` and its version-specific Zenodo DOI** when published. For a prerelease, retain the full Git commit and the archive's SHA-256.
++13. **Cite and pin version `0.4.0` and its version-specific Zenodo DOI** when published. For a prerelease, retain the full Git commit and the archive's SHA-256.
+ 14. **No liability.** **You are responsible for checking the output of this package, provided with its documents “as is” and without warranty under the [MIT License and CC BY 4.0](#licenses). To the extent permitted by law, the author and contributors accept no responsibility or liability for any use, result, ledger, claim, decision or damage, including use of modified or unofficial copies.**
+ 
+ ### Caution
+@@ -51,18 +51,18 @@ python -m geoenclosure.selftest
+ python -m geoenclosure.selftest --backend stdlib
+ ```
+ 
+-Without a network connection or pip, place the ZIP itself on `PYTHONPATH` to run on `stdlib`. From the directory holding the ZIP, use `PYTHONPATH=geoenclosure-0.3.2.zip python -S -m geoenclosure.selftest --backend stdlib`. Alternatively, in Python use
++Without a network connection or pip, place the ZIP itself on `PYTHONPATH` to run on `stdlib`. From the directory holding the ZIP, use `PYTHONPATH=geoenclosure-0.4.0.zip python -S -m geoenclosure.selftest --backend stdlib`. Alternatively, in Python use
+ 
+ ```python
+ import sys
+-sys.path.insert(0, "geoenclosure-0.3.2.zip")
++sys.path.insert(0, "geoenclosure-0.4.0.zip")
+ from geoenclosure import box, check, cover, enclose, krawczyk, ledger, read
+ ```
+ 
+ **Isolated Python.** With `python -I`, Python ignores `PYTHONPATH`. In a POSIX shell, pass the path of the trusted ZIP explicitly. Use its actual filename if the attachment was renamed. This example also works with a path containing spaces.
+ 
+ ```sh
+-python -I - "./geoenclosure-0.3.2.zip" <<'PY'
++python -I - "./geoenclosure-0.4.0.zip" <<'PY'
+ from pathlib import Path
+ import runpy
+ import sys
+@@ -74,7 +74,7 @@ runpy.run_module("geoenclosure.selftest", run_name="__main__")
+ PY
+ ```
+ 
+-The 60 self-tests exercise the package using built-in examples and temporary directories. The pickle regression tests restore only trusted data created in memory by the tests. Use the JSON Lines ledger to exchange results across versions. Success requires a final `FAILURES 0` and exit status 0. Repeating the suite for another task runs the same checks. Test your own equations, reductions, boundary rules and classifier separately.
++The 68 self-tests exercise the package using built-in examples and temporary directories. The pickle regression tests restore only trusted data created in memory by the tests. Use the JSON Lines ledger to exchange results across versions. Success requires a final `FAILURES 0` and exit status 0. Repeating the suite for another task runs the same checks. Test your own equations, reductions, boundary rules and classifier separately.
+ 
+ For Arb, run these commands from the source root.
+ 
+@@ -90,7 +90,7 @@ python_with_pip -m pip install --target ./flintlib --only-binary=:all: --no-deps
+ uv pip install --python /path/to/target/python --target ./flintlib --only-binary :all: --no-deps python-flint==0.9.0
+ ```
+ 
+-Then run `PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-0.3.2.zip" /path/to/target/python -S -m geoenclosure.selftest --backend arb`. Both approaches keep the installed files in the working directory. Replace `python_with_pip` and `/path/to/target/python` with the appropriate interpreter paths.
++Then run `PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-0.4.0.zip" /path/to/target/python -S -m geoenclosure.selftest --backend arb`. Both approaches keep the installed files in the working directory. Replace `python_with_pip` and `/path/to/target/python` with the appropriate interpreter paths.
+ 
+ `python -m pip install .` has no external dependencies. `python -B build_backend.py` builds a ZIP and a wheel in `dist/` and prints their SHA-256 digests. The build uses only the standard library. It refuses symbolic links at the output directory or archive name, then resolves the output directory for both staging and replacement. It replaces an existing regular archive only after the new one is complete. The package has not been published to PyPI.
+ 
+@@ -276,6 +276,8 @@ print("Total roots" if complete else "Lower bound from counted leaves", roots)
+ 
+ **Offline use.** The ZIP includes this guide, `API.md`, `LEDGER_FORMAT.md` and the registered headers under `prereg/`. The GitHub links document the history. To check a run offline, keep its registered header and classifier, compare the planned header bytes, then use the ledger and summary together for verification. The example headers describe the package tests and acceptance runs. Create a fresh header for your own problem.
+ 
++Package 0.4.0 adds `Interval.midpoint`, `enclose.powi`, `enclose.horner` and the module `roots1d` (API.md §2 and §8). Its ten [self-test headers](prereg/v040_selftests.jsonl) are the 0.3.2 headers with only `package_version` changed. The self-tests compare the 0.4.0 ledgers with the pinned 0.3.2 digests after mapping `package_version` back. The 0.4.0 reader accepts 0.3.0, 0.3.1, 0.3.2 and 0.4.0 under ledger format 0.3.
++
+ The [0.3.2 registration](https://github.com/cotaxxxx/GeoEnclosure/commit/82662399db44751945f63fd79cf53a26aace5752) fixes ten [self-test headers](prereg/v032_selftests.jsonl) before calculation. Only `package_version` changed from 0.3.1. The 0.3.2 reader accepts 0.3.0, 0.3.1 and 0.3.2 under ledger format 0.3.
+ 
+ The [0.3.1 registration](https://github.com/cotaxxxx/GeoEnclosure/commit/92eb8890554077c5c557ebeb178846b49e954ab1) fixes the ten [self-test headers](prereg/v031_selftests.jsonl) before calculation. Only `package_version` changed from 0.3.0. Ledger format 0.3 covers both packages.
+@@ -292,7 +294,7 @@ The [linear example](https://github.com/cotaxxxx/GeoEnclosure/commit/5acbd9a7176
+ 
+ ## Obtaining and checking a copy
+ 
+-The [GeoEnclosure research note](https://doi.org/10.5281/zenodo.24421364) identifies the project. Until the package has a separate release DOI, compare the full commit and the SHA-256 of the ZIP or wheel with the build report. Version `0.3.2` alone cannot distinguish builds.
++The [GeoEnclosure research note](https://doi.org/10.5281/zenodo.24421364) identifies the project. Until the package has a separate release DOI, compare the full commit and the SHA-256 of the ZIP or wheel with the build report. Version `0.4.0` alone cannot distinguish builds.
+ 
+ For a published release, use the DOI of the specific version and keep a copy of the SHA-256 from its Zenodo record. [Zenodo permits limited corrections](https://help.zenodo.org/docs/deposit/manage-files/#modify-files-after-publication). If the digests differ, stop and check the source. A match indicates the same bytes as the reference file. It cannot establish authorship or correctness.
+ 
+@@ -304,6 +306,6 @@ Report errors and security problems through [GitHub Issues](https://github.com/c
+ 
+ ## Licenses
+ 
+-The code is licensed under the [MIT License](https://github.com/cotaxxxx/GeoEnclosure/blob/8a27cbe3e90973eb0656c4352add47a89f36680b/LICENSE). The full text, including the “AS IS” warranty disclaimer and limitation of liability, is in `LICENSE` at the ZIP root and in `geoenclosure-0.3.2.dist-info/licenses/LICENSE` in the wheel. The documents under `package/` are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en#s5).
++The code is licensed under the [MIT License](https://github.com/cotaxxxx/GeoEnclosure/blob/8a27cbe3e90973eb0656c4352add47a89f36680b/LICENSE). The full text, including the “AS IS” warranty disclaimer and limitation of liability, is in `LICENSE` at the ZIP root and in `geoenclosure-0.4.0.dist-info/licenses/LICENSE` in the wheel. The documents under `package/` are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en#s5).
+ 
+ Modified versions are welcome. Please use a different name or version label, identify your changes and avoid presenting the output as coming from the official package. This naming request is voluntary.
+diff --git a/package/geoenclosure/__init__.py b/package/geoenclosure/__init__.py
+index 0ce1444..aaf9315 100644
+--- a/package/geoenclosure/__init__.py
++++ b/package/geoenclosure/__init__.py
+@@ -1,3 +1,3 @@
+ """GeoEnclosure: diagnostic box covers and reproducible ledgers."""
+ 
+-__version__ = "0.3.2"
++__version__ = "0.4.0"
+diff --git a/package/geoenclosure/check.py b/package/geoenclosure/check.py
+index a568308..633a9cc 100644
+--- a/package/geoenclosure/check.py
++++ b/package/geoenclosure/check.py
+@@ -13,7 +13,7 @@ from .enclose import precision
+ _FORMATS = {
+     "geoenclosure/0.1": (("0.1.0",), 1, _probes.V01_STATES),
+     "geoenclosure/0.2": (("0.2.0",), 2, _probes.V02_STATES),
+-    ledger.FORMAT: (("0.3.0", "0.3.1", __version__), 3, _probes.STATES),
++    ledger.FORMAT: (("0.3.0", "0.3.1", "0.3.2", __version__), 3, _probes.STATES),
+ }
+ 
+ 
+diff --git a/package/geoenclosure/enclose.py b/package/geoenclosure/enclose.py
+index a883a67..8a8f20a 100644
+--- a/package/geoenclosure/enclose.py
++++ b/package/geoenclosure/enclose.py
+@@ -5,14 +5,14 @@ from fractions import Fraction
+ from math import isqrt
+ from operator import mul, truediv
+ 
+-from ._core import (bits, flint_module, normalize_fraction_fields, precision,
+-                    rational, require, select, typed, work)
++from ._core import (bits, flint_module, integer, normalize_fraction_fields, precision,
++                    rational, require, select, sequence, typed, work)
+ from ._transcendental import exp_bounds, log_bounds
+ from ._trig import atan_bounds, circular_bounds, extrema
+ from .box import Box
+ 
+ __all__ = ["Interval", "precision", "interval", "point", "from_arb", "from_box",
+-           "sq", "sqrtp", "exp", "logp", "sin", "cos", "atan", "clip", "hull"]
++           "sq", "powi", "horner", "sqrtp", "exp", "logp", "sin", "cos", "atan", "clip", "hull"]
+ 
+ 
+ def _finite(x):
+@@ -60,6 +60,11 @@ class Interval:
+             return self.lo.fmpq(), self.hi.fmpq()
+         return self.lo, self.hi
+ 
++    def midpoint(self):
++        """Exact rational midpoint of the stored endpoints (added in 0.4.0)."""
++        lo, hi = self.bounds()
++        return (lo + hi) / 2
++
+     def _same(self, y):
+         require(self.backend == typed(y, Interval, "operand").backend, "mixed backends")
+ 
+@@ -137,6 +142,40 @@ def sq(x):
+         return _nonnegative(result)
+ 
+ 
++def powi(x, n):
++    """Enclose x**n for a built-in integer n >= 0 from the endpoints (added in 0.4.0).
++
++    Odd n is monotone. Even n uses |x|, so an interval containing 0 starts at 0.
++    """
++    typed(x, Interval, "x")
++    integer(n, "n")
++    with work(x.backend):
++        if n == 0:
++            return point(1)
++        if n % 2:
++            return _rounded(x.lo ** n, x.hi ** n, x.backend)
++        a = abs(x)
++        return _nonnegative(_rounded(a.lo ** n, a.hi ** n, a.backend))
++
++
++def horner(coefficients, x):
++    """Enclose c0 + c1*x + ... + cn*x**n by Horner's rule (added in 0.4.0).
++
++    Coefficients come lowest degree first. Each is an Interval (for example one
++    that depends on parameters) or a QInput. The result encloses the polynomial
++    over x and over every coefficient value, possibly with overestimation.
++    """
++    typed(x, Interval, "x")
++    terms = sequence(coefficients, "coefficients")
++    require(terms, "no coefficients")
++    with work(x.backend):
++        terms = [c if isinstance(c, Interval) else point(c) for c in terms]
++        result = terms[-1]
++        for c in reversed(terms[:-1]):
++            result = result * x + c
++        return result
++
++
+ def _nonnegative(x):
+     return x if x.lo >= 0 else Interval(type(x.lo)(0), x.hi, x.backend)
+ 
+diff --git a/package/geoenclosure/roots1d.py b/package/geoenclosure/roots1d.py
+new file mode 100644
+index 0000000..9fcb9b0
+--- /dev/null
++++ b/package/geoenclosure/roots1d.py
+@@ -0,0 +1,179 @@
++"""Root windows of a function of one variable with interval parameters (added in 0.4.0).
++
++The caller supplies enclosures of p and of its derivative dp over an interval
++of x, valid for every value of the parameters (for example the parameter cell
++that cover.run passes to the classifier). isolate() splits [lo, hi] at rational
++midpoints and decides each piece from strict signs only:
++
++1. p strictly signed on the piece: no root.
++2. dp strictly signed on the piece: p is strictly monotone there. Opposite
++   strict signs of p at the two endpoint points give exactly one simple root
++   inside; equal strict signs give none; an endpoint sign containing 0 leaves
++   the piece open.
++3. Otherwise split, up to max_depth, then leave the piece open.
++
++Neighbouring open pieces are joined into one window. When every joined piece
++has the same strict sign of dp, the window is decided as in step 2 from the
++signs of p at its outer endpoints. This handles a root that moves across a
++split point as the parameters vary, where no single piece can hold it.
++
++Only a complete result claims anything. Then, for every parameter value, each
++window holds exactly one simple root in its open interior, p is nonzero at
++both window endpoints, and [lo, hi] holds no other root. An incomplete result
++returns no windows and states one ledger reason code.
++"""
++
++from dataclasses import dataclass
++
++from ._core import integer, rational, require, select, typed, work
++from .enclose import Interval, interval, point
++from .read import Sign, sign
++
++__all__ = ["RootWindow", "Roots1D", "isolate"]
++
++_STRICT = (Sign.POS, Sign.NEG)
++
++
++@dataclass(frozen=True)
++class RootWindow:
++    """lo < hi are exact rationals. slope is Sign.POS or Sign.NEG, the sign of dp."""
++    lo: object
++    hi: object
++    slope: Sign
++
++
++@dataclass(frozen=True)
++class Roots1D:
++    """complete, windows in increasing order, reason (None or a ledger code), evals."""
++    complete: bool
++    windows: tuple
++    reason: object
++    evals: int
++
++
++class _Limit(Exception):
++    pass
++
++
++class _Calls:
++    def __init__(self, backend, limit):
++        self.backend, self.limit, self.count = backend, limit, 0
++
++    def sign(self, f, x, name):
++        if self.count >= self.limit:
++            raise _Limit
++        self.count += 1
++        value = f(x)
++        typed(value, Interval, name)
++        require(value.backend == self.backend, "mixed backends")
++        return sign(value)
++
++
++def _ends(calls, p, a, b, slope):
++    """Decide a monotone stretch [a, b] from the signs of p at its endpoints."""
++    left = calls.sign(p, point(a), "p value")
++    right = calls.sign(p, point(b), "p value")
++    if left not in _STRICT or right not in _STRICT:
++        return "open"
++    if left == right:
++        return "none"
++    if (left, right) != ((Sign.NEG, Sign.POS) if slope == Sign.POS else (Sign.POS, Sign.NEG)):
++        raise ValueError("enclosures of p and dp are inconsistent")
++    return "one"
++
++
++def _pieces(calls, p, dp, a0, b0, max_depth):
++    """Yield (a, b, kind, slope) left to right; kind is none, one or open."""
++    stack = [(a0, b0, 0)]
++    while stack:
++        a, b, depth = stack.pop()
++        if calls.sign(p, interval(a, b), "p value") in _STRICT:
++            yield a, b, "none", None
++            continue
++        slope = calls.sign(dp, interval(a, b), "dp value")
++        if slope in _STRICT:
++            yield a, b, _ends(calls, p, a, b, slope), slope
++            continue
++        if depth >= max_depth:
++            yield a, b, "open", None
++            continue
++        m = (a + b) / 2
++        stack.append((m, b, depth + 1))
++        stack.append((a, m, depth + 1))
++
++
++def _join(calls, p, group):
++    """Return (window or None, reason or None) for a run of neighbouring open pieces."""
++    slopes = {slope for _, _, _, slope in group}
++    if None in slopes:
++        return None, "DEPTH"
++    if len(slopes) != 1:
++        return None, "SIGN"
++    slope, = slopes
++    a, b = group[0][0], group[-1][1]
++    kind = _ends(calls, p, a, b, slope)
++    if kind == "open":
++        return None, "SIGN"
++    return (RootWindow(a, b, slope) if kind == "one" else None), None
++
++
++def _tighten(calls, p, window, times):
++    a, b, slope = window.lo, window.hi, window.slope
++    left = Sign.NEG if slope == Sign.POS else Sign.POS
++    for _ in range(times):
++        m = (a + b) / 2
++        try:
++            s = calls.sign(p, point(m), "p value")
++        except _Limit:
++            break
++        if s not in _STRICT:
++            break
++        if s == left:
++            a = m
++        else:
++            b = m
++    return RootWindow(a, b, slope)
++
++
++def isolate(lo, hi, p, dp, *, max_depth, max_evals, tighten=0):
++    """Isolate the roots of p on [lo, hi]. See the module docstring for the contract.
++
++    p and dp map an Interval of x to an Interval. Each call of p or dp counts
++    as one evaluation, including the optional tightening, which halves each
++    window up to `tighten` times while keeping strict opposite endpoint signs.
++    Running out of evaluations during tightening keeps the result complete.
++    """
++    backend = select()
++    a0, b0 = rational(lo, backend), rational(hi, backend)
++    require(a0 < b0, "expected lo < hi")
++    integer(max_depth, "max_depth")
++    integer(max_evals, "max_evals", 1)
++    integer(tighten, "tighten")
++    require(callable(p) and callable(dp), "p and dp must be callable")
++    calls = _Calls(backend, max_evals)
++    windows, group = [], []
++    with work(backend):
++        try:
++            for piece in _pieces(calls, p, dp, a0, b0, max_depth):
++                if piece[2] == "open":
++                    group.append(piece)
++                    continue
++                if group:
++                    window, reason = _join(calls, p, group)
++                    if reason:
++                        return Roots1D(False, (), reason, calls.count)
++                    if window:
++                        windows.append(window)
++                    group = []
++                if piece[2] == "one":
++                    windows.append(RootWindow(piece[0], piece[1], piece[3]))
++            if group:
++                window, reason = _join(calls, p, group)
++                if reason:
++                    return Roots1D(False, (), reason, calls.count)
++                if window:
++                    windows.append(window)
++        except _Limit:
++            return Roots1D(False, (), "INNER_LIMIT", calls.count)
++        windows = tuple(_tighten(calls, p, w, tighten) for w in windows)
++    return Roots1D(True, windows, None, calls.count)
+diff --git a/package/geoenclosure/selftest.py b/package/geoenclosure/selftest.py
+index d34b017..2cc6967 100644
+--- a/package/geoenclosure/selftest.py
++++ b/package/geoenclosure/selftest.py
+@@ -15,7 +15,7 @@ import tempfile
+ import unittest
+ from unittest.mock import patch
+ 
+-from . import _wire, box, check, cover, enclose as en, krawczyk as k, ledger
++from . import __version__, _wire, box, check, cover, enclose as en, krawczyk as k, ledger, roots1d
+ from ._core import qtype, select
+ from .read import Sign, sign
+ 
+@@ -148,19 +148,35 @@ def _angles(backend, precision):
+         budget=1, limits="なし", precision_bits=precision)
+ 
+ _REGISTERED = {
+-    "arb": ("7f2c06c631ac45c5f18217b848c99f61b06213c48f59d7ef6e5dee89f86c8b9c",
+-            "405452914775acedd7ca908719fc294281957bbf7aa7c28f1cd2a95fda921136",
+-            "1a46c23ca7e8c1b700416f7f8c369385015df9da2a74206fa8733755caaded2f",
+-            "9984c0d5e291cf2f89e9788abbea15991ceefaba34f305935a4f12f5e77b76b0",
+-            "31686eaa49a3bf76f4ce9370645a9cdd220066ea59ea208ed2b68c3f3d778528"),
+-    "stdlib": ("ddac69dc99af82a8dc2f07c951862057f70c683a769da563da0ad337d374c444",
+-               "541232094790508a2f2cb38af0d3656c3c92d48765af42c328a67e46970cdc20",
+-               "2cee72afcfc224e7d20551e8050079438f2ef78b9c121fac6cee967a561bff3c",
+-               "62822e0d3d5b6f67f23275c82adc56c5d8c2469329c5c830e831ad1387e18ce0",
+-               "6ac41ac2c5650ada531ed80bd43c6dc19c0426eb10e447d72a6dde437378894e"),
++    # SHA-256 of each line (with its LF) of prereg/v040_selftests.jsonl, Arb first.
++    # The file is prereg/v032_selftests.jsonl with only package_version changed.
++    "arb": ("ec9978fd9534751b87f9500629b320b5439e13de28f1f340ba0297d0608ba55d",
++            "815851b62e1841ddecc8f9896fe672bdb0e7a49f89f5e82b4f4165ec8fdc4dea",
++            "20320b358dad933f8d4896daca88d857b44cf827abdc4e932a566782e19e0570",
++            "a82d39c7f9b7df46ac500611059af09461cb2c5d836706b507eb885108cb1636",
++            "ad05031dd9c2449da51524d51bbf3e8b7f7993a76feaa1e5466070bde5c8a05c"),
++    "stdlib": ("d4ca56626eb7f4e08c2702f1157be9faf4322f1599cdb9273a8965671d87556c",
++               "7deec94383812046b0b6517b429549bdb14a3059e233717c493058bf88a86943",
++               "d7a205554ff3970400f19e02310458135cc7a31f192f9932ea0bc54d594968aa",
++               "b2ef4c0a18ea37cd04adc8d11d4885fc6d4a78ad56f381d242dd5e5a3204f3df",
++               "73eae3dafb746bb73c665552f851b2042fcfcfb3e41f53853680a093cbe4dcbe"),
+ }
+ 
++_CURRENT = f'"{__version__}"'.encode()
++
++
++def _as_032(data):
++    """Ledger digests are pinned to the 0.3.2 bytes. A current ledger may differ only
++    in the header's package_version, so map it back before comparing digests."""
++    if _CURRENT == b'"0.3.2"':
++        return data
++    if data.count(_CURRENT) != 1:
++        raise AssertionError("expected one package_version string")
++    return data.replace(_CURRENT, b'"0.3.2"', 1)
++
++
+ # Complete §8 ledgers in package order (0.1.0, 0.2.0, 0.3.0, 0.3.1, 0.3.2).
++# Digests of the current ledgers use _as_032.
+ _EXAMPLE_SHA = {
+     "arb": ("15dbf4e79d18ab7188799d258e6d4a3eb10ba6e5adf6b4d20ecf4d0d6c5140e5",
+             "1957d002a21f035ac1235536529b439777655edfa3f6f3b08b170db33f9aab07",
+@@ -506,7 +522,8 @@ class Tests(unittest.TestCase):
+                 "arb": "f1f4f91c909e11dc830affc54ac1d5c827924b6f253403c0e9f02906c65df084",
+                 "stdlib": "ef73beb278a38756a35344a964f1518270083b76f83fd07e1a41012c3c520928",
+             }
+-            self.assertEqual(s.ledger_sha256, digest[self.backend])
++            self.assertEqual(sha256(_as_032(self.data.read_bytes())).hexdigest(), digest[self.backend])
++        self.assertEqual(s.ledger_sha256, sha256(self.data.read_bytes()).hexdigest())
+         r = check.verify(self.out, leaves=[0])
+         self.assertEqual(r.replay[0], ("INTERVAL_MATCH",)*6 + ("STATE_MATCH",)*6)
+         self.assertIn(b'["1","1"],["0","0"],"EXP_RANGE","LOG_DOMAIN","EXP_RANGE",'
+@@ -517,7 +534,7 @@ class Tests(unittest.TestCase):
+ 
+     def downgrade(self, minor):
+         self.rewrite(lambda raw: raw.replace(b'geoenclosure/0.3', f'geoenclosure/0.{minor}'.encode(), 1)
+-                     .replace(b'"0.3.2"', f'"0.{minor}.0"'.encode(), 1))
++                     .replace(_CURRENT, f'"0.{minor}.0"'.encode(), 1))
+         self.claims.write_bytes(self.claims.read_bytes().replace(
+             b'# GeoEnclosure 0.3', f'# GeoEnclosure 0.{minor}'.encode(), 1))
+ 
+@@ -666,7 +683,8 @@ class Tests(unittest.TestCase):
+             self.data, self.claims = self.out / "ledger.jsonl", self.out / "CLAIMS.md"
+             s = cover.run(h, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
+             if self.reference:
+-                self.assertEqual(s.ledger_sha256, digest)
++                self.assertEqual(sha256(_as_032(self.data.read_bytes())).hexdigest(), digest)
++            self.assertEqual(s.ledger_sha256, sha256(self.data.read_bytes()).hexdigest())
+             r = check.verify(self.out, leaves=[0])
+             self.assertEqual(r.replay[0], ("INTERVAL_MATCH",)*12 + ("STATE_MATCH",)*6)
+             self.assertIn(b'"TRIG_RANGE","TRIG_RANGE","TRIG_RANGE","EXP_RANGE",'
+@@ -730,13 +748,142 @@ class Tests(unittest.TestCase):
+ 
+     def test_v031_replay(self):
+         self.sample()
+-        self.rewrite(lambda raw: raw.replace(b'"0.3.2"', b'"0.3.1"', 1))
++        self.rewrite(lambda raw: raw.replace(_CURRENT, b'"0.3.1"', 1))
+         report = check.verify(self.out, leaves=range(4))
+         self.assertEqual(report.replay, {0: ("INTERVAL_MATCH",), 1: ("INTERVAL_MATCH",),
+                                          2: ("INTERVAL_MATCH",), 3: "NOT_EVALUATED"})
+         if self.reference:
+             self.assertEqual(report.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][3])
+ 
++    def test_v032_replay(self):
++        # 0.4.0 keeps reading 0.3.2 ledgers; their bytes are the pinned §8 ledger.
++        self.sample()
++        self.rewrite(lambda raw: raw.replace(_CURRENT, b'"0.3.2"', 1))
++        report = check.verify(self.out, leaves=range(4))
++        self.assertEqual(report.replay, {0: ("INTERVAL_MATCH",), 1: ("INTERVAL_MATCH",),
++                                         2: ("INTERVAL_MATCH",), 3: "NOT_EVALUATED"})
++        if self.reference:
++            self.assertEqual(report.summary.ledger_sha256, _EXAMPLE_SHA[self.backend][4])
++        self.rewrite(lambda raw: raw.replace(b'"0.3.2"', b'"0.3.9"', 1))
++        with self.assertRaisesRegex(check.CheckError, "wrong package_version"):
++            check.verify(self.out)
++
++    def test_interval_midpoint(self):
++        for x, m in ((en.interval("1/4", "3/4"), self.Q(1, 2)), (en.point("3/8"), self.Q(3, 8)),
++                     (en.interval(-2, 3), self.Q(1, 2))):
++            self.assertEqual(x.midpoint(), m)
++            self.assertIsInstance(x.midpoint(), self.Q)
++        lo, hi = en.interval("1/3", "1/2").bounds()
++        self.assertEqual(en.interval("1/3", "1/2").midpoint(), (lo + hi) / 2)
++
++    def test_powi(self):
++        x = en.interval(-2, 3)
++        self.assertEqual(en.powi(x, 0).bounds(), (1, 1))
++        self.assertEqual(en.powi(x, 1).bounds(), (-2, 3))
++        self.assertEqual(en.powi(x, 2).bounds(), (0, 9))
++        self.assertEqual(en.powi(x, 3).bounds(), (-8, 27))
++        self.assertEqual(en.powi(en.interval(-3, -2), 2).bounds(), (4, 9))
++        self.assertEqual(en.powi(en.interval(-3, -2), 3).bounds(), (-27, -8))
++        lo, hi = en.powi(en.point("1/3"), 5).bounds()
++        self.assertTrue(lo <= self.Q(1, 243) <= hi)
++        with self.assertRaises(ValueError):
++            en.powi(x, -1)
++        for bad in (True, 2.0):
++            with self.assertRaises(TypeError):
++                en.powi(x, bad)
++        with self.assertRaises(TypeError):
++            en.powi(3, 2)
++
++    def test_horner(self):
++        self.assertEqual(en.horner([1, -3, 0, 1], en.interval(0, 2)).bounds(), (-5, 3))
++        self.assertEqual(en.horner(["1/2"], en.interval(0, 2)).bounds(),
++                         (self.Q(1, 2), self.Q(1, 2)))
++        self.assertEqual(en.horner([en.point(1), en.interval(-1, 1)], en.interval(2, 3)).bounds(),
++                         (-2, 4))
++        lo, hi = en.horner(["2/9", -1, 1], en.point("1/3")).bounds()
++        self.assertTrue(lo <= 0 <= hi)
++        with self.assertRaises(ValueError):
++            en.horner([], en.point(1))
++        for bad in ([0.5], [True], "12"):
++            with self.assertRaises(TypeError):
++                en.horner(bad, en.point(1))
++
++    def test_roots1d_moving_root(self):
++        # The root c moves across the split point 1/2. No single piece holds it;
++        # the two open pieces beside 1/2 join into one window.
++        Q = self.Q
++        c = en.interval("499/1000", "501/1000")
++
++        def dp(x):
++            lo, hi = x.bounds()
++            return en.interval(-1, 2) if hi - lo > Q(1, 4) else en.point(1)
++
++        r = roots1d.isolate(0, 1, lambda x: x - c, dp, max_depth=6, max_evals=100)
++        self.assertEqual(r, roots1d.Roots1D(
++            True, (roots1d.RootWindow(Q(1, 4), Q(3, 4), Sign.POS),), None, 18))
++        r = roots1d.isolate(0, 1, lambda x: x - c, dp, max_depth=6, max_evals=100, tighten=3)
++        self.assertEqual(r.windows, (roots1d.RootWindow(Q(1, 4), Q(3, 4), Sign.POS),))
++
++    def test_roots1d_counts_and_tighten(self):
++        Q = self.Q
++        p = lambda x: x - en.point("1/3")
++        one = lambda x: en.point(1)
++        r = roots1d.isolate(0, 1, p, one, max_depth=4, max_evals=100)
++        self.assertEqual((r.complete, r.windows, r.reason, r.evals),
++                         (True, (roots1d.RootWindow(Q(0), Q(1), Sign.POS),), None, 4))
++        r = roots1d.isolate(0, 1, p, one, max_depth=4, max_evals=100, tighten=4)
++        self.assertEqual((r.windows, r.evals),
++                         ((roots1d.RootWindow(Q(5, 16), Q(3, 8), Sign.POS),), 8))
++        r = roots1d.isolate(0, 1, p, one, max_depth=4, max_evals=6, tighten=4)
++        self.assertEqual((r.complete, r.windows, r.evals),
++                         (True, (roots1d.RootWindow(Q(1, 4), Q(1, 2), Sign.POS),), 6))
++        two = roots1d.isolate(0, 1, lambda x: en.horner(["2/9", -1, 1], x),
++                              lambda x: en.horner([-1, 2], x), max_depth=8, max_evals=1000)
++        self.assertTrue(two.complete)
++        (a, b), (c, d) = ((w.lo, w.hi) for w in two.windows)
++        self.assertEqual([w.slope for w in two.windows], [Sign.NEG, Sign.POS])
++        self.assertTrue(a < Q(1, 3) < b <= c < Q(2, 3) < d)
++        none = roots1d.isolate("-1/2", "1/2", lambda x: x + en.point(1), one,
++                               max_depth=4, max_evals=10)
++        self.assertEqual((none.complete, none.windows, none.evals), (True, (), 1))
++
++    def test_roots1d_incomplete(self):
++        Q = self.Q
++        one = lambda x: en.point(1)
++        third = en.point("1/3")
++        double = roots1d.isolate(0, 1, lambda x: en.sq(x - third),
++                                 lambda x: en.point(2) * (x - third), max_depth=6, max_evals=1000)
++        self.assertEqual((double.complete, double.windows, double.reason), (False, (), "DEPTH"))
++        edge = roots1d.isolate(0, 1, lambda x: x, one, max_depth=4, max_evals=100)
++        self.assertEqual((edge.complete, edge.windows, edge.reason), (False, (), "SIGN"))
++
++        def mixed(x):
++            lo, hi = x.bounds()
++            if hi <= Q(1, 2):
++                return en.point(1)
++            return en.point(-1) if lo >= Q(1, 2) else en.interval(-1, 1)
++
++        r = roots1d.isolate(0, 1, lambda x: en.interval(-1, 1), mixed, max_depth=3, max_evals=100)
++        self.assertEqual((r.complete, r.reason), (False, "SIGN"))
++        r = roots1d.isolate(0, 1, lambda x: en.horner(["2/9", -1, 1], x),
++                            lambda x: en.horner([-1, 2], x), max_depth=8, max_evals=3)
++        self.assertEqual((r.complete, r.windows, r.reason, r.evals), (False, (), "INNER_LIMIT", 3))
++
++    def test_roots1d_errors(self):
++        p = lambda x: x - en.point("1/2")
++        one = lambda x: en.point(1)
++        with self.assertRaisesRegex(ValueError, "inconsistent"):
++            roots1d.isolate(0, 1, p, lambda x: en.point(-1), max_depth=2, max_evals=10)
++        for kwargs, error in (({"lo": 0.0}, TypeError), ({"lo": 1}, ValueError),
++                              ({"max_depth": True}, TypeError), ({"max_evals": 0}, ValueError),
++                              ({"tighten": -1}, ValueError), ({"p": lambda x: 0}, TypeError),
++                              ({"dp": None}, ValueError)):
++            args = {"lo": 0, "hi": 1, "p": p, "dp": one, "max_depth": 1, "max_evals": 5}
++            args.update(kwargs)
++            with self.subTest(kwargs=kwargs), self.assertRaises(error):
++                roots1d.isolate(args.pop("lo"), args.pop("hi"), args.pop("p"), args.pop("dp"),
++                                **args)
++
+     def test_v02_exp_log(self):
+         cover.run(self.e, lambda b: cover.UNDECIDED("SIGN"), out=self.out)
+         self.downgrade(2)
+@@ -843,7 +990,10 @@ class Tests(unittest.TestCase):
+     def test_section_8(self):
+         s = self.sample()
+         if self.reference:
+-            self.assertEqual(s.ledger_sha256, _EXAMPLE_SHA[self.backend][4])
++            self.assertEqual(sha256(_as_032(self.data.read_bytes())).hexdigest(),
++                             _EXAMPLE_SHA[self.backend][4])
++        self.assertEqual(s.ledger_sha256, sha256(self.data.read_bytes()).hexdigest())
++        self.assertIn(b'"package_version":' + _CURRENT, self.data.read_bytes())
+         self.assertEqual((s.calls, s.total.leaves, s.budget), (6, 4, 6))
+         self.assertEqual(s.claimed.leaf_fraction, self.Q(1, 2))
+         self.assertEqual(s.claimed.volume_fraction, self.Q(3, 4))
+diff --git a/package/prereg/v040_selftests.jsonl b/package/prereg/v040_selftests.jsonl
+new file mode 100644
+index 0000000..04e88b9
+--- /dev/null
++++ b/package/prereg/v040_selftests.jsonl
+@@ -0,0 +1,10 @@
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.4.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"演算の試験","axes":["x","y"],"formula":"x, y と四則・平方根の包み","probes":[["axis",0],["abs",["axis",1]],["sq",["axis",1]],["sqrtp",["q","2"]],["sqrtp",["q","1/9"]],["mul",["q","1/3"],["axis",0]],["div",["add",["axis",1],["axis",0]],["q","2"]],["hull",["axis",1],["axis",0]],["clip",["axis",0],["axis",1]],["clip",["axis",0],["range","4","5"]],["div",["axis",1],["q","0"]],["sqrtp",["neg",["q","2"]]],["sub",["clip",["axis",0],["range","4","5"]],["div",["axis",1],["q","0"]]],["add",["q","2"],["sqrtp",["neg",["q","2"]]]]]},"domain":[["0","2"],["-1","1"]],"claim":"区間と定義域外などの状態を区別して記録する。","excluded":"なし","conventions":{"boundaries":"共有面を両方に含む。","singularities":"零除算は状態として残す。"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":2,"limits":"なし","package_version":"0.4.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":32}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Exponential and logarithm","axes":["x"],"formula":"exp(x), ln(x), compositions, exact points and invalid inputs.","probes":[["exp",["axis",0]],["logp",["axis",0]],["logp",["exp",["axis",0]]],["exp",["logp",["axis",0]]],["exp",["q","0"]],["logp",["q","1"]],["exp",["q","1025"]],["logp",["range","0","1"]],["logp",["exp",["q","-1025"]]],["exp",["logp",["range","0","1"]]],["add",["exp",["q","1025"]],["logp",["range","0","1"]]],["add",["logp",["range","0","1"]],["exp",["q","1025"]]]]},"domain":[["1/2","2"]],"claim":"Enclose exp(x) and ln(x) and distinguish range and domain failures.","excluded":"なし","conventions":{"boundaries":"Both endpoints included.","singularities":"Record invalid probe inputs as states."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"0.4.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":32}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Angles in radians","axes":["x"],"formula":"sin(x), cos(x), atan(x), extrema, compositions and range errors.","probes":[["sin",["axis",0]],["cos",["range","3","4"]],["atan",["axis",0]],["cos",["axis",0]],["sin",["range","3","4"]],["sin",["neg",["axis",0]]],["cos",["range","-1","1"]],["atan",["q","2048"]],["atan",["sin",["axis",0]]],["sin",["q","0"]],["cos",["q","0"]],["atan",["q","0"]],["sin",["q","2048"]],["cos",["neg",["q","2048"]]],["atan",["cos",["neg",["q","2048"]]]],["cos",["exp",["q","2048"]]],["add",["sin",["q","2048"]],["logp",["q","0"]]],["add",["logp",["q","0"]],["cos",["neg",["q","2048"]]]]]},"domain":[["1","2"]],"claim":"Enclose the three functions and distinguish invalid inputs from intervals.","excluded":"なし","conventions":{"boundaries":"Both endpoints and all interior extrema included.","singularities":"Propagate the first probe state from left to right."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"0.4.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":4}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Angles in radians","axes":["x"],"formula":"sin(x), cos(x), atan(x), extrema, compositions and range errors.","probes":[["sin",["axis",0]],["cos",["range","3","4"]],["atan",["axis",0]],["cos",["axis",0]],["sin",["range","3","4"]],["sin",["neg",["axis",0]]],["cos",["range","-1","1"]],["atan",["q","2048"]],["atan",["sin",["axis",0]]],["sin",["q","0"]],["cos",["q","0"]],["atan",["q","0"]],["sin",["q","2048"]],["cos",["neg",["q","2048"]]],["atan",["cos",["neg",["q","2048"]]]],["cos",["exp",["q","2048"]]],["add",["sin",["q","2048"]],["logp",["q","0"]]],["add",["logp",["q","0"]],["cos",["neg",["q","2048"]]]]]},"domain":[["1","2"]],"claim":"Enclose the three functions and distinguish invalid inputs from intervals.","excluded":"なし","conventions":{"boundaries":"Both endpoints and all interior extrema included.","singularities":"Propagate the first probe state from left to right."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"0.4.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":32}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.4.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":128}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"演算の試験","axes":["x","y"],"formula":"x, y と四則・平方根の包み","probes":[["axis",0],["abs",["axis",1]],["sq",["axis",1]],["sqrtp",["q","2"]],["sqrtp",["q","1/9"]],["mul",["q","1/3"],["axis",0]],["div",["add",["axis",1],["axis",0]],["q","2"]],["hull",["axis",1],["axis",0]],["clip",["axis",0],["axis",1]],["clip",["axis",0],["range","4","5"]],["div",["axis",1],["q","0"]],["sqrtp",["neg",["q","2"]]],["sub",["clip",["axis",0],["range","4","5"]],["div",["axis",1],["q","0"]]],["add",["q","2"],["sqrtp",["neg",["q","2"]]]]]},"domain":[["0","2"],["-1","1"]],"claim":"区間と定義域外などの状態を区別して記録する。","excluded":"なし","conventions":{"boundaries":"共有面を両方に含む。","singularities":"零除算は状態として残す。"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":2,"limits":"なし","package_version":"0.4.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":32}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Exponential and logarithm","axes":["x"],"formula":"exp(x), ln(x), compositions, exact points and invalid inputs.","probes":[["exp",["axis",0]],["logp",["axis",0]],["logp",["exp",["axis",0]]],["exp",["logp",["axis",0]]],["exp",["q","0"]],["logp",["q","1"]],["exp",["q","1025"]],["logp",["range","0","1"]],["logp",["exp",["q","-1025"]]],["exp",["logp",["range","0","1"]]],["add",["exp",["q","1025"]],["logp",["range","0","1"]]],["add",["logp",["range","0","1"]],["exp",["q","1025"]]]]},"domain":[["1/2","2"]],"claim":"Enclose exp(x) and ln(x) and distinguish range and domain failures.","excluded":"なし","conventions":{"boundaries":"Both endpoints included.","singularities":"Record invalid probe inputs as states."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"0.4.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":32}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Angles in radians","axes":["x"],"formula":"sin(x), cos(x), atan(x), extrema, compositions and range errors.","probes":[["sin",["axis",0]],["cos",["range","3","4"]],["atan",["axis",0]],["cos",["axis",0]],["sin",["range","3","4"]],["sin",["neg",["axis",0]]],["cos",["range","-1","1"]],["atan",["q","2048"]],["atan",["sin",["axis",0]]],["sin",["q","0"]],["cos",["q","0"]],["atan",["q","0"]],["sin",["q","2048"]],["cos",["neg",["q","2048"]]],["atan",["cos",["neg",["q","2048"]]]],["cos",["exp",["q","2048"]]],["add",["sin",["q","2048"]],["logp",["q","0"]]],["add",["logp",["q","0"]],["cos",["neg",["q","2048"]]]]]},"domain":[["1","2"]],"claim":"Enclose the three functions and distinguish invalid inputs from intervals.","excluded":"なし","conventions":{"boundaries":"Both endpoints and all interior extrema included.","singularities":"Propagate the first probe state from left to right."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"0.4.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":4}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Angles in radians","axes":["x"],"formula":"sin(x), cos(x), atan(x), extrema, compositions and range errors.","probes":[["sin",["axis",0]],["cos",["range","3","4"]],["atan",["axis",0]],["cos",["axis",0]],["sin",["range","3","4"]],["sin",["neg",["axis",0]]],["cos",["range","-1","1"]],["atan",["q","2048"]],["atan",["sin",["axis",0]]],["sin",["q","0"]],["cos",["q","0"]],["atan",["q","0"]],["sin",["q","2048"]],["cos",["neg",["q","2048"]]],["atan",["cos",["neg",["q","2048"]]]],["cos",["exp",["q","2048"]]],["add",["sin",["q","2048"]],["logp",["q","0"]]],["add",["logp",["q","0"]],["cos",["neg",["q","2048"]]]]]},"domain":[["1","2"]],"claim":"Enclose the three functions and distinguish invalid inputs from intervals.","excluded":"なし","conventions":{"boundaries":"Both endpoints and all interior extrema included.","singularities":"Propagate the first probe state from left to right."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"0.4.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":32}
+diff --git a/package/pyproject.toml b/package/pyproject.toml
+index bbdf125..4f1ea61 100644
+--- a/package/pyproject.toml
++++ b/package/pyproject.toml
+@@ -5,7 +5,7 @@ backend-path = ["."]
+ 
+ [project]
+ name = "geoenclosure"
+-version = "0.3.2"
++version = "0.4.0"
+ requires-python = ">=3.10"
+ dependencies = []
+ description = "Diagnostic interval covers with exact rational ledgers"
+-- 
+2.43.0
+
