@@ -98,7 +98,7 @@ Neither bundle counted a value different from the answer, or any value where the
 **Rotating regular black holes.** Spacetimes obtained by putting the mass function of a spherically symmetric regular black hole into the Kerr form are widely used, through the Newman–Janis procedure or in the Gürses–Gürsey form [4, 5]. Their shadows have been studied for many models [6], and a formula for the shadow edge has been given for general m(r) [8].
 
 **The focus of this note:**
-- **Not new:** the 47° of Kerr, and the way to derive the condition for a flat line (expanding the constants of photon orbits near extremality). There is also work on the flat line of the extremal shadow beyond Kerr. For rotating black holes in a modified gravity (MOG), an analogue of the flat line appears and the critical inclination changes [14]. Near-extremal shadows and the flat line have also been studied for Kerr in a plasma [15] and for Kerr–Sen and Kerr–Newman [16]. For another quantum-corrected model (a rotating black hole of semiclassical gravity with a trace anomaly), the NHEKline has been reported to be easily disrupted by the coupling constant [10].
+- **Not new:** the 47° of Kerr, and the way to derive the condition for a flat line (expanding the constants of photon orbits near extremality). There is also work on the flat line of the extremal shadow beyond Kerr. For rotating black holes in a modified gravity (MOG), an analogue of the flat line appears and the critical inclination changes [14]. Near-extremal shadows and the flat line have also been studied for Kerr in a plasma [15] and for Kerr–Sen and Kerr–Newman [16]. For another quantum-corrected model (a rotating black hole of semiclassical gravity with a trace anomaly), the NHEKline has been reported to be easily disrupted by the coupling constant [10, §5].
 - **Prior work on the same metric:** a metric of the same form as the rotated model of this note (m(r) = r³/(r³ + ζ(r + γM))) was built by Torres [11], and Kumar–Singh–Ghosh [12] studied the size and shape of its shadow. As far as the audit saw, the tables and figures of [12] use a ≤ 0.8 and do not treat extremal spin or the flat line. For another way of rotating in asymptotic safety, Held–Gold–Eichhorn [13] rotate with an angle-dependent form and show a "dent" on the prograde edge of the shadow (they do not treat the flat line).
 - **What this note did:** counted whether the rotated 6-1 model has a flat line, with interval arithmetic over whole cells of the (w, γ) plane, with two independent bundles.
 - **What kind of experiment:** as in 6-1 to 6-3, the focus is not a physical discovery. It is an experiment in a method for mapping conditions. This time we tried whether the sign of a quantity that depends on a root of an equation (the double horizon r*) can be read over whole cells.
@@ -114,7 +114,7 @@ Neither bundle counted a value different from the answer, or any value where the
 
   r* is the positive root of E (crossing from negative to positive) at which A is largest. For r > 2, A < 0, so r* ∈ (0, 2]. k = 1 ⇔ A_sup > 0.
 - **Δ″(r*):** at E(r*) = 0, Δ″(r*) = 2r* E′(r*)/S(r*)².
-- **Flat line at extremality:** the constants of spherical photon orbits are given by the Kerr forms with Δ replaced by a general Δ(r), ξ(r) = ((r² + a²)Δ′ − 4rΔ)/(aΔ′) and η(r) = r²(16a²Δ − 16Δ² + 8rΔΔ′ − r²Δ′²)/(a²Δ′²) [8]. Letting a approach a_e from below and following orbits near r = r*, ξ gathers at ξ_h = (r*² + a_e²)/a_e and η fills (−r*⁴/a_e², η_h], where η_h = r*²(8a_e²/Δ″(r*) − r*²)/a_e². The lower end is the value at the outer horizon, and the upper end the limit moving away from the horizon. This forms the vertical line on the shadow edge. A point on the line has β² = η + a_e²c − ξ_h²c/(1 − c), which increases in η, so whether the length is positive is decided by the value Φ(c) at η = η_h. With c = cos²θ_o, a flat line of positive length is seen from angle θ_o when
+- **Flat line at extremality:** the constants of spherical photon orbits are given by the Kerr forms with Δ replaced by a general Δ(r), ξ(r) = ((r² + a²)Δ′ − 4rΔ)/(aΔ′) and η(r) = r²(16a²Δ − 16Δ² + 8rΔΔ′ − r²Δ′²)/(a²Δ′²) [8]. Letting a approach a_e from below and following orbits near r = r*, ξ tends to ξ_h = (r*² + a_e²)/a_e and η ranges over (−r*⁴/a_e², η_h], where η_h = r*²(8a_e²/Δ″(r*) − r*²)/a_e². The lower end is the value at the outer horizon, and the upper end the limit moving away from the horizon. This forms the vertical line on the shadow edge. A point on the line has β² = η + a_e²c − ξ_h²c/(1 − c), which increases in η, so whether the length is positive is decided by the value Φ(c) at η = η_h. With c = cos²θ_o, a flat line of positive length is seen from angle θ_o when
 
   Φ(c) = η_h + a_e² c − ξ_h² c/(1 − c) > 0.
 
@@ -136,7 +136,7 @@ Neither bundle counted a value different from the answer, or any value where the
 
 ## 3　The two bundles
 
-**Primary bundle (component 0.4.0, public API only, stdlib).** "Primary" is the name used throughout series 6 and has nothing to do with the sign of Φ.
+**Primary bundle (component 0.4.0, public API only, stdlib).**
 - **k:** P_A(r) = 2r² − r³ − w r − w γ has a local maximum at r₊ = (2 + √(4 − 3w))/3, and P_A(0) = −wγ ≤ 0. Hence k = 1 ⇔ P_A(r₊) > 0. The sign of P_A(r₊) is read over the whole cell.
 - **Range of r*:** since A(r) < 2r, for a lower bound a₀ of A(r₊), A < a_e² when r ≤ a₀/2. So r* lies inside [r_lo, 2], where r_lo is a negative power of 2 not exceeding a₀/2.
 - **Window for r*:** `roots1d.isolate` is applied to E and E′, and windows with E′ > 0 under complete (the mark that, for every parameter in the cell, each window holds exactly one simple root and there is no other root) are the candidates for the maximum. If there are several, the one whose enclosure of A is strictly above the others is r*. The two ends of the window are tightened by bisection as long as the sign of E at a point is certain over the whole cell (its own code).
@@ -195,7 +195,7 @@ All exit codes were 0. The tables were opened after their hashes were recorded a
 | 48 | 0 / 2 | 2 / 4 | 9 / 11 |
 | 63 | 0 / 3 | 0 / 3 | 7 / 9 |
 
-(The row j = 0 has no cell with k = 0 because, for γ ∈ [0, 1/8], the w where the horizon disappears moves from about 0.891 (γ = 1/8) to 1 (γ = 0) and crosses every cell with w ≥ 57/64. This row has no cell with k = 0 only. Cell i = 56 was undecided because of the enclosure width. The first draft said that "neither bundle could show it", which was wrong; corrected after review 2.)
+(The row j = 0 has no cell with k = 0 because, for γ ∈ [0, 1/8], the w where the horizon disappears moves from about 0.891 (γ = 1/8) to 1 (γ = 0) and crosses every cell with w ≥ 57/64. This row has no cell with k = 0 only. Cell i = 56 was undecided because of the enclosure width.)
 
 **Reasons for undecided cells:**
 - Primary bundle: main model SIGN 446 (a sign not decided within the limits), BOUNDARY 58 (different tuples in sub-cells), INNER_LIMIT 21 (a root window not decided within the limits). Check model SIGN 256, BOUNDARY 64.
@@ -216,7 +216,7 @@ All exit codes were 0. The tables were opened after their hashes were recorded a
 ## 6　What was checked
 
 - **Agreement:** in the cells counted by both, there is no conflict in the four numbers (main model 3,571, check model 3,776).
-- **Identities:** in every counted cell of the four tables, k = 0 ⇒ e = 0 and e45 ≤ e60 ≤ e90 hold.
+- **Consistency conditions:** in every counted cell of the four tables, k = 0 ⇒ e = 0 and e45 ≤ e60 ≤ e90 hold.
 - **Sealed answer:**
   - **Checking the seal:** before opening, the hashes were confirmed to match the seal (answer 58259e35…, script 8116a791…, floating-point check script c4e07941…, its output 3dec5405…, log 7ff43204…, zip 20b2c317…). The comparison script (0966c48b…) was used as committed before the results were received.
   - **Checks after making it:** the sealed answer was compared at 549 points with a separate floating-point count, with 0 mismatches.
@@ -237,7 +237,7 @@ All exit codes were 0. The tables were opened after their hashes were recorded a
 - **Completeness of the tuples:** the four tuples need not be all. Undecided cells may hold other tuples.
 - **The main model's answer:** there is no sealed answer for the main model, and agreement of two bundles is not a proof of correctness. The check model (γ = 0) does not test the terms of the model containing γ (2γw r³, −4γw r², 2γw² r and γ²w² in E, and wγ in S). Review 2 separately compared the table of boundaries by row with a floating-point computation and found no contradiction (for reference).
 - **Shared design:** the agreement and the check model test whether the implementations counted the design's Φ correctly. An error in the design's formula for Φ itself would not be found by either. The formula for Φ was checked by the Kerr values and by the two reviews (re-derivation with sympy and numerical checks).
-- **Limits of independence:** the parts added in component 0.4.0 were written by the same AI model family as the audit. The sealed answer was also made by the audit. For the main model, the checks outside the audit's family are the two bundles (§Use of AI).
+- **Limits of independence:** the parts added in component 0.4.0 were written by the same AI model family as the audit. The sealed answer was also made by the audit. For the main model, the checks outside the audit's family are the two bundles (§Use of AI). The floating-point checks of review 2 cited for reference in the text are also by the same model family as the audit.
 - **Reproducing the decisions:** the observation expressions in the primary bundle's ledgers are only the quantity deciding k; the r* window and the sign of Φ are not in the ledger. The ledger can check the subdivision, accounting and the quantity deciding k (only structure and accounting were checked in production), but checking the decisions on e requires rerunning the frozen code. The checking bundle has no ledger.
 - **Near-extremal assumptions:** the flat-line condition Φ > 0 rests on the near-extremal expansion and on assumptions about the shape of the edge (caveats of §2). The bundles counted the sign of Φ, not the shape of the edge itself.
 
@@ -264,6 +264,8 @@ A counted cell is a statement, by interval arithmetic, about all parameters in t
    - In cells containing the w = 0 edge, the enclosures widen where γ is large.
    - The primary bundle's enclosures did not tighten even in a column far from the boundaries, such as i = 22 of the check model. The cause has not been checked (to be examined for the next version).
 
+8. **Errors in drafts of the note.** In a draft, the note to the table of boundaries by row in §5 (why the row j = 0 has no cell with k = 0) wrongly said that "neither bundle could show it"; corrected after review 2. The gap 8.1 × 10⁻⁵ in §5 written as 8.5, and the wording on the supremum and maximum in §2, were also corrected after reviews.
+
 ## 9　Reproduction
 
 The package contains:
@@ -277,7 +279,7 @@ The package contains:
 ## Use of AI
 
 - **GeoEnclosure software (1.0, component 0.3.2):** made by ChatGPT (OpenAI) on the author's instructions.
-- **Parts added in component 0.4.0:** written by Claude (Anthropic). Both outside reviews were by Claude Code (Anthropic).
+- **Parts added in component 0.4.0:** written by Claude (Anthropic). Both outside reviews of component 0.4.0 were by Claude Code (Anthropic).
 - **Primary bundle:** made by Gemini (Google), given only the component zip and its documents, the design and the request.
 - **Checking bundle:** made by Muse (Meta), given only the design and the request, without seeing the component or the primary bundle.
 - **Runs on the research PC:** a separate ChatGPT (OpenAI) conversation.
