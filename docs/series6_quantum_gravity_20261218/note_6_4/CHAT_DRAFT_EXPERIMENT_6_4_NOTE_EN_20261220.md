@@ -68,8 +68,8 @@ Neither bundle counted a value different from the answer, or any value where the
 
 **What we saw (by-products of the exploration).**
 1. **Not visible at 45°.** No counted cell has e45 = 1. Among the counted cells where a flat line appears, the critical angle was never 45° or less. Nothing is said about undecided cells (306 undecided by both in the main model) (for reference: in the floating-point check of review 2, on 81 × 300 points, the critical angle was nowhere below the Kerr value 47.06°; this is not something the bundles counted). Since Φ decreases in c, a tuple gives the range of the critical angle (the angle from the spin axis beyond which the flat line is visible): between 45° and 60° for (1,1,1,0), between 60° and 90° for (1,1,0,0), and not visible even at 90° for (1,0,0,0).
-2. **It shrinks with γ.** As far as the counted cells show, the region with a flat line shrinks toward small w as γ grows (Figure 1; this is not a proof of monotonicity). In the γ ≈ 0 row, flat lines were counted up to w ≲ 0.23 at 60° and w ≲ 0.47 edge-on, but in the γ ≈ 8 row the only cells with a flat line were in the column containing Kerr (w ≤ 1/64).
-3. **A horizon, but no flat line.** Even in the γ ≈ 8 row the horizon (k = 1) is counted up to the cells with w ≤ 1/8, and it disappears for w ≥ 9/64 ≈ 0.14. So a band of the tuple (1, 0, 0, 0), where no flat line appears on the shadow edge even at extremal spin, covers a wide part of the plane (597 of the cells counted by either bundle; since every cell counted by the primary bundle was also counted by the checking bundle, this equals the checking bundle's number. It is about 62 % of the 969 cells the checking bundle counted with a horizon. This is a share of cells in the chosen plane, not a physical likelihood). In the reference Figure 2, at w = 0.1 the left edge approaches a straight line for γ = 0, but some roundness remains for γ = 9/2 even close to extremal spin.
+2. **It shrinks with γ.** As far as the counted cells show, the region with a flat line shrinks toward small w as γ grows (Figure 1; this is not a proof of monotonicity). In the row j = 0 (γ ∈ [0, 1/8]), flat lines were counted up to w ≲ 0.23 at 60° and w ≲ 0.47 edge-on, but in the row j = 63 (γ ∈ [63/8, 8]) the only cells with a flat line were in the column containing Kerr (w ≤ 1/64).
+3. **A horizon, but no flat line.** Even in the row j = 63 (γ ∈ [63/8, 8]) the horizon (k = 1) is counted up to the cells with w ≤ 1/8, and it disappears for w ≥ 9/64 ≈ 0.14. So a band of the tuple (1, 0, 0, 0), where no flat line appears on the shadow edge even at extremal spin, covers a wide part of the plane (597 of the cells counted by either bundle; since every cell counted by the primary bundle was also counted by the checking bundle, this equals the checking bundle's number. It is about 62 % of the 969 cells the checking bundle counted with a horizon. This is a share of cells in the chosen plane, not a physical likelihood). In the reference Figure 2, at w = 0.1 the left edge approaches a straight line for γ = 0, but some roundness remains for γ = 9/2 even close to extremal spin.
 4. **Only four tuples.** The tuples in the counted cells are (0,0,0,0), (1,0,0,0), (1,1,0,0) and (1,1,1,0). Along every row as w increases, and along every column as γ increases, the tuple changes in the order (1,1,1,0) → (1,1,0,0) → (1,0,0,0) → (0,0,0,0) and never goes back (an ordering seen in the counted cells only).
 
 **What we learned about the method.**
@@ -112,7 +112,7 @@ Neither bundle counted a value different from the answer, or any value where the
 
   E(r) = r⁶ − r⁵ + 2w r⁴ + (2γ − 3) w r³ + (w − 4γ) w r² + 2γ w² r + γ² w²
 
-  r* is the positive root of E where E changes from negative to positive at which A is largest. For r > 2, A < 0, so r* ∈ (0, 2]. k = 1 ⇔ A_sup > 0.
+  r* is the positive root of E (crossing from negative to positive) at which A is largest. For r > 2, A < 0, so r* ∈ (0, 2]. k = 1 ⇔ A_sup > 0.
 - **Δ″(r*):** at E(r*) = 0, Δ″(r*) = 2r* E′(r*)/S(r*)².
 - **Flat line at extremality:** the constants of spherical photon orbits are given by the Kerr forms with Δ replaced by a general Δ(r), ξ(r) = ((r² + a²)Δ′ − 4rΔ)/(aΔ′) and η(r) = r²(16a²Δ − 16Δ² + 8rΔΔ′ − r²Δ′²)/(a²Δ′²) [8]. Letting a approach a_e from below and following orbits near r = r*, ξ gathers at ξ_h = (r*² + a_e²)/a_e and η fills (−r*⁴/a_e², η_h], where η_h = r*²(8a_e²/Δ″(r*) − r*²)/a_e². The lower end is the value at the outer horizon, and the upper end the limit moving away from the horizon. This forms the vertical line on the shadow edge. A point on the line has β² = η + a_e²c − ξ_h²c/(1 − c), which increases in η, so whether the length is positive is decided by the value Φ(c) at η = η_h. With c = cos²θ_o, a flat line of positive length is seen from angle θ_o when
 
@@ -262,6 +262,7 @@ A counted cell is a statement, by interval arithmetic, about all parameters in t
    - With stdlib, passing an end point obtained from a square root directly to `roots1d.isolate` makes rational denominators blow up and the computation extremely slow.
    - The error message for the evidence grade does not say which value is accepted.
    - In cells containing the w = 0 edge, the enclosures widen where γ is large.
+   - The primary bundle's enclosures did not tighten even in a column far from the boundaries, such as i = 22 of the check model. The cause has not been checked (to be examined for the next version).
 
 ## 9　Reproduction
 
@@ -285,6 +286,7 @@ The package contains:
   - Review 1: ChatGPT 6.2 (OpenAI), which re-checked the formulas and critical values with sympy.
   - Review 2: Claude Code (Anthropic; the same model family as the audit), which checked the formulas, the boundaries and the table of boundaries by row with sympy and floating point.
   - Japanese/English check and final review: ChatGPT 6.2 (OpenAI).
+  - Japanese/English check 2: Gemini (Google; the maker of the primary bundle, so this check covers a note that includes its own bundle).
 
 Judgement and responsibility rest with the author.
 
