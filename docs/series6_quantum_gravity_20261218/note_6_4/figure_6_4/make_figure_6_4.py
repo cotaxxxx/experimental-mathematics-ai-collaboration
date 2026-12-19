@@ -68,7 +68,7 @@ for lang, t in T.items():
     ax3.set_xticks(np.arange(0, 1.01, 0.1))
     for y in (0.5, 1.5): ax3.axhline(y, color='#666', lw=0.6)
     fig.text(0.5, 0.012, t['foot'], ha='center', fontsize=8.2)
-    fig.subplots_adjust(left=0.07, right=0.98, top=0.95, bottom=0.12)
+    fig.subplots_adjust(left=0.095, right=0.98, top=0.95, bottom=0.12)
     fig.savefig(os.path.join(OUT, f'figure_6_4_{lang}.png'), dpi=130, metadata={'Software': None})
     plt.close(fig)
 print('ok')
