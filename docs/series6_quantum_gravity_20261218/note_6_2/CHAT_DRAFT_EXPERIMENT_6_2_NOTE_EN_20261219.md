@@ -82,10 +82,10 @@ Both bundles computed W from signs on the boundary, independently of how they co
    - **Index:** 1 − 1 = 0, matching W = 0.
    - **Boundary with the one-fixed-point region (upper edge of the band):** W changes from 1 to 0. Every path between the two regions therefore passes a parameter value where a fixed point lies on the box boundary.
      - **Reference computation:** in floating point, the saddle leaves the box across its upper edge G̃ = 64. At N_S = 5, for example, its G̃ is about 38, 44, 53, 60 and 71 at N_D = 5, 6, 7, 7.5 and 8.
-     - **Reading:** this edge is set by the choice of box (G̃ ≤ 64), not by fixed points being created or annihilated.
+     - **Reading:** this edge can be read as one set by the choice of box (G̃ ≤ 64), not as an edge where fixed points are created or annihilated.
    - **Boundary with the no-fixed-point region (right edge of the band):** W does not change.
      - **Reference computation:** in floating point, the two fixed points approach and disappear. At N_D = 1 their G̃ are about (0.42, 19.2), (2.29, 11.1) and (3.89, 7.54) at N_S = 9, 12 and 13, and none is found at N_S = 13.5. At N_D = 12 they are (1.30, 6.71) and (1.89, 2.87) at N_S = 27 and 30, and none is found at N_S = 31.
-     - **Reading:** the fixed point with both θ positive collides with the saddle and both disappear.
+     - **Reading:** this can be read as the fixed point with both θ positive colliding with the saddle, after which both disappear.
    - **Status of the reference computations:** not claims.
      - **Source:** a multi-start floating-point search on the audit's transcription (`chat_checks/dep_transcription_6_2.py`), independent of the bundles but not of the audit.
      - **Agreement:** an outside reviewer (see Use of AI) obtained the same values with the same transcription, and the audit recomputed them.
@@ -163,10 +163,10 @@ Let q = N_S + 2N_D − 48 (to distinguish it from the number n of fixed points).
 
 **Condition for the box:** the fixed point lies in B only if G̃* ≤ 64 (q ≤ 46 − 3π/16) and Λ̃* ∈ [−64, 15/32]. The lower bound G̃* ≥ 1/16 always holds: a fixed point with G̃* > 0 has q < 46, and q ≥ −48 in the plane, so G̃* = 12π/(46 − q) ≥ 12π/94 ≈ 0.401 > 1/16.
 
-**The sealed answer:** the audit built it from these formulas using exact signs at the four corners of each cell. A cell was left undecided if, inside it:
+**The sealed answer:** the audit built it from these formulas using exact signs at the four corners of each cell. A cell was left undecided if any of the following could happen inside it:
 - it contains the line q = 31 (147 cells);
 - it may contain the line G̃* = 64 (69 cells);
-- Λ̃* crosses the box boundary (78 cells).
+- Λ̃* may cross the box boundary (78 cells).
 
 **Types and index.** θ are the eigenvalues of the stability matrix M = ∂β/∂(G̃, Λ̃) with signs reversed.
 - **Reading the type:** from the signs of det M, tr M and the discriminant (tr M)² − 4 det M. det < 0 gives r₊₋. A negative discriminant gives c₊ or c₋ by the sign of tr. det > 0 with a positive discriminant gives r₊₊ or r₋₋ by the sign of tr.

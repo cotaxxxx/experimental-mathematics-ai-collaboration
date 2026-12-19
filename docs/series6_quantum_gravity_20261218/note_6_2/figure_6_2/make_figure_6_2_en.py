@@ -24,7 +24,7 @@ for row, (pf, cf, title) in enumerate([(sys.argv[1], sys.argv[2], 'Main (one loo
     t, cov = grids(L(pf), L(cf))
     ext = [0, 64, 0, 32]
     ax[row, 0].imshow(t, origin='lower', extent=ext, cmap=tc, vmin=0, vmax=4, aspect='auto', interpolation='nearest')
-    ax[row, 0].set_title(f'{title}: number and type of fixed points', fontsize=11)
+    ax[row, 0].set_title(f'{title}: number and type of fixed points (counted cells)', fontsize=11)
     ax[row, 1].imshow(cov, origin='lower', extent=ext, cmap=cc, vmin=0, vmax=3, aspect='auto', interpolation='nearest')
     ax[row, 1].set_title(f'{title}: which bundle counted (0 conflicts)', fontsize=11)
     for a in ax[row]:
