@@ -31,18 +31,19 @@ Contents: the note (English, with a Japanese reference translation), Figure 1 wi
 Use of AI: GeoEnclosure software by ChatGPT (OpenAI) under the author's direction; primary bundle by Gemini (Google), given only the package and its documents, the design, the request and the DEP paper; check bundle by Muse (Meta), without seeing the package or the primary bundle; research-PC runs by a separate ChatGPT conversation; design of the experiment, audit, sealed answer, comparison, post-hoc checks and drafts by Claude (Anthropic); reviews of the note by ChatGPT (OpenAI, 6.2; review 1, re-review and the English–Japanese check), Claude Code (Anthropic; review 2) and Gemini (Google; review 3, from the same AI model family as the maker of the primary bundle). Decisions and responsibility rest with the author.
 ```
 
-### Related works（1 行に識別子 1 個、5 行）
+### Related works（1 行に識別子 1 個、6 行）
 
 | 関係 | 識別子 | Scheme | Resource type |
 |---|---|---|---|
 | Is supplement to | 10.5281/zenodo.25378300（GeoEnclosure 1.0。正の束が使った部品 0.3.2 を含む） | DOI | Publication / Working paper |
+| References | 10.5281/zenodo.25415507（実験数学 6-1） | DOI | Publication / Working paper |
 | References | 10.1103/PhysRevD.89.084035（DEP 2014、文献 [1]） | DOI | Publication / Journal article |
 | References | 10.1139/cjp-2014-0574（DEP 2015、文献 [3]） | DOI | Publication / Journal article |
 | References | 10.1007/JHEP05(2017)093（Biemans–Platania–Saueressig、文献 [5]） | DOI | Publication / Journal article |
 | Is documented by | https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/tree/main/docs/series6_quantum_gravity_20261218 | URL | Other |
 
 - 文献 [2]（Reuter）、[4]（Alkofer–Saueressig）は短報に DOI を書いていない。[6]（Milnor）は本。どれも短報の文献だけに置く（5-1、5-2 と同じ扱い）。
-- 実験数学 6-1 はまだ公開していないので、関連には入れない。6-1 を公開した後に 6-2 の版を上げるかは、そのとき決める。
+- 実験数学 6-1 は 2026-12-19 に公開した（doi:10.5281/zenodo.25415507）。短報の頭書きにも 6-1 の DOI を入れ、一式を組み直した。
 - GeoEnclosure software 1.1（0.4.0）はこの実験で使っていないので、関連には入れない。
 
 ## 上げるファイル（3 個）
@@ -51,11 +52,12 @@ Use of AI: GeoEnclosure software by ChatGPT (OpenAI) under the author's directio
 
 | ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
 |---|---:|---|---|
-| `GeoEnclosure_Experiment_6-2_EN.md` | 33,126 B | `5794f90ac5cbb47777c0645fc68aa7f6ca9e5b369a489838aafc4b3ba8fd18de` | `82e7d2b3e00a890a26589ebd61a5d697` |
-| `GeoEnclosure_Experiment_6-2_package_v1.0.zip` | 1,423,862 B | `9d72c333b1492ce98c83f4e98ee12892df1c196972b3f2ac547e19b6866a2ecc` | `f1a13eb65315d0433f9f4dc61ebfa85d` |
+| `GeoEnclosure_Experiment_6-2_EN.md` | 33,134 B | `1d1d160408f7813ad00a46e410405ae7668b3ae79de904c3a59198ad9d9311ff` | `5731c5752504827473468ee989d02da7` |
+| `GeoEnclosure_Experiment_6-2_package_v1.0.zip` | 1,425,536 B | `3eb03c0f8a638c8fdbe2a78b70ded5967b4a627022a174542574db52c67adf4e` | `daa945372bc6fe43d5c1b9a92acbe559` |
 | `GeoEnclosure_Experiment_6-2_figure_1.zip` | 138,431 B | `8a5bbbff0da61cfa3f2a7a27ad9b5c1fd2e51b1fec940991be3b31a712a1d6ac` | `51e5e9b061bfd8f1194083daa93e05a4` |
 
 - 短報は一式の zip の `note/` のものと同じバイト（図へのリンクは `../figure/figure_6_2_en.png`）。下書きとの違いは、頭書きの「Version 1.0」と図へのリンクだけ。
+- 2026-12-19 20:2x JST、6-1 の公開を受けて組み直した版（頭書きに 6-1 の DOI）。図の zip は前と同じバイト。
 - 一式の zip の中身の一覧（75 ファイル）は `PACKAGE_6-2_v1.0_SHA256SUMS.txt`（74 行。zip の中はこの一覧自身 `SHA256SUMS.txt` を足して 75 ファイル）。
 - 束の zip 6 個と部品 0.3.2 の zip は、受け取ったバイトのまま入れた（ハッシュは監査の記録と一致）。DEP の論文 PDF は入れていない。
 

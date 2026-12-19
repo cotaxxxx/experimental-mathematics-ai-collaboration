@@ -5,7 +5,7 @@
 
 Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043. Related:
 - GeoEnclosure 1.0 doi:10.5281/zenodo.25378300
-- Experimental Mathematics 6-1 (not yet published)
+- Experimental Mathematics 6-1 doi:10.5281/zenodo.25415507
 
 ## Abstract
 

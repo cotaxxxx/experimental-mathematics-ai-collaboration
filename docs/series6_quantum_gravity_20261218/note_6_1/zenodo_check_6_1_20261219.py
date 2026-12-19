@@ -1,0 +1,73 @@
+# Zenodo check of 6-1 (API values, re-download, inner SHA256SUMS, DOI resolve). Run: python3 -I zenodo_check_6_1_20261219.py
+import json, hashlib, urllib.request, zipfile, time
+UA = {"User-Agent": "GeoEnclosure-check/1.0"}
+REC = {
+ "6-1": ("25415507", "25415506", [
+  ("GeoEnclosure_Experiment_6-1_EN.md", 27045, "620776cab10ae1251a52fe76226128ff99a1fb5ccbdf28b4c02674f9767b2d59", "f50a9ee0d8ae394d4dbb0caf0c5ea90a"),
+  ("GeoEnclosure_Experiment_6-1_package_v1.0.zip", 1135029, "0b43f5546df26a7a068517750cfbb348babb80f2f103c95bf8e864c9671454bf", "a815780ef31d461d19e60b399243e480"),
+  ("GeoEnclosure_Experiment_6-1_figure_1.zip", 77092, "490db742c30e39f7d2645b7876f046ad0ecc71fd606a0f380db1624c8307c1de", "19af87e6aab2a3a58057d6c7a513b611")]),
+}
+def opn(url, t=120):
+    last = None
+    for k in range(3):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=t)
+        except Exception as e:
+            last = e; time.sleep(5 * (k + 1))
+    raise last
+def inner_sums(fn):
+    z = zipfile.ZipFile(fn)
+    names = [i.filename for i in z.infolist() if not i.is_dir()]
+    sums = sorted([n for n in names if n.endswith("SHA256SUMS.txt")], key=len)[0]
+    base = sums[: -len("SHA256SUMS.txt")]
+    lines = [l for l in z.read(sums).decode().splitlines() if l.strip()]
+    bad = 0
+    for l in lines:
+        h, p = l.split(None, 1)
+        if hashlib.sha256(z.read(base + p.strip())).hexdigest() != h: bad += 1
+    return len(names), len(lines), bad
+allok = True
+for name, (rid, cid, files) in REC.items():
+    print(f"== {name}  record {rid}")
+    try:
+        with opn(f"https://zenodo.org/api/records/{rid}") as r: d = json.load(r)
+    except Exception as e:
+        print("   API NG:", e); allok = False; continue
+    m = d.get("metadata", {})
+    print("   title   :", (m.get("title") or "")[:100])
+    print("   date    :", m.get("publication_date"), "| version:", m.get("version"), "| type:", (m.get("resource_type") or {}).get("title"))
+    print("   doi     :", d.get("doi"), "| concept:", d.get("conceptdoi"))
+    print("   license :", m.get("license"), "| keywords:", len(m.get("keywords") or []), "| related:", len(m.get("related_identifiers") or []))
+    api = {f.get("key"): f for f in d.get("files", [])}
+    for fn, size, sha, md5 in files:
+        f = api.get(fn)
+        if not f:
+            print("   MISSING :", fn); allok = False; continue
+        ok = f.get("size") == size and f.get("checksum") == "md5:" + md5
+        allok &= ok
+        print("   API", "OK" if ok else "NG", ":", fn, f.get("size"), f.get("checksum"))
+        url = (f.get("links") or {}).get("self") or f"https://zenodo.org/records/{rid}/files/{fn}?download=1"
+        h, h5, n = hashlib.sha256(), hashlib.md5(), 0
+        try:
+            with opn(url, 900) as r, open(fn, "wb") as out:
+                while True:
+                    b = r.read(1 << 20)
+                    if not b: break
+                    h.update(b); h5.update(b); out.write(b); n += len(b)
+            ok = n == size and h.hexdigest() == sha and h5.hexdigest() == md5
+        except Exception as e:
+            print("      download NG:", e); allok = False; continue
+        allok &= ok
+        print("      download", "OK" if ok else "NG", n, "sha256", h.hexdigest()[:12])
+        if ok and fn.endswith("package_v1.0.zip"):
+            nf, nl, bad = inner_sums(fn)
+            allok &= bad == 0
+            print(f"      zip: files {nf}, SHA256SUMS lines {nl}, mismatches {bad}")
+    extra = set(api) - {x[0] for x in files}
+    if extra: print("   EXTRA   :", sorted(extra)); allok = False
+    for doi in (d.get("doi"), d.get("conceptdoi")):
+        try:
+            with opn("https://doi.org/" + doi) as r: print("   resolve :", doi, "->", r.status, r.geturl())
+        except Exception as e:
+            print("   resolve :", doi, "NG", e); allok = False
+print("ALL OK" if allok else "SOMETHING NG")
