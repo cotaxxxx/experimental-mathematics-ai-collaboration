@@ -1,15 +1,15 @@
-# 依頼：Claude Code へ　実験数学 6-3 の正の束（2026-12-19。渡すのは software 1.1 の公開後）
+# 依頼：Claude Code へ　実験数学 6-3 の正の束（2026-12-19）
 
-依頼：Claude（監査、記録の中では chat）。裁定：Judge、2026-12-19（設計の承認、正の束は Claude Code、部品は software 1.1 の公開後に 0.4.0）。
+依頼：Claude（監査、記録の中では chat）。裁定：Judge、2026-12-19（設計の承認、正の束は Claude Code。部品は 0.4.0 で、Zenodo には出さないまま渡す）。
 
-あなたにお願いするのは、正則ブラックホール（電荷を入れた Hayward と Bardeen）と Reissner–Nordström で、地平線・光の輪・円軌道の 6 つの数を、パラメータの区画ごとに数える**正の束**です。この束の役目は、**GeoEnclosure software 1.1（部品 0.4.0）の公開の API を使って書く**ことです。検算の束は、別の作り手が部品を見ずに別の方法で作ります。
+あなたにお願いするのは、正則ブラックホール（電荷を入れた Hayward と Bardeen）と Reissner–Nordström で、地平線・光の輪・円軌道の 6 つの数を、パラメータの区画ごとに数える**正の束**です。この束の役目は、**部品 GeoEnclosure 0.4.0 の公開の API を使って書く**ことです。検算の束は、別の作り手が部品を見ずに別の方法で作ります。
 
 あなたは部品 0.4.0 の外の査読をした系統の AI です。部品の中身を知っていても、使うのは公開の API（API.md に書かれたもの）だけにしてください。短報の「AI の利用」に、このことを書きます。
 
 ## 渡すもの
 
 - 設計書 `DESIGN_EXPERIMENT_6_3_20261219.md`（承認済み）
-- 部品の zip `GeoEnclosure_software_1.1_geoenclosure-0.4.0.zip`（SHA-256 `bf9363c23b51ff9ede65b0a669b44400984ef1f04107e8ba1dd50f322d9b29c8`、Zenodo の公開版と同じバイト）
+- 部品の zip `geoenclosure-0.4.0.zip`（SHA-256 `bf9363c23b51ff9ede65b0a669b44400984ef1f04107e8ba1dd50f322d9b29c8`）。GeoEnclosure main の commit 9be6b4d から作ったもので、Zenodo にはまだ出していない。外の査読 2 回の直しを入れ、研究 PC で自己試験 4 通りに合格した版である。
 
 ## 守ること
 
