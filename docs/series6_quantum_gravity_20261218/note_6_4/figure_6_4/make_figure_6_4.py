@@ -35,7 +35,7 @@ T = {'ja': dict(
         a='(a) 本題：数えた組（検算の束が数えた所はその値、ほかは正の束）',
         b='(b) 本題：どちらの束が数えたか',
         c='(c) 答え合わせ γ = 0（w だけで決まる）：封をした答え・正の束・検算の束',
-        lab=['地平線なし (0,0,0,0)', '地平線あり・平らな線なし (1,0,0,0)', '真横からだけ平ら (1,1,0,0)', '60° と真横から平ら (1,1,1,0)', '未決'],
+        lab=['地平線なし (0,0,0,0)', '地平線あり・90° でも平らな線なし (1,0,0,0)', '90° で平らな線あり・60° でなし (1,1,0,0)', '60° と 90° で平らな線あり・45° でなし (1,1,1,0)', '未決'],
         wl=['両方', '検算の束だけ', '正の束だけ', '両方とも未決'],
         rows=['封をした答え', '正の束', '検算の束'],
         foot='小さな四角は閉じた区画 w ∈ [i/64,(i+1)/64]、γ ∈ [j/8,(j+1)/8]。両方が数えた区画で組の食い違いは 0。45° から平らな線が見える区画はない。\n桃色の破線（c）は控えの境 w = (14√3 − 15)/16 ≈ 0.578（真横）、w ≈ 0.308（60°）、w = 1（地平線）。白は未決で、物理的な境そのものではない。'),
@@ -43,7 +43,7 @@ T = {'ja': dict(
         a='(a) Main model: counted tuple (checking bundle where it counted, else primary)',
         b='(b) Main model: which bundle counted',
         c='(c) Check model γ = 0 (depends on w only): sealed answers, primary bundle, checking bundle',
-        lab=['no horizon (0,0,0,0)', 'horizon, no flat line (1,0,0,0)', 'flat line edge-on only (1,1,0,0)', 'flat line at 60° and edge-on (1,1,1,0)', 'undecided'],
+        lab=['no horizon (0,0,0,0)', 'horizon, no flat line even at 90° (1,0,0,0)', 'flat line at 90°, not at 60° (1,1,0,0)', 'flat line at 60° and 90°, not at 45° (1,1,1,0)', 'undecided'],
         wl=['both', 'checking bundle only', 'primary bundle only', 'neither (both undecided)'],
         rows=['sealed answers', 'primary', 'checking'],
         foot='Each small square is a closed cell w ∈ [i/64,(i+1)/64], γ ∈ [j/8,(j+1)/8]. No conflicting tuple in any cell counted by both. No cell shows a flat line at 45°.\nPink dashed lines in (c): sealed boundaries w = (14√3 − 15)/16 ≈ 0.578 (edge-on), w ≈ 0.308 (60°), w = 1 (horizon). White = undecided, not a physical boundary as such.')}
