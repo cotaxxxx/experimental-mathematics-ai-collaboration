@@ -3,7 +3,7 @@
 Written by the audit (Claude) for the research PC. Standard library only. The harness never edits
 the model's code and never adds hints: it sends fixed prompts, saves every reply, runs the model's
 code only inside bwrap, and returns the run's output verbatim. Stops at the limits of the request
-(REQUEST_DIG_OLLAMA_EXPERIMENT_6_1_TRIAL_20261219.md).
+(REQUEST_DIG_OLLAMA_EXPERIMENT_6_1_TRIAL_20261219.md; v4 for trial 3: streaming, num_predict, tolerant block extraction).
 
 Usage (research PC):
   python3 ollama_trial_6_1.py --work WORKDIR --pkg EXTRACTED_GE_DIR --design DESIGN.md \
@@ -43,18 +43,52 @@ class Log:
 
 
 def chat(args, messages, log, who):
-    body = json.dumps({'model': args.model, 'messages': messages, 'stream': False,
-                       'options': {'num_ctx': args.num_ctx, 'temperature': 0.2}}).encode()
+    """Stream the reply (v4): cap its length with num_predict and keep any partial reply on timeout."""
+    body = json.dumps({'model': args.model, 'messages': messages, 'stream': True,
+                       'options': {'num_ctx': args.num_ctx, 'temperature': 0.2,
+                                   'num_predict': args.num_predict}}).encode()
     req = urllib.request.Request(args.url + '/api/chat', body, {'Content-Type': 'application/json'})
     t0 = time.time()
-    with urllib.request.urlopen(req, timeout=args.reply_timeout) as r:
-        reply = json.loads(r.read())['message']['content']
-    log.say(f'{who} ({time.time() - t0:.0f} s)', reply)
+    parts, reason = [], None
+    try:
+        with urllib.request.urlopen(req, timeout=args.reply_timeout) as r:
+            for line in r:
+                if not line.strip():
+                    continue
+                msg = json.loads(line)
+                parts.append(msg.get('message', {}).get('content', ''))
+                if msg.get('done'):
+                    reason = msg.get('done_reason')
+                    break
+                if time.time() - t0 > args.reply_timeout:
+                    raise TimeoutError('timed out')
+    except Exception as e:
+        log.say(f'{who} (PARTIAL, {time.time() - t0:.0f} s, {e!r})', ''.join(parts))
+        raise
+    reply = ''.join(parts)
+    note = ', cut at num_predict' if reason == 'length' else ''
+    log.say(f'{who} ({time.time() - t0:.0f} s{note})', reply)
     return reply
 
 
 def block(text, lang):
-    """Last fenced block of the given language (or any fence if none matches)."""
+    """Fenced block of the given language (v4: tolerant of fences nested inside it).
+
+    markdown: from the first ```markdown line to the last ``` of the reply.
+    python: from the last ```python line to the next line that is only ```.
+    Falls back to the last fenced block of any language.
+    """
+    tag = '```' + lang + '\n'
+    low = text.lower()
+    if lang == 'markdown' and tag in low:
+        start = low.index(tag) + len(tag)
+        end = text.rfind('```')
+        if end > start:
+            return text[start:end]
+    if lang == 'python' and tag in low:
+        start = low.rindex(tag) + len(tag)
+        m = re.search(r'^```\s*$', text[start:], re.M)
+        return text[start:start + m.start()] if m else text[start:]
     blocks = re.findall(r'```([A-Za-z0-9_+-]*)\n(.*?)```', text, re.S)
     hits = [b for l, b in blocks if l.lower() == lang] or [b for _, b in blocks]
     return hits[-1] if hits else None
@@ -118,6 +152,7 @@ def main():
     ap.add_argument('--model', default='qwen2.5-coder:14b'); ap.add_argument('--url', default='http://127.0.0.1:11434')
     ap.add_argument('--num-ctx', type=int, default=32768); ap.add_argument('--hours', type=float, default=8)
     ap.add_argument('--reply-timeout', type=int, default=1800); ap.add_argument('--run-timeout', type=int, default=1800)
+    ap.add_argument('--num-predict', type=int, default=8192, help='v4: cap on reply length in tokens')
     ap.add_argument('--stage-rounds', type=int, default=8); ap.add_argument('--total-rounds', type=int, default=30)
     ap.add_argument('--sandbox', choices=['bwrap', 'none'], default='bwrap')
     ap.add_argument('--hints', default=None, help='optional extra document (common mistakes sheet), added after API.md')
@@ -139,7 +174,7 @@ def main():
     est = sum(sum(1 for c in t if ord(c) < 128) / 4 + sum(1 for c in t if ord(c) >= 128) for t in docs.values())
     if est > args.num_ctx - 12000:
         sys.exit(f'documents too long for num_ctx: about {est:.0f} tokens')
-    meta = {'start': now(), 'model': args.model, 'num_ctx': args.num_ctx, 'sandbox': args.sandbox,
+    meta = {'start': now(), 'model': args.model, 'num_ctx': args.num_ctx, 'num_predict': args.num_predict, 'harness': 'v4', 'sandbox': args.sandbox,
             'docs_sha256': {n: sha(t.encode()) for n, t in docs.items()}, 'docs_tokens_estimate': round(est)}
     try:
         tags = json.loads(urllib.request.urlopen(args.url + '/api/tags', timeout=60).read())
