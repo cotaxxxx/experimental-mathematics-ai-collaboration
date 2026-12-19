@@ -460,3 +460,10 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 - 対象：`exp6_2_primary_gemini_v3_20261219.zip`、SHA-256 `6d2fd38045ea84cf556665ed462528c7eda684d92e3feadac9c9f7024ff45517`。監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_GEMINI_EXPERIMENT_6_2_PRIMARY_V3_20261219.md`。
 - 条件：Dig が研究 PC で本題 24 区画の試しを流し、(a) 例外なし (b) `verify=OK` (c) n > 0 の COUNTED が 1 つ以上、を満たすこと。満たせば、Ollama の試し 3 の後に両方の束の本番へ進む。依頼 `REQUEST_DIG_EXPERIMENT_6_2_ACCEPTANCE_AND_PRODUCTION_20261219.md`。
 - 相対幅の条件（追記 4）は登録から抜けたまま。コードの条件は監査の記録 §4 に書き、登録の補いとする。
+
+## ソフト修正版 1.1（部品 0.4.0）：作り手は chat、試験は Dig、範囲は「道具を足す」（Judge、2026-12-19 15:1x JST、「ソフト修正版1.1」とボタン「chat が今書き Dig が試す」「道具を足す」、chat の推奨どおり。範囲は推奨 3 つのうち 1 つ）
+
+- 08:0x JST の裁定（作り手は Astra、12/22 以降）を置き換える。
+- 範囲：修正記録の #1（動く根の窓 `roots1d`）、#3（多項式の評価の補助）、#7（`Interval.midpoint`）。新しい道具の説明（API.md の節、CHANGELOG、版）は道具に含める。#2・#5（誤りの文言と警告）、#4・#6（説明書）は今回入れない（修正記録では「候補」のまま）。
+- chat は部品のコードを chat の環境で流さない。試験（selftest）は Dig が研究 PC で流す。Codex の査読を付ける。
+- Zenodo に GeoEnclosure software 1.1 として出すかどうかは、試験と査読のあとで Judge が決める（取り消せないため）。
