@@ -478,3 +478,9 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## Ollama の試し 4：部品 0.4.0、説明書だけ（Judge、2026-12-19 16:1x JST、「再度ollamaでテストします」とボタン「0.4.0 の説明書だけ」、chat の推奨どおり）
 
 - 依頼 `../series6_quantum_gravity_20261218/REQUEST_DIG_OLLAMA_EXPERIMENT_6_1_TRIAL_4_GE040_20261219.md`。台本 v5。文脈は 40,960（0.4.0 の説明書が 32,768 の枠に収まらないため）。
+
+## 手元のモデル（Ollama、qwen2.5-coder 14B）の試しを区切る（Judge、2026-12-19 17:1x JST、ボタン「ここで区切る」、chat の推奨どおり）
+
+- 試し 1〜4 の監査：`../series6_quantum_gravity_20261218/ollama_trial/CHAT_AUDIT_OLLAMA_TRIAL_*`。4 回とも小さい試しに届かなかった。
+- 続けるなら、30B 級以上のモデルか、GPU のある環境で。
+- 研究 PC のモデルはメモリから降ろしてよい。
