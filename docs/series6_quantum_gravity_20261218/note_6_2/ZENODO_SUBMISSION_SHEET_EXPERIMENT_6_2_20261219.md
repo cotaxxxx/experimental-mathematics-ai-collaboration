@@ -7,7 +7,7 @@
 | 欄 | 入れる内容 |
 |---|---|
 | Resource type | Publication / Working paper |
-| Title | GeoEnclosure Experiment 6-2: Counting the Fixed Points of Asymptotically Safe Gravity Cell by Cell over the Matter Plane (N_S, N_D) ∈ [0, 64] × [0, 32] (N_V = 12) and Sorting Them by Critical-Exponent Type — Two Independent Bundles Agree in Every Cell Both Counted, and Neither Counted a Value Different from the Sealed Answer for the Perturbative Approximation |
+| Title | GeoEnclosure Experimental Mathematics 6-2: Counting the Fixed Points of Asymptotically Safe Gravity Cell by Cell over the Matter Plane (N_S, N_D) ∈ [0, 64] × [0, 32] (N_V = 12) and Sorting Them by Critical-Exponent Type — Two Independent Bundles Agree in Every Cell Both Counted, and Neither Counted a Value Different from the Sealed Answer for the Perturbative Approximation |
 | Creators | Family name Furuta、Given names Katsushi（所属 DAYBREAK、ORCID 0009-0005-3129-8043） |
 | Publication date | 公開する日（短報の頭書きは 2026-12-19。別の日に公開するなら、chat が短報と zip を作り直す） |
 | Version | 1.0 |
@@ -45,6 +45,8 @@ Use of AI: GeoEnclosure software by ChatGPT (OpenAI) under the author's directio
 - 文献 [2]（Reuter）、[4]（Alkofer–Saueressig）は短報に DOI を書いていない。[6]（Milnor）は本。どれも短報の文献だけに置く（5-1、5-2 と同じ扱い）。
 - 実験数学 6-1 は 2026-12-19 に公開した（doi:10.5281/zenodo.25415507）。短報の頭書きにも 6-1 の DOI を入れ、一式を組み直した。
 - GeoEnclosure software 1.1（0.4.0）はこの実験で使っていないので、関連には入れない。
+
+- 表題の頭は、短報（`# GeoEnclosure Experimental Mathematics 6-2`）と 6-1 の登録にそろえる。投稿票は最初「Experiment 6-2」と書いていた（chat の誤り。2026-12-19 21:0x JST、プレビューで見つけて直した）。
 
 ## 上げるファイル（3 個）
 
