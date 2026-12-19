@@ -6,9 +6,10 @@ def load(p):
         k=(int(r['i']),int(r['j']))
         d[k]=(tuple(int(r[c]) for c in ('k','e90','e60','e45')) if r['status']=='COUNTED' else None, r.get('reason',''))
     return d
-R='/home/claude/res64'; KEY='/home/claude/sealed_6_4/out/ANSWER_KEY_6_4_CHECK_GAMMA0.csv'
-P,M=load(R+'/p/cells_main.csv'),load(R+'/m/cells_main.csv')
-PC,MC,K=load(R+'/p/cells_check.csv'),load(R+'/m/cells_check.csv'),load(KEY)
+# Usage: python3 -I stats_6_4.py RESULT_DIR OUT_JSON   (RESULT_DIR holds primary_/checker_ cells CSVs and answer_key/)
+R, OUTJ = sys.argv[1], sys.argv[2]
+P,M=load(R+'/primary_cells_main.csv'),load(R+'/checker_cells_main.csv')
+PC,MC,K=load(R+'/primary_cells_check.csv'),load(R+'/checker_cells_check.csv'),load(R+'/answer_key/ANSWER_KEY_6_4_CHECK_GAMMA0.csv')
 out={}
 def col(T,i):
     vals={T[(i,j)][0] for j in range(64)}; return vals
@@ -46,6 +47,6 @@ out['main_rows_union_last1_first0']=rows
 out['main_col0_primary']=Counter(str(P[(0,j)][0]) for j in range(64))
 out['main_col0_check']=Counter(str(M[(0,j)][0]) for j in range(64))
 # main row j=0 vs check model (gamma in [0,1/8] vs gamma=0)
-json.dump(out,open('/home/claude/stats64/stats_6_4.json','w'),indent=1,default=str)
+json.dump(out,open(OUTJ,'w'),indent=1,default=str)
 print(json.dumps({k:v for k,v in out.items() if k!='main_rows_union_last1_first0' and not k.startswith('checkmodel_columns')},indent=1,default=str))
 for j in (0,8,16,24,32,40,48,56,63): print(j,rows[j])
