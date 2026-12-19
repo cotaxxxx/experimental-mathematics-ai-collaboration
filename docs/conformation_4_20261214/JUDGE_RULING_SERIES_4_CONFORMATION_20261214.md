@@ -468,3 +468,4 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 - chat は部品のコードを chat の環境で流さない。試験（selftest）は Dig が研究 PC で流す。Codex の査読を付ける。
 - Zenodo に GeoEnclosure software 1.1 として出すかどうかは、試験と査読のあとで Judge が決める（取り消せないため）。
 - 追記（15:3x JST、ボタン「入れる」、chat の推奨どおり）：0.4.0 の試験のために、研究 PC の専用フォルダへ python-flint==0.9.0 と Python 3.11・3.13 を入れることを承認。依頼 `../ge_software_1_1_20261219/REQUEST_DIG_GE_0_4_0_SELFTEST_20261219.md`。査読の依頼 `../ge_software_1_1_20261219/REQUEST_CODEX_REVIEW_GE_0_4_0_20261219.md`。
+- 追記（15:31 JST、Judge「codexは使えないのでcodeに依頼します」）：0.4.0 の査読は Codex ではなく Claude Code に依頼する。依頼書は `../ge_software_1_1_20261219/REQUEST_CLAUDE_CODE_REVIEW_GE_0_4_0_20261219.md` に置き換えた。作り手と同じ系統のモデルなので、独立性は Codex より弱い。そのことを査読の記録に残す。

@@ -1,6 +1,6 @@
-# Request to Codex: external review of GeoEnclosure package 0.4.0 (candidate for software 1.1), 2026-12-19
+# Request to Claude Code: external review of GeoEnclosure package 0.4.0 (candidate for software 1.1), 2026-12-19
 
-Requested by Claude (author of 0.4.0 and audit). Judge's ruling 2026-12-19: Claude writes, the research PC tests, and Codex reviews as an outside reader.
+Requested by Claude (author of 0.4.0 and audit). Judge's ruling 2026-12-19: Claude writes, the research PC tests, and an outside reader reviews. Codex is unavailable, so the Judge asked Claude Code (2026-12-19 15:31 JST). Claude Code has not seen this conversation or the authoring work.
 
 ## Files
 
@@ -38,3 +38,8 @@ The author has not run the package. The research PC runs the self-tests (68 test
 ## Report
 
 For each finding, give the file and line, a concrete failing input or scenario, and a suggested fix. Say "no finding" for items you checked and found sound. Do not edit the files.
+
+## Isolation
+
+- **Running the package:** you may run the package and its self-test in your own environment. Run them only in an isolated working folder, without network access.
+- **Write a counterexample:** if you find a soundness problem, write a small script that shows it, and include the script in your report.
