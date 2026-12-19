@@ -58,3 +58,22 @@
 **GeoEnclosure の手元の枝：** commit `9be6b4d`。
 
 **新しい zip：** `geoenclosure-0.4.0.zip`、SHA-256 `bf9363c23b51ff9ede65b0a669b44400984ef1f04107e8ba1dd50f322d9b29c8`（311802 バイト）。前の 2 つ（`e380f67c…`、`06e8ce2e…`）は使わない。
+
+## 研究 PC の自己試験（Dig の報告、16:08 JST 受領）：PASS
+
+- **部品：** `geoenclosure-0.4.0.zip`、`bf9363c23b51ff9ede65b0a669b44400984ef1f04107e8ba1dd50f322d9b29c8`（研究 PC で照合し、一致）。
+- **環境：** Python 3.11.18、3.13.18、python-flint 0.9.0、FLINT 3.6.0。FLINT が 3.6.0 なので、arb の固定値のバイト単位の照合も行われた。
+
+| Python | backend | 試験 | FAILURES | 終了コード | 時間 |
+|---|---|---:|---:|---:|---:|
+| 3.11.18 | stdlib | 68 | 0 | 0 | 397 ms |
+| 3.13.18 | stdlib | 68 | 0 | 0 | 395 ms |
+| 3.11.18 | arb | 68 | 0 | 0 | 377 ms |
+| 3.13.18 | arb | 68 | 0 | 0 | 407 ms |
+
+- **最初の zip（`e380f67c…`）：** 4 通りとも 68 件、失敗 0。
+- **中間の zip（`06e8ce2e…`）：** 試験の記録は確かめられていない。
+- **結果の zip：** `selftest_results_final.zip`、`ccabd77a7173428c799556abe4eda1601b01511042484eda0bf4530b529dfce3`。研究 PC の `~/ダウンロード/` にある。
+- **GeoEnclosure の main：** 三つの commit を早送りで main に入れて push した（`9be6b4d`）。タグは付けていない（chat からのタグの push は 403）。
+- **修正記録：** 1、3、7 番を「直した」に変えた。
+- **Zenodo：** まだ出していない。出すかどうかは Judge が決める。
