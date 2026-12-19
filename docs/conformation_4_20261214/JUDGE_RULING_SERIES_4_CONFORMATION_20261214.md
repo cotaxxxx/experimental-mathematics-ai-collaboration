@@ -443,3 +443,8 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 6-2 正の束（Gemini 版 2）を版 3 で直してもらう（Judge、2026-12-19 12:4x JST、ボタン「版 3 で直してもらう」、chat の推奨どおり）
 
 - 監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_GEMINI_EXPERIMENT_6_2_PRIMARY_V2_20261219.md`。本題で根のある区画が数えられていない（箱の評価の上限 800）。区画の中を分ける上限が登録とコードで違う。時間の見積もりがない。依頼 `REQUEST_GEMINI_EXPERIMENT_6_2_PRIMARY_V3_20261219.md`。研究 PC 向けの上限で試しが流せない場合は、Dig が研究 PC で流す。
+
+## 6-2 検算の束（Muse 版 3）を本番用に受け入れる（Judge、2026-12-19 12:4x JST、ボタン「受け入れる」、chat の推奨どおり）
+
+- 対象：`asymptotic-safety-6-2-check-v3.zip`、SHA-256 `a252f159e20ed928c7d41213d21f91a9a0d2e2c3f79f615d3dbce6e128c9afaf`。監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_MUSE_EXPERIMENT_6_2_CHECK_V3_20261219.md`。
+- 本番は、Gemini の正の束（版 3 以降）を受け入れたあとで、Dig が両方を研究 PC で流す。
