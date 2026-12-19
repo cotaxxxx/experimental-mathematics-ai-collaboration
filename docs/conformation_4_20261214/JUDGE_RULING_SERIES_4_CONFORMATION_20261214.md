@@ -418,3 +418,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 6-2 の設計（下書き 1）を承認。正の束は Gemini、検算の束は Muse（Judge、2026-12-19 10:0x JST、ボタン「承認する」「正：Gemini、検算：Muse」、どちらも chat の推奨どおり）
 
 - 設計 `../series6_quantum_gravity_20261218/CHAT_DRAFT_DESIGN_EXPERIMENT_6_2_20261219.md`。封 `CHAT_SEAL_EXPERIMENT_6_2_20261219.md`。突き合わせの台本 `chat_checks/compare_6_2.py`。
+
+## 6-2：控えの zip が渡った Gemini の会話は使わず、新しい会話でやり直す（Judge、2026-12-19 11:3x JST、ボタン「新しい会話でやり直す」、chat の推奨どおり）
+
+- 記録 `../series6_quantum_gravity_20261218/CHAT_SEAL_EXPERIMENT_6_2_20261219.md` の「出来事」。原因は chat の渡し方。
