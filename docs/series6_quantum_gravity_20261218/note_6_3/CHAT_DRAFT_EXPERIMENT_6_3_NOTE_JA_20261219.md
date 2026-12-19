@@ -1,5 +1,5 @@
 # GeoEnclosure 実験数学 6-3：正則ブラックホール（電荷を入れた Hayward と Bardeen）の地平線・光の輪・円軌道を、6-1 と同じ 6 つの数で区画ごとに数える — 独立した二つの束は両方が数えたすべての区画で一致し、どちらも封をした答えと違う値を数えなかった
-## 数えた区画では、どの模型にも同じ組の 4 つの帯が同じ順に現れ、電荷を入れた Hayward の数えた区画では、地平線のない 3 つの帯で a と m₋ が 1 つずつ多いこと。正の束は、Zenodo に未公開の部品 0.4.0 を公開の API だけで使って作った
+## 数えた区画では、どの模型にも同じ 4 つの帯が同じ順に現れ、電荷を入れた Hayward の数えた区画では、地平線のない 3 つの帯で a と m₋ が 1 つずつ多いこと。正の束は、Zenodo に未公開の部品 0.4.0 を公開の API だけで使って作った
 
 2026-12-19 · DAYBREAK · 下書き（chat、日本語。英語版を正本にする予定）
 
@@ -169,7 +169,7 @@ H_B は Hayward の線の H/x = x³ − 2x² + 2ℓ² と同じ形である。�
 - **部品：** GeoEnclosure の部品 0.4.0。0.3.2 に `roots1d.isolate`（1 変数の根の窓）、`Interval.midpoint`、`enclose.powi`、`enclose.horner` を足した版である。外の査読 2 回と、研究 PC での自己試験（Python 3.11・3.13 × stdlib・arb）を経た。Zenodo には出していないので、使った zip を一式に入れる。
 - **係数：** 区画のパラメータの区間で、多項式の係数を部品の区間演算で囲む。
 - **根の窓：** `roots1d.isolate` を complete のときだけ使う。complete なら、区画のどのパラメータでも、各窓に単根がちょうど一つあり、ほかに根はない。窓の両端を、端と同じ厳密な符号の点まで、端ごとに二分で縮める（自前）。
-- **0 の近く（自前の補題）：** 係数を定数項から次数の低い順に見て、最初に 0 を含まない係数の符号を s とする。それより低い次数の係数がすべて 0 を許して同じ向き（s > 0 なら 0 以上、s < 0 なら 0 以下）で、残りの部分が [0, ε] で厳密に s なら、(0, ε] で多項式は厳密に s である（ε = 2⁻⁴…2⁻²⁴）。
+- **0 の近く（自前の補題）：** 係数を定数項から次数の低い順に見て、最初に 0 を含まない係数の次数を k、符号を s とする。それより低い次数の係数がすべて 0 を許して同じ向き（s > 0 なら 0 以上、s < 0 なら 0 以下）で、k 次以上の項を x^k で割った多項式が [0, ε] で厳密に s なら、(0, ε] で多項式は厳密に s である（ε = 2⁻⁴…2⁻²⁴）。
 - **無限遠（自前の補題）：** 最高次が 1 で Σ sup|cₖ|·16^{k−n} < 1 なら、x ≥ 16 に根はない。
 - **D と C：** 地平線があれば、H のいちばん外の窓の上で P、A、M が厳密な符号をもつことを示し、その外で根を探す。C の判定では、A と P の符号を M の窓の上で直接囲むか、A（P）の窓のうち M の窓より上にあるものの数の偶奇で決める。
 - **区画の分割：** 決まらない区画は、閉じた小区画に分けて読み直す（最大 3 段、8 × 8）。すべての小区画が同じ組のときだけ数えたとする。
@@ -337,6 +337,6 @@ H_B は Hayward の線の H/x = x³ − 2x² + 2ℓ² と同じ形である。�
 [5] P. V. P. Cunha, E. Berti, C. A. R. Herdeiro, Light-ring stability for ultracompact objects, Phys. Rev. Lett. 119, 251102 (2017). doi:10.1103/PhysRevLett.119.251102, arXiv:1708.04211.
 [6] P. V. P. Cunha, C. A. R. Herdeiro, Stationary black holes and light rings, Phys. Rev. Lett. 124, 181101 (2020). doi:10.1103/PhysRevLett.124.181101, arXiv:2003.06445.
 [7] D. Pugliese, H. Quevedo, R. Ruffini, Circular motion of neutral test particles in Reissner–Nordström spacetime, Phys. Rev. D 83, 024021 (2011). doi:10.1103/PhysRevD.83.024021, arXiv:1012.5411.
-[8] T. Chiba, M. Kimura, A note on geodesics in Hayward metric, Prog. Theor. Exp. Phys. 2017, 043E01 (2017). arXiv:1701.04910.
+[8] T. Chiba, M. Kimura, A note on geodesics in the Hayward metric, Prog. Theor. Exp. Phys. 2017, 043E01 (2017). doi:10.1093/ptep/ptx037, arXiv:1701.04910.
 [9] Z. Stuchlík, J. Schee, Circular geodesic of Bardeen and Ayón-Beato–García regular black-hole and no-horizon spacetimes, Int. J. Mod. Phys. D 24, 1550020 (2015). doi:10.1142/S0218271815500200, arXiv:1501.00015（arXiv 版の題は Circular geodesics …）.
 [10] S. Murk, I. Soranidis, Light rings and causality for nonsingular ultracompact objects sourced by nonlinear electrodynamics, Phys. Rev. D 110, 044064 (2024). doi:10.1103/PhysRevD.110.044064, arXiv:2406.07957.
