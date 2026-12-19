@@ -26,7 +26,7 @@ GeoEnclosure は既存の理論から組み立てた仕事の進め方である�
 
   m(r) = r³ / (r³ + w(r + γ))、　Δ(r) = r² + a² − 2 m(r) r
 
-a = 0 で 6-1 の模型に、w = 0 で Kerr に戻る。平面 (w, γ) ∈ [0, 1] × [0, 8] を 64 × 64 の閉じた区画に分ける。区画 (i, j) は w ∈ [i/64, (i + 1)/64]、γ ∈ [j/8, (j + 1)/8]。この回し方は模型の選び方の一つで、漸近的安全性から回転した時空を導いたもの（Reuter–Tuiran [9] など）ではない。
+a = 0 で 6-1 の模型に、w = 0 で Kerr に戻る。平面 (w, γ) ∈ [0, 1] × [0, 8] を 64 × 64 の閉じた区画に分ける。区画 (i, j) は w ∈ [i/64, (i + 1)/64]、γ ∈ [j/8, (j + 1)/8]。この回し方は模型の選び方の一つで、漸近的安全性から回転した時空を導いたもの（Reuter–Tuiran [9] など）ではない。同じ形の計量は Torres が Newman–Janis の手順で作り [11]、Kumar らがその影を調べている [12]。
 
 **4 つの数.** 区画ごとに (k, e90, e60, e45) を数える。
 - **k：** 回転させる前（a = 0）に非退化な地平線があれば 1、なければ 0。等価に、正の極限の回転 a_e² > 0 があれば 1（§2）。a = 0 で地平線がちょうど二重になる境（γ = 0 の w = 1 など）は、この定義で 0 だが、その境を含む区画は未決にする。
@@ -98,10 +98,11 @@ a = 0 で 6-1 の模型に、w = 0 で Kerr に戻る。平面 (w, γ) ∈ [0, 1
 **回転する正則ブラックホール.** 球対称の正則ブラックホールの質量関数を Kerr の形に入れた時空は、Newman–Janis の手順や Gürses–Gürsey の形として広く使われる [4, 5]。その影の形は多くの模型で調べられ [6]、一般の m(r) について影の縁の式が与えられている [8]。
 
 **この短報の主眼：**
-- **新しくないこと：** Kerr の 47° と、平らな線の出る条件の導き方（極限の近くで光の軌道の定数を展開する）。また、別の量子補正の模型（トレース・アノマリーを持つ半古典重力の回転するブラックホール）で、NHEKline が結合定数で壊れやすいことが報告されている [10]。
+- **新しくないこと：** Kerr の 47° と、平らな線の出る条件の導き方（極限の近くで光の軌道の定数を展開する）。また、Kerr 以外で極限の影の平らな線を調べた研究がある。修正重力（MOG）の回転するブラックホールでは平らな線の類似物が現れ、臨界の傾きが変わる [14]。プラズマの中の Kerr [15]、Kerr–Sen と Kerr–Newman [16] でも、極限に近い影と平らな線が調べられている。別の量子補正の模型（トレース・アノマリーを持つ半古典重力の回転するブラックホール）では、NHEKline が結合定数で壊れやすいことが報告されている [10]。
+- **同じ計量の先行研究：** この短報の回した模型と同じ形の計量（m(r) = r³/(r³ + ζ(r + γM))）は Torres [11] が作り、Kumar–Singh–Ghosh [12] が影の大きさと形を調べている。監査が見た範囲では、[12] の表と図は a ≤ 0.8 で、極限の回転と平らな線は扱っていない。漸近的安全性の別の回し方では、Held–Gold–Eichhorn [13] が角度に依る形で回し、影の前進側の縁に「へこみ」が出ることを示している（平らな線は扱っていない）。
 - **本稿で行ったこと：** 6-1 の模型を回したときの平らな線の有無を、平面 (w, γ) の区画全体についての区間演算で、独立した二つの束で数えたこと。
 - **何の実験か：** 6-1〜6-3 と同じく、主眼は物理の発見ではない。条件の地図を作る方法の実験である。今回は、方程式の根（二重になった地平線 r*）に依る量の符号を、区画全体で読めるかを試した。
-- **調べの範囲：** 先行研究の調べは網羅的ではない。回転させたこの模型で、平らな線の有無をこの平面で数えた先行研究があるかどうかは確かめていない。
+- **調べの範囲：** 先行研究の調べは網羅的ではない（2026-12-20 に監査が検索した範囲）。その範囲では、回転させたこの模型で、極限の影の平らな線の有無や臨界角を調べた研究は見つからなかった。
 
 ## 2　何を測るか
 
@@ -300,3 +301,9 @@ a = 0 で 6-1 の模型に、w = 0 で Kerr に戻る。平面 (w, γ) ∈ [0, 1
 [8] N. Tsukamoto, Black hole shadow in an asymptotically flat, stationary, and axisymmetric spacetime: The Kerr–Newman and rotating regular black holes, Phys. Rev. D 97, 064021 (2018). doi:10.1103/PhysRevD.97.064021, arXiv:1708.07427.
 [9] M. Reuter, E. Tuiran, Quantum gravity effects in the Kerr spacetime, arXiv:1009.3528（雑誌の書誌は確かめていない）.
 [10] Z. Zhang, Y. Hou, M. Guo, Observational signatures of rotating black holes in the semiclassical gravity with trace anomaly, Chinese Physics C（巻・ページは確かめていない）. doi:10.1088/1674-1137/ad432b, arXiv:2305.14924.
+[11] R. Torres, Non-singular quantum improved rotating black holes and their maximal extension, arXiv:1702.03567（雑誌の書誌は確かめていない）.
+[12] R. Kumar, B. P. Singh, S. G. Ghosh, Shadow and deflection angle of rotating black hole in asymptotically safe gravity, arXiv:1904.07652（雑誌の書誌は確かめていない）.
+[13] A. Held, R. Gold, A. Eichhorn, Asymptotic safety casts its shadow, J. Cosmol. Astropart. Phys. 06 (2019) 029. doi:10.1088/1475-7516/2019/06/029, arXiv:1904.07133.
+[14] M. Guo, N. A. Obers, H. Yan, Observational signatures of near-extremal Kerr-like black holes in a modified gravity theory at the Event Horizon Telescope, Phys. Rev. D 98, 084063 (2018). doi:10.1103/PhysRevD.98.084063, arXiv:1806.05249.
+[15] H. Yan, Influence of a plasma on the observational signature of a high-spin Kerr black hole, Phys. Rev. D 99, 084050 (2019). arXiv:1903.04382.
+[16] M. Guo, S. Song, H. Yan, Observational signature of a near-extremal Kerr–Sen black hole in the heterotic string theory, Phys. Rev. D 101, 024055 (2020). arXiv:1911.04796.

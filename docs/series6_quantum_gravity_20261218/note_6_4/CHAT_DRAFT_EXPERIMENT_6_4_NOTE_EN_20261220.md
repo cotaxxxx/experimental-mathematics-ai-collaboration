@@ -26,7 +26,7 @@ This note is the fourth in series 6 (candidate theories of quantum gravity). It 
 
   m(r) = r³ / (r³ + w(r + γ)),　Δ(r) = r² + a² − 2 m(r) r
 
-At a = 0 this is the model of 6-1, and at w = 0 it is Kerr. The plane (w, γ) ∈ [0, 1] × [0, 8] is divided into 64 × 64 closed cells. Cell (i, j) is w ∈ [i/64, (i + 1)/64], γ ∈ [j/8, (j + 1)/8]. This way of rotating the model is one modelling choice; it is not a rotating spacetime derived from asymptotic safety (such as that of Reuter–Tuiran [9]).
+At a = 0 this is the model of 6-1, and at w = 0 it is Kerr. The plane (w, γ) ∈ [0, 1] × [0, 8] is divided into 64 × 64 closed cells. Cell (i, j) is w ∈ [i/64, (i + 1)/64], γ ∈ [j/8, (j + 1)/8]. This way of rotating the model is one modelling choice; it is not a rotating spacetime derived from asymptotic safety (such as that of Reuter–Tuiran [9]). A metric of the same form was built by Torres with the Newman–Janis procedure [11], and Kumar et al. studied its shadow [12].
 
 **Four numbers.** For each cell we count (k, e90, e60, e45).
 - **k:** 1 if there is a non-degenerate horizon before rotation (a = 0), otherwise 0. Equivalently, 1 if there is a positive extremal spin a_e² > 0 (§2). At the boundary where the a = 0 horizon is exactly double (such as w = 1 at γ = 0), this definition gives 0, but cells containing that boundary are left undecided.
@@ -98,10 +98,11 @@ Neither bundle counted a value different from the answer, or any value where the
 **Rotating regular black holes.** Spacetimes obtained by putting the mass function of a spherically symmetric regular black hole into the Kerr form are widely used, through the Newman–Janis procedure or in the Gürses–Gürsey form [4, 5]. Their shadows have been studied for many models [6], and a formula for the shadow edge has been given for general m(r) [8].
 
 **The focus of this note:**
-- **Not new:** the 47° of Kerr, and the way to derive the condition for a flat line (expanding the constants of photon orbits near extremality). Also, for another quantum-corrected model (a rotating black hole of semiclassical gravity with a trace anomaly), the NHEKline has been reported to be easily disrupted by the coupling constant [10].
+- **Not new:** the 47° of Kerr, and the way to derive the condition for a flat line (expanding the constants of photon orbits near extremality). There is also work on the flat line of the extremal shadow beyond Kerr. For rotating black holes in a modified gravity (MOG), an analogue of the flat line appears and the critical inclination changes [14]. Near-extremal shadows and the flat line have also been studied for Kerr in a plasma [15] and for Kerr–Sen and Kerr–Newman [16]. For another quantum-corrected model (a rotating black hole of semiclassical gravity with a trace anomaly), the NHEKline has been reported to be easily disrupted by the coupling constant [10].
+- **Prior work on the same metric:** a metric of the same form as the rotated model of this note (m(r) = r³/(r³ + ζ(r + γM))) was built by Torres [11], and Kumar–Singh–Ghosh [12] studied the size and shape of its shadow. As far as the audit saw, the tables and figures of [12] use a ≤ 0.8 and do not treat extremal spin or the flat line. For another way of rotating in asymptotic safety, Held–Gold–Eichhorn [13] rotate with an angle-dependent form and show a "dent" on the prograde edge of the shadow (they do not treat the flat line).
 - **What this note did:** counted whether the rotated 6-1 model has a flat line, with interval arithmetic over whole cells of the (w, γ) plane, with two independent bundles.
 - **What kind of experiment:** as in 6-1 to 6-3, the focus is not a physical discovery. It is an experiment in a method for mapping conditions. This time we tried whether the sign of a quantity that depends on a root of an equation (the double horizon r*) can be read over whole cells.
-- **Scope of the search:** the survey of prior work is not exhaustive. We have not checked whether prior work counted the flat line of this rotated model on this plane.
+- **Scope of the search:** the survey of prior work is not exhaustive (the audit's search on 2026-12-20). Within it, we found no work studying whether the extremal shadow of this rotated model has a flat line, or its critical angle.
 
 ## 2　What is measured
 
@@ -300,3 +301,9 @@ Judgement and responsibility rest with the author.
 [8] N. Tsukamoto, Black hole shadow in an asymptotically flat, stationary, and axisymmetric spacetime: The Kerr–Newman and rotating regular black holes, Phys. Rev. D 97, 064021 (2018). doi:10.1103/PhysRevD.97.064021, arXiv:1708.07427.
 [9] M. Reuter, E. Tuiran, Quantum gravity effects in the Kerr spacetime, arXiv:1009.3528 (journal publication not checked).
 [10] Z. Zhang, Y. Hou, M. Guo, Observational signatures of rotating black holes in the semiclassical gravity with trace anomaly, Chinese Physics C (volume and pages not checked). doi:10.1088/1674-1137/ad432b, arXiv:2305.14924.
+[11] R. Torres, Non-singular quantum improved rotating black holes and their maximal extension, arXiv:1702.03567 (journal publication not checked).
+[12] R. Kumar, B. P. Singh, S. G. Ghosh, Shadow and deflection angle of rotating black hole in asymptotically safe gravity, arXiv:1904.07652 (journal publication not checked).
+[13] A. Held, R. Gold, A. Eichhorn, Asymptotic safety casts its shadow, J. Cosmol. Astropart. Phys. 06 (2019) 029. doi:10.1088/1475-7516/2019/06/029, arXiv:1904.07133.
+[14] M. Guo, N. A. Obers, H. Yan, Observational signatures of near-extremal Kerr-like black holes in a modified gravity theory at the Event Horizon Telescope, Phys. Rev. D 98, 084063 (2018). doi:10.1103/PhysRevD.98.084063, arXiv:1806.05249.
+[15] H. Yan, Influence of a plasma on the observational signature of a high-spin Kerr black hole, Phys. Rev. D 99, 084050 (2019). arXiv:1903.04382.
+[16] M. Guo, S. Song, H. Yan, Observational signature of a near-extremal Kerr–Sen black hole in the heterotic string theory, Phys. Rev. D 101, 024055 (2020). arXiv:1911.04796.
