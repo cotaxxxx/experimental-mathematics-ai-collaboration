@@ -73,12 +73,12 @@ for c, (m, pf, cf, title, var, crit) in enumerate(lines):
     for x in crit:
         a.axvline(x, color='#e7298a', lw=0.9, ls='--')
     a.set_yticks([0.5, 1.5, 2.5])
-    a.set_yticklabels(['検算の束', '正の束', '封をした答え'] if J else ['checking', 'primary', 'sealed key'])
+    a.set_yticklabels(['検算の束', '正の束', '封をした答え'] if J else ['checking', 'primary', 'sealed answer'])
     a.set_xlabel(var); a.set_title(f'{title}\n両方の束と封をした答え（食い違い 0）' if J else f'{title}\nboth bundles and the sealed key (0 conflicts)', fontsize=11)
 note = ('桃色の破線：境の値（封をした答えを作った正確な計算による。RN は q = 1、√(9/8)、√5/2。Hayward は ℓ ≈ 0.7698、0.9509、1.2279。Bardeen は g ≈ 0.7698、0.8587、0.9563）。'
         '\n各区画は幅 5/256。6 つの数は h/p_u/p_s/a/m₊/m₋。左の図の色は、検算の束が数えた所はその値、そうでなければ正の束の値。'
         if J else
-        'Pink dashed lines: critical values from the exact computation behind the sealed key (RN q = 1, √(9/8), √5/2; Hayward ℓ ≈ 0.7698, 0.9509, 1.2279; Bardeen g ≈ 0.7698, 0.8587, 0.9563).'
+        'Pink dashed lines: critical values from the exact computation behind the sealed answer (RN q = 1, √(9/8), √5/2; Hayward ℓ ≈ 0.7698, 0.9509, 1.2279; Bardeen g ≈ 0.7698, 0.8587, 0.9563).'
         '\nCells have width 5/256. The six numbers are h/p_u/p_s/a/m₊/m₋. Left panels show the checking bundle\'s value where it counted, otherwise the primary bundle\'s.')
 fig.text(0.5, 0.012, note, ha='center', fontsize=8.5)
 plt.savefig(out, dpi=130)

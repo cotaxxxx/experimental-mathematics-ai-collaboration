@@ -64,13 +64,13 @@ A cell is **counted** only if, for every parameter in the cell, each of the six 
 
 (That the two bundles counted the same number of main cells, 3,620, is a coincidence; the sets differ by 88 cells each way.)
 
-**Check against the sealed answer.** For the three answers (the Reissner–Nordström plane, the Hayward line and the Bardeen line), the critical values can be found exactly as roots of discriminants and resultants. The audit turned them into cell-by-cell answers by exact computation and sealed them with SHA-256 values fixed before receiving either result.
+**Check against the sealed answer.** For the three answers (the Reissner–Nordström plane, the Hayward line and the Bardeen line), the critical values can be found exactly as roots of discriminants and resultants. The audit turned them into cell-by-cell answers by exact algebraic computation together with 80-digit numerical decisions with explicit margins (§2), and sealed them with SHA-256 values fixed before receiving either result.
 - **Values different from the answer, and values counted where the answer is undecided:** 0 for both bundles.
 - **Undecided where the answer counts:** on the check plane, 128 for the primary bundle and 0 for the checking bundle; on the Bardeen line, 2 for each bundle.
 - The set of check-plane cells counted by the checking bundle was exactly the set of cells counted by the answer.
 - The critical values agree with the literature: Reissner–Nordström q = 1, √(9/8), √5/2 [7]; Hayward line ℓ ≈ 0.7698, 0.9509, 1.2279 [8] ([8] writes 1.2278…); Bardeen line g ≈ 0.7698, 0.8587, 0.9563 [9].
 
-**There is no sealed answer for the main model.** The only evidence for the main model is the agreement of two bundles built separately from a shared design. Note that the design, the audit, the parts added in component 0.4.0 and the primary bundle all lean toward the same AI model family (§7).
+**There is no sealed answer for the main model.** The only evidence for the main model is the agreement of two bundles built separately from a shared design. Note that the design, the audit, the parts added in component 0.4.0 and the primary bundle all involve the same AI model family (§7).
 
 **What we saw (by-products of the exploration).**
 1. **The same four bands.** In the counted cells of the two lines and of the check plane, only the four kinds of tuple of the 6-1 main model appeared, in the same order:
@@ -103,14 +103,14 @@ A cell is **counted** only if, for every parameter in the cell, each of the six 
   - Right: which bundle counted the cell.
 - **Middle row (check model, Reissner–Nordström):** the same. The pink dashed lines are q = 1, √(9/8), √5/2.
 - **Bottom row (the two lines):** the sealed answer, the primary bundle and the checking bundle side by side. The pink dashed lines are the critical values.
-- **Colours:** the tuples of the lines and the check model are given the same colour as the main-model tuple that has one more a and one more m₋ (see the legend).
+- **Colours:** the black-hole band has the same tuple in all models. In the three horizonless bands, each tuple of the lines and the check model is given the same colour as the corresponding main-model tuple, which has one more a and one more m₋ (see the legend).
 - **Grey:** undecided cells, not physical boundaries as such. In the top and middle rows grey means undecided by both bundles; in the bottom row it means undecided in that row. A grey cell may contain a boundary, or may only have stayed undecided because of the method's limits.
 - **Disagreements:** no cell was counted by both bundles with different values.
 
 ![Figure 2](figure_6_3/figure_6_3_2_en.png)
 
 **Figure 2 (reference figure, not a claim).** The structure the charge creates just outside the centre. Drawn by the audit in binary64 floating point; not a result of the cell-wise interval computation.
-- **(a)** At ℓ = 1.1 and q = 0.5, 0.3, 0.1, f − 1 is multiplied by ℓ²/q⁴ and x is rescaled to s = x/q². The three curves nearly coincide with the q → 0 limit s²(1 − 2s)/(1 + 2s). The top of the bump of f (a static point, a) is at s = (√5 − 1)/4 ≈ 0.309, and the point where stable circular orbits end outward (m₋) is at s ≈ 0.2415.
+- **(a)** At ℓ = 1.1 and q = 0.5, 0.3, 0.1, f − 1 is multiplied by ℓ²/q⁴ and x is rescaled to s = x/q². The three curves nearly coincide with the q → 0 limit s²(1 − 2s)/(1 + 2s). The vertical lines mark the limiting positions as q → 0⁺: the top of the bump of f (a static point, a) at s = (√5 − 1)/4 ≈ 0.309, and the point where stable circular orbits end outward (m₋) at s ≈ 0.2415.
 - **(b)** At ℓ = 1.1, the figure lays out along x the region C (where circular orbits exist), the parts of C where circular orbits are stable or unstable, the static points, m₊ and m₋ (x on a log scale). A band of C near the centre that does not exist at q = 0 (the Hayward line) appears at x < 0.028 for q = 0.3, and adds one a and one m₋.
 
 ## 1　Where this note stands
@@ -135,7 +135,7 @@ These models are widely studied as phenomenological descriptions of how candidat
 - **What is new:** the main-model plane (ℓ, q) was counted by two independent bundles, with interval arithmetic over whole cells.
 - **What kind of experiment this is:** as in 6-1 and 6-2, the focus is not a physical discovery but an experiment in a method for making maps of conditions.
   - What stays the same, and what changes, when one measure is applied to a different model.
-  - Whether a tool in the unpublished component 0.4.0 fixes the weakness found in 6-1.
+  - Whether a tool in the unpublished component 0.4.0 helps address the weakness found in 6-1.
 - **Scope of the survey:** the survey of earlier work is not exhaustive. We have not checked whether earlier work has counted the geodesics of the charged Hayward model over this plane.
 
 ## 2　What is measured
@@ -277,7 +277,7 @@ All exit codes were 0. The tables were opened after their hashes had been record
 - **Boundaries:** it does not locate the band boundaries of the main model, and gives no formula for them.
 - **Completeness of tuples:** the four kinds need not be all. Undecided cells may hold other tuples.
 - **The answer for the main model:** there is no sealed answer for the main model, and agreement of two bundles is not a proof of correctness.
-- **Lean in independence:** the parts added in component 0.4.0 were written by an AI of the same model family as the audit, and the primary bundle's maker and the outside reviewers of 0.4.0 are of the same family too (§Use of AI). The sealed answer was also made by the audit. For the main model, the only check outside this family is the checking bundle.
+- **Limits of independence:** the parts added in component 0.4.0 were written by an AI of the same model family as the audit, and the primary bundle's maker and the outside reviewers of 0.4.0 are of the same family too (§Use of AI). The sealed answer was also made by the audit. For the main model, the only check outside this family is the checking bundle.
 - **Replaying decisions:** the probe expressions in the primary bundle's ledgers are the intervals of the polynomial coefficients. Root windows, the signs on them, and sub-cells are not in the ledgers. The ledgers can confirm the cell division, the tally and the coefficients, but confirming each decision requires rerunning the frozen code. The checking bundle has no ledger.
 - **The reference reading:** the reading in the Summary of where the extra a and m₋ lie comes from the audit's hand calculation and floating point (Figure 2). The bundles do not record root locations.
 
@@ -305,7 +305,7 @@ A counted cell is a statement, made by interval arithmetic, about every paramete
 5. **Adjusting the isolation on the research PC.** Inside the primary bundle's isolation, the Python installation was not visible and the run could not start. The Python installation's folder was added read-only and the run started. Writing and network were not opened. This was not a rerun of production.
 6. **Relaying the outputs.** The research PC packed the outputs into two zips, but what reached the audit was the files inside them, relayed one by one. The audit confirmed that the hashes of the 14 files received matched the research PC's report. The hashes of the zips themselves were not checked.
 7. **Component 0.4.0 was not published.** 0.4.0 was to be published on Zenodo as software 1.1, but the Judge withdrew it: if fixes kept coming, versions would pile up one after another, so it will be published later together with the fixes found in 6-3. Therefore 6-3 counted with a component that has no version on Zenodo. The zip used (SHA-256 bf9363c2…9b29c8) is included in the package.
-8. **Weaknesses of the component and material for fixes.** The `roots1d` tool in 0.4.0 fixed the weakness found in 6-1 (roots that move with the parameters and cross a bisection point). The primary bundle's maker recorded the following other gaps, which will be material for the next version:
+8. **Weaknesses of the component and material for fixes.** The `roots1d` tool in 0.4.0 helped address the weakness found in 6-1 (roots that move with the parameters and cross a bisection point). The primary bundle's maker recorded the following other gaps, which will be material for the next version:
    - **F-1:** root windows cannot be written to the ledger.
    - **F-2:** window shrinking (tighten) stops on windows whose root moves.
    - **F-3:** intervals with an end at 0 and half-infinite intervals cannot be handled.
