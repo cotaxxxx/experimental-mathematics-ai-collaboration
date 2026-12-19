@@ -59,7 +59,7 @@ An overclaim is a cell a bundle counted where the sealed answer is undecided or 
 
 The larger γ, the further the band boundaries move toward smaller w. In the check model γ = 0 the same four bands are separated at w = 1, (9 + 6√3)/16 and (3 + 2√2)/4 (§2). In the row just above γ = 9/2, cells with w ≤ 7/40 are black holes and the next two cells are undecided. The reference value w ≈ 0.204 where the horizon disappears (corresponding to the original paper's Ω_cr(9/2) ≈ 0.20) lies inside those undecided cells (§5). Bands 2 and 3 are thin. The ordering of the bands is already known for similar regular black holes (§1).
 
-**What we learn about the method.** The check bundle counted 89.8 % of the main plane and the primary bundle 75.3 %. The primary bundle counted no cell of band 2 and left all of it undecided. In its first version the primary maker relied on the package's Krawczyk test. Where a root moves with the parameters and crosses a bisection point, that test did not pass. In version 2 the maker itself switched to windows built from signs and monotonicity (§3, §8). The design also asked that ledger observations include the quantities used in decisions, but the primary ledgers hold only the cell's w and γ. The package accepts a ledger whose probes are only axes; the intent to record decision quantities did not reach a maker using the package for the first time (§8, item 5).
+**What we learn about the method.** The check bundle counted 89.8 % of the main plane and the primary bundle 75.3 %. The primary bundle counted no cell of band 2 and left all of it undecided. In its first version the primary maker relied on the package's Krawczyk test. Where a root moves with the parameters and crosses a bisection point, that test did not pass. In version 2 the maker itself switched to windows built from signs and monotonicity (§3, §8). The design also asked that the ledger probes include the quantities used in decisions, but the primary ledgers hold only the cell's w and γ. The package accepts a ledger whose probes are only axes; the intent to record decision quantities did not reach a maker using the package for the first time (§8, item 5).
 
 ![Figure 1](figure_6_1/figure_6_1_en.png)
 
@@ -228,15 +228,15 @@ On physics we claim nothing about the correctness of quantum gravity, of renorma
 
 1. **Change of maker.** The design gave the primary bundle to the AI that built the software. That maker stopped at the derivation of the polynomials because of usage limits (the derivation agreed with the design). The Judge replaced it with another AI that took no part in building the software (see Use of AI). The new maker received only the package zip with its bundled documents, the design and the request.
 2. **Primary version 1.** The method was correct, but x-intervals were always bisected at the midpoint and root windows were accepted only by the Krawczyk test. Where the range of a moving root straddled a bisection point no window formed, and 15 of 24 trial cells of the main model were undecided. The audit asked for version 2.
-3. **How the primary registration was fixed.** In version 2 the maker's workspace timed out repeatedly, so the following were decided while looking at the small trial:
+3. **How the primary registration was fixed.** In version 2, the small trials repeatedly stopped because of time limits in the maker's workspace, so the following were decided while looking at the small trial:
    - lower limits (x depth 18 → 16 → 12, evaluations 2,000 → 400, cell subdivision 3 → 2 levels per direction in the main model and 5 → 4 in the check model);
    - inheritance of signs in windows, and tightening of windows.
-   Parameters were thus tuned on the 24-cell pilot before REGISTRATION.md was frozen for the 4,096-cell production run (registration 44bce543…e860), without consulting the sealed answer. The design's "fix before computing" was applied as fixing before production.
+   Parameters were thus tuned on the 24-cell pilot before REGISTRATION.md was frozen for the 4,096-cell production run (registration 44bce543…e860), without consulting the sealed answer. The trial results were not compared with the sealed answer. The design's "fix before computing" was applied as fixing before production.
 4. **Registration text versus code.** The primary registration says the sign of the derivative is evaluated over the whole window; the code inherits the signs of the joined intervals. The claim is the same and the method stronger.
-5. **Ledger probes.** The design asked that ledger observations include the quantities used in decisions. The primary probes are only the cell's w and γ, so replaying the ledger replays the cell boxes and nothing more.
+5. **Ledger probes.** The design asked that the ledger probes include the quantities used in decisions. The primary probes are only the cell's w and γ, so replaying the ledger replays the cell boxes and nothing more.
 6. **Backend.** The design asked for trials on both stdlib and arb. The primary workspace had no python-flint, so trials ran on stdlib only, as did production.
 7. **Hand-over.** The primary maker could not export files and delivered the zip as a base64 string; the SHA-256 of the zip decoded by the audit matched the maker's report. The research PC could not attach output zips to the conversation, so the Judge passed the files individually; each SHA-256 matched the research PC's report.
-8. **Schedule.** The design scheduled production after 12/22; with the Judge's approval it ran on 12/19. The research PC, by its own practice of running one bundle at a time, first held back the check bundle; by the Judge's decision the two production runs overlapped. The design set no rule on running in parallel or in sequence, and each result came from its own isolated workspace (times in §4).
+8. **Schedule.** The design scheduled production after work resumed on 22 December; with the Judge's approval it ran on 12/19. The research PC, by its own practice of running one bundle at a time, first held back the check bundle; by the Judge's decision the two production runs overlapped. The design set no rule on running in parallel or in sequence, and each result came from its own isolated workspace (times in §4).
 
 ## 9 Reproduction
 
@@ -260,6 +260,8 @@ The package will contain:
 Judgement and responsibility rest with the author.
 
 ## References
+
+The identifiers and bibliographic details were checked by the audit through searches.
 
 1. A. Bonanno, M. Reuter, Renormalization group improved black hole spacetimes, Phys. Rev. D 62, 043008 (2000), arXiv:hep-th/0002196 (γ = 0 in §IV.F; Ω_cr(9/2) in Eq. (4.14)).
 2. A. Eichhorn, A. Held, Black holes in asymptotically safe gravity and beyond, in: Regular Black Holes: Towards a New Paradigm of Gravitational Collapse (Springer, 2023), doi:10.1007/978-981-99-1596-5_5, arXiv:2212.09495.

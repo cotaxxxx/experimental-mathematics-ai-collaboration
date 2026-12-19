@@ -23,7 +23,7 @@ T = {'ja': ['(a) 答え合わせ γ = 0、検算の束', '(b) 本題、検算の
      'en': ['(a) check model γ = 0, check bundle', '(b) main model, check bundle', '(c) main model, primary bundle',
             ['undecided', 'black hole (2,1,0,0,1,0)', 'no horizon, two light rings (0,1,1,1,1,0)',
              'no horizon, band of unstable circular orbits (0,0,0,1,1,1)', 'no horizon, all circular orbits stable (0,0,0,1,0,0)'],
-            'w', 'γ (axis only for the check model)']}[lang]
+            'w', 'γ (display axis only in panel a)']}[lang]
 fig, axs = plt.subplots(1, 3, figsize=(15, 5.4), sharey=True)
 crit = [1.0, (9 + 6 * 3 ** 0.5) / 16, (3 + 2 * 2 ** 0.5) / 4]
 for k, (ax, f) in enumerate(zip(axs, ['muse_check_cells_check.csv', 'muse_check_cells_main.csv', 'gemini_primary_main_cells.csv'])):
