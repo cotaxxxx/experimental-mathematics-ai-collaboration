@@ -35,7 +35,7 @@ for r, (pf, cf, title) in enumerate(rows):
     a0.imshow(t, origin='lower', extent=ext, cmap=tc, vmin=0, vmax=4, interpolation='nearest')
     a1.imshow(cov, origin='lower', extent=ext, cmap=cc, vmin=0, vmax=3, interpolation='nearest')
     a0.set_title(f'{title}\n6 つの数（数えた区画）' if J else f'{title}\nthe six numbers (counted cells)', fontsize=11)
-    a1.set_title(f'{title}\nどちらが数えたか（食い違い 0）' if J else f'{title}\nwhich bundle counted (0 conflicts)', fontsize=11)
+    a1.set_title(f'{title}\nどちらが数えたか（食い違い 0）' if J else f'{title}\nwhich bundle counted (0 disagreements)', fontsize=11)
     for a in (a0, a1):
         a.set_xlabel('ℓ'); a.set_ylabel('q')
         if r == 1:
@@ -74,7 +74,7 @@ for c, (m, pf, cf, title, var, crit) in enumerate(lines):
         a.axvline(x, color='#e7298a', lw=0.9, ls='--')
     a.set_yticks([0.5, 1.5, 2.5])
     a.set_yticklabels(['検算の束', '正の束', '封をした答え'] if J else ['checking', 'primary', 'sealed answer'])
-    a.set_xlabel(var); a.set_title(f'{title}\n両方の束と封をした答え（食い違い 0）' if J else f'{title}\nboth bundles and the sealed key (0 conflicts)', fontsize=11)
+    a.set_xlabel(var); a.set_title(f'{title}\n両方の束と封をした答え（食い違い 0）' if J else f'{title}\nboth bundles and the sealed answer (0 disagreements)', fontsize=11)
 note = ('桃色の破線：境の値（封をした答えを作った正確な計算による。RN は q = 1、√(9/8)、√5/2。Hayward は ℓ ≈ 0.7698、0.9509、1.2279。Bardeen は g ≈ 0.7698、0.8587、0.9563）。'
         '\n各区画は幅 5/256。6 つの数は h/p_u/p_s/a/m₊/m₋。左の図の色は、検算の束が数えた所はその値、そうでなければ正の束の値。'
         if J else

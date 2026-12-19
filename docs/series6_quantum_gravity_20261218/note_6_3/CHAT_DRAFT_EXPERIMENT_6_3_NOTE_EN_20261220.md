@@ -1,5 +1,5 @@
-# GeoEnclosure Experimental Mathematics 6-3: Counting Horizons, Light Rings and Circular Orbits of Regular Black Holes (Charged Hayward and Bardeen) Cell by Cell with the Same Six Numbers as 6-1 — Two Independent Bundles Agree in Every Cell Both Counted, and Neither Counted a Value Different from the Sealed Answer
-## In the counted cells, every model shows the same four bands in the same order, and in the counted cells of the charged Hayward model the three horizonless bands each have one more a and one more m₋. The primary bundle used only the public API of component 0.4.0, which is not published on Zenodo
+# GeoEnclosure Experimental Mathematics 6-3: Counting Horizons, Light Rings and Circular Orbits of Regular Black Holes (Charged Hayward and Bardeen) Cell by Cell with the Same Six Numbers as 6-1 — Two Independent Bundles Agree in Every Cell Both Counted, and Neither Counted a Value Different from the Sealed Answers for the Check Model and the Two Lines
+## In the counted cells, every model shows the same four bands in the same order, and in the counted cells of the charged Hayward model the three horizonless bands each have one more a and one more m₋. The primary bundle used only the public API of component 0.4.0 (not published on Zenodo)
 
 2026-12-20 · DAYBREAK · English version (authoritative)
 
@@ -50,7 +50,7 @@ A cell is **counted** only if, for every parameter in the cell, each of the six 
 
 **Results** (research PC, one run each):
 
-| | Main | Check | Hayward line | Bardeen line |
+| | Main model | Check model | Hayward line | Bardeen line |
 |---|---:|---:|---:|---:|
 | Cells | 4,096 | 4,096 | 64 | 64 |
 | Both counted | 3,532 | 3,712 | 60 | 56 |
@@ -66,14 +66,14 @@ A cell is **counted** only if, for every parameter in the cell, each of the six 
 
 **Check against the sealed answer.** For the three answers (the Reissner–Nordström plane, the Hayward line and the Bardeen line), the critical values can be found exactly as roots of discriminants and resultants. The audit turned them into cell-by-cell answers by exact algebraic computation together with 80-digit numerical decisions with explicit margins (§2), and sealed them with SHA-256 values fixed before receiving either result.
 - **Values different from the answer, and values counted where the answer is undecided:** 0 for both bundles.
-- **Undecided where the answer counts:** on the check plane, 128 for the primary bundle and 0 for the checking bundle; on the Bardeen line, 2 for each bundle.
-- The set of check-plane cells counted by the checking bundle was exactly the set of cells counted by the answer.
+- **Undecided where the answer counts:** on the check-model plane, 128 for the primary bundle and 0 for the checking bundle; on the Bardeen line, 2 for each bundle.
+- The set of check-model cells counted by the checking bundle was exactly the set of cells counted by the answer.
 - The critical values agree with the literature: Reissner–Nordström q = 1, √(9/8), √5/2 [7]; Hayward line ℓ ≈ 0.7698, 0.9509, 1.2279 [8] ([8] writes 1.2278…); Bardeen line g ≈ 0.7698, 0.8587, 0.9563 [9].
 
-**There is no sealed answer for the main model.** The only evidence for the main model is the agreement of two bundles built separately from a shared design. Note that the design, the audit, the parts added in component 0.4.0 and the primary bundle all involve the same AI model family (§7).
+**There is no sealed answer for the main model.** The only evidence for the main model is the agreement of two bundles built separately from a shared design. Note that the design, the audit, the parts added in component 0.4.0 and the primary bundle all involve the same AI model family, so they are not independent of one another (§7).
 
 **What we saw (by-products of the exploration).**
-1. **The same four bands.** In the counted cells of the two lines and of the check plane, only the four kinds of tuple of the 6-1 main model appeared, in the same order:
+1. **The same four bands.** In the counted cells of the two lines and of the check-model plane, only the four kinds of tuple of the 6-1 main model appeared, in the same order:
    - black hole (2,1,0,0,1,0)
    - no horizon, two light rings (0,1,1,1,1,0)
    - no light ring; stable circular orbits begin and then end (0,0,0,1,1,1)
@@ -93,7 +93,8 @@ A cell is **counted** only if, for every parameter in the cell, each of the six 
   - lemmas for the neighbourhood of x = 0 and for infinity
   - shrinking the two ends of a window separately
   - re-reading a cell by splitting it into sub-cells
-  - Root windows cannot be written as ledger probe expressions (probe expressions can refer only to the parameter axes).
+
+  It also found that root windows cannot be written as ledger probe expressions (probe expressions can refer only to the parameter axes).
 
 ![Figure 1](figure_6_3/figure_6_3_en.png)
 
@@ -175,7 +176,7 @@ H_B has the same form as H/x = x³ − 2x² + 2ℓ² on the Hayward line. The co
 - **Component:** GeoEnclosure component 0.4.0, which adds to 0.3.2 `roots1d.isolate` (root windows in one variable), `Interval.midpoint`, `enclose.powi` and `enclose.horner`. It went through two outside reviews and a self-test on the research PC (Python 3.11 and 3.13 × stdlib and arb). Because it is not on Zenodo, the zip used is included in the package.
 - **Coefficients:** the polynomial coefficients are enclosed over the cell's parameter intervals with the component's interval arithmetic.
 - **Root windows:** `roots1d.isolate` is used only when it reports complete. Then, for every parameter in the cell, each window holds exactly one simple root and there is no other root. The two ends of each window are shrunk separately by bisection to points with the same strict sign as the end (its own code).
-- **Near x = 0 (its own lemma):** read the coefficients from the constant term upward, and let k be the degree and s the sign of the first coefficient that excludes 0. If all lower coefficients allow 0 but point the same way (≥ 0 if s > 0, ≤ 0 if s < 0), and the polynomial made of the terms of degree k and higher divided by x^k is strictly of sign s on [0, ε], then the polynomial is strictly of sign s on (0, ε] (ε = 2⁻⁴ … 2⁻²⁴).
+- **Near x = 0 (its own lemma):** read the coefficients from the constant term upward, and let k be the degree and s the sign of the first coefficient that excludes 0. If all lower coefficients allow 0 but have the same sign as s (≥ 0 if s > 0, ≤ 0 if s < 0), and the polynomial made of the terms of degree k and higher divided by x^k is strictly of sign s on [0, ε], then the polynomial is strictly of sign s on (0, ε] (ε = 2⁻⁴ … 2⁻²⁴).
 - **Infinity (its own lemma):** if the leading coefficient is 1 and Σ sup|cₖ|·16^{k−n} < 1, there is no root at x ≥ 16.
 - **D and C:** if there is a horizon, it shows that P, A and M have strict signs on the outermost window of H, and searches for roots beyond it. For C, the signs of A and P are either enclosed directly on the window of M, or decided by the parity of the number of windows of A (or P) above the window of M.
 - **Splitting cells:** a cell that is not decided is re-read on closed sub-cells (at most 3 levels, 8 × 8). It is counted only if every sub-cell gives the same tuple.
@@ -198,7 +199,7 @@ H_B has the same form as H/x = x³ − 2x² + 2ℓ² on the Hayward line. The co
 
 **Checking bundle:** accepted at version 1.
 - The method was sound. Its design document had three arithmetic slips that do not change any conclusion (§8 item 4).
-- Small trial: it counted 15 of 24 cells of the main model, 18 of the check model, and 6 of 8 intervals on each line. Its 39 tests passed.
+- Small trial: it counted 15 of 24 cells of the main model, 18 of 24 cells of the check model, and 6 of 8 intervals on each line. Its 39 tests passed.
 
 **Primary bundle:** accepted at version 1.
 - The formulas, the lemmas, the handling of windows and the decision of C were sound.
@@ -243,16 +244,16 @@ All exit codes were 0. The tables were opened after their hashes had been record
 
 | | Sealed answer | Primary | Checking |
 |---|---|---|---|
-| Check plane: counted | 3,840 | 3,712 | 3,840 |
-| Check plane: undecided rows (j) | 0, 51, 54, 57 | 0, 50, 51, 52, 54, 57 | 0, 51, 54, 57 |
+| Check-model plane: counted | 3,840 | 3,712 | 3,840 |
+| Check-model plane: undecided rows (j) | 0, 51, 54, 57 | 0, 50, 51, 52, 54, 57 | 0, 51, 54, 57 |
 | Hayward line: undecided intervals | 0, 39, 48, 62 | 0, 39, 48, 62 | 0, 39, 48, 62 |
 | Bardeen line: undecided intervals | 0, 39, 43, 48 | 0, 39, 43, 44, 48, 49 | 0, 1, 2, 39, 43, 48 |
 
 - **Undecided cells of the sealed answer:** these are the cells containing parameter 0 and the cells containing a critical value.
 - **Agreement with the sealed answer:** wherever the sealed answer counted, each bundle that counted gave the same tuple.
-- **Values within a row:** on the check plane, neither bundle's value changed within a row (fixed q). The answer does not depend on ℓ.
+- **Values within a row:** on the check-model plane, neither bundle's value changed within a row (fixed q). The answer does not depend on ℓ.
 
-**h on the two lines:** for each bundle, h agreed on the intervals counted on both the Hayward and Bardeen lines (57 intervals for each bundle; which intervals differs between bundles).
+**h on the two lines:** for each bundle, h agreed on the intervals counted on both the Hayward and Bardeen lines (57 intervals for each bundle; which intervals they are differs between bundles).
 
 ## 6　What was checked
 
@@ -332,7 +333,7 @@ The package contains:
 - **Reviews of the note:**
   - Review 1: ChatGPT 6.2 (OpenAI), which re-checked the formulas and critical values with sympy.
   - Review 2: Gemini (Google). Its report reads as written after seeing review 1's points, so it is hard to call it independent of review 1.
-  - Japanese/English check: ChatGPT 6.2.
+  - Japanese/English checks: ChatGPT 6.2, and Claude Code (Anthropic; the same model family as the audit).
 
 Judgement and responsibility rest with the author.
 

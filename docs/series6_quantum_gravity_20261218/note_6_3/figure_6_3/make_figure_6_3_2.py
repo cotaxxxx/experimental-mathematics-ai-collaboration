@@ -29,7 +29,7 @@ a0.text(sA + 0.008, -0.045, ('f の山（f′ = 0、a）\ns = (√5 − 1)/4 ≈
 a0.text(sM - 0.008, -0.045, ('安定な円軌道が\n外向きに終わる点（m₋）\ns ≈ 0.2415\n（q → 0 の極限）' if J else 'stable circular orbits\nend outward (m₋)\ns ≈ 0.2415\n(limit q → 0)'), color='#756bb1', fontsize=9, ha='right')
 a0.axhline(0, color='0.6', lw=0.8)
 a0.set_xlabel('s = x / q²'); a0.set_ylabel('(f − 1) ℓ² / q⁴')
-a0.set_title(('(a) 中心のすぐ外の f の小さな山（x と f − 1 を q で縮めると、3 本と極限がほぼ一つの曲線に重なる）' if J else '(a) The small bump of f just outside the centre (rescaled by q, the three curves and the limit nearly coincide)'), fontsize=11)
+a0.set_title(('(a) 中心のすぐ外の f の小さな山\n（x を q² で、f − 1 を q⁴/ℓ² で割ると、3 本と極限がほぼ一つの曲線に重なる）' if J else '(a) The small bump of f just outside the centre\n(x divided by q², f − 1 by q⁴/ℓ²: the three curves and the limit nearly coincide)'), fontsize=11)
 a0.legend(fontsize=8.5, loc='lower left')
 # (b) where things sit along x, l = 1.1, q = 0 vs 0.3
 xs = np.logspace(-3.3, 1, 4000)
