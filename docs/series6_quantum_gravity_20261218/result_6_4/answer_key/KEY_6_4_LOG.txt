@@ -1,0 +1,80 @@
+candidate disc(Q) 0 factor w
+candidate res(Q, A) 1.00000000000000000000000000000 factor w - 1
+candidate res(Q, A) 0 factor w
+candidate res(Q, Dpp) 0 factor w
+candidate res(Q, Phi[0]) 0 factor w
+candidate res(Q, Phi[0]) 0.578044456622767631836515548818 factor 256*w**2 + 480*w - 363
+candidate res(Q, Phi[1]) 0 factor w
+candidate res(Q, Phi[1]) 0.308120111593239748833640722457 factor 1679616*w**4 + 1386720*w**3 - 1163195*w**2 + 223974*w - 14283
+candidate res(Q, Phi[2]) 0 factor w
+candidate res(Q, Phi[2]) 0.222397852861056930252196378408 factor 256*w**4 - 1824*w**3 + 4581*w**2 - 810*w - 27
+check 0.0 left (1, 1, 1, 0) right (1, 1, 1, 0)
+check 0.2223978528610569302521964 left (1, 1, 1, 0) right (1, 1, 1, 0)
+check 0.3081201115932397488336407 left (1, 1, 1, 0) right (1, 1, 0, 0)
+check 0.5780444566227676318365155 left (1, 1, 0, 0) right (1, 0, 0, 0)
+check 1.0 left (1, 0, 0, 0) right None
+genuine boundaries ['0.3081201115932397488336407', '0.5780444566227676318365155', '1.0']
+cell 0 COUNTED (1, 1, 1, 0)
+cell 1 COUNTED (1, 1, 1, 0)
+cell 2 COUNTED (1, 1, 1, 0)
+cell 3 COUNTED (1, 1, 1, 0)
+cell 4 COUNTED (1, 1, 1, 0)
+cell 5 COUNTED (1, 1, 1, 0)
+cell 6 COUNTED (1, 1, 1, 0)
+cell 7 COUNTED (1, 1, 1, 0)
+cell 8 COUNTED (1, 1, 1, 0)
+cell 9 COUNTED (1, 1, 1, 0)
+cell 10 COUNTED (1, 1, 1, 0)
+cell 11 COUNTED (1, 1, 1, 0)
+cell 12 COUNTED (1, 1, 1, 0)
+cell 13 COUNTED (1, 1, 1, 0)
+cell 14 COUNTED (1, 1, 1, 0)
+cell 15 COUNTED (1, 1, 1, 0)
+cell 16 COUNTED (1, 1, 1, 0)
+cell 17 COUNTED (1, 1, 1, 0)
+cell 18 COUNTED (1, 1, 1, 0)
+cell 19 UNDECIDED None
+cell 20 COUNTED (1, 1, 0, 0)
+cell 21 COUNTED (1, 1, 0, 0)
+cell 22 COUNTED (1, 1, 0, 0)
+cell 23 COUNTED (1, 1, 0, 0)
+cell 24 COUNTED (1, 1, 0, 0)
+cell 25 COUNTED (1, 1, 0, 0)
+cell 26 COUNTED (1, 1, 0, 0)
+cell 27 COUNTED (1, 1, 0, 0)
+cell 28 COUNTED (1, 1, 0, 0)
+cell 29 COUNTED (1, 1, 0, 0)
+cell 30 COUNTED (1, 1, 0, 0)
+cell 31 COUNTED (1, 1, 0, 0)
+cell 32 COUNTED (1, 1, 0, 0)
+cell 33 COUNTED (1, 1, 0, 0)
+cell 34 COUNTED (1, 1, 0, 0)
+cell 35 COUNTED (1, 1, 0, 0)
+cell 36 UNDECIDED None
+cell 37 COUNTED (1, 0, 0, 0)
+cell 38 COUNTED (1, 0, 0, 0)
+cell 39 COUNTED (1, 0, 0, 0)
+cell 40 COUNTED (1, 0, 0, 0)
+cell 41 COUNTED (1, 0, 0, 0)
+cell 42 COUNTED (1, 0, 0, 0)
+cell 43 COUNTED (1, 0, 0, 0)
+cell 44 COUNTED (1, 0, 0, 0)
+cell 45 COUNTED (1, 0, 0, 0)
+cell 46 COUNTED (1, 0, 0, 0)
+cell 47 COUNTED (1, 0, 0, 0)
+cell 48 COUNTED (1, 0, 0, 0)
+cell 49 COUNTED (1, 0, 0, 0)
+cell 50 COUNTED (1, 0, 0, 0)
+cell 51 COUNTED (1, 0, 0, 0)
+cell 52 COUNTED (1, 0, 0, 0)
+cell 53 COUNTED (1, 0, 0, 0)
+cell 54 COUNTED (1, 0, 0, 0)
+cell 55 COUNTED (1, 0, 0, 0)
+cell 56 COUNTED (1, 0, 0, 0)
+cell 57 COUNTED (1, 0, 0, 0)
+cell 58 COUNTED (1, 0, 0, 0)
+cell 59 COUNTED (1, 0, 0, 0)
+cell 60 COUNTED (1, 0, 0, 0)
+cell 61 COUNTED (1, 0, 0, 0)
+cell 62 COUNTED (1, 0, 0, 0)
+cell 63 UNDECIDED None

@@ -25,11 +25,17 @@ Judge の方針（2026-12-19）：「いろいろ試してからね」。修正�
 | 12 | 2026-12-19 | 実験 6-3、正の束 F-6 | 台帳の理由コードが決まった語だけで、自前の補題の失敗の種類や、どの多項式で止まったかが台帳に残らない | 理由コードに添える自由な短い説明の欄 | 候補 |
 | 13 | 2026-12-19 | 実験 6-3、正の束の監査 | `count.shrink` のように窓の端の符号が厳密であることに頼る使い方が、API.md §8 の約束を読まないと分からない | API.md §8 に「complete の窓の端の符号は厳密」と、使い方の例を書く | 候補 |
 
+| 14 | 2026-12-20 | 実験 6-4、正の束（Gemini） | 台帳の `probes` は閉じた式しか書けないので、方程式の根（r*）に依る量（Φ）を観測式として台帳に残せない | 「根の窓」を観測式に書ける形（窓の端と、その中で囲む式）を検討する。当面は API.md に制約として書く | 候補 |
+| 15 | 2026-12-20 | 実験 6-4、正の束（Gemini） | stdlib で `sqrtp` から得た端をそのまま `roots1d.isolate` の端に渡すと、Fraction の分母がふくらんで 6 次式の評価が極端に遅くなる（版 1 の試しが時間切れ） | API.md §8 に「端は簡単な二進有理数に丸めて渡す」と注意を書く。端を内側の二進有理数へ丸める小道具を足すことも検討 | 候補 |
+| 16 | 2026-12-20 | 実験 6-4、正の束（Gemini） | `Header(evidence_grade=...)` に DIAGNOSTIC_ONLY 以外を渡すと `ValueError: wrong evidence grade` だけが出て、受け付ける値が分からない | 誤りの文に受け付ける値（DIAGNOSTIC_ONLY）を書く | 候補 |
+| 17 | 2026-12-20 | 実験 6-4、突き合わせ | w = 0 の端を含む区画（Kerr の列）で、stdlib の囲みが γ の大きい所で広がり、正の束は 64 区画中 51 区画を未決にした（検算の束は全部数えた） | 端の多重根の近くでの囲み方（平均値形の中心の取り方、端で分ける規則）を、例として説明書に書くことを検討 | 候補 |
+
 ## 出どころのファイル
 
 - `docs/series6_quantum_gravity_20261218/GE_FINDINGS_FROM_6_1_20261219.md`（1〜4）
 - `docs/series6_quantum_gravity_20261218/ollama_trial/RECORD_OLLAMA_TRIAL_6_1_20261219.md` と `CHAT_AUDIT_OLLAMA_TRIAL_6_1_20261219.md`（5、6）、`CHAT_AUDIT_OLLAMA_TRIAL_3_6_1_20261219.md`（6 の補い、7）
 - 実験 6-3 の正の束の `SOFTWARE_FINDINGS.md`（8〜12）と、その監査 `docs/series6_quantum_gravity_20261218/CHAT_AUDIT_CLAUDE_CODE_EXPERIMENT_6_3_PRIMARY_V1_20261219.md`（13）
+- 実験 6-4 の正の束の `SOFTWARE_FINDINGS.md`（14〜16）と突き合わせの記録 `docs/series6_quantum_gravity_20261218/RECORD_EXPERIMENT_6_4_RESULT_20261220.md`（17）
 - 0.4.0 の依頼書の控え（1、2 と説明書。保留）：`docs/series6_quantum_gravity_20261218/REQUEST_ASTRA_GE_PACKAGE_0_4_0_20261219.md`
 
 ## 書き足し方

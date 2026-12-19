@@ -1,0 +1,2 @@
+{"model": "main", "mode": "prod", "elapsed_sec": 202.1750520169735, "counted": 3571, "undecided": 525, "calls": 22013, "budget": 500000, "ledger_sha256": "4a31b413260b02a4e52d3572bedfed14ae675e3c4409f38048d417db988915c4", "verify_ok": true}
+{"model": "check", "mode": "prod", "elapsed_sec": 0.9878768960479647, "counted": 3776, "undecided": 320, "calls": 209, "budget": 500000, "ledger_sha256": "16e487d8fe45de8831dc8f7a3be84ab93661c6ae238cb6e84d7dff33b4b68ae8", "verify_ok": true}

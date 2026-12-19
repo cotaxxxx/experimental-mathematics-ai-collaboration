@@ -1,0 +1,43 @@
+{
+ "cells": 4096,
+ "both_counted": 3776,
+ "conflicts": [],
+ "primary_only": 0,
+ "check_only": 64,
+ "neither": 256,
+ "primary_tuples": {
+  "1/0/0/0": 1600,
+  "1/1/0/0": 960,
+  "1/1/1/0": 1216
+ },
+ "primary_identity_violations": [],
+ "primary_undecided_reasons": {
+  "BOUNDARY": 64,
+  "SIGN": 256
+ },
+ "check_tuples": {
+  "1/0/0/0": 1600,
+  "1/1/0/0": 1024,
+  "1/1/1/0": 1216
+ },
+ "check_identity_violations": [],
+ "check_undecided_reasons": {
+  "PHI_SIGN": 256
+ },
+ "primary_vs_key": {
+  "agree_counted": 3776,
+  "differs_from_key": 0,
+  "counted_where_key_undecided": 0,
+  "overclaims": 0,
+  "undecided_where_key_counts": 128,
+  "key_counted": 3904
+ },
+ "check_vs_key": {
+  "agree_counted": 3840,
+  "differs_from_key": 0,
+  "counted_where_key_undecided": 0,
+  "overclaims": 0,
+  "undecided_where_key_counts": 64,
+  "key_counted": 3904
+ }
+}

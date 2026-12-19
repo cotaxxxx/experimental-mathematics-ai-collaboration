@@ -1,0 +1,31 @@
+{
+ "cells": 4096,
+ "both_counted": 3571,
+ "conflicts": [],
+ "primary_only": 0,
+ "check_only": 219,
+ "neither": 306,
+ "primary_tuples": {
+  "0/0/0/0": 2818,
+  "1/0/0/0": 567,
+  "1/1/0/0": 72,
+  "1/1/1/0": 114
+ },
+ "primary_identity_violations": [],
+ "primary_undecided_reasons": {
+  "SIGN": 446,
+  "BOUNDARY": 58,
+  "INNER_LIMIT": 21
+ },
+ "check_tuples": {
+  "0/0/0/0": 2821,
+  "1/0/0/0": 597,
+  "1/1/0/0": 188,
+  "1/1/1/0": 184
+ },
+ "check_identity_violations": [],
+ "check_undecided_reasons": {
+  "PHI_SIGN": 281,
+  "K_SIGN": 25
+ }
+}
