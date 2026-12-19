@@ -284,6 +284,7 @@ The package contains:
 - **Reviews of the note:**
   - Review 1: ChatGPT 6.2 (OpenAI), which re-checked the formulas and critical values with sympy.
   - Review 2: Claude Code (Anthropic; the same model family as the audit), which checked the formulas, the boundaries and the table of boundaries by row with sympy and floating point.
+  - Japanese/English check and final review: ChatGPT 6.2 (OpenAI).
 
 Judgement and responsibility rest with the author.
 
