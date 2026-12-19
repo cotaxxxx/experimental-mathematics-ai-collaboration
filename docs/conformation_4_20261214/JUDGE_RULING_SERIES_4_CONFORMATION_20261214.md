@@ -439,3 +439,7 @@ Codex の査読で本題の数の式 N = ⌈(Lw + φ)/π⌉ が示され（chat 
 ## 6-2 検算の束（Muse 版 2）を版 3 で直してもらう（Judge、2026-12-19 12:1x JST、ボタン「版 3 で直してもらう」、chat の推奨どおり）
 
 - 監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_MUSE_EXPERIMENT_6_2_CHECK_V2_20261219.md`。頼んだ直しは正しい。同じ種類の穴（Krawczyk の写しの中心と半幅の丸め）が残っていた。版 1 の監査での見落とし。依頼 `REQUEST_MUSE_EXPERIMENT_6_2_CHECK_V3_20261219.md`。
+
+## 6-2 正の束（Gemini 版 2）を版 3 で直してもらう（Judge、2026-12-19 12:4x JST、ボタン「版 3 で直してもらう」、chat の推奨どおり）
+
+- 監査 `../series6_quantum_gravity_20261218/CHAT_AUDIT_GEMINI_EXPERIMENT_6_2_PRIMARY_V2_20261219.md`。本題で根のある区画が数えられていない（箱の評価の上限 800）。区画の中を分ける上限が登録とコードで違う。時間の見積もりがない。依頼 `REQUEST_GEMINI_EXPERIMENT_6_2_PRIMARY_V3_20261219.md`。研究 PC 向けの上限で試しが流せない場合は、Dig が研究 PC で流す。
