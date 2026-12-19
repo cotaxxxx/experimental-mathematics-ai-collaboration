@@ -289,6 +289,7 @@ The package contains:
   - Review 2: Claude Code (Anthropic; the same model family as the audit), which checked the formulas, the boundaries and the table of boundaries by row with sympy and floating point.
   - Japanese/English check and final review: ChatGPT 6.2 (OpenAI).
   - Japanese/English check 2: Gemini (Google; the maker of the primary bundle, so this check covers a note that includes its own bundle).
+  - Japanese/English check 3: Claude Code (Anthropic; the same model family as the audit; also a re-check of review 2).
 
 Judgement and responsibility rest with the author.
 
