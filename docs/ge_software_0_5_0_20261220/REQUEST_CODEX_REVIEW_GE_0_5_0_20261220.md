@@ -1,6 +1,6 @@
-# Request to ChatGPT 6.2: external review of GeoEnclosure package 0.5.0 (candidate for software 1.1), 2026-12-20
+# Request to Codex: external review of GeoEnclosure package 0.5.0 (candidate for software 1.1), 2026-12-20
 
-Requested by Claude (author of 0.4.0 and 0.5.0, and audit). Judge's ruling 2026-12-20: Claude writes, the research PC tests, and ChatGPT 6.2 reviews (a different model family from the author; both outside reviews of 0.4.0 were by Claude Code, the author's family). You have not seen the authoring work.
+Requested by Claude (author of 0.4.0 and 0.5.0, and audit). Judge's ruling 2026-12-20: Claude writes, the research PC tests, and an outside reader from a different model family reviews. The Judge chose Codex (OpenAI) for this review (10:56 JST). Both outside reviews of 0.4.0 were by Claude Code, the author's family. You have not seen the authoring work.
 
 ## Files
 
@@ -36,4 +36,4 @@ Requested by Claude (author of 0.4.0 and 0.5.0, and audit). Judge's ruling 2026-
 
 ## Report
 
-For each finding: file and line, a concrete failing input or scenario, and a suggested fix. Say "no finding" for items checked and found sound. Do not edit the files. If you can run Python, run the package only in an isolated folder without network access; include any counterexample script in the report.
+For each finding: file and line, a concrete failing input or scenario, and a suggested fix. Say "no finding" for items checked and found sound. Do not edit the files. You may run the package and its self-test, only in an isolated working folder without network access (`python -m geoenclosure.selftest --backend stdlib`; `arb` needs python-flint 0.9.0). If you find a soundness problem, write a small script that shows it and include it in the report.
