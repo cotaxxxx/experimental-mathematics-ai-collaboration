@@ -24,3 +24,7 @@ Judge：「ソフト修正しよう」。監査（Claude）が選択肢と推奨
 ## 査読者の変更（10:56 JST）
 
 Judge：「codex に依頼します」。外の査読は ChatGPT 6.2 ではなく Codex（OpenAI）に頼む。作り手（Claude）と系統が違う点は変わらない。依頼書は `REQUEST_CODEX_REVIEW_GE_0_5_0_20261220.md`（ChatGPT 宛ての下書きは使わず、消した）。
+
+## 公開の保留（11:41 JST）
+
+Judge：「まだ公開しません」。GeoEnclosure software 1.1（部品 0.5.0、zip `da05664f…93c3`、GeoEnclosure commit `cdda823`）の Zenodo への公開は保留。投稿票 `ZENODO_SUBMISSION_SHEET_GE_1_1_20261220.md` と zip は用意したまま置く。公開するときは、その時点の部品で zip と投稿票のハッシュ・日付を確かめ直す。
