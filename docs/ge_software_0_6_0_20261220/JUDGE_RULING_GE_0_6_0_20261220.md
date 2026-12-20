@@ -13,3 +13,4 @@ Judge：古田勝士。記録：Claude（監査）。
 | 査読の実際 | 依頼は Codex（ChatGPT 6.2）としたが、届いた報告は Claude Code（Anthropic。書き手の監査と同じ系統）のもの（Judge の添え書き「code」、21:21）。報告書の本体はその環境にあり、監査が受け取ったのは要約（`REVIEW_GE_0_6_0_CLAUDE_CODE_SUMMARY_20261220.txt`） | — |
 | 再査読 | 直した 0.6.0（zip `12fabccc…`）を Codex（ChatGPT 6.2）にも査読してもらう（21:4x）。研究 PC の流し直しが通ってから渡す | 同じ |
 | 二度目の査読 | Claude Code の二度目の査読（21:45）の N1〜N4 を直した（GeoEnclosure `9701397`、zip `7870c197…`）。Codex への再査読は残す | 同じ系統の査読なので Codex の代わりにしない |
+| 研究 PC の FAIL | 12-21 04:22 の Dig 報告（追記 4 の zip、IndexError）を受けて、監査が書き損じを直した（`dbff7b6`、zip `4f40a993…`）。追記 5 で流し直す | 同じ |

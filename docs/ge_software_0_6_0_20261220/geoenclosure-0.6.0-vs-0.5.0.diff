@@ -911,7 +911,7 @@ index e2eb51a..b7661e9 100644
      with work(typed(box, Box, "box").backend):
          return tuple(interval(a, b) for a, b in box.bounds)
 diff --git a/package/geoenclosure/ledger.py b/package/geoenclosure/ledger.py
-index d19c56d..aa48a4d 100644
+index d19c56d..7da9e95 100644
 --- a/package/geoenclosure/ledger.py
 +++ b/package/geoenclosure/ledger.py
 @@ -4,16 +4,21 @@ from dataclasses import dataclass, field
@@ -1113,7 +1113,7 @@ index d19c56d..aa48a4d 100644
  
      def __post_init__(self):
          sentence(self.name, "name")
-@@ -89,22 +227,71 @@ class Problem:
+@@ -89,22 +227,72 @@ class Problem:
              require(len({w.name for w in witnesses}) == len(witnesses), "duplicate witness name")
          object.__setattr__(self, "witnesses", witnesses)
          count = 0 if witnesses == "なし" else len(witnesses)
@@ -1146,7 +1146,8 @@ index d19c56d..aa48a4d 100644
 +                        named |= _witnesses_in(probes[item[0]])
 +                for j, _ in r.counts:
 +                    loose = sorted(_scan_witnesses(scans[j]) - named)
-+                    require(not loose,
++                    if loose:
++                        require(False,
 +                            f"rule for {r.decision} {r.label or '-'}: scan {scans[j].name} refers "
 +                            f"to witness {loose[0]}, which no plain requirement of the rule names "
 +                            "(an unpinned witness would let each leaf move the counted range)")
@@ -1188,7 +1189,7 @@ index d19c56d..aa48a4d 100644
  def _code(value):
      require(re.fullmatch(r"X_[A-Z][A-Z0-9_]*", typed(value, str, "code")),
              "invalid exclusion code")
-@@ -144,6 +331,7 @@ class Header:
+@@ -144,6 +332,7 @@ class Header:
      limits: str
      evidence_grade: str = GRADE
      precision_bits: int = 128
@@ -1196,7 +1197,7 @@ index d19c56d..aa48a4d 100644
      backend: str = field(init=False)
      python_flint_version: str | None = field(init=False)
      flint_version: str | None = field(init=False)
-@@ -154,6 +342,9 @@ class Header:
+@@ -154,6 +343,9 @@ class Header:
          backend = typed(self.domain, Box, "domain").backend
          if not isinstance(self.excluded, str):
              object.__setattr__(self, "excluded", sequence(self.excluded, "excluded"))
@@ -1206,7 +1207,7 @@ index d19c56d..aa48a4d 100644
          binding, core = versions(backend)
          object.__setattr__(self, "backend", backend)
          object.__setattr__(self, "python_flint_version", binding)
-@@ -165,17 +356,37 @@ def _codes(h):
+@@ -165,17 +357,37 @@ def _codes(h):
      return () if h.excluded == "なし" else tuple(e.code for e in h.excluded)
  
  
@@ -1246,7 +1247,7 @@ index d19c56d..aa48a4d 100644
      sentence(h.claim, "claim")
      sentence(h.limits, "limits")
      c = typed(h.conventions, Conventions, "conventions")
-@@ -209,13 +420,20 @@ def header_bytes(header):
+@@ -209,13 +421,20 @@ def header_bytes(header):
      excluded = "なし" if h.excluded == "なし" else [
          dict(code=e.code, where=e.where, reason=e.reason) for e in h.excluded]
      problem = dict(name=p.name, axes=p.axes, formula=p.formula, probes=p.probes)
@@ -1272,7 +1273,7 @@ index d19c56d..aa48a4d 100644
          type="header", format=h.format,
          problem=problem,
          domain=_coordinates(h.domain), claim=h.claim, excluded=excluded,
-@@ -223,7 +441,24 @@ def header_bytes(header):
+@@ -223,7 +442,24 @@ def header_bytes(header):
          evidence_grade=h.evidence_grade, budget=h.budget, limits=h.limits,
          package_version=h.package_version, backend=h.backend,
          python_flint_version=h.python_flint_version, flint_version=h.flint_version,
@@ -1298,7 +1299,7 @@ index d19c56d..aa48a4d 100644
  
  
  @dataclass(frozen=True)
-@@ -237,6 +472,7 @@ class Leaf:
+@@ -237,6 +473,7 @@ class Leaf:
      observed: tuple | None
      witness: tuple | None = None
      note: str | None = None
@@ -1306,7 +1307,7 @@ index d19c56d..aa48a4d 100644
  
      def __post_init__(self):
          object.__setattr__(self, "path", tuple(tuple(step) for step in self.path))
-@@ -246,15 +482,21 @@ class Leaf:
+@@ -246,15 +483,21 @@ class Leaf:
          if self.witness is not None:
              frozen = tuple(None if x is None else tuple(x) for x in self.witness)
              object.__setattr__(self, "witness", frozen)
@@ -1329,7 +1330,7 @@ index d19c56d..aa48a4d 100644
      return _wire.line(record)
  
  
-@@ -279,19 +521,91 @@ def witness_values(values, count, backend):
+@@ -279,19 +522,91 @@ def witness_values(values, count, backend):
      return tuple(result)
  
  
@@ -1430,7 +1431,7 @@ index d19c56d..aa48a4d 100644
  
  
  def evaluate(header, box, witness=None):
-@@ -310,7 +624,7 @@ def evaluate(header, box, witness=None):
+@@ -310,7 +625,7 @@ def evaluate(header, box, witness=None):
          return _probes.evaluate(h.problem.probes, box, values)
  
  
@@ -1439,7 +1440,7 @@ index d19c56d..aa48a4d 100644
      typed(decision, str, "decision")
      typed(reason, str, "reason_code")
      integer(calls, "calls")
-@@ -326,7 +640,8 @@ def _check_decision(decision, label, reason, calls, codes):
+@@ -326,7 +641,8 @@ def _check_decision(decision, label, reason, calls, codes):
      elif decision == "EXCLUDED":
          require(reason in codes, f"undeclared exclusion {reason!r}")
      else:
@@ -1449,7 +1450,7 @@ index d19c56d..aa48a4d 100644
  
  
  @dataclass(frozen=True)
-@@ -413,6 +728,11 @@ def _render_claims(h, s, backend, format_id=FORMAT):
+@@ -413,6 +729,11 @@ def _render_claims(h, s, backend, format_id=FORMAT):
          intro.append("excluded = なし")
      else:
          intro.extend(f"excluded {e.code} = {e.where} ・ {e.reason}" for e in h.excluded)
@@ -1461,7 +1462,7 @@ index d19c56d..aa48a4d 100644
      intro += [f"evidence_grade = {h.evidence_grade}", f"calls = {s.calls} / {decimal(h.budget)}",
                f"limits = {h.limits}", f"backend = {backend}", f"ledger_sha256 = {s.ledger_sha256}"]
      title = "# GeoEnclosure " + format_id.split("/")[1]
-@@ -422,7 +742,7 @@ def _render_claims(h, s, backend, format_id=FORMAT):
+@@ -422,7 +743,7 @@ def _render_claims(h, s, backend, format_id=FORMAT):
          lines.append(f"| {name} | {t.leaves} | {qstr(t.leaf_fraction)} | "
                       f"{qstr(t.volume)} | {qstr(t.volume_fraction)} |")
      lines += ["", "## 内訳", ""]
@@ -1470,7 +1471,7 @@ index d19c56d..aa48a4d 100644
  
      def sort_key(key):
          decision, reason, label = key
-@@ -434,3 +754,297 @@ def _render_claims(h, s, backend, format_id=FORMAT):
+@@ -434,3 +755,297 @@ def _render_claims(h, s, backend, format_id=FORMAT):
          lines.append(f"    {_NAMES[_GROUP[decision]]} {decision} {reason} {t.leaves} "
                       f"{qstr(t.volume)} {qstr(t.volume_fraction)} {label or '-'}")
      return "\n".join(lines) + "\n"

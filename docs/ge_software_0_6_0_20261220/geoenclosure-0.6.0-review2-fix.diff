@@ -58,10 +58,10 @@ index d9d8166..8682550 100644
  **Probe operations (format 0.5 only).** Reject them in formats 0.1–0.4 at any depth.
  
 diff --git a/package/geoenclosure/ledger.py b/package/geoenclosure/ledger.py
-index a2f725f..aa48a4d 100644
+index a2f725f..7da9e95 100644
 --- a/package/geoenclosure/ledger.py
 +++ b/package/geoenclosure/ledger.py
-@@ -244,6 +244,19 @@ class Problem:
+@@ -244,6 +244,20 @@ class Problem:
                              "rule scan index out of range")
              keys = [(r.decision, r.label) for r in rules]
              require(len(set(keys)) == len(keys), "duplicate rule for one decision and label")
@@ -74,14 +74,15 @@ index a2f725f..aa48a4d 100644
 +                        named |= _witnesses_in(probes[item[0]])
 +                for j, _ in r.counts:
 +                    loose = sorted(_scan_witnesses(scans[j]) - named)
-+                    require(not loose,
++                    if loose:
++                        require(False,
 +                            f"rule for {r.decision} {r.label or '-'}: scan {scans[j].name} refers "
 +                            f"to witness {loose[0]}, which no plain requirement of the rule names "
 +                            "(an unpinned witness would let each leaf move the counted range)")
          object.__setattr__(self, "rules", rules)
  
      @property
-@@ -519,6 +532,33 @@ def rule_for(header, leaf):
+@@ -519,6 +533,33 @@ def rule_for(header, leaf):
      return None
  
  

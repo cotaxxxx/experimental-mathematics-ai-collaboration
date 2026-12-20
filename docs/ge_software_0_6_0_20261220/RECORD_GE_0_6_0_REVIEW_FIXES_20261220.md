@@ -35,3 +35,11 @@ Judge は Codex（ChatGPT 6.2）への再査読を選んだが、先に届いた
 監査の反例探しは範囲を定数で作るので N1 に当たらない。台本はそのまま使える。
 
 zip：`geoenclosure-0.6.0.zip` 490,097 B、`7870c197…fd7e`。差分：`geoenclosure-0.6.0-vs-0.5.0.diff`（`58d97871…`）、二度目の直しだけ `geoenclosure-0.6.0-review2-fix.diff`（`f8bcfd82…`）。研究 PC の流し直しは追記 4。
+
+## 研究 PC の試験で見つかった書き損じ（12-21 04:22 JST）
+
+zip `7870c197…`（commit `9701397`）は、N1 の検査のエラー文 `f"... {loose[0]} ..."` を `require(not loose, ...)` の引数として先に評価するため、`loose` が空の正しい台帳でも `IndexError` で落ちた。自己試験 4 件（test_format_05_cover・_cover_rejects・_review_060・_review2_060）が 4 本すべてでエラー、覆いの反例探しは 1,200 試行すべてがエラー（違反ではなく、検査が成り立たなかった）。Dig の読み取りと修正案のとおり、`if loose:` の中で文を組み立てるように直した（commit `dbff7b6`）。ほかの `require` の f 文字列は、添字の範囲を先に検査してから参照していることを確かめた。
+
+原因：監査の環境では部品を流さない裁定のもとで、構文の検査（py_compile）しかしていなかった。この種の誤り（引数の先行評価）は構文の検査では見つからない。今後、`require` に渡す文で、条件が偽のときにしか意味を持たない値を参照しない。
+
+zip：`geoenclosure-0.6.0.zip` 490,127 B、`4f40a993…a8a2`。差分：`geoenclosure-0.6.0-vs-0.5.0.diff`（`33b7b9e7…`）、`geoenclosure-0.6.0-review2-fix.diff`（`034a3e35…`）。研究 PC の流し直しは追記 5。
