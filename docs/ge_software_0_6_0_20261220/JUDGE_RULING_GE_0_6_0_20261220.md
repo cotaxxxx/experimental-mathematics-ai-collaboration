@@ -10,3 +10,4 @@ Judge：古田勝士。記録：Claude（監査）。
 | 設計 | `DESIGN_GE_0_6_0_20261220.md` を承認して実装（20:0x） | 同じ |
 | 書き手と試験 | 監査（Claude）が書く。自己試験と反例探しは研究 PC で Dig が流す。監査の環境では部品を流さない（0.5.0 と同じ） | 同じ |
 | 外部の査読 | Codex（ChatGPT 6.2）に頼む（21:0x）。研究 PC の試験はすべて合格（`RECORD_DIG_GE_0_6_0_TESTS_20261220.md`）。依頼一式 `review_ge_0_6_0.zip` 72048bbe… | 同じ |
+| 査読の実際 | 依頼は Codex（ChatGPT 6.2）としたが、届いた報告は Claude Code（Anthropic。書き手の監査と同じ系統）のもの（Judge の添え書き「code」、21:21）。報告書の本体はその環境にあり、監査が受け取ったのは要約（`REVIEW_GE_0_6_0_CLAUDE_CODE_SUMMARY_20261220.txt`） | — |

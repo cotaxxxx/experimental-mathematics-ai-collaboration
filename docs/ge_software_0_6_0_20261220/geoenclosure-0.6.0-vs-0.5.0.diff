@@ -1,5 +1,5 @@
 diff --git a/package/API.md b/package/API.md
-index 1a83d3a..3e12bfa 100644
+index 1a83d3a..8a765c4 100644
 --- a/package/API.md
 +++ b/package/API.md
 @@ -1,8 +1,8 @@
@@ -81,12 +81,12 @@ index 1a83d3a..3e12bfa 100644
 -| `Rule(decision, label, require)` | Every leaf with `decision` `"DECIDED"` and this `label`, or `"NO_SOLUTION"` with label `None`, must have the strict signs in `require`, a sequence of `(probe index, "POS" or "NEG")`, on its recorded observations (0.5.0). Whether the signs suffice for the decision is reviewed outside the package. |
 +| `Rule(decision, label, require, counts="なし")` | Every leaf with `decision` `"DECIDED"` and this `label`, or `"NO_SOLUTION"` with label `None`, must have the strict signs in `require`, a sequence of `(probe index, "POS" or "NEG")`, on its recorded observations (0.5.0). From 0.6.0 (format 0.5) an entry may be `("ANY", ((i, s), (j, t), …))`, met when one of at least two pairs is; and `counts`, pairs `(scan index, n)`, requires the leaf's cover of that scan to hold exactly n root pieces. `require` may be empty when `counts` is given. Whether the conditions suffice for the decision is reviewed outside the package. |
 +| `Scan(name, meaning, function, derivative="なし", start="0+", end="oo", tests="なし", roots=(), admit="なし", ends="なし")` | A function of the variable `["var"]` whose roots a leaf can count in a cover (0.6.0, LEDGER_FORMAT §10). `function` and `derivative` are expressions with `["var"]`; `start` is `"0+"` or an expression, `end` `"oo"` or an expression; `tests` a sequence of `ScanTest`; `roots` the witness indices that may be root windows; `admit` pairs `(test index, sign)` every root window must meet; `ends` a `ScanEnds` for NEAR_ZERO and TAIL pieces. The meaning of each declaration is the maker's and is reviewed with the mathematics. |
-+| `ScanTest(expression, meaning)` | An expression with `["var"]` whose strict sign on a piece states what `meaning` says (0.6.0) |
++| `ScanTest(expression, meaning, excludes)` | An expression with `["var"]`; its strict sign `excludes` (`"POS"` or `"NEG"`) on a piece means no root there is counted, for the reason `meaning` gives (0.6.0). Only that sign may mark a TEST piece; `admit` pairs require the other sign |
 +| `ScanEnds(coefficients, meaning)` | Coefficients, lowest degree first, of a polynomial in the variable whose sign stands for the function near 0 and towards infinity (0.6.0) |
 +| `UndecidedCode(code, meaning)` | A declared reason `U_[A-Z][A-Z0-9_]*` for `UNDECIDED` leaves, with its meaning (0.6.0, format 0.5) |
 +| `scan_functions(header, name, box, witness=None) -> (p, dp, tests)` | Callables that enclose the scan's function, derivative (`None` if undeclared) and tests over an `Interval` of the variable, for every point of `box`, exactly as the ledger recomputes a cover (0.6.0). A state raises `ArithmeticError`. Pass p and dp to `roots1d.isolate` |
 +| `cover_values(cover, header)`, `cover_structure(header, leaf)`, `check_cover(header, leaf)` | Normalize a classifier's cover to its recorded form; check a recorded cover without arithmetic; recompute every piece on the leaf's box (under the header's backend and precision). The last two raise `ValueError` (0.6.0) |
-+| `rule_for(header, leaf)`, `rule_uses_witness(header, rule)` | The rule covering a leaf or `None`; whether a rule refers to a witness or has counts (0.6.0) |
++| `rule_for(header, leaf)`, `rule_uses_witness(header, rule)` | The rule covering a leaf or `None`; whether a rule surely checks something found for the leaf: counts, a plain requirement on a witness observation, or an `ANY` whose every member refers to a witness (0.6.0) |
  | `Exclusion(code, where, reason)` | Declared code, condition including boundary treatment and reason |
  | `Conventions(boundaries, singularities)` | Text fields for boundary counting and treatment of singularities |
 -| `Header(*, problem, domain, claim, excluded, conventions, budget, limits, evidence_grade="DIAGNOSTIC_ONLY", precision_bits=128, format="geoenclosure/0.3")` | `format` is `ledger.FORMAT` (0.3) or `ledger.FORMAT4` (0.4, 0.5.0). Require a `Problem`, `Box`, claim text, explicit `"なし"` or a nonempty `Exclusion` sequence, `Conventions`, positive integer and inner limits text. The package supplies format and package version and records `domain.backend`. For Arb, obtain `python_flint_version` and `flint_version` from `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields are JSON null. |
@@ -152,10 +152,10 @@ index 1a83d3a..3e12bfa 100644
  | `near_zero(coefficients, eps: QInput) -> Sign or None` | A strict sign of the polynomial on (0, eps], or `None`. Let m be the first index with a strictly signed coefficient, of sign s. If every lower coefficient has the weak sign s and inf\|cₘ\| > Σ_{k>m} sup\|cₖ\| eps^{k−m}, the sign is s. Exact rationals only |
  | `tail(coefficients, X: QInput) -> Sign or None` | A strict sign of the polynomial on [X, ∞) for X > 0, or `None`. With n the degree, if cₙ has a strict sign s and inf\|cₙ\| > Σ_{k<n} sup\|cₖ\| X^{k−n}, the sign is s. Exact rationals only |
 diff --git a/package/CHANGELOG.md b/package/CHANGELOG.md
-index 3bb1e5a..4e33a0b 100644
+index 3bb1e5a..9364cdb 100644
 --- a/package/CHANGELOG.md
 +++ b/package/CHANGELOG.md
-@@ -2,6 +2,24 @@
+@@ -2,6 +2,25 @@
  
  Versions follow the `package_version` field written to each ledger header. The "Ledger format" line of each entry gives the format the writer emits and the formats the verifier (`geoenclosure.check`) reads at that version. Commit IDs up to 0.3.2 refer to the branch `astra/ge-package-v0-1-20261213` of <https://github.com/cotaxxxx/GeoEnclosure>. Dates are given with each entry (JST).
  
@@ -173,15 +173,16 @@ index 3bb1e5a..4e33a0b 100644
 +- `enclose.fraction` and `enclose.exact` convert between backend rationals and `Fraction` (fix log 26). API.md shows how to run classification in parallel and record once.
 +- README warning 4 and API.md common mistakes: what a format 0.4 rule shows and what it does not.
 +- Unchanged: every existing call, and each line of format 0.3 and 0.4 ledgers apart from the header's `package_version`. `Roots1D` equality ignores the new `trail`.
++- Outside review by Claude Code (Anthropic; the author's model family), 2026-12-20, with counterexample scripts: two soundness holes in covers were fixed before release — a cover could reach past `start` and count a root outside the range (ROOT windows must now lie inside [start, end]), and a TEST piece of the wrong sign could hide a counted root (`ScanTest` now declares the sign it `excludes`, and `admit` must require the other). Also: `ANY` with a witness-free member no longer counts as a witness rule; a `split` cannot contain another `split` (unbounded replay work); LEDGER_FORMAT §10 now defines `split` and `poly_mv` endpoint by endpoint on arb and states the premise of `clip_ok`; `CHANGELOG.md` is in the ZIP.
 +- A `start` or `end` that is a constant or a witness end is compared exactly (found on arb by the first counterexample search: a cover starting exactly at a non-dyadic constant failed against its outward-rounded conversion).
-+- Self-test: 79 earlier tests and 11 new ones (90). The ten self-test headers are `prereg/v060_selftests.jsonl` (the 0.5.0 headers with `package_version` 0.6.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
++- Self-test: 79 earlier tests and 12 new ones (91). The ten self-test headers are `prereg/v060_selftests.jsonl` (the 0.5.0 headers with `package_version` 0.6.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
 +- Ledger format: writes `geoenclosure/0.3`, or `/0.4` or `/0.5` on request; reads `/0.1`, `/0.2`, `/0.3` (package 0.3.0–0.6.0), `/0.4` (0.5.0, 0.6.0) and `/0.5` (0.6.0).
 +
  ## 0.5.0 (2026-12-20) — candidate for GeoEnclosure software 1.1
  
  - Written by Claude (audit) on the Judge's ruling of 2026-12-20, from the GE fix log items 2, 4–6 and 8–18 (experiments 6-1, 6-3 and 6-4 and the local-model trials). Not yet published. Software 1.1 is to carry both 0.4.0 and 0.5.0.
 diff --git a/package/LEDGER_FORMAT.md b/package/LEDGER_FORMAT.md
-index c5477e8..9554c28 100644
+index c5477e8..d9d8166 100644
 --- a/package/LEDGER_FORMAT.md
 +++ b/package/LEDGER_FORMAT.md
 @@ -1,6 +1,6 @@
@@ -208,9 +209,9 @@ index c5477e8..9554c28 100644
 +  - `name`, `meaning`: text fields; names are distinct.
 +  - `function`: an expression that may use `["var"]`, the scanned variable, besides axes and witnesses. `derivative`: such an expression, or `"なし"`. The verifier does not check that `derivative` is the derivative of `function`; it is the maker's declaration, reviewed with the mathematics.
 +  - `start`: `"0+"` (the open end 0) or an expression without `var`. `end`: `"oo"` or an expression without `var`.
-+  - `tests`: `"なし"` or a nonempty array of objects with the keys `expression` (with `var`) and `meaning`. A test's strict sign on a piece states what the meaning says (for example that the piece lies outside the counted domain).
++  - `tests`: `"なし"` or a nonempty array of objects with the keys `expression` (with `var`), `meaning` and `excludes` (`"POS"` or `"NEG"`). The strict sign `excludes` of a test on a piece states that no root in that piece is counted, for the reason the meaning gives (for example that the piece lies outside the counted domain). Only that sign may mark a TEST piece.
 +  - `roots`: an array of distinct witness indices that may serve as root windows of this scan.
-+  - `admit`: `"なし"` or a nonempty array of pairs `[t, s]`: every root window must give test t the strict sign s.
++  - `admit`: `"なし"` or a nonempty array of pairs `[t, s]`: every root window must give test t the strict sign s, which must be the sign opposite to test t's `excludes`.
 +  - `ends`: `"なし"` or an object with the keys `coefficients` (a nonempty array of expressions without `var`, lowest degree first) and `meaning`: a polynomial in the variable whose sign stands for the function near 0 and towards infinity.
 +- A rule (§9) has one more required key, `counts`: `"なし"` or a nonempty array of pairs `[scan, n]` with distinct scan indices. An entry of `require` may also be `["ANY", [[i, s], [j, t], …]]` with at least two pairs: it holds when at least one pair holds. A rule may have an empty `require` when `counts` is not `"なし"`.
 +
@@ -222,33 +223,33 @@ index c5477e8..9554c28 100644
 +|---|---|---|
 +| `["SIGN", lo, hi, s]` | [lo, hi] | the function, with var = [lo, hi], has the strict sign s |
 +| `["MONO", lo, hi, s, cuts]` | [lo, hi] | the derivative has one common strict sign on every piece between lo, the cuts and hi, and the function has the strict sign s at the point lo and at the point hi |
-+| `["ROOT", lo, hi, k, cuts]` | [lo, hi] | witness k is exactly [lo, hi] and k is in `roots`; the derivative has one common strict sign σ on every piece between the cuts; the function is strictly negative at lo and positive at hi if σ is POS (the reverse if NEG); every `admit` pair holds with var = [lo, hi] |
-+| `["TEST", lo, hi, t, s]` | [lo, hi] | test t has the strict sign s |
++| `["ROOT", lo, hi, k, cuts]` | [lo, hi] | witness k is exactly [lo, hi] and k is in `roots`; lo ≥ the upper endpoint of `start` (0 for `"0+"`) and hi ≤ the lower endpoint of `end` (no bound for `"oo"`), so the window lies in the counted range for every parameter point; the derivative has one common strict sign σ on every piece between the cuts; the function is strictly negative at lo and positive at hi if σ is POS (the reverse if NEG); every `admit` pair holds with var = [lo, hi] |
++| `["TEST", lo, hi, t, s]` | [lo, hi] | s is test t's `excludes`, and test t has the strict sign s |
 +| `["NEAR_ZERO", eps, s]` | (0, eps] | the `ends` polynomial, coefficients enclosed on the box, passes the near-zero lemma below with sign s |
 +| `["TAIL", X, s]` | [X, ∞) | the `ends` polynomial passes the tail lemma below with sign s |
 +
 +Every check is made on the leaf's box with its recorded witnesses, as in §7, with var the stated interval or point. Cuts increase strictly inside (lo, hi). A SIGN or MONO piece holds no root of the function; a ROOT piece holds exactly one simple root (strict monotonicity and opposite end signs); a TEST piece holds none that is counted, by the test's declared meaning.
 +
-+**Structure (checked on every verification, without arithmetic).** Within one scan's cover: each piece has the shape above; lo < hi, eps > 0, X > 0; consecutive pieces meet exactly (hi of one is lo of the next; NEAR_ZERO ends at eps, TAIL starts at X); NEAR_ZERO only first and TAIL only last; with `start = "0+"` the cover starts at 0; with `end = "oo"` it ends with TAIL, and TAIL needs `end = "oo"`; NEAR_ZERO and TAIL need `ends`; MONO and ROOT need a derivative; a witness serves at most one ROOT piece in the leaf and equals it exactly. A rule's `counts` pair `[scan, n]` requires that cover to be present and to hold exactly n ROOT pieces.
++**Structure (checked on every verification, without arithmetic).** A TEST piece's sign must be its test's `excludes`. Within one scan's cover: each piece has the shape above; lo < hi, eps > 0, X > 0; consecutive pieces meet exactly (hi of one is lo of the next; NEAR_ZERO ends at eps, TAIL starts at X); NEAR_ZERO only first and TAIL only last; with `start = "0+"` the cover starts at 0; with `end = "oo"` it ends with TAIL, and TAIL needs `end = "oo"`; NEAR_ZERO and TAIL need `ends`; MONO and ROOT need a derivative; a witness serves at most one ROOT piece in the leaf and equals it exactly. A rule's `counts` pair `[scan, n]` requires that cover to be present and to hold exactly n ROOT pieces.
 +
-+**Arithmetic (checked on replay, and by the writer before each leaf is written).** Every piece holds as in the table. With a `start` expression, the cover's first end is ≤ the lower endpoint of `start` enclosed on the box; with an `end` expression, its last end is ≥ the upper endpoint of `end`. When `start` or `end` is a constant `["q",r]` or `["lo"|"hi"|"mid",["wit",k]]`, compare with its exact rational value instead (r, or the end or midpoint of the recorded witness): on `arb` its conversion rounds a non-dyadic value outward, and a cover that starts or ends exactly there must not fail. A state fails any check.
++**Arithmetic (checked on replay, and by the writer before each leaf is written).** Every piece holds as in the table. With a `start` expression, the cover's first end is ≤ the lower endpoint of `start` enclosed on the box; with an `end` expression, its last end is ≥ the upper endpoint of `end`. The endpoints of `start` and `end` are those of their enclosures on the box with the leaf's witnesses. When `start` or `end` is a constant `["q",r]` or `["lo"|"hi"|"mid",["wit",k]]`, compare with its exact rational value instead (r, or the end or midpoint of the recorded witness): on `arb` its conversion rounds a non-dyadic value outward, and a cover that starts or ends exactly there must not fail. A state fails any check.
 +
 +**Lemmas.** For coefficients c₀ … cₙ enclosed as intervals: near zero, let m be the first index whose coefficient has a strict sign s; every lower coefficient must have the weak sign s, and inf|c_m| > Σ_{k>m} sup|c_k| eps^{k−m}; then the polynomial has the sign s on (0, eps]. Tail: the leading coefficient has a strict sign s and inf|cₙ| > Σ_{k<n} sup|c_k| X^{k−n}; then the sign s holds on [X, ∞). Exact rationals only (as `poly.near_zero` and `poly.tail`).
 +
-+**What a cover shows.** For a leaf whose rule has `counts`, the cover shows from the ledger alone that, for every parameter point of the box, the scanned range from `start` to `end` holds exactly n simple roots of the function in the root windows and none elsewhere outside the TEST pieces. What remains outside the ledger is the meaning of the declarations: that `function` and `derivative` are the intended quantity and its derivative, that `start` and `end` bound the counted range, that the tests and the `ends` polynomial mean what they say. A reviewer reads those once, in the header.
++**What a cover shows.** For a leaf whose rule has `counts`, the cover shows from the ledger alone that, for every parameter point of the box, the scanned range from `start` to `end` holds exactly n simple roots of the function in the root windows, each window inside the range, and none elsewhere outside the TEST pieces. Pieces are closed and neighbours share an end, where the function (or, for TEST, the test) has a strict sign, so no root sits between two pieces. What remains outside the ledger is the meaning of the declarations: that `function` and `derivative` are the intended quantity and its derivative, that `start` and `end` bound the counted range, that a test's `excludes` sign really means "not counted" and the `ends` polynomial has the function's sign near 0 and ∞, and, wherever `clip_ok` is used, that its two sides enclose the same quantity. A reviewer reads those once, in the header.
 +
 +**Probe operations (format 0.5 only).** Reject them in formats 0.1–0.4 at any depth.
 +
 +| Array | Enclosed quantity |
 +|---|---|
-+| `["poly_mv",x,c0,…,cn]` | The same polynomial as `horner`, enclosed as `poly.enclose` does: Horner's rule intersected with the mean-value form at the exact midpoint of x (Horner alone when x is a point). If the two do not meet, the state `"EMPTY"` |
++| `["poly_mv",x,c0,…,cn]` | The same polynomial as `horner`, enclosed as `poly.enclose` does. Let [a, b] be the stored endpoints of x's interval (on `arb` after outward conversion). If a = b or n = 0: Horner's rule as for `horner`. Otherwise H = Horner's rule on x; m = (a + b)/2 exactly, converted like `["q", m]`; the derivative's coefficients d_{k−1} = k·c_k, each the product of the point k (converted like `["q", k]`) and c_k; M = horner(c, m) + horner(d, x)·(x − m), with interval addition, multiplication and subtraction as in §7; the result is H ∩ M, or the state `"EMPTY"` if they do not meet |
 +| `["clip_ok",u,v]` | Two enclosures of one quantity: their intersection when both are intervals (`"EMPTY"` if disjoint); the other one when exactly one is a state; u's state when both are |
-+| `["split",n,e]` | For an integer 2 ≤ n ≤ 8 with n^d ≤ 512 (d the number of axes): e enclosed on each of the n^d sub-boxes that cut every axis of the box into n equal parts, and their hull. Witnesses and var are not cut. The first state in sub-box order (axis 0 slowest) is the result |
++| `["split",n,e]` | For an integer 2 ≤ n ≤ 8 with n^d ≤ 512 (d the number of axes): e enclosed on each of n^d sub-boxes, and their hull. For each axis, let [a, b] be the stored endpoints of that axis's interval (on `arb`, the outward conversion of the box's rational bounds); the k-th part (k = 0 … n−1) is [a + k(b − a)/n, a + (k+1)(b − a)/n] computed exactly (the last part ends at b), converted like `["range",…]`. Sub-boxes run with axis 0 slowest. Witnesses and var are not cut. The first state in that order is the result. A `split` cannot contain another `split` |
 +| `["var"]` | The scanned variable. Only inside scan expressions |
 +
-+No new state. `clip` keeps its meaning (§7): a state on either side is the result.
++No new state. `clip` keeps its meaning (§7): a state on either side is the result. `clip_ok` is sound only when both sides enclose the same quantity, which is the maker's declaration.
 +
-+**Reporting.** A verifier should report, besides the count of unruled claims (§9): the claimed leaves covered by a rule that refers to at least one witness or has counts, those covered by a rule that refers to none (such a rule checks nothing found for the leaf, for example `w + 1 > 0`), and the replayed leaves whose cover was recomputed. `check.verify` reports them as `ruled_with_witness`, `ruled_without_witness` and `covered`; format 0.4 ledgers get the first two as well.
++**Reporting.** A verifier should report, besides the count of unruled claims (§9): the claimed leaves covered by a rule that refers to at least one witness or has counts, those covered by a rule that refers to none (such a rule checks nothing found for the leaf, for example `w + 1 > 0`), and the replayed leaves whose cover was recomputed. `check.verify` reports them as `ruled_with_witness`, `ruled_without_witness` and `covered`; format 0.4 ledgers get the first two as well. A rule counts as with witness when it has `counts`, or one of its plain requirements refers to a witness, or every member of one of its `ANY` requirements does.
 +
 +**Summary.** `CLAIMS.md` follows §§6, 8 and 9 with the title `# GeoEnclosure 0.5`. After the `excluded` lines comes `undecided_codes = なし` or one line `undecided U_… = meaning` per declared code. Declared codes sort after exclusions in the breakdown order. Scans and covers do not appear in it.
 +
@@ -355,6 +356,19 @@ index 38baf36..e9b8ce5 100644
 +The code is licensed under the [MIT License](https://github.com/cotaxxxx/GeoEnclosure/blob/8a27cbe3e90973eb0656c4352add47a89f36680b/LICENSE). The full text, including the “AS IS” warranty disclaimer and limitation of liability, is in `LICENSE` at the ZIP root and in `geoenclosure-0.6.0.dist-info/licenses/LICENSE` in the wheel. The documents under `package/` are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en#s5).
  
  Modified versions are welcome. Please use a different name or version label, identify your changes and avoid presenting the output as coming from the official package. This naming request is voluntary.
+diff --git a/package/build_backend.py b/package/build_backend.py
+index 3e6dd03..888c40e 100644
+--- a/package/build_backend.py
++++ b/package/build_backend.py
+@@ -77,7 +77,7 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
+ def build_zip(directory):
+     files = _files()
+     files["LICENSE"] = _license_bytes()
+-    for name in ("README.md", "API.md", "LEDGER_FORMAT.md", "pyproject.toml",
++    for name in ("README.md", "API.md", "LEDGER_FORMAT.md", "CHANGELOG.md", "pyproject.toml",
+                  "build_backend.py", "timing.py", "ESTIMATE_STAGE2.md"):
+         files[name] = (ROOT / name).read_bytes()
+     for src in sorted((ROOT / "prereg").glob("*.jsonl")):
 diff --git a/package/geoenclosure/__init__.py b/package/geoenclosure/__init__.py
 index 9803d80..8b8a940 100644
 --- a/package/geoenclosure/__init__.py
@@ -365,7 +379,7 @@ index 9803d80..8b8a940 100644
 -__version__ = "0.5.0"
 +__version__ = "0.6.0"
 diff --git a/package/geoenclosure/_probes.py b/package/geoenclosure/_probes.py
-index ffe4c84..e9c995d 100644
+index ffe4c84..97cacb5 100644
 --- a/package/geoenclosure/_probes.py
 +++ b/package/geoenclosure/_probes.py
 @@ -5,6 +5,7 @@ from operator import add, mul, neg, sub, truediv
@@ -376,7 +390,7 @@ index ffe4c84..e9c995d 100644
  
  UNARY = {"neg": neg, "abs": abs, "sq": sq, "sqrtp": sqrtp, "exp": exp, "logp": logp,
           "sin": sin, "cos": cos, "atan": atan}
-@@ -15,9 +16,14 @@ V01_STATES = ("DIV_ZERO", "SQRT_DOMAIN", "EMPTY")
+@@ -15,13 +16,19 @@ V01_STATES = ("DIV_ZERO", "SQRT_DOMAIN", "EMPTY")
  V02_STATES = V01_STATES + ("EXP_RANGE", "LOG_DOMAIN")
  STATES = V02_STATES + ("TRIG_RANGE",)
  V04_STATES = STATES + ("NO_WITNESS",)
@@ -390,9 +404,15 @@ index ffe4c84..e9c995d 100644
 +    """Validate and freeze probe expressions. `var` allows ["var"] (scan expressions of
 +    format 0.5); `need_axis` requires at least one ["axis", i] somewhere."""
      found_axis = False
++    in_split = False
  
      def expression(node):
-@@ -30,6 +36,24 @@ def freeze(probes, dim, *, version=3, witnesses=0):
+-        nonlocal found_axis
++        nonlocal found_axis, in_split
+         node = sequence(node, "probe")
+         require(node, "empty probe")
+         op = typed(node[0], str, "operation")
+@@ -30,6 +37,30 @@ def freeze(probes, dim, *, version=3, witnesses=0):
              require(integer(axis, "axis") < dim, "probe axis out of range")
              found_axis = True
              return node
@@ -407,7 +427,13 @@ index ffe4c84..e9c995d 100644
 +            integer(n, "split parts")
 +            require(2 <= n <= SPLIT_MAX, f"split parts: expected 2 to {SPLIT_MAX}")
 +            require(n ** dim <= SPLIT_BOXES, f"split: at most {SPLIT_BOXES} sub-boxes")
-+            return (op, n, expression(child))
++            # 0.6.0 review: nested splits multiply the work without bound when replayed.
++            require(not in_split, "split cannot contain another split")
++            in_split = True
++            try:
++                return (op, n, expression(child))
++            finally:
++                in_split = False
 +        if op == "poly_mv":
 +            require(len(node) >= 3, "poly_mv: expected a variable and at least one coefficient")
 +            return (op, *(expression(child) for child in node[1:]))
@@ -417,7 +443,7 @@ index ffe4c84..e9c995d 100644
          if op in ("q", "range"):
              sequence(node, op, 2 if op == "q" else 3)
              values = [rational(typed(v, str, "probe Q"), "stdlib") for v in node[1:]]
-@@ -59,23 +83,59 @@ def freeze(probes, dim, *, version=3, witnesses=0):
+@@ -59,23 +90,59 @@ def freeze(probes, dim, *, version=3, witnesses=0):
          return (op, *(expression(child) for child in node[1:]))
  
      frozen = tuple(expression(node) for node in sequence(probes, "probes"))
@@ -482,7 +508,7 @@ index ffe4c84..e9c995d 100644
          if op == "q":
              return point(node[1])
          if op == "range":
-@@ -83,21 +143,26 @@ def evaluate(probes, box, witness=()):
+@@ -83,21 +150,26 @@ def evaluate(probes, box, witness=()):
          if op == "wit":
              w = witness[node[1]]
              return "NO_WITNESS" if w is None else interval(*w)
@@ -513,7 +539,7 @@ index ffe4c84..e9c995d 100644
          if op in UNARY:
              if op == "sqrtp" and left.lo < 0:
                  return "SQRT_DOMAIN"
-@@ -108,7 +173,7 @@ def evaluate(probes, box, witness=()):
+@@ -108,7 +180,7 @@ def evaluate(probes, box, witness=()):
              if op in ("sin", "cos") and not _in_range(left):
                  return "TRIG_RANGE"
              return UNARY[op](left)
@@ -522,7 +548,7 @@ index ffe4c84..e9c995d 100644
          if isinstance(right, str):
              return right
          if op == "div" and right.lo <= 0 <= right.hi:
-@@ -116,7 +181,7 @@ def evaluate(probes, box, witness=()):
+@@ -116,7 +188,7 @@ def evaluate(probes, box, witness=()):
          result = BINARY[op](left, right)
          return "EMPTY" if result is None else result
  
@@ -532,7 +558,7 @@ index ffe4c84..e9c995d 100644
  
  def observe(probes, box, witness=()):
 diff --git a/package/geoenclosure/check.py b/package/geoenclosure/check.py
-index a96442e..53d6215 100644
+index a96442e..e93c14a 100644
 --- a/package/geoenclosure/check.py
 +++ b/package/geoenclosure/check.py
 @@ -13,8 +13,10 @@ from .enclose import precision
@@ -566,7 +592,7 @@ index a96442e..53d6215 100644
 +def _scan(obj):
 +    d = dict(_wire.keys(obj, "name meaning function derivative start end tests roots admit ends"))
 +    if isinstance(d["tests"], list):
-+        d["tests"] = [ledger.ScanTest(**_wire.keys(t, "expression meaning")) for t in d["tests"]]
++        d["tests"] = [ledger.ScanTest(**_wire.keys(t, "expression meaning excludes")) for t in d["tests"]]
 +    if isinstance(d["ends"], dict):
 +        d["ends"] = ledger.ScanEnds(**_wire.keys(d["ends"], "coefficients meaning"))
 +    return ledger.Scan(**d)
@@ -884,7 +910,7 @@ index e2eb51a..b7661e9 100644
      with work(typed(box, Box, "box").backend):
          return tuple(interval(a, b) for a, b in box.bounds)
 diff --git a/package/geoenclosure/ledger.py b/package/geoenclosure/ledger.py
-index d19c56d..8645f9e 100644
+index d19c56d..a2f725f 100644
 --- a/package/geoenclosure/ledger.py
 +++ b/package/geoenclosure/ledger.py
 @@ -4,16 +4,21 @@ from dataclasses import dataclass, field
@@ -938,7 +964,7 @@ index d19c56d..8645f9e 100644
  
      def __post_init__(self):
          require(self.decision in ("DECIDED", "NO_SOLUTION"),
-@@ -49,13 +66,127 @@ class Rule:
+@@ -49,13 +66,133 @@ class Rule:
          else:
              require(self.label is None, "a NO_SOLUTION rule takes label None")
          pairs = []
@@ -1000,12 +1026,18 @@ index d19c56d..8645f9e 100644
 +
 +@dataclass(frozen=True)
 +class ScanTest:
-+    """An expression in ["var"] whose strict sign on a piece says what the piece is."""
++    """An expression in ["var"]. Its strict sign `excludes` ("POS" or "NEG") on a piece
++    means that no root in the piece is counted (for example: the piece lies outside the
++    counted domain); `meaning` says why. Only that sign may mark a TEST piece, and an
++    admit pair must require the other sign (0.6.0 review: without a declared sign, a TEST
++    piece of the wrong sign could hide a counted root)."""
 +    expression: object
 +    meaning: str
++    excludes: str
 +
 +    def __post_init__(self):
 +        sentence(self.meaning, "scan test meaning")
++        require(self.excludes in SIGNS, 'scan test excludes: expected "POS" or "NEG"')
 +
 +
 +@dataclass(frozen=True)
@@ -1044,7 +1076,7 @@ index d19c56d..8645f9e 100644
 +        sentence(self.meaning, "scan meaning")
 +        tests = _declared(self.tests, ScanTest, "scan tests")
 +        if tests != "なし":
-+            tests = tuple(ScanTest(t.expression, t.meaning) for t in tests)
++            tests = tuple(ScanTest(t.expression, t.meaning, t.excludes) for t in tests)
 +        object.__setattr__(self, "tests", tests)
 +        roots = tuple(integer(k, "scan root witness") for k in sequence(self.roots, "scan roots"))
 +        require(len(set(roots)) == len(roots), "duplicate scan root witness")
@@ -1072,7 +1104,7 @@ index d19c56d..8645f9e 100644
  
  
  def _declared(values, cls, name):
-@@ -75,6 +206,7 @@ class Problem:
+@@ -75,6 +212,7 @@ class Problem:
      probes: tuple
      witnesses: str | tuple = "なし"
      rules: str | tuple = "なし"
@@ -1080,7 +1112,7 @@ index d19c56d..8645f9e 100644
  
      def __post_init__(self):
          sentence(self.name, "name")
-@@ -89,22 +221,56 @@ class Problem:
+@@ -89,22 +227,58 @@ class Problem:
              require(len({w.name for w in witnesses}) == len(witnesses), "duplicate witness name")
          object.__setattr__(self, "witnesses", witnesses)
          count = 0 if witnesses == "なし" else len(witnesses)
@@ -1123,7 +1155,7 @@ index d19c56d..8645f9e 100644
 +                              need_axis=False)[0]
 +
 +    tests = sc.tests if sc.tests == "なし" else tuple(
-+        ScanTest(f(t.expression), t.meaning) for t in sc.tests)
++        ScanTest(f(t.expression), t.meaning, t.excludes) for t in sc.tests)
 +    ends = sc.ends if sc.ends == "なし" else ScanEnds(
 +        tuple(f(c, var=False) for c in sc.ends.coefficients), sc.ends.meaning)
 +    frozen = Scan(sc.name, sc.meaning, f(sc.function),
@@ -1134,13 +1166,15 @@ index d19c56d..8645f9e 100644
 +    require(all(k < witnesses for k in frozen.roots), "scan root witness out of range")
 +    if frozen.admit != "なし":
 +        require(all(t < frozen.test_count for t, _ in frozen.admit), "scan admit test out of range")
++        require(all(s != frozen.tests[t].excludes for t, s in frozen.admit),
++                "scan admit: a root window must have the counted sign, not the test's excludes")
 +    return frozen
 +
 +
  def _code(value):
      require(re.fullmatch(r"X_[A-Z][A-Z0-9_]*", typed(value, str, "code")),
              "invalid exclusion code")
-@@ -144,6 +310,7 @@ class Header:
+@@ -144,6 +318,7 @@ class Header:
      limits: str
      evidence_grade: str = GRADE
      precision_bits: int = 128
@@ -1148,7 +1182,7 @@ index d19c56d..8645f9e 100644
      backend: str = field(init=False)
      python_flint_version: str | None = field(init=False)
      flint_version: str | None = field(init=False)
-@@ -154,6 +321,9 @@ class Header:
+@@ -154,6 +329,9 @@ class Header:
          backend = typed(self.domain, Box, "domain").backend
          if not isinstance(self.excluded, str):
              object.__setattr__(self, "excluded", sequence(self.excluded, "excluded"))
@@ -1158,7 +1192,7 @@ index d19c56d..8645f9e 100644
          binding, core = versions(backend)
          object.__setattr__(self, "backend", backend)
          object.__setattr__(self, "python_flint_version", binding)
-@@ -165,17 +335,37 @@ def _codes(h):
+@@ -165,17 +343,37 @@ def _codes(h):
      return () if h.excluded == "なし" else tuple(e.code for e in h.excluded)
  
  
@@ -1198,7 +1232,7 @@ index d19c56d..8645f9e 100644
      sentence(h.claim, "claim")
      sentence(h.limits, "limits")
      c = typed(h.conventions, Conventions, "conventions")
-@@ -209,13 +399,20 @@ def header_bytes(header):
+@@ -209,13 +407,20 @@ def header_bytes(header):
      excluded = "なし" if h.excluded == "なし" else [
          dict(code=e.code, where=e.where, reason=e.reason) for e in h.excluded]
      problem = dict(name=p.name, axes=p.axes, formula=p.formula, probes=p.probes)
@@ -1224,7 +1258,7 @@ index d19c56d..8645f9e 100644
          type="header", format=h.format,
          problem=problem,
          domain=_coordinates(h.domain), claim=h.claim, excluded=excluded,
-@@ -223,7 +420,23 @@ def header_bytes(header):
+@@ -223,7 +428,24 @@ def header_bytes(header):
          evidence_grade=h.evidence_grade, budget=h.budget, limits=h.limits,
          package_version=h.package_version, backend=h.backend,
          python_flint_version=h.python_flint_version, flint_version=h.flint_version,
@@ -1241,7 +1275,8 @@ index d19c56d..8645f9e 100644
 +        name=sc.name, meaning=sc.meaning, function=sc.function, derivative=sc.derivative,
 +        start=sc.start, end=sc.end,
 +        tests="なし" if sc.tests == "なし" else [
-+            dict(expression=t.expression, meaning=t.meaning) for t in sc.tests],
++            dict(expression=t.expression, meaning=t.meaning, excludes=t.excludes)
++            for t in sc.tests],
 +        roots=list(sc.roots),
 +        admit="なし" if sc.admit == "なし" else [list(a) for a in sc.admit],
 +        ends="なし" if sc.ends == "なし" else dict(
@@ -1249,7 +1284,7 @@ index d19c56d..8645f9e 100644
  
  
  @dataclass(frozen=True)
-@@ -237,6 +450,7 @@ class Leaf:
+@@ -237,6 +459,7 @@ class Leaf:
      observed: tuple | None
      witness: tuple | None = None
      note: str | None = None
@@ -1257,7 +1292,7 @@ index d19c56d..8645f9e 100644
  
      def __post_init__(self):
          object.__setattr__(self, "path", tuple(tuple(step) for step in self.path))
-@@ -246,15 +460,21 @@ class Leaf:
+@@ -246,15 +469,21 @@ class Leaf:
          if self.witness is not None:
              frozen = tuple(None if x is None else tuple(x) for x in self.witness)
              object.__setattr__(self, "witness", frozen)
@@ -1280,7 +1315,7 @@ index d19c56d..8645f9e 100644
      return _wire.line(record)
  
  
-@@ -279,19 +499,56 @@ def witness_values(values, count, backend):
+@@ -279,19 +508,64 @@ def witness_values(values, count, backend):
      return tuple(result)
  
  
@@ -1313,10 +1348,18 @@ index d19c56d..8645f9e 100644
 +
 +
 +def rule_uses_witness(header, rule):
-+    """True when the rule checks something found for the leaf: an observation that
-+    refers to a witness, or counts on a cover (0.6.0, fix log 21)."""
++    """True when the rule surely checks something found for the leaf: counts on a cover,
++    a plain requirement on an observation that refers to a witness, or an ANY whose every
++    member refers to one (0.6.0, fix log 21; an ANY that a witness-free member can meet
++    does not count, found by the 0.6.0 review)."""
 +    probes = header.problem.probes
-+    return rule.counts != "なし" or any(_refers_to_witness(probes[i]) for i, _ in rule.pairs())
++    if rule.counts != "なし":
++        return True
++    for item in rule.require:
++        members = item[1] if item[0] == "ANY" else (item,)
++        if all(_refers_to_witness(probes[i]) for i, _ in members):
++            return True
++    return False
 +
 +
 +def check_rules(header, leaf):
@@ -1346,7 +1389,7 @@ index d19c56d..8645f9e 100644
  
  
  def evaluate(header, box, witness=None):
-@@ -310,7 +567,7 @@ def evaluate(header, box, witness=None):
+@@ -310,7 +584,7 @@ def evaluate(header, box, witness=None):
          return _probes.evaluate(h.problem.probes, box, values)
  
  
@@ -1355,7 +1398,7 @@ index d19c56d..8645f9e 100644
      typed(decision, str, "decision")
      typed(reason, str, "reason_code")
      integer(calls, "calls")
-@@ -326,7 +583,8 @@ def _check_decision(decision, label, reason, calls, codes):
+@@ -326,7 +600,8 @@ def _check_decision(decision, label, reason, calls, codes):
      elif decision == "EXCLUDED":
          require(reason in codes, f"undeclared exclusion {reason!r}")
      else:
@@ -1365,7 +1408,7 @@ index d19c56d..8645f9e 100644
  
  
  @dataclass(frozen=True)
-@@ -413,6 +671,11 @@ def _render_claims(h, s, backend, format_id=FORMAT):
+@@ -413,6 +688,11 @@ def _render_claims(h, s, backend, format_id=FORMAT):
          intro.append("excluded = なし")
      else:
          intro.extend(f"excluded {e.code} = {e.where} ・ {e.reason}" for e in h.excluded)
@@ -1377,7 +1420,7 @@ index d19c56d..8645f9e 100644
      intro += [f"evidence_grade = {h.evidence_grade}", f"calls = {s.calls} / {decimal(h.budget)}",
                f"limits = {h.limits}", f"backend = {backend}", f"ledger_sha256 = {s.ledger_sha256}"]
      title = "# GeoEnclosure " + format_id.split("/")[1]
-@@ -422,7 +685,7 @@ def _render_claims(h, s, backend, format_id=FORMAT):
+@@ -422,7 +702,7 @@ def _render_claims(h, s, backend, format_id=FORMAT):
          lines.append(f"| {name} | {t.leaves} | {qstr(t.leaf_fraction)} | "
                       f"{qstr(t.volume)} | {qstr(t.volume_fraction)} |")
      lines += ["", "## 内訳", ""]
@@ -1386,7 +1429,7 @@ index d19c56d..8645f9e 100644
  
      def sort_key(key):
          decision, reason, label = key
-@@ -434,3 +697,288 @@ def _render_claims(h, s, backend, format_id=FORMAT):
+@@ -434,3 +714,297 @@ def _render_claims(h, s, backend, format_id=FORMAT):
          lines.append(f"    {_NAMES[_GROUP[decision]]} {decision} {reason} {t.leaves} "
                       f"{qstr(t.volume)} {qstr(t.volume_fraction)} {label or '-'}")
      return "\n".join(lines) + "\n"
@@ -1500,7 +1543,9 @@ index d19c56d..8645f9e 100644
 +                require(piece[3] in SIGNS, f"{kind} sign: expected POS or NEG")
 +            if kind == "TEST":
 +                require(integer(piece[3], "TEST index") < sc.test_count, "TEST index out of range")
-+                require(piece[4] in SIGNS, "TEST sign: expected POS or NEG")
++                require(piece[4] == sc.tests[piece[3]].excludes,
++                        f"TEST piece: test {piece[3]} excludes only with sign "
++                        f"{sc.tests[piece[3]].excludes}")
 +            elif kind == "ROOT":
 +                k = integer(piece[3], "ROOT witness")
 +                require(k in sc.roots, f"witness {k} is not a root window of {sc.name}")
@@ -1580,12 +1625,24 @@ index d19c56d..8645f9e 100644
 +    def ev(expr, var=None):
 +        return _probes.evaluate((expr,), leaf.box, witness, var)[0]
 +
++    def bounds(expr, where, name):
++        """(lower, upper) of a start or end as stdlib rationals: exact for a constant or
++        a witness end, else the endpoints of its enclosure on the box."""
++        exact = _exact_end(expr, leaf)
++        if exact is not None:
++            return exact, exact
++        v = ev(expr)
++        require(not isinstance(v, str), f"{where}: {name} has a state")
++        return tuple(rational(qstr(b), "stdlib") for b in v.bounds())
++
 +    for sc, entry in zip(p.scans, leaf.cover):
 +        if entry is None:
 +            continue
 +        where = f"cover of {sc.name}"
 +        f = lambda x: ev(sc.function, x)
 +        df = lambda x: ev(sc.derivative, x)
++        s_lo, s_hi = (0, 0) if sc.start == "0+" else bounds(sc.start, where, "start")
++        e_lo, e_hi = (None, None) if sc.end == "oo" else bounds(sc.end, where, "end")
 +        for piece in entry:
 +            kind = piece[0]
 +            if kind in ("SIGN", "MONO", "ROOT", "TEST"):
@@ -1607,6 +1664,11 @@ index d19c56d..8645f9e 100644
 +                    require(_sign_name(f(point(x))) == piece[3],
 +                            f"{where}: {span}: function not strictly {piece[3]} at {qstr(x)}")
 +            elif kind == "ROOT":
++                # A counted root window lies in [start, end] for every parameter point
++                # (0.6.0 review: a cover reaching past start could count a root outside).
++                w_lo, w_hi = _span(piece)
++                require(w_lo >= s_hi and (e_lo is None or w_hi <= e_lo),
++                        f"{where}: {span}: root window outside the counted range [start, end]")
 +                cuts = [lo] + [rational(c, header.backend) for c in piece[4]] + [hi]
 +                slopes = {_sign_name(df(interval(a, b))) for a, b in zip(cuts, cuts[1:])}
 +                require(len(slopes) == 1 and None not in slopes,
@@ -1629,19 +1691,9 @@ index d19c56d..8645f9e 100644
 +                require(found is not None and found.value == piece[2],
 +                        f"{where}: {kind} at {piece[1]} not strictly {piece[2]}")
 +        if sc.start != "0+":
-+            s = _exact_end(sc.start, leaf)
-+            if s is None:
-+                s = ev(sc.start)
-+                require(not isinstance(s, str), f"{where}: start has a state")
-+                s = rational(qstr(s.bounds()[0]), "stdlib")
-+            require(_span(entry[0])[0] <= s, f"{where}: the cover starts above the start")
++            require(_span(entry[0])[0] <= s_lo, f"{where}: the cover starts above the start")
 +        if sc.end != "oo":
-+            e = _exact_end(sc.end, leaf)
-+            if e is None:
-+                e = ev(sc.end)
-+                require(not isinstance(e, str), f"{where}: end has a state")
-+                e = rational(qstr(e.bounds()[1]), "stdlib")
-+            require(_span(entry[-1])[1] >= e, f"{where}: the cover ends below the end")
++            require(_span(entry[-1])[1] >= e_hi, f"{where}: the cover ends below the end")
 +    return 1
 +
 +
@@ -1977,7 +2029,7 @@ index e0ac175..f98a4cc 100644
 +            n += 1
 +    return pieces
 diff --git a/package/geoenclosure/selftest.py b/package/geoenclosure/selftest.py
-index 9a997bc..065b39e 100644
+index 9a997bc..9a4f2fd 100644
 --- a/package/geoenclosure/selftest.py
 +++ b/package/geoenclosure/selftest.py
 @@ -150,18 +150,18 @@ def _angles(backend, precision):
@@ -2010,28 +2062,29 @@ index 9a997bc..065b39e 100644
  }
  
  _REGISTERED_032 = {
-@@ -1433,6 +1433,332 @@ class Tests(unittest.TestCase):
+@@ -1433,6 +1433,374 @@ class Tests(unittest.TestCase):
          check.verify(self.out)
  
  
 +    # ---- 0.6.0 (format 0.5) ----
 +
-+    def _v5(self, rules=None, ucodes="なし"):
++    def _v5(self, rules=None, ucodes="なし", nwit=2):
 +        # Kerr's equatorial light rings: r(r - 3)^2 = 4a^2, two roots in [1, 8] for a in [1/4, 1/2].
 +        a2 = ["sq", ["axis", 0]]
 +        f = ["poly_mv", ["var"], ["mul", ["q", "-4"], a2], ["q", "9"], ["q", "-6"], ["q", "1"]]
 +        df = ["poly_mv", ["var"], ["q", "9"], ["q", "-12"], ["q", "3"]]
 +        scan = ledger.Scan("F", "r(r - 3)^2 - 4a^2 の根", f, df, ["q", "1"], ["q", "8"],
-+                           tests=[ledger.ScanTest(["sub", ["var"], ["q", "1"]], "r - 1")],
-+                           roots=(0, 1))
++                           tests=[ledger.ScanTest(["sub", ["var"], ["q", "1"]],
++                                                  "r < 1 は数える範囲の外", "NEG")],
++                           roots=tuple(range(nwit)))
 +        probes = [["add", ["axis", 0], ["q", "1"]],
 +                  ["sub", ["hi", ["wit", 1]], ["lo", ["wit", 0]]]]
 +        if rules is None:
 +            rules = [ledger.Rule("DECIDED", "rings=2", [(1, "POS")], counts=[(0, 2)])]
 +        return ledger.Header(
 +            problem=ledger.Problem("Kerr の光の輪", ["a"], "r(r - 3)^2 = 4a^2", probes,
-+                                   [ledger.Witness("inner", "内側の根の窓"),
-+                                    ledger.Witness("outer", "外側の根の窓")], rules, [scan]),
++                                   [ledger.Witness(f"w{k}", f"根の窓 {k}") for k in range(nwit)],
++                                   rules, [scan]),
 +            domain=box.Box([("1/4", "1/2")], backend=self.backend),
 +            claim="r in [1, 8] の根を数える。", excluded="なし",
 +            conventions=ledger.Conventions("閉区間。", "なし"), budget=1, limits="なし",
@@ -2045,13 +2098,17 @@ index 9a997bc..065b39e 100644
 +            if not r.complete:
 +                return cover.UNDECIDED(r.reason)
 +            pieces = roots1d.to_cover(r, list(range(len(r.windows))), merge=p)
++            pad = [None] * (h.problem.witness_count - len(r.windows))
 +            return cover.DECIDED(f"rings={len(r.windows)}",
-+                                 witness=[(w.lo, w.hi) for w in r.windows], cover={"F": pieces})
++                                 witness=[(w.lo, w.hi) for w in r.windows] + pad,
++                                 cover={"F": pieces})
 +        return classify
 +
 +    def _leaf_v5(self, h, cover_, witness):
++        n = h.problem.witness_count
++        witness = list(witness) + [None] * (n - len(witness))
 +        return ledger.Leaf((), h.domain, "DECIDED", "rings=2", "ANSWER", 1, None,
-+                           ledger.witness_values(witness, 2, self.backend), None,
++                           ledger.witness_values(witness, n, self.backend), None,
 +                           ledger.cover_values(cover_, h))
 +
 +    def test_format_05_cover(self):
@@ -2148,6 +2205,43 @@ index 9a997bc..065b39e 100644
 +                    ([good[1], good[0]] + good[2:], "NEAR_ZERO must be the first|gap")):
 +                with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
 +                    ledger.check_cover(h, leaf(pieces))
++
++    def test_format_05_review_060(self):
++        # Findings of the outside review of 0.6.0 (2026-12-20).
++        h = self._v5(nwit=3)
++        with en.precision(h.precision_bits, backend=self.backend):
++            p, dp, _ = ledger.scan_functions(h, "F", h.domain)
++            # A cover reaching below start = 1 must not count the root near r = 4a^2/9.
++            r = roots1d.isolate("1/64", 8, p, dp, max_depth=14, max_evals=4000)
++            self.assertEqual((r.complete, len(r.windows)), (True, 3))
++            wide = self._leaf_v5(h, {"F": roots1d.to_cover(r, [0, 1, 2])},
++                                 [(w.lo, w.hi) for w in r.windows])
++            with self.assertRaisesRegex(ValueError, "outside the counted range"):
++                ledger.check_cover(h, wide)
++            # A TEST piece may mark only the sign its test excludes.
++            r = roots1d.isolate(1, 8, p, dp, max_depth=14, max_evals=4000)
++            pieces = roots1d.to_cover(r, [0, 1])
++            windows = [(w.lo, w.hi) for w in r.windows]
++            i = next(k for k, x in enumerate(pieces) if x[0] == "ROOT")
++            x = pieces[i]
++            for s, error in (("POS", "excludes only with sign NEG"), ("NEG", "test 0 not strictly NEG")):
++                hidden = pieces[:i] + [("TEST", x[1], x[2], 0, s)] + pieces[i + 1:]
++                with self.subTest(sign=s), self.assertRaisesRegex(ValueError, error):
++                    ledger.check_cover(h, self._leaf_v5(h, {"F": hidden}, windows))
++        with self.assertRaisesRegex(ValueError, "counted sign"):
++            ledger.Problem("誤り", ["a"], "x", [["axis", 0]], [ledger.Witness("w", "窓")], "なし",
++                           [ledger.Scan("S", "試験", ["var"], tests=[
++                               ledger.ScanTest(["var"], "負なら外", "NEG")], roots=(0,),
++                               admit=[(0, "NEG")])])
++        # An ANY that a witness-free member can meet is not a witness rule.
++        mixed = ledger.Rule("DECIDED", "rings=2", [("ANY", ((0, "POS"), (1, "POS")))])
++        self.assertFalse(ledger.rule_uses_witness(h, mixed))
++        self.assertTrue(ledger.rule_uses_witness(
++            h, ledger.Rule("DECIDED", "rings=2", [("ANY", ((1, "POS"), (1, "NEG")))])))
++        self.assertTrue(ledger.rule_uses_witness(h, ledger.Rule("DECIDED", "rings=2", [(1, "POS")])))
++        with self.assertRaisesRegex(ValueError, "cannot contain another split"):
++            ledger.Problem("入れ子", ["x"], "x", [["split", 2, ["add", ["split", 2, ["axis", 0]],
++                                                              ["axis", 0]]]])
 +
 +    def test_format_05_exact_ends(self):
 +        # A start or end that is a non-dyadic constant or a witness end is compared exactly;
