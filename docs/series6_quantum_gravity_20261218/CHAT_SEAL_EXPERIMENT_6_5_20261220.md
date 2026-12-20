@@ -71,7 +71,22 @@
 | `make_answer_key_6_5.py` v2 | `165bf868c8678471d6e7e846904b8154122ecacf8957979a8738d1195295fdb5` |
 | `float_6_5.py` | `9ea8e93c424a25d44d8ae9bf44a806763956b62a381185c6374a6af2f7fb9711` |
 
-出力：（未着）
+**流した記録。** 研究 PC で 14:12:24 に始め、控えの本体は 149 秒で終わった。「centres agree with edges」まで通った。
+
+**出力の SHA-256。** 監査が受け取ったファイルで照らし、Dig の報告と一致した。
+
+| ファイル | SHA-256 |
+|---|---|
+| `ANSWER_KEY_6_5_CHECK_GAMMA0.csv` | `af86cf4be38496eee7fc7b202d55fbea715d138d62db5be7aece9c0240633ae9` |
+| `KEY_6_5_CURVES.txt` | `0786ebb0b9a1f272fd4670587cb29cb801cfb52eaac251c120748ce938867a91` |
+| `KEY_6_5_LOG.txt` | `2b415077a5ea644f9f1ae402b37f5b5f95a28c89169a8d4ed766897858c48744` |
+| `FLOAT_CROSSCHECK_6_5_OUTPUT.txt` | `cd0dd047f384dec7b07dc1b49181ffbc948431ed346c0ff2e01a7dfd98e5f5e0` |
+| `FLOAT_PREVIEW_6_5_GAMMA9_2.csv` | `90c86bf61bf9853bc468e03a846387b197df757a552772b4b5598efdf65880d0` |
+| `SEALED_6_5_answer_key_v2.zip` | （Dig の最終報告を待つ） |
+
+**使わない zip。** Dig は追記 4 を、v1 の控えと直した浮動小数点の台本で別に流した（`SEALED_6_5_answer_key_v3.zip`、`281370ca1045c807fcf84313faea93b621d6171da2812cf271677e339d3df2de`）。名前は v3 だが、使う控えではない。
+
+**監査の確かめ。** 浮動小数点の別の方法による照らしで、食い違いは 0 だった。控えは、この v2 を正とする。
 
 ## 5. 突き合わせの台本（結果を受け取る前に固定）
 
