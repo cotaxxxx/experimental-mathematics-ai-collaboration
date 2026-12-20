@@ -1,6 +1,6 @@
 # Zenodo 投稿票：GeoEnclosure 実験数学 6-4（ブラックホールの影は、どこから平らになるのか）
 
-2026-12-20 · Claude（監査）が用意（査読 2 回、日英の照合 3 回、台帳の全葉の再生を反映した版）。**投稿するのは Judge。** DOI は新しく予約してよいが、短報と zip には書き入れない。
+2026-12-20 · Claude（監査）が用意（査読 2 回、日英の照合 3 回、台帳の全葉の再生、i = 22 の原因を反映した版）。**投稿するのは Judge。** DOI は新しく予約してよいが、短報と zip には書き入れない。
 
 ## 入力する項目
 
@@ -26,9 +26,9 @@ Model: the Kerr mass is replaced by m(r) = r³/(r³ + w(r + γ)) in the Gürses�
 
 Two bundles: a primary bundle built by Gemini with GeoEnclosure component 0.4.0 (not published on Zenodo; included in the package) through its public API only, stdlib backend; and a checking bundle written by Muse without seeing the component or the primary bundle, with its own outward-rounded binary64 intervals. Each production run was done once on a research PC, in isolation.
 
-Results: the two bundles agree in all four numbers in every cell both counted (main 3,571, check 3,776; conflicts 0). For the check model neither bundle counted a value different from the sealed answer, nor counted where the answer is undecided. The consistency conditions (k = 0 ⇒ all e = 0; e45 ≤ e60 ≤ e90) never failed. A replay of every leaf of the primary bundle's two ledgers matched all 22,224 observation expressions (a self-consistency check of the ledgers, not an independent proof). There is no sealed answer for the main model; its evidence is the agreement of the two bundles and the Kerr tuple (1, 1, 1, 0) in the column containing Kerr, and the design, audit and the parts added in 0.4.0 involve the same AI model family. In the counted cells: no cell has a flat line visible at 45°; as γ grows, the region with a flat line shrinks toward small w; and a wide band (597 cells) has a horizon but no flat line even at extremal spin. Only four tuples appear, always in the order (1,1,1,0) → (1,1,0,0) → (1,0,0,0) → (0,0,0,0) along rows and columns. These are statements about counted cells, not proofs of monotonicity. The checking bundle counted more of the plane (92.5 %) than the primary bundle (87.2 %). Deviations, including a rejected first version of the primary bundle, are recorded in the note.
+Results: the two bundles agree in all four numbers in every cell both counted (main 3,571, check 3,776; conflicts 0). For the check model neither bundle counted a value different from the sealed answer, nor counted where the answer is undecided. The consistency conditions (k = 0 ⇒ all e = 0; e45 ≤ e60 ≤ e90) never failed. A replay of every leaf of the primary bundle's two ledgers matched all 22,224 observation expressions (a self-consistency check of the ledgers, not an independent proof). There is no sealed answer for the main model; its evidence is the agreement of the two bundles and the Kerr tuple (1, 1, 1, 0) in the column containing Kerr, and the design, audit and the parts added in 0.4.0 involve the same AI model family. In the counted cells: no cell has a flat line visible at 45°; as γ grows, the region with a flat line shrinks toward small w; and a wide band (597 cells) has a horizon but no flat line even at extremal spin. Only four tuples appear, always in the order (1,1,1,0) → (1,1,0,0) → (1,0,0,0) → (0,0,0,0) along rows and columns. These are statements about counted cells, not proofs of monotonicity. The checking bundle counted more of the plane (92.5 %) than the primary bundle (87.2 %); part of the difference, and the primary bundle's undecided column i = 22 of the check model, was traced to a root of an auxiliary polynomial crossing an end of the interval on which it counted roots. Deviations, including a rejected first version of the primary bundle, are recorded in the note.
 
-Contents: the note (English, with a Japanese reference translation), Figures 1 and 2 with their scripts, the primary bundle and component 0.4.0, the checking bundle, the production cell tables, ledgers, CLAIMS and run logs, the ledger replay output, the sealed answer as sealed and opened with the script that made it and a floating-point cross-check, the comparison, count and replay scripts and their outputs, and the plan, design, rulings, requests, audits, research-PC records, reviews, review log, component fix log and the review records of component 0.4.0.
+Contents: the note (English, with a Japanese reference translation), Figures 1 and 2 with their scripts, the primary bundle and component 0.4.0, the checking bundle, the production cell tables, ledgers, CLAIMS and run logs, the ledger replay output, the sealed answer as sealed and opened with the script that made it and a floating-point cross-check, the comparison, count and replay scripts and their outputs, a floating-point scan for the cause of the undecided column, and the plan, design, rulings, requests, audits, research-PC records, reviews, review log, component fix log and the review records of component 0.4.0.
 
 Use of AI: GeoEnclosure software 1.0 by ChatGPT (OpenAI) under the author's direction; the parts added in component 0.4.0 by Claude (Anthropic), reviewed twice by Claude Code (Anthropic); primary bundle by Gemini (Google), given only the component and its documents, the design and the request; checking bundle by Muse (Meta); research-PC runs by a separate ChatGPT conversation; design of the experiment, audit, sealed answer, comparison, drafts and figures by Claude (Anthropic); reviews of the note by ChatGPT 6.2 (OpenAI; review 1, and an English–Japanese check with final review), Claude Code (Anthropic; review 2 and an English–Japanese check, from the same AI model family as the audit) and Gemini (Google; an English–Japanese check, as the maker of the primary bundle). Decisions and responsibility rest with the author.
 ```
@@ -54,16 +54,16 @@ Use of AI: GeoEnclosure software 1.0 by ChatGPT (OpenAI) under the author's dire
 
 ## 上げるファイル（3 個）
 
-組み立ては監査の台本 `build_package_6_4.py`（一式の中にも `audit/` にある）で 2 回して、同じバイト。新しいフォルダに展開して全ファイルのハッシュ（70 件）が合った。一式の中身だけで、比べる台本の出力 2 本、数の集計、図 1 と図 2（日英 4 枚）を作り直し、どれもバイト単位で一致した。束のコードと部品は監査の環境では流していない（台帳の再生は研究 PC で流した）。
+組み立ては監査の台本 `build_package_6_4.py`（一式の中にも `audit/` にある）で 2 回して、同じバイト。新しいフォルダに展開して全ファイルのハッシュ（72 件）が合った。一式の中身だけで、比べる台本の出力 2 本、数の集計、図 1 と図 2（日英 4 枚）を作り直し、どれもバイト単位で一致した。i = 22 の原因の台本も一式の中で流し直せた。束のコードと部品は監査の環境では流していない（台帳の再生は研究 PC で流した）。
 
 | ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
 |---|---:|---|---|
-| `GeoEnclosure_Experiment_6-4_EN.md` | 39,433 B | `967bad8a4d8dc7300b63d8368a33e322b4355ed8ace7beee05653fa395b0fcae` | `176cc2259fc89ab0d5dfd24b90862651` |
-| `GeoEnclosure_Experiment_6-4_package_v1.0.zip` | 3,082,220 B | `e9102b562fa94a80edee443c41b432e90f77318fb7fe7ead3aace64f100df5f8` | `ca682d2d41f4d21429ef6b52a9b4cb70` |
+| `GeoEnclosure_Experiment_6-4_EN.md` | 40,589 B | `e0cded59cfbc8b19123e7f688551ba8d4d8366e26ac7caaaa1b366cf9cdb66f5` | `3020b3c4238a950bd85e6be9ae5424e7` |
+| `GeoEnclosure_Experiment_6-4_package_v1.0.zip` | 3,087,691 B | `45fb2392c3fecc26823897e4ae0e5a3f140da03d63b78e7b4866ae1a922a24be` | `e729abef0461b66dca9fcecb572f06e4` |
 | `GeoEnclosure_Experiment_6-4_figures.zip` | 335,690 B | `2e31a5f5b6cc864a70cc9e4c51684a5e8d33e93d03b500f84bd9f41655d3aaf7` | `62d73735829a1a313c72a888d19772b5` |
 
 - 短報は一式の zip の `note/` のものと同じバイト（図へのリンクは `../figure/`）。下書きとの違いは、頭書きの「Version 1.0」と図へのリンクだけ。日本語版の頭書きは「版 1.0（英語版が正本。これは日本語の参考訳）」。
-- 一式の zip の中身の一覧（71 ファイル）は `PACKAGE_6-4_v1.0_SHA256SUMS.txt`（70 行。zip の中はこの一覧自身 `SHA256SUMS.txt` を足して 71 ファイル）。
+- 一式の zip の中身の一覧（73 ファイル）は `PACKAGE_6-4_v1.0_SHA256SUMS.txt`（72 行。zip の中はこの一覧自身 `SHA256SUMS.txt` を足して 73 ファイル）。
 - 束の zip 2 個と部品 0.4.0 の zip は、受け取ったバイトのまま入れた（正の束の版 2 e02a33a6…、検算の束 1208f8da…、部品 bf9363c2…。監査の記録と一致）。正の束の本番の CLAIMS 2 本は、受け取ったときに監査がハッシュを取った（main de4ba53f…、check 60d4ab31…）。
 - `chat_checks/stats_6_4.py` は、手元の道の名前を引数に変えた（出力の `stats_6_4.json` はバイト単位で同じことを確かめた）。
 
