@@ -38,3 +38,15 @@
 ## 判定
 
 v1 は本番に回さない。1〜4 を直した v2 を Muse に頼む（`REQUEST_MUSE_EXPERIMENT_6_5_CHECK_V2_20261220.md`）。
+
+## 追記：v2 を読んだ（2026-12-20 16:2x JST）
+
+- zip `equatorial-6-5-check-v2-20261220.zip`：32,925 B、SHA-256 `0c1de811dd4a61a5be33755f2369d998456ba5df59d7f4f05654bf2da20c8afc`。8 ファイル、危ない名前なし。`SHA256SUMS.txt` 7 件 OK。`DESIGN.md`：`7f8b0a54e6c024d9494a2d55d4847a4d15fe195ca8be031fd84042d622aabb0f`。
+- `solver.py` の v1 との差は次だけ（diff で確かめた）：
+  1. `_mean_value`：中点の aux に `sign_only` があれば平均値形式を使わず `val` を返す。
+  2. `_window_ok` の 2 か所：最後の小区間の右端を `hi` そのものに。
+  3. r ≥ 32 の論証のコメント 2 行。
+- `DESIGN.md`：§1 の試験の言い方を実際に合わせ、§2 の r ≥ 32 を多項式の論証（P_B = B·S⁵、Q = P_B²S² − a²r²A_kP_T²、r = 32 + s の係数が箱で正。負の単項式は箱の角の値で押さえる。単項式は w、a² について増加なので正しい）に書き換え、§7 に変更点。監査の自前の確かめ（`chat_checks/muse65/check_tail2.py`）と同じ結論。
+- `tests.py`：562 件（sign_only の回帰試験 §12b、有理数点での恒等式 §8b、r ≥ 32 の係数 §13）。新しい import や外部の命令はない。
+- 小さい試し：v1 とバイト一致（本題 16/24、答え合わせ 19/24）。
+- 判定：**受け入れ**。研究 PC での本番は `REQUEST_DIG_EXPERIMENT_6_5_CHECK_FULL_20261220.md`。
