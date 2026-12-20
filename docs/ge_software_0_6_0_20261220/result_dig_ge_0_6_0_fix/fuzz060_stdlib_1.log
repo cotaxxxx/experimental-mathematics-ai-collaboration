@@ -1,0 +1,9 @@
+trials 300
+decided_leaves 319
+samples 1595
+violations 0
+errors 0
+undecided_leaves 17
+tamper_rejected 1190
+replayed_covers 319
+TOTAL VIOLATIONS+ERRORS 0

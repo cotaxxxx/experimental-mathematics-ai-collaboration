@@ -1,0 +1,271 @@
+{
+ "dirs": 8,
+ "ledgers": {
+  "/home/daybreak/EXP65P_20261220_lTS69X/RESULT65/full_check_ledger": {
+   "replay": {
+    "INTERVAL_MATCH": 77179,
+    "STATE_MATCH": 1344033
+   },
+   "structure": {
+    "budget": 100000,
+    "calls": 54661,
+    "sha256": "f5e2a1e440259e85c4566beeef4ca50c42fdf9e1684e1121a5f8cf5b01e3de64",
+    "tiling": [
+     27331,
+     27330,
+     "2"
+    ],
+    "totals": [
+     [
+      2022,
+      "7459/16384"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      25309,
+      "25309/16384"
+     ],
+     [
+      27331,
+      "2"
+     ]
+    ]
+   }
+  },
+  "/home/daybreak/EXP65P_20261220_lTS69X/RESULT65/full_main_ledger": {
+   "replay": {
+    "INTERVAL_MATCH": 64240,
+    "STATE_MATCH": 778732
+   },
+   "structure": {
+    "budget": 100000,
+    "calls": 32421,
+    "sha256": "d0ccba53ec26b574decf0051b6ff963663f2c5e3c237cd31a9d409b8db5d29e5",
+    "tiling": [
+     16211,
+     16210,
+     "2"
+    ],
+    "totals": [
+     [
+      4908,
+      "21465/16384"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      11303,
+      "11303/16384"
+     ],
+     [
+      16211,
+      "2"
+     ]
+    ]
+   }
+  },
+  "/home/daybreak/EXP6_3_PRIMARY_20261219_3MhZxp/exp63_primary_20261219/RESULT63/bardeen": {
+   "replay": {
+    "INTERVAL_MATCH": 1088
+   },
+   "structure": {
+    "budget": 127,
+    "calls": 127,
+    "sha256": "0451a58207cf0b2313000e25f81ec0d387750acb43bcdb5cbe0015197f60b3c4",
+    "tiling": [
+     64,
+     63,
+     "5/4"
+    ],
+    "totals": [
+     [
+      58,
+      "145/128"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      6,
+      "15/128"
+     ],
+     [
+      64,
+      "5/4"
+     ]
+    ]
+   }
+  },
+  "/home/daybreak/EXP6_3_PRIMARY_20261219_3MhZxp/exp63_primary_20261219/RESULT63/check": {
+   "replay": {
+    "INTERVAL_MATCH": 20480
+   },
+   "structure": {
+    "budget": 8191,
+    "calls": 8191,
+    "sha256": "611841936828d07df0e3b4695a5c231ab927367acc1411258bcaa7655942a208",
+    "tiling": [
+     4096,
+     4095,
+     "25/16"
+    ],
+    "totals": [
+     [
+      3712,
+      "725/512"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      384,
+      "75/512"
+     ],
+     [
+      4096,
+      "25/16"
+     ]
+    ]
+   }
+  },
+  "/home/daybreak/EXP6_3_PRIMARY_20261219_3MhZxp/exp63_primary_20261219/RESULT63/hayward": {
+   "replay": {
+    "INTERVAL_MATCH": 384
+   },
+   "structure": {
+    "budget": 127,
+    "calls": 127,
+    "sha256": "83723236e65e7311a21284e90b8acdccaad31ab41b0cfa70a8435937468dff8a",
+    "tiling": [
+     64,
+     63,
+     "5/4"
+    ],
+    "totals": [
+     [
+      60,
+      "75/64"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      4,
+      "5/64"
+     ],
+     [
+      64,
+      "5/4"
+     ]
+    ]
+   }
+  },
+  "/home/daybreak/EXP6_3_PRIMARY_20261219_3MhZxp/exp63_primary_20261219/RESULT63/main": {
+   "replay": {
+    "INTERVAL_MATCH": 86016
+   },
+   "structure": {
+    "budget": 8191,
+    "calls": 8191,
+    "sha256": "34fa47bf435ab0e3efe125a33f40be382cba49a51f8cc9b813780965af94b3b5",
+    "tiling": [
+     4096,
+     4095,
+     "25/16"
+    ],
+    "totals": [
+     [
+      3620,
+      "22625/16384"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      476,
+      "2975/16384"
+     ],
+     [
+      4096,
+      "25/16"
+     ]
+    ]
+   }
+  },
+  "/home/daybreak/EXP6_4_PRIMARY_20261220_GffSvL/exp_6_4_primary_v2/RESULT64/ledger_prod_check": {
+   "replay": {
+    "INTERVAL_MATCH": 210
+   },
+   "structure": {
+    "budget": 500000,
+    "calls": 209,
+    "sha256": "16e487d8fe45de8831dc8f7a3be84ab93661c6ae238cb6e84d7dff33b4b68ae8",
+    "tiling": [
+     105,
+     104,
+     "1"
+    ],
+    "totals": [
+     [
+      94,
+      "1013/1024"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      11,
+      "11/1024"
+     ],
+     [
+      105,
+      "1"
+     ]
+    ]
+   }
+  },
+  "/home/daybreak/EXP6_4_PRIMARY_20261220_GffSvL/exp_6_4_primary_v2/RESULT64/ledger_prod_main": {
+   "replay": {
+    "INTERVAL_MATCH": 22014
+   },
+   "structure": {
+    "budget": 500000,
+    "calls": 22013,
+    "sha256": "4a31b413260b02a4e52d3572bedfed14ae675e3c4409f38048d417db988915c4",
+    "tiling": [
+     11007,
+     11006,
+     "8"
+    ],
+    "totals": [
+     [
+      6902,
+      "61431/8192"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      4105,
+      "4105/8192"
+     ],
+     [
+      11007,
+      "8"
+     ]
+    ]
+   }
+  }
+ }
+}

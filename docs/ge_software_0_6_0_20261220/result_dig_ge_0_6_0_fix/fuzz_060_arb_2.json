@@ -1,0 +1,15 @@
+{
+ "backend": "arb",
+ "examples": [],
+ "seed": 2,
+ "stats": {
+  "decided_leaves": 318,
+  "errors": 0,
+  "replayed_covers": 318,
+  "samples": 1590,
+  "tamper_rejected": 1259,
+  "trials": 300,
+  "undecided_leaves": 7,
+  "violations": 0
+ }
+}
