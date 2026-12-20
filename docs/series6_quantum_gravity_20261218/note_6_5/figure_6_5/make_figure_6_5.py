@@ -53,13 +53,13 @@ T = {'ja': dict(
      'en': dict(
         a='(a) Main model γ = 9/2: counted tuple (either bundle)',
         b='(b) Main model: which bundle counted',
-        c=['(c) Check model γ = 0: sealed answers', 'primary bundle', 'checking bundle'],
+        c=['(c) Check model γ = 0: sealed answer', 'primary bundle', 'checking bundle'],
         lab=['two horizons (2,1,1,1,1)', 'no horizon (0,2,2,1,1)', 'no horizon (0,0,2,2,1)', 'no horizon (0,0,2,0,1)',
              'no horizon (0,0,0,2,2)', 'no horizon (0,0,0,0,2)', 'no horizon (0,0,0,0,0)', 'undecided'],
         wl=['both', 'checking bundle only', 'primary bundle only', 'neither (both undecided)'],
         foot='Tuples are (h, p₊, p₋, i₊, i₋). Each small square is a closed cell w ∈ [i/40,(i+1)/40], a ∈ [5j/256,5(j+1)/256]. '
-             'No conflicting tuple in any cell counted by both; no tuple different from the sealed answers where they decided.\n'
-             'White = undecided, not a physical boundary as such. In (c) the sealed answers colour only cells proved to have one tuple throughout.')}
+             'No disagreeing tuple in any cell counted by both; no tuple different from the sealed answer where it decided.\n'
+             'White = undecided, not a physical boundary as such. In (c) the sealed answer colours only cells proved to have one tuple throughout.')}
 for lang, t in T.items():
     fig = plt.figure(figsize=(12.5, 10.2))
     gs = fig.add_gridspec(2, 6, height_ratios=[1.0, 0.62], hspace=0.42, wspace=0.55)

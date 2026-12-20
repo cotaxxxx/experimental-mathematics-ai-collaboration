@@ -27,7 +27,7 @@ This note is the fifth in series 6 (candidate theories of quantum gravity). As i
 
   m(r) = r³ / S(r),　S(r) = r³ + w(r + γ),　Δ(r) = r² + a² − 2 m(r) r
 
-γ is fixed at 9/2 (the Bonanno–Reuter value [6]). The plane (w, a) ∈ [0, 8/5] × [0, 5/4] is divided into 64 × 64 closed cells. Cell (i, j) is w ∈ [i/40, (i + 1)/40], a ∈ [5j/256, 5(j + 1)/256]. The column w = 0 is Kerr, and the row a = 0 is the unrotated model of 6-1. The range of a goes beyond the Kerr limit a = 1, into the region without a horizon. This way of rotating the model is one modelling choice; it is not a rotating spacetime derived from asymptotic safety. A metric of the same form was built by Torres [7].
+γ is fixed at 9/2 (the Bonanno–Reuter value [6]). The plane (w, a) ∈ [0, 8/5] × [0, 5/4] is divided into 64 × 64 closed cells. Cell (i, j) is w ∈ [i/40, (i + 1)/40], a ∈ [5j/256, 5(j + 1)/256]. The column w = 0 is Kerr, and the row a = 0 is the unrotated model of 6-1. The range of a goes beyond the Kerr limit a = 1, into the region without a horizon. This way of rotating the model is one modelling choice; it is not a rotating spacetime derived from asymptotic safety, and we do not ask which field equations it solves. A metric of the same form was built by Torres [7].
 
 **Five numbers.** For each cell we count (h, p₊, p₋, i₊, i₋). D is the region outside the outer horizon (r > r_h) if there is a horizon, and all of r > 0 otherwise.
 - **h:** the number of horizons (positive roots of Δ = 0).
@@ -202,7 +202,7 @@ All exit codes were 0. The tables were opened after their hashes were recorded a
 (The sealed-answer column counts only COUNTED cells. The tuples of the 5 × 5 interior points of the 60 KEY_SPECIAL cells are not included.)
 
 **Reference values:**
-- **The column touching w = 0 (i = 0):** the checking bundle counted 21 cells in the main model and 36 in the check model, all with 0 < a < 1 and (2, 1, 1, 1, 1). The primary bundle counted 0 cells in the main model and 9 in the check model, with the same tuple. For a > 1, m ≤ 1 gives Δ ≥ (r − 1)² + a² − 1 > 0, so there is no horizon for any w. Even so, the tuple changes within a closed cell. At w = 0 (the Kerr naked singularity) it is (0, 0, 1, 1, 1), with F₋ having a single root at r > 4. For sufficiently small positive w, k² < 0 near r → 0 gives F₋ < 0, which together with F₋(1) > 0 gives F₋ at least two roots. i₊ also changes with w (audit's floating-point reference: for a = 1.02–1.2, (0, 0, 2, 2, 1) at w = 10⁻⁶–10⁻³, and (0, 0, 2, 0, 1) at w = 0.01 with γ = 9/2). So it is correct for these cells to be undecided (neither bundle counted them). The cells of j = 51 straddle a = 1.
+- **The column touching w = 0 (i = 0):** the checking bundle counted 21 cells in the main model and 36 in the check model, all with 0 < a < 1 and (2, 1, 1, 1, 1). The primary bundle counted 0 cells in the main model and 9 in the check model, with the same tuple. For a > 1, m ≤ 1 gives Δ ≥ (r − 1)² + a² − 1 > 0, so there is no horizon for any w. Even so, the tuple changes within a closed cell. At w = 0 (the Kerr naked singularity) it is (0, 0, 1, 1, 1), where F₋ has a single root, at r > 4. For sufficiently small positive w, k² < 0 near r → 0 gives F₋ < 0, which together with F₋(1) > 0 gives F₋ at least two roots. i₊ also changes with w (audit's floating-point reference: for a = 1.02–1.2, (0, 0, 2, 2, 1) at w = 10⁻⁶–10⁻³, and (0, 0, 2, 0, 1) at w = 0.01 with γ = 9/2). So it is correct for these cells to be undecided (neither bundle counted them). The cells of j = 51 straddle a = 1.
 - **The row touching a = 0 (j = 0):** in every counted cell, p₊ = p₋ and i₊ = i₋. In the main model, increasing w gave the sequence (2,1,1,1,1) → (0,2,2,1,1) → (0,0,0,2,2) → (0,0,0,0,0).
 
 **Reasons for undecided cells:**
@@ -224,7 +224,7 @@ All exit codes were 0. The tables were opened after their hashes were recorded a
 
 **What it shows:**
 - Two bundles with different methods agreed in every cell both counted.
-- In the check model, neither bundle counted a tuple different from the sealed answer.
+- In the check model, in the cells the sealed answer decided, neither bundle counted a tuple different from the sealed answer.
 - The tuples appearing in the counted cells of the main model are seven kinds, and where they lie in the plane.
 
 **What it does not show:**
