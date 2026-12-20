@@ -64,3 +64,14 @@ zip：`geoenclosure-0.6.0.zip` 493,248 B、`7e2a45c9…5656`。差分：`geoencl
 対象 `415b7d0`、直しの差分に限る（Judge の選択）。全文は `REREVIEW_GE_0_6_0_CODEX_20261221.md`。F-01〜F-04 はすべて RESOLVED、新たな修正必須事項 0 件。F-01 については、SIGN・MONO・ROOT・TEST・NEAR_ZERO・TAIL のどの片にも、開いた端と閉じた端の同じ種類のずれは残っていないと確かめた（静的に読んだ範囲）。研究 PC の結果（12-21 06:10、93 件 × 4、改ざんの受け入れ 0）と照合済み。
 
 0.6.0 の最終：GeoEnclosure commit `415b7d0`、zip `geoenclosure-0.6.0.zip` 493,248 B `7e2a45c9637440287328c469b4487a7e17bcd16ce982ce80bc3c9cf7ebf15656`。外部の査読は 3 回＋再査読 1 回（Claude Code 2 回、Codex 1 回と再査読）。見つかった覆いの健全さの穴は 4 つで、どれも直して試験を足した。
+
+## 四度目の査読（Gemini、12-21 06:53 JST 中継）：ACCEPT
+
+対象 `415b7d0`、全体（Judge の依頼）。全文は `REVIEW4_GE_0_6_0_GEMINI_20261221.md`。覆い・規則と証人・観測式の演算・互換・文書を読み、健全さの穴（High）と仕様・検査の欠落（Medium）は 0 件。stdlib の自己試験 93 件を隔離して流して合格（arb と反例探しは未実行）。参考として、全走査が None の主張葉でも `covered` が 1 増えるが、`counts` の規則は覆いを要求するので主張には効かない、との観察。
+
+| # | 指摘 | 重さ | 直し（commit `5e4b5b3`、文書だけ） |
+|---|---|---|---|
+| 1 | LEDGER_FORMAT §3 の冒頭文と版の表が 0.5.0 のまま（8 組） | Low | 0.6.0 が書く形を足し、表を 11 組にした（読み手の `_FORMATS` と一致することを監査が確かめた） |
+| 2 | README の自己試験の件数が 68 のまま | Low | 93 にした |
+
+文書だけの直しなので、試験は流し直さない：新しい zip（`geoenclosure-0.6.0.zip` 493,702 B、`b6ec8fe10672c962af8aa1131cbd7de2f325cc18704153582f3c3e8829827c0a`）は、研究 PC で合格した zip（`7e2a45c9…`）と、`CHANGELOG.md`・`LEDGER_FORMAT.md`・`README.md` の 3 つの中身だけが違い、コードと試験と事前登録のファイルはバイト単位で同じ（監査が zip の中を照らした）。0.6.0 の最終は commit `5e4b5b3`、zip `b6ec8fe1…`。
