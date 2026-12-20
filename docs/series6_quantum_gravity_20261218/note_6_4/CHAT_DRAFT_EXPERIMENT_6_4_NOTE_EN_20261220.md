@@ -74,7 +74,7 @@ Neither bundle counted a value different from the answer, or any value where the
 
 **What we learned about the method.**
 - **Coverage:** in the main model the primary bundle counted 87.2 % of the plane (3,571 cells) and the checking bundle 92.5 % (3,790 cells). Every cell counted by the primary bundle was also counted by the checking bundle.
-- **The checking bundle counted more:** in the main model the checking bundle counted 219 more cells than the primary bundle, in 61 s against 202 s. The subdivision limits and implementations differ, so this alone does not rank the component itself, but under the conditions of this experiment the bundle's own interval arithmetic without the component counted more widely.
+- **The checking bundle counted more:** in the main model the checking bundle counted 219 more cells than the primary bundle, in 61 s against 202 s. The subdivision limits and implementations differ, so this alone does not rank the component itself, but under the conditions of this experiment the bundle's own interval arithmetic without the component counted more widely. Of the 219 cells, 51 are in the Kerr column (next item) and 57 are explained by the same choice of interval end as i = 22 in §5 (the audit's floating-point check).
 - **The primary bundle's Kerr column:** in the column w ∈ [0, 1/64] of the main model, the primary bundle left 51 cells with large γ undecided. It counted all 64 cells of the same column in the check model (γ = 0), so we read that the stdlib enclosures widened where the w = 0 edge meets large γ.
 - **What the component lacked:** the maker of the primary bundle wrote, outside the component, the bisection that tightens the r* window from both ends and the mean-value forms (SOFTWARE_FINDINGS). Also, Φ depends on the root r* of an equation, so it could not be written as an observation expression in the ledger.
 
@@ -210,7 +210,7 @@ All exit codes were 0. The tables were opened after their hashes were recorded a
 
 - **Undecided in the sealed answer:** the columns containing a boundary value. w ≈ 0.30812 is in i = 19, w ≈ 0.57804 in i = 36, and w = 1 in i = 63.
 - **i = 37:** the left end of the column, 37/64 = 0.578125, is only 8.1 × 10⁻⁵ from the boundary 0.57804, and neither bundle could tighten its enclosures enough.
-- **i = 22:** a column far from the sealed boundaries, but the primary bundle left all 64 cells undecided as SIGN (a sign not decided within the limits). We have not checked why the enclosures did not tighten here.
+- **i = 22:** a column far from the sealed boundaries, but the primary bundle left all 64 cells undecided as SIGN (a sign not decided within the limits). The cause was not the width of the enclosures but the choice of the interval on which roots are counted. The primary bundle counts the roots of E on [r_lo, 2], with the left end r_lo the largest power of 2 not above half a lower bound of A(r₊). A small root of E that plays no part in the shadow (a local minimum of A, where A < 0) crosses r_lo = 1/8 exactly at w = 11/64 + √2/8 ≈ 0.3487, inside this column. When a root crosses an end, the sign of E there is not decided over the whole cell, so the component returns SIGN as specified, and splitting the cell always leaves the small cell containing the crossing. The audit read the primary bundle's code (without running it) and checked this with the floating-point script `endpoint_crossing_scan_6_4.py`. In the check model the only column where a root crosses the end is i = 22; in the main model there are 71 such cells, of which the primary bundle left 68 undecided. Undecided cells claim nothing, so the counted values are not affected.
 - **Values within a column:** neither bundle's value changed within a column (the same w). The answer does not depend on γ.
 
 ## 6　What was checked
@@ -258,12 +258,12 @@ A counted cell is a statement, by interval arithmetic, about all parameters in t
 4. **Estimate of the production time.** The audit estimated the primary bundle's production run at about 3 hours from the trial; it took 3 min 24 s. This is because the 24 trial cells were concentrated near boundaries and the research PC is fast.
 5. **Relay of the outputs.** The research PC packed the outputs into 2 zips, but what reached the audit was the files inside, relayed one by one, with the table contents displayed in the conversation. The audit then checked the hashes, which all matched. The hashes of the zips themselves were not checked.
 6. **Component 0.4.0 not published.** As in 6-3, the counting uses a component with no version on Zenodo. The zip used (SHA-256 bf9363c2…9b29c8) is included in the package.
-7. **Material for fixing the component.** To be used for the next version (GE fix log rows 14–17).
+7. **Material for fixing the component.** To be used for the next version (GE fix log rows 14–18).
    - A quantity that depends on a root of an equation (Φ) cannot be written as an observation expression in the ledger.
    - With stdlib, passing an end point obtained from a square root directly to `roots1d.isolate` makes rational denominators blow up and the computation extremely slow.
    - The error message for the evidence grade does not say which value is accepted.
    - In cells containing the w = 0 edge, the enclosures widen where γ is large.
-   - The primary bundle's enclosures did not tighten even in a column far from the boundaries, such as i = 22 of the check model. The cause has not been checked (to be examined for the next version).
+   - In column i = 22 of the check model, a root moving with the parameters crossed an end of the `roots1d.isolate` interval, so the whole call returned SIGN (§5). The reason code did not say where it stopped (the cause was found by reading the code).
 
 8. **Errors in drafts of the note.** In a draft, the note to the table of boundaries by row in §5 (why the row j = 0 has no cell with k = 0) wrongly said that "neither bundle could show it"; corrected after review 2. The gap 8.1 × 10⁻⁵ in §5 written as 8.5, and the wording on the supremum and maximum in §2, were also corrected after reviews.
 

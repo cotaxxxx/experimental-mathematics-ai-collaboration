@@ -67,6 +67,7 @@ C = S6 / "chat_checks"
 F["chat_checks/compare_6_4.py"] = want(C / "compare_6_4.py", "0966c48b")
 F["chat_checks/stats_6_4.py"] = (C / "stats_6_4.py").read_bytes()
 F["chat_checks/ledger_replay_6_4.py"] = want(C / "ledger_replay_6_4.py", "be58a8c4")
+F["chat_checks/endpoint_crossing_scan_6_4.py"] = (C / "endpoint_crossing_scan_6_4.py").read_bytes()
 # records
 A6 = "audit/series6_quantum_gravity_20261218/"
 for p in sorted(S6.glob("*.md")):

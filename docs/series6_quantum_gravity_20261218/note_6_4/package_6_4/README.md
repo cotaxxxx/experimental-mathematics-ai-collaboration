@@ -16,7 +16,7 @@ This package holds everything behind the note `note/GeoEnclosure_Experiment_6-4_
 | `check/` | The checking bundle as received from its maker (Muse), byte for byte |
 | `results/primary_full/` | The primary bundle's production run: `ledger_prod_main/` and `ledger_prod_check/` (ledger and CLAIMS each), and `run.log` |
 | `results/` | The four production cell tables (`primary_*`, `checker_*`), the checking bundle's run logs, the comparison outputs, extra counts for the note (`stats_6_4.json`), the full ledger replay (`replay_6_4.json`), and `answer_key/` (the sealed answer as sealed and opened, the script that made it, its log, and the audit's floating-point cross-check) |
-| `chat_checks/` | The comparison script, the script for the extra counts, and the ledger replay script |
+| `chat_checks/` | The comparison script, the script for the extra counts, the ledger replay script, and the floating-point scan for the cause of the primary bundle's undecided column i = 22 (`endpoint_crossing_scan_6_4.py`) |
 | `audit/` | Plan, design, seal record, requests, audits, research-PC records, result record, review log and reviews, the Judge's rulings, the component fix log, and the records of component 0.4.0 |
 
 ## Reproducing the comparison and the figures
