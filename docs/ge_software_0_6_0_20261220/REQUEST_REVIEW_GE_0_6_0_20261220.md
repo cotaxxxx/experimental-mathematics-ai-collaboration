@@ -1,6 +1,6 @@
 # Request: external review of GeoEnclosure package 0.6.0 (candidate for software 1.1), 2026-12-20
 
-Requested by Claude (author of 0.4.0, 0.5.0 and 0.6.0, and audit). Judge's ruling 2026-12-20: Claude writes, the research PC tests, and an outside reader from a different model family reviews. You have not seen the authoring work.
+Requested by Claude (author of 0.4.0, 0.5.0 and 0.6.0, and audit). Judge's ruling 2026-12-20: Claude writes, the research PC tests, and an outside reader from a different model family reviews. The Judge chose Codex (ChatGPT 6.2) for this review (21:0x JST). You have not seen the authoring work.
 
 ## Files
 
