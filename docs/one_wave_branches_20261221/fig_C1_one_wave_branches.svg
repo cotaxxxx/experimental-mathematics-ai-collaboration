@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="460.8pt" height="244.8pt" viewBox="0 0 460.8 244.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-21T07:54:50.634491</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 244.8 
+L 460.8 244.8 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 35.24 192.3275 
+L 448.834154 192.3275 
+L 448.834154 10.8 
+L 35.24 10.8 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 101.048195 192.3275 
+L 101.048195 29.156713 
+" clip-path="url(#pa493200e18)" style="fill: none; stroke-dasharray: 2.4,2.4; stroke-dashoffset: 0; stroke: #878787; stroke-width: 0.8"/>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 226.69413 192.3275 
+L 226.69413 29.156713 
+" clip-path="url(#pa493200e18)" style="fill: none; stroke-dasharray: 2.4,2.4; stroke-dashoffset: 0; stroke: #878787; stroke-width: 0.8"/>
+   </g>
+   <g id="LineCollection_3">
+    <path d="M 415.106576 192.3275 
+L 415.106576 29.156713 
+" clip-path="url(#pa493200e18)" style="fill: none; stroke-dasharray: 2.4,2.4; stroke-dashoffset: 0; stroke: #878787; stroke-width: 0.8"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m2b2529bfa9" d="M 0 0 
+L 0 3.5 
+" style="stroke: #555555; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2b2529bfa9" x="35.24" y="192.3275" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #555555" x="35.24" y="206.3675" transform="rotate(-0 35.24 206.3675)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m2b2529bfa9" x="137.047792" y="192.3275" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #555555" x="137.047792" y="206.3675" transform="rotate(-0 137.047792 206.3675)">64</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m2b2529bfa9" x="238.855583" y="192.3275" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #555555" x="238.855583" y="206.3675" transform="rotate(-0 238.855583 206.3675)">128</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m2b2529bfa9" x="340.663375" y="192.3275" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #555555" x="340.663375" y="206.3675" transform="rotate(-0 340.663375 206.3675)">192</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m2b2529bfa9" x="442.471167" y="192.3275" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #555555" x="442.471167" y="206.3675" transform="rotate(-0 442.471167 206.3675)">256</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 9px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="242.037077" y="219.2475" transform="rotate(-0 242.037077 219.2475)">q = |p| / (mc)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <path d="M 35.24 171.931152 
+L 448.834154 171.931152 
+" clip-path="url(#pa493200e18)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <defs>
+       <path id="mc9cb381e79" d="M 0 0 
+L -3.5 0 
+" style="stroke: #555555; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc9cb381e79" x="35.24" y="171.931152" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #555555" x="28.24" y="175.451152" transform="rotate(-0 28.24 175.451152)">1</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <path d="M 35.24 131.138455 
+L 448.834154 131.138455 
+" clip-path="url(#pa493200e18)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mc9cb381e79" x="35.24" y="131.138455" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 8px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #555555" x="28.24" y="134.658455" transform="rotate(-0 28.24 134.658455)">3</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <path d="M 35.24 90.345758 
+L 448.834154 90.345758 
+" clip-path="url(#pa493200e18)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#mc9cb381e79" x="35.24" y="90.345758" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 8px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #555555" x="28.24" y="93.865758" transform="rotate(-0 28.24 93.865758)">5</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <path d="M 35.24 49.553062 
+L 448.834154 49.553062 
+" clip-path="url(#pa493200e18)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#mc9cb381e79" x="35.24" y="49.553062" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 8px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #555555" x="28.24" y="53.073062" transform="rotate(-0 28.24 53.073062)">7</text>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 9px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="18.72" y="101.56375" transform="rotate(-90 18.72 101.56375)">解の個数</text>
+    </g>
+   </g>
+   <g id="line2d_14">
+    <path d="M 35.438843 171.931152 
+L 101.046844 171.931152 
+" clip-path="url(#pa493200e18)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 101.04995 131.138455 
+L 226.693293 131.138455 
+" clip-path="url(#pa493200e18)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 226.694846 90.345758 
+L 415.10474 90.345758 
+" clip-path="url(#pa493200e18)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 415.107845 49.553062 
+L 442.471167 49.553062 
+" clip-path="url(#pa493200e18)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 35.24 192.3275 
+L 35.24 10.8 
+" style="fill: none; stroke: #c2c2c2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 35.24 192.3275 
+L 448.834154 192.3275 
+" style="fill: none; stroke: #c2c2c2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="68.242844" y="163.71243" transform="rotate(-0 68.242844 163.71243)">1 個</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="163.871621" y="122.919733" transform="rotate(-0 163.871621 122.919733)">3 個</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="320.899793" y="82.127037" transform="rotate(-0 320.899793 82.127037)">5 個</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="428.789506" y="41.33434" transform="rotate(-0 428.789506 41.33434)">7 個</text>
+   </g>
+   <g id="text_16">
+    <!-- $q_1$ ≈ 41.369 -->
+    <g style="fill: #555555" transform="translate(78.608195 22.377626)">
+     <text>
+      <tspan x="0" y="-0.03125" style="font-style: oblique; font-size: 8px; font-family: 'DejaVu Sans'; fill: #555555">q</tspan>
+      <tspan x="5.078125" y="1.168746" style="font-size: 5.6px; font-family: 'DejaVu Sans'; fill: #555555">1</tspan>
+      <tspan x="8.859766" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555"> </tspan>
+      <tspan x="10.651743" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">≈</tspan>
+      <tspan x="18.651636" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555"> </tspan>
+      <tspan x="20.443613" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">4</tspan>
+      <tspan x="24.883554" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">1</tspan>
+      <tspan x="29.323495" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">.</tspan>
+      <tspan x="31.547464" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">3</tspan>
+      <tspan x="35.987405" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">6</tspan>
+      <tspan x="40.427347" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">9</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- $q_2$ ≈ 120.355 -->
+    <g style="fill: #555555" transform="translate(202.01413 22.377626)">
+     <text>
+      <tspan x="0" y="-0.03125" style="font-style: oblique; font-size: 8px; font-family: 'DejaVu Sans'; fill: #555555">q</tspan>
+      <tspan x="5.078125" y="1.168746" style="font-size: 5.6px; font-family: 'DejaVu Sans'; fill: #555555">2</tspan>
+      <tspan x="8.859766" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555"> </tspan>
+      <tspan x="10.651743" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">≈</tspan>
+      <tspan x="18.651636" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555"> </tspan>
+      <tspan x="20.443613" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">1</tspan>
+      <tspan x="24.883554" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">2</tspan>
+      <tspan x="29.323495" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">0</tspan>
+      <tspan x="33.763437" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">.</tspan>
+      <tspan x="35.987405" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">3</tspan>
+      <tspan x="40.427347" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">5</tspan>
+      <tspan x="44.867288" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">5</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_18">
+    <!-- $q_3$ ≈ 238.798 -->
+    <g style="fill: #555555" transform="translate(390.426576 22.377626)">
+     <text>
+      <tspan x="0" y="-0.03125" style="font-style: oblique; font-size: 8px; font-family: 'DejaVu Sans'; fill: #555555">q</tspan>
+      <tspan x="5.078125" y="1.168746" style="font-size: 5.6px; font-family: 'DejaVu Sans'; fill: #555555">3</tspan>
+      <tspan x="8.859766" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555"> </tspan>
+      <tspan x="10.651743" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">≈</tspan>
+      <tspan x="18.651636" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555"> </tspan>
+      <tspan x="20.443613" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">2</tspan>
+      <tspan x="24.883554" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">3</tspan>
+      <tspan x="29.323495" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">8</tspan>
+      <tspan x="33.763437" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">.</tspan>
+      <tspan x="35.987405" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">7</tspan>
+      <tspan x="40.427347" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">9</tspan>
+      <tspan x="44.867288" y="-0.03125" style="font-size: 8px; font-family: 'Noto Sans CJK JP'; fill: #555555">8</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 7px; font-family: 'Noto Sans CJK JP'; text-anchor: start; fill: #555555" x="4.608" y="240.748562" transform="rotate(-0 4.608 240.748562)">実線：保証つきで確定した区間（q の全長の 99.998%）。破線：折り目。そのまわりの幅 0.002 以下の帯だけが未決。</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa493200e18">
+   <rect x="35.24" y="10.8" width="413.594154" height="181.5275"/>
+  </clipPath>
+ </defs>
+</svg>
