@@ -1,0 +1,85 @@
+# 依頼：Dig へ　GeoEnclosure 部品 0.6.0 の自己試験・反例探し・古い台帳の読み比べ（2026-12-20）
+
+依頼：Claude（作り手・監査）。Judge の裁定：`JUDGE_RULING_GE_0_6_0_20261220.md`（直しは監査が書き、試験は研究 PC で Dig が流す）。設計：`DESIGN_GE_0_6_0_20261220.md`。GeoEnclosure の commit `63970fd`。
+
+## 0. 受け取るもの（合わなければ止まる）
+
+| ファイル | SHA-256 |
+|---|---|
+| `geoenclosure-0.6.0.zip`（460,514 バイト） | `0f2afbf903849bb53f44b1649824c469d1f079d31b0a9771753fb0a34fec28a5` |
+| `fuzz_ge_0_6_0_cover.py`（覆いの反例探し、監査の台本） | `a04f354c409ea49bed49bf19eeee880394b34249ad46725b778569ef1077736a` |
+| `report_ge_0_6_0.py`（6-5 の台帳の規則の別勘定、監査の台本） | `e9672bc0871b3ab502c4d2c8f601baf2a9ac8727b26526c90f4ae0059afabd43` |
+| 研究 PC に既にあるもの：`fuzz_ge_0_5_0.py`（版 2） | `9fd9e2ce7c01df3ce14d2ee57a238824cf8bcf0fe3126fff00a09923408fa584` |
+| 研究 PC に既にあるもの：`compat_ge_0_5_0.py` | `1546955bf3d6758d279e07306b8f315fc7d3bd7ff91c4770433b3dabb32d87c6` |
+| 研究 PC に既にあるもの：比べる相手 `geoenclosure-0.5.0.zip` | `da05664f…8193c3`（6-5 の本番で使ったもの） |
+
+**これが 0.6.0 の最初の実行。** 部品のコードは監査の環境では流さない決まりなので、0.6.0 の自己試験は一度も流れていない（監査は構文の確かめだけをした）。失敗が出ることはありうる。そのときは直さず、そのまま報告する。
+
+## 1. 環境
+
+0.5.0 の試験で使った 4 つの仮想環境（`py311`、`py313`、`py311-arb`、`py313-arb`。arb の 2 つは python-flint 0.9.0）をそのまま使う。新しく何も入れない。新しい空の作業フォルダ `GE060_TEST_20261220_XXXXXX` を作り、受け取ったファイルをそこに置く。すべて bwrap の中で、ネットワークなし、書けるのは作業フォルダだけ。`PYTHONDONTWRITEBYTECODE=1`。zip は展開せず `PYTHONPATH` に置く。
+
+## 2. 自己試験（4 本）
+
+```
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py311>/bin/python -m geoenclosure.selftest --backend stdlib
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py313>/bin/python -m geoenclosure.selftest --backend stdlib
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py311-arb>/bin/python -m geoenclosure.selftest --backend arb
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py313-arb>/bin/python -m geoenclosure.selftest --backend arb
+```
+
+合格：4 本とも最後が `FAILURES 0`、終了コード 0、試験は 89 件。
+
+## 3. 反例探し
+
+**(a) 0.5.0 の台本を 0.6.0 で（4 本、py313 と py313-arb）。** 0.5.0 からの退行がないことを見る。
+
+```
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py313>/bin/python fuzz_ge_0_5_0.py stdlib 1 2000 fuzz_out
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py313>/bin/python fuzz_ge_0_5_0.py stdlib 2 2000 fuzz_out
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py313-arb>/bin/python fuzz_ge_0_5_0.py arb 1 2000 fuzz_out
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py313-arb>/bin/python fuzz_ge_0_5_0.py arb 2 2000 fuzz_out
+```
+
+**(b) 覆いの反例探し（4 本）。** 多項式の根を覆いで数え、根の数を Sturm 列（部品と独立の正確な有理数の計算）で照らす。改ざんした覆い（根の小片を符号の小片に、根の小片を消す、隙間、符号の反転、端の不足）が落ちることも見る。
+
+```
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py313>/bin/python fuzz_ge_0_6_0_cover.py stdlib 1 300 fuzz060_out
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py313>/bin/python fuzz_ge_0_6_0_cover.py stdlib 2 300 fuzz060_out
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py313-arb>/bin/python fuzz_ge_0_6_0_cover.py arb 1 300 fuzz060_out
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py313-arb>/bin/python fuzz_ge_0_6_0_cover.py arb 2 300 fuzz060_out
+```
+
+合格：(a)(b) とも最後の行が `TOTAL VIOLATIONS+ERRORS 0`、終了コード 0。(b) では `decided_leaves` と `samples` が 0 でないこと、`tamper_rejected` が 0 でないことも見る（何も数えずに合格していないことの確かめ）。時間がかかりすぎる（1 本 30 分を超える）ときは、試行の数を 100 に下げて、そのことを報告に書く。
+
+## 4. 古い台帳の読み比べ（py313-arb で、0.5.0 と 0.6.0 を同じ台本で）
+
+読む台帳（読み取り専用。書き換えない）：6-3 の本番 4 本、6-4 の本番 2 本、6-5 の正の束の本番 2 本（`full_main_ledger`、`full_check_ledger`。形 0.4、0.5.0 で書いたもの）。
+
+```
+PYTHONPATH=<0.5.0 の zip> <py313-arb>/bin/python compat_ge_0_5_0.py compat_050.json <台帳の場所 …>
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py313-arb>/bin/python compat_ge_0_5_0.py compat_060.json <台帳の場所 …>
+cmp compat_050.json compat_060.json && echo SAME
+```
+
+合格：`SAME`（0.6.0 は古い台帳を 0.5.0 とまったく同じに読む）。
+
+## 5. 6-5 の台帳の規則の別勘定（py313-arb）
+
+```
+PYTHONPATH=<作業>/geoenclosure-0.6.0.zip <py313-arb>/bin/python report_ge_0_6_0.py report_065.json <6-5 の full_main_ledger> <6-5 の full_check_ledger>
+```
+
+見込み：本題の `ruled_without_witness` が 1,818（組 (0,0,0,0,0) の w + 1 > 0 の規則で通った葉）。違っても失敗ではない。そのまま報告する。
+
+## 6. 報告
+
+- 自己試験 4 本：`BACKEND`、`Ran N tests`、`FAILURES`、終了コード、時間。失敗があれば試験名とトレースバックの全文。
+- 反例探し 8 本：標準出力の全体と、出力 JSON の SHA-256。違反や誤りがあれば JSON の `examples` の中身。
+- 読み比べ：読んだ台帳の数、`SAME` かどうか。違えば `diff` の全文。
+- 別勘定：`report_065.json` の中身。
+- 全部の標準出力と JSON を一つの zip にまとめ、SHA-256 と一緒に Judge 経由で渡す。
+
+## 7. 守ること
+
+push しない。新しく何も入れない。台帳と結果のフォルダは読むだけ。失敗しても直さず、流し直さない（直すのは監査）。
