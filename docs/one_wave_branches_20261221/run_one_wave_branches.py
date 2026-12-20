@@ -10,7 +10,7 @@ equivalently  f(z; q) = sin(z)^2 (1 + R) - 2 z^2 = 0  with  R = sqrt(1 + q^2),  
 The ledger (format 0.5) counts the roots of f in z ∈ [1/32, 12] for every q in [1/8, 256],
 box by box in q, with a cover of the scan on every decided leaf. Outside that z-range:
 - no root in (0, 1/32): S decreases on (0, π) (note §5), and observation 0,
-  sin(1/32)^2 (1 + R) - 2/1024 > 0, i.e. S(1/32)^2 > T(q), is required on every decided leaf;
+  sin(1/32)^2 (1 + R) - 1/512 > 0, i.e. S(1/32)^2 > T(q), is required on every decided leaf;
 - no root above 12: sin^2 <= 1 gives z <= sqrt((1 + R)/2) <= 11.34 for q <= 256.
 
 Independent truth (not from the package): on each hump (kπ, (k+1)π), k >= 1, S^2 is
@@ -49,7 +49,7 @@ one_r = ["add", ["q", "1"], ["sqrtp", ["add", ["q", "1"], ["sq", q]]]]          
 z = ["var"]
 f = ["sub", ["mul", ["sq", ["sin", z]], one_r], ["mul", ["q", "2"], ["sq", z]]]
 df = ["sub", ["mul", ["sin", ["mul", ["q", "2"], z]], one_r], ["mul", ["q", "4"], z]]
-lemma = ["sub", ["mul", ["sq", ["sin", ["q", ZLO]]], one_r], ["q", "2/1024"]]   # S(1/32)^2 > T(q)
+lemma = ["sub", ["mul", ["sq", ["sin", ["q", ZLO]]], one_r], ["q", "1/512"]]   # S(1/32)^2 > T(q)
 
 scan = ledger.Scan("F", "sin(z)^2 (1 + sqrt(1 + q^2)) - 2 z^2 の根（One_Wave の一致条件）",
                    f, df, ["q", ZLO], ["q", ZHI], roots=tuple(range(MAXROOTS)))
@@ -113,7 +113,7 @@ NEAR = 1e-9                 # a box end this close to a fold is reported, not ju
 
 
 def truth(qv):
-    return 1 + sum(1 for qk in folds if qk < qv)
+    return 1 + 2 * sum(1 for qk in folds if qk < qv)
 
 
 def grid_count(qv, n=40000):
