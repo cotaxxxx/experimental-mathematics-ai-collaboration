@@ -95,6 +95,7 @@ GeoEnclosure は既存の理論から組み立てた仕事の進め方である�
 **この短報の主眼：**
 - **新しくないこと：** Kerr の光の輪と ISCO の式。光の輪の数についての一般的な結果：地平線のない滑らかで超コンパクトな物体では光の輪が対で現れること（Cunha–Berti–Herdeiro [8]）と、定常・軸対称・漸近的に平坦で、非極限の地平線を持つブラックホールには、地平線の外に向きごとに少なくとも一つの標準的な光の輪があること（Cunha–Herdeiro [9]）。どちらも滑らかさなどの仮定を置く。
 - **同じ質量関数の回転計量の先行研究：** 同じ形の走る結合を持つ回転計量について、光の測地線と影（Kumar–Singh–Ghosh [13]）、粒子の自転を含む赤道面の円軌道と ISCO（Ladino–Larrañaga [14]）、束縛軌道と順行・逆行の ISCO（Li–Kuang [15]）がすでに調べられている。別の形の計量（無限遠側の極限の、くりこみ群で改良した Kerr 計量）では、Sánchez が降着円盤の性質と ISCO を [10]、Enríquez–Sánchez が ISCO からの光の逃げやすさを [11] 調べたが、どちらも地平線が 2 つある非極限の場合に限っている。球対称の正則な時空では、地平線がなくなったときに内側に新しい安定な円軌道が現れることが報告されている（Boos–Wunsch [12]。回転は扱っていない）。正則な時空が地平線を失うと光の球面が 2 つか 0 になり、像の中に内側の光の輪の組が現れることも調べられている（Eichhorn–Held–Johannsen [16]、回転させすぎて地平線を失った正則な時空の像は Eichhorn–Gold–Held [17]）。
+- **地平線のある所とない所にまたがる円軌道の分類：** Kerr の赤道面の円軌道は、ブラックホールと裸の特異点（a > 1）の両方で、安定な範囲の構造まで分類されている（Pugliese–Quevedo–Ruffini [18]）。球対称の正則な時空（Bardeen、Ayon-Beato–García）では、地平線のある場合とない場合を、光の円軌道と限界安定な軌道の有無で分類した研究がある（Stuchlík–Schee [19]）。回転する正則な時空では、地平線とない時空の境が求められ（Toshmatov–Stuchlík–Ahmedov [20]）、地平線のない回転する正則な時空でも光の円軌道が残り、閉じた光の輪ができうることが示されている（Kumar–Ghosh [21]）。光の輪の一般論では、非極限のブラックホールには向きの違う少なくとも 2 つの赤道面の光の輪がある（Guo–Gao [22]）、地平線のない物体の内側の光の輪は安定である（Di Filippo [23]）などの結果がある。
 - **本稿で行ったこと：** 回転させた 6-1 の模型で、地平線・光の輪・ISCO 型の点の数を、地平線のある所とない所を含む平面 (w, a) の閉じた区画全体について区間演算で同時に判定し、独立に作った二つの実装の一致する範囲と未決の範囲を記録したこと。
 - **何の実験か：** 6-1〜6-4 と同じく、主眼は物理の発見ではない。条件の地図を作る方法の実験である。今回は、根号を含む式の根を区画全体で数えることと、部品 0.5.0 の台帳の形 0.4（証人と規則）を本番の大きさで試すことを目的にした。
 - **調べの範囲：** 先行研究の調べは網羅的ではない（2026-12-20 に監査が検索し、査読 1 が追加した範囲）。その範囲では、この 5 つの数の閉じた区画の地図を報告した研究は見つからなかった。最初だとは主張しない。
@@ -302,3 +303,9 @@ GeoEnclosure は既存の理論から組み立てた仕事の進め方である�
 [15] Y.-Z. Li, X.-M. Kuang, The bound orbits and gravitational waveforms of timelike particles around renormalization group improved Kerr black holes, Eur. Phys. J. C 86, 261 (2026). doi:10.1140/epjc/s10052-026-15510-9, arXiv:2509.07333（巻と論文番号は査読 1 の照合による）.
 [16] A. Eichhorn, A. Held, P.-V. Johannsen, Universal signatures of singularity-resolving physics in photon rings of black holes and horizonless objects, J. Cosmol. Astropart. Phys. 01 (2023) 043. arXiv:2204.02429.
 [17] A. Eichhorn, R. Gold, A. Held, Horizonless spacetimes as seen by present and next-generation Event Horizon Telescope arrays, Astrophys. J. 950, 117 (2023). doi:10.3847/1538-4357/accced, arXiv:2205.14883.
+[18] D. Pugliese, H. Quevedo, R. Ruffini, Equatorial circular motion in Kerr spacetime, Phys. Rev. D 84, 044030 (2011). doi:10.1103/PhysRevD.84.044030, arXiv:1105.2959.
+[19] Z. Stuchlík, J. Schee, Circular geodesics of Bardeen and Ayon-Beato–Garcia regular black-hole and no-horizon spacetimes, Int. J. Mod. Phys. D (2015). arXiv:1501.00015（巻・ページは確かめていない）.
+[20] B. Toshmatov, Z. Stuchlík, B. Ahmedov, Generic rotating regular black holes in general relativity coupled to nonlinear electrodynamics, Phys. Rev. D 95, 084037 (2017). doi:10.1103/PhysRevD.95.084037, arXiv:1704.07300.
+[21] R. Kumar, S. G. Ghosh, Photon ring structure of rotating regular black holes and no-horizon spacetimes, arXiv:2004.07501（雑誌の書誌は確かめていない）.
+[22] M. Guo, S. Gao, Universal properties of light rings for stationary axisymmetric spacetimes, arXiv:2011.02211（Phys. Rev. D に載ったとされるが、巻・ページは確かめていない）.
+[23] F. Di Filippo, Nature of inner light rings, Phys. Rev. D 110, 084026 (2024). arXiv:2404.07357.
