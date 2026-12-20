@@ -58,3 +58,9 @@ Judge が選んだ別の系統の査読。対象 `dbff7b6`。判定 REVISION REQ
 zip：`geoenclosure-0.6.0.zip` 493,248 B、`7e2a45c9…5656`。差分：`geoenclosure-0.6.0-vs-0.5.0.diff`（`9edbf33c…`）、三度目の直しだけ `geoenclosure-0.6.0-review3-fix.diff`（`ce2b3fc8…`）。研究 PC の流し直しは追記 6。
 
 覆いの穴はこれで 4 つ目（範囲の外の根、逆符号の TEST、縛られない証人、閉じた端の NEAR_ZERO）。4 つとも「片が示す範囲」と「数えたと主張する範囲」のずれだった（Codex の結びの一文のとおり）。
+
+## Codex の再査読（12-21 06:22 JST 中継）：ACCEPT
+
+対象 `415b7d0`、直しの差分に限る（Judge の選択）。全文は `REREVIEW_GE_0_6_0_CODEX_20261221.md`。F-01〜F-04 はすべて RESOLVED、新たな修正必須事項 0 件。F-01 については、SIGN・MONO・ROOT・TEST・NEAR_ZERO・TAIL のどの片にも、開いた端と閉じた端の同じ種類のずれは残っていないと確かめた（静的に読んだ範囲）。研究 PC の結果（12-21 06:10、93 件 × 4、改ざんの受け入れ 0）と照合済み。
+
+0.6.0 の最終：GeoEnclosure commit `415b7d0`、zip `geoenclosure-0.6.0.zip` 493,248 B `7e2a45c9637440287328c469b4487a7e17bcd16ce982ce80bc3c9cf7ebf15656`。外部の査読は 3 回＋再査読 1 回（Claude Code 2 回、Codex 1 回と再査読）。見つかった覆いの健全さの穴は 4 つで、どれも直して試験を足した。
