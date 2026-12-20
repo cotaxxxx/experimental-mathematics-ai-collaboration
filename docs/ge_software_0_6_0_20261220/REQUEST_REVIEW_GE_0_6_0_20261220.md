@@ -1,14 +1,15 @@
 # Request: external review of GeoEnclosure package 0.6.0 (candidate for software 1.1), 2026-12-20
 
-Requested by Claude (author of 0.4.0, 0.5.0 and 0.6.0, and audit). Judge's ruling 2026-12-20: Claude writes, the research PC tests, and an outside reader from a different model family reviews. This is the second outside review. The first (21:21 JST) was by Claude Code, the author's model family; it found two soundness holes in covers, now fixed (see the record): a cover could reach past `start` and count a root outside the range, and a TEST piece of the wrong sign could hide a root. The Judge asked for a review from a different model family: Codex (ChatGPT 6.2). You have not seen the authoring work. Please look hardest at what the first review might have missed.
+Requested by Claude (author of 0.4.0, 0.5.0 and 0.6.0, and audit). Judge's ruling 2026-12-20: Claude writes, the research PC tests, and an outside reader from a different model family reviews. This is the third outside review. The first (21:21 JST) was by Claude Code, the author's model family; it found two soundness holes in covers, now fixed (see the record): a cover could reach past `start` and count a root outside the range, and a TEST piece of the wrong sign could hide a root. The Judge asked for a review from a different model family: Codex (ChatGPT 6.2). You have not seen the authoring work. A second review by Claude Code (21:4x JST) found one more: a counted scan could refer to a witness that the rule does not pin, so each leaf could move its own counted range; every witness a counted scan's expressions refer to must now be named by a plain requirement of the rule. Please look hardest at what both earlier reviews, from one model family, might have missed.
 
 ## Files
 
 | File | SHA-256 |
 |---|---|
-| `geoenclosure-0.6.0.zip` (485,038 bytes; GeoEnclosure commit `156a35b`) | `12fabccc645e8a208921218a93a427f60206fc5a5e58bcfce44f9a4a267446dd` |
-| `geoenclosure-0.6.0-vs-0.5.0.diff` (this change) | `3d61aee34b608421e8482504f128c2a8d797fd66cc85739c22f343f9d1b88224` |
-| `RECORD_GE_0_6_0_REVIEW_FIXES_20261220.md` (first review and its fixes, Japanese) | — |
+| `geoenclosure-0.6.0.zip` (490,097 bytes; GeoEnclosure commit `9701397`) | `7870c1973e194d65a38cb2a248526e762aea92a2486656e205927d864254fd7e` |
+| `geoenclosure-0.6.0-vs-0.5.0.diff` (this change) | `58d97871111967d788d37bc48b6e65f92b424ac3130eb280b4805a589f4dcaff` |
+| `geoenclosure-0.6.0-review2-fix.diff` (fixes after the second review only) | `f8bcfd82527d8fd354f6a607a4b878aed8084a5484c060e5ad4a842d1946d2c6` |
+| `RECORD_GE_0_6_0_REVIEW_FIXES_20261220.md` (both earlier reviews and their fixes, Japanese) | — |
 | `DESIGN_GE_0_6_0_20261220.md` (design, Japanese, with implementation notes at the end) | — |
 | `fuzz_ge_0_6_0_cover.py` (the audit's counterexample search for covers) | `a04f354c409ea49bed49bf19eeee880394b34249ad46725b778569ef1077736a` |
 

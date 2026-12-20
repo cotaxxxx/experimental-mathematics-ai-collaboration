@@ -1,0 +1,156 @@
+diff --git a/package/API.md b/package/API.md
+index 8a765c4..e7b9169 100644
+--- a/package/API.md
++++ b/package/API.md
+@@ -229,7 +229,7 @@ Interval operations and auxiliary work inside `classify` consume no extra outer
+ | `Summary` | `claimed`, `excluded`, `undecided` and `total` are `Totals`. `breakdown` maps `(decision, reason_code, label)` to `Totals`. Also returns `calls: int`, `budget: int` and `ledger_sha256: str`. |
+ | `render_claims(header: Header, summary: Summary) -> str` | Copy `limits` and `backend` on separate lines and use bilingual category names in both table and breakdown. Return Markdown matching ledger §§6 and 8 including the final LF. |
+ 
+-The writer emits `geoenclosure/0.3` or, when the header asks for it, `geoenclosure/0.4` or `geoenclosure/0.5`, all with `package_version="0.6.0"`. Format 0.5 adds the probe operations `poly_mv` (Horner intersected with the mean-value form, as `poly.enclose`), `clip_ok` (an intersection that keeps the defined side when the other is a state), `split` (hull over n^d equal sub-boxes, 2 ≤ n ≤ 8, n^d ≤ 512) and, inside scans only, `var` (LEDGER_FORMAT §10). For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
++The writer emits `geoenclosure/0.3` or, when the header asks for it, `geoenclosure/0.4` or `geoenclosure/0.5`, all with `package_version="0.6.0"`. Format 0.5 adds the probe operations `poly_mv` (Horner intersected with the mean-value form, as `poly.enclose`), `clip_ok` (an intersection that keeps the defined side when the other is a state), `split` (hull over n^d equal sub-boxes, 2 ≤ n ≤ 8, n^d ≤ 512; a `split` cannot contain another) and, inside scans only, `var` (LEDGER_FORMAT §10). For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
+ 
+ `cover.run` manages ordinary output through `ledger`. There is no entry point to inject handwritten leaves or summaries. Fix the header before classification, write leaves in order and check the entire record before completing `ledger.jsonl` and `CLAIMS.md`. A failure leaves incomplete records and returns no successful `Summary`.
+ 
+@@ -250,7 +250,7 @@ In format 0.4, also check every leaf's witnesses and note, and check every decla
+ 
+ In format 0.5, also check every cover's structure and every rule's `counts` on every leaf, and recompute every piece of the cover of each replayed leaf (LEDGER_FORMAT §10).
+ 
+-`CheckReport` has `summary: Summary`, `tiling: Tiling`, `replay`, `ruled: int`, `unruled: int`, and from 0.6.0 `ruled_with_witness`, `ruled_without_witness` (their sum is `ruled`; a rule counts as with witness when one of its observations refers to a witness or it has counts) and `covered` (replayed claimed leaves whose cover was recomputed). `unruled` counts visited claimed leaves (`DECIDED` or `NO_SOLUTION`) that no rule covers, in every format; compare it with zero when every claim is meant to be ruled (0.5.0). The last maps selected leaf indices to tuples of `INTERVAL_MATCH` or `STATE_MATCH` per expression. For an unvisited leaf its value is `"NOT_EVALUATED"`. An empty selection gives an empty mapping. Neither unvisited nor unselected leaves count as successful numerical replays. Invalid ledgers and verification mismatches raise `CheckError`, a `ValueError` subclass identifying location and reason. An unavailable numerical environment never produces a match.
++`CheckReport` has `summary: Summary`, `tiling: Tiling`, `replay`, `ruled: int`, `unruled: int`, and from 0.6.0 `ruled_with_witness`, `ruled_without_witness` (their sum is `ruled`; a rule counts as with witness when it has counts, or one of its plain requirements refers to a witness, or every member of one of its `ANY` requirements does) and `covered` (replayed claimed leaves whose cover was recomputed). `unruled` counts visited claimed leaves (`DECIDED` or `NO_SOLUTION`) that no rule covers, in every format; compare it with zero when every claim is meant to be ruled (0.5.0). The last maps selected leaf indices to tuples of `INTERVAL_MATCH` or `STATE_MATCH` per expression. For an unvisited leaf its value is `"NOT_EVALUATED"`. An empty selection gives an empty mapping. Neither unvisited nor unselected leaves count as successful numerical replays. Invalid ledgers and verification mismatches raise `CheckError`, a `ValueError` subclass identifying location and reason. An unavailable numerical environment never produces a match.
+ 
+ `INTERVAL_MATCH` means the recomputed interval for a registered expression matches the recorded interval. Replay does not rerun the classifier. If two leaves exchange decisions without changing the totals or breakdown, updating the ledger hash in `CLAIMS.md` can make the edited pair pass replay of every leaf. To detect such edits, compare the SHA-256 of `ledger.jsonl` with the digest published independently for that run, for example on Zenodo. Classification reasoning and problem-specific mathematics remain subject to independent verification and review.
+ 
+diff --git a/package/CHANGELOG.md b/package/CHANGELOG.md
+index 9364cdb..f9526ab 100644
+--- a/package/CHANGELOG.md
++++ b/package/CHANGELOG.md
+@@ -17,8 +17,9 @@ Versions follow the `package_version` field written to each ledger header. The "
+ - README warning 4 and API.md common mistakes: what a format 0.4 rule shows and what it does not.
+ - Unchanged: every existing call, and each line of format 0.3 and 0.4 ledgers apart from the header's `package_version`. `Roots1D` equality ignores the new `trail`.
+ - Outside review by Claude Code (Anthropic; the author's model family), 2026-12-20, with counterexample scripts: two soundness holes in covers were fixed before release — a cover could reach past `start` and count a root outside the range (ROOT windows must now lie inside [start, end]), and a TEST piece of the wrong sign could hide a counted root (`ScanTest` now declares the sign it `excludes`, and `admit` must require the other). Also: `ANY` with a witness-free member no longer counts as a witness rule; a `split` cannot contain another `split` (unbounded replay work); LEDGER_FORMAT §10 now defines `split` and `poly_mv` endpoint by endpoint on arb and states the premise of `clip_ok`; `CHANGELOG.md` is in the ZIP.
++- Second outside review by Claude Code, 2026-12-20: a counted scan could refer to a witness that the rule does not pin, so each leaf could move its own counted range (a start at the end of a horizon window recorded where there is no horizon counted one light ring where there are two, and passed replay). Every witness that a counted scan's expressions refer to must now be named by a plain requirement of the rule (`Problem` rejects the ledger otherwise). API.md: the `ANY` accounting and the nesting limit of `split`; LEDGER_FORMAT §10 recommends `admit` for scans with tests.
+ - A `start` or `end` that is a constant or a witness end is compared exactly (found on arb by the first counterexample search: a cover starting exactly at a non-dyadic constant failed against its outward-rounded conversion).
+-- Self-test: 79 earlier tests and 12 new ones (91). The ten self-test headers are `prereg/v060_selftests.jsonl` (the 0.5.0 headers with `package_version` 0.6.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
++- Self-test: 79 earlier tests and 13 new ones (92). The ten self-test headers are `prereg/v060_selftests.jsonl` (the 0.5.0 headers with `package_version` 0.6.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
+ - Ledger format: writes `geoenclosure/0.3`, or `/0.4` or `/0.5` on request; reads `/0.1`, `/0.2`, `/0.3` (package 0.3.0–0.6.0), `/0.4` (0.5.0, 0.6.0) and `/0.5` (0.6.0).
+ 
+ ## 0.5.0 (2026-12-20) — candidate for GeoEnclosure software 1.1
+diff --git a/package/LEDGER_FORMAT.md b/package/LEDGER_FORMAT.md
+index d9d8166..8682550 100644
+--- a/package/LEDGER_FORMAT.md
++++ b/package/LEDGER_FORMAT.md
+@@ -381,7 +381,7 @@ Format 0.5 keeps every rule of §§1–9 and adds the following. It exists becau
+   - `roots`: an array of distinct witness indices that may serve as root windows of this scan.
+   - `admit`: `"なし"` or a nonempty array of pairs `[t, s]`: every root window must give test t the strict sign s, which must be the sign opposite to test t's `excludes`.
+   - `ends`: `"なし"` or an object with the keys `coefficients` (a nonempty array of expressions without `var`, lowest degree first) and `meaning`: a polynomial in the variable whose sign stands for the function near 0 and towards infinity.
+-- A rule (§9) has one more required key, `counts`: `"なし"` or a nonempty array of pairs `[scan, n]` with distinct scan indices. An entry of `require` may also be `["ANY", [[i, s], [j, t], …]]` with at least two pairs: it holds when at least one pair holds. A rule may have an empty `require` when `counts` is not `"なし"`.
++- A rule (§9) has one more required key, `counts`: `"なし"` or a nonempty array of pairs `[scan, n]` with distinct scan indices. An entry of `require` may also be `["ANY", [[i, s], [j, t], …]]` with at least two pairs: it holds when at least one pair holds. A rule may have an empty `require` when `counts` is not `"なし"`. When a rule has `counts`, every witness that a counted scan's `function`, `derivative`, `start`, `end`, `tests` or `ends` refers to must also be referred to by a plain (not `ANY`) requirement of the rule; otherwise the ledger is rejected. Root windows (`roots`) need no such requirement, since each ROOT piece equals its witness. Without this, an unpinned witness would let each leaf choose its own counted range (found by the second outside review of 0.6.0: a start at the end of a horizon window recorded where there is no horizon passed replay with one light ring where there are two).
+ 
+ Formats 0.1–0.4 have none of these. Declaring scans, undecided codes, `ANY` or `counts` requires format 0.5.
+ 
+@@ -404,7 +404,7 @@ Every check is made on the leaf's box with its recorded witnesses, as in §7, wi
+ 
+ **Lemmas.** For coefficients c₀ … cₙ enclosed as intervals: near zero, let m be the first index whose coefficient has a strict sign s; every lower coefficient must have the weak sign s, and inf|c_m| > Σ_{k>m} sup|c_k| eps^{k−m}; then the polynomial has the sign s on (0, eps]. Tail: the leading coefficient has a strict sign s and inf|cₙ| > Σ_{k<n} sup|c_k| X^{k−n}; then the sign s holds on [X, ∞). Exact rationals only (as `poly.near_zero` and `poly.tail`).
+ 
+-**What a cover shows.** For a leaf whose rule has `counts`, the cover shows from the ledger alone that, for every parameter point of the box, the scanned range from `start` to `end` holds exactly n simple roots of the function in the root windows, each window inside the range, and none elsewhere outside the TEST pieces. Pieces are closed and neighbours share an end, where the function (or, for TEST, the test) has a strict sign, so no root sits between two pieces. What remains outside the ledger is the meaning of the declarations: that `function` and `derivative` are the intended quantity and its derivative, that `start` and `end` bound the counted range, that a test's `excludes` sign really means "not counted" and the `ends` polynomial has the function's sign near 0 and ∞, and, wherever `clip_ok` is used, that its two sides enclose the same quantity. A reviewer reads those once, in the header.
++**What a cover shows.** For a leaf whose rule has `counts`, the cover shows from the ledger alone that, for every parameter point of the box, the scanned range from `start` to `end` holds exactly n simple roots of the function in the root windows, each window inside the range, and none elsewhere outside the TEST pieces. Pieces are closed and neighbours share an end, where the function (or, for TEST, the test) has a strict sign, so no root sits between two pieces. What remains outside the ledger is the meaning of the declarations: that `function` and `derivative` are the intended quantity and its derivative, that `start` and `end` bound the counted range, that every witness a scan refers to is pinned to its meaning by the rule's requirements that name it (the verifier checks only that they name it), that a test's `excludes` sign really means "not counted" and the `ends` polynomial has the function's sign near 0 and ∞, and, wherever `clip_ok` is used, that its two sides enclose the same quantity. A reviewer reads those once, in the header. A scan with `tests` should also declare `admit`, so that no root window lies where a test excludes it; without `admit` a ROOT piece is counted whatever the tests give on it.
+ 
+ **Probe operations (format 0.5 only).** Reject them in formats 0.1–0.4 at any depth.
+ 
+diff --git a/package/geoenclosure/ledger.py b/package/geoenclosure/ledger.py
+index a2f725f..aa48a4d 100644
+--- a/package/geoenclosure/ledger.py
++++ b/package/geoenclosure/ledger.py
+@@ -244,6 +244,19 @@ class Problem:
+                             "rule scan index out of range")
+             keys = [(r.decision, r.label) for r in rules]
+             require(len(set(keys)) == len(keys), "duplicate rule for one decision and label")
++            for r in rules:
++                if r.counts == "なし":
++                    continue
++                named = set()
++                for item in r.require:
++                    if item[0] != "ANY":
++                        named |= _witnesses_in(probes[item[0]])
++                for j, _ in r.counts:
++                    loose = sorted(_scan_witnesses(scans[j]) - named)
++                    require(not loose,
++                            f"rule for {r.decision} {r.label or '-'}: scan {scans[j].name} refers "
++                            f"to witness {loose[0]}, which no plain requirement of the rule names "
++                            "(an unpinned witness would let each leaf move the counted range)")
+         object.__setattr__(self, "rules", rules)
+ 
+     @property
+@@ -519,6 +532,33 @@ def rule_for(header, leaf):
+     return None
+ 
+ 
++def _witnesses_in(node):
++    """The witness indices an expression refers to."""
++    found = set()
++    if isinstance(node, (list, tuple)) and node:
++        if node[0] == "wit":
++            found.add(node[1])
++        else:
++            for child in node[1:]:
++                found |= _witnesses_in(child)
++    return found
++
++
++def _scan_witnesses(sc):
++    """Witnesses a scan's expressions refer to (function, derivative, start, end, tests,
++    ends); its root windows are not among them unless an expression names them too."""
++    exprs = [sc.function]
++    exprs += [] if sc.derivative == "なし" else [sc.derivative]
++    exprs += [] if sc.start == "0+" else [sc.start]
++    exprs += [] if sc.end == "oo" else [sc.end]
++    exprs += [] if sc.tests == "なし" else [t.expression for t in sc.tests]
++    exprs += [] if sc.ends == "なし" else list(sc.ends.coefficients)
++    found = set()
++    for e in exprs:
++        found |= _witnesses_in(e)
++    return found
++
++
+ def _refers_to_witness(node):
+     if isinstance(node, (list, tuple)):
+         if node and node[0] == "wit":
+diff --git a/package/geoenclosure/selftest.py b/package/geoenclosure/selftest.py
+index 9a4f2fd..c6bd44f 100644
+--- a/package/geoenclosure/selftest.py
++++ b/package/geoenclosure/selftest.py
+@@ -1610,6 +1610,34 @@ class Tests(unittest.TestCase):
+             ledger.Problem("入れ子", ["x"], "x", [["split", 2, ["add", ["split", 2, ["axis", 0]],
+                                                               ["axis", 0]]]])
+ 
++    def test_format_05_review2_060(self):
++        # Second outside review of 0.6.0 (2026-12-20): a witness that a counted scan refers to
++        # must be named by a plain requirement of the rule, or each leaf could move the range.
++        a2 = ["sq", ["axis", 0]]
++        f = ["poly_mv", ["var"], ["mul", ["q", "-4"], a2], ["q", "9"], ["q", "-6"], ["q", "1"]]
++        df = ["poly_mv", ["var"], ["q", "9"], ["q", "-12"], ["q", "3"]]
++        probes = [["add", ["axis", 0], ["q", "1"]], ["sub", ["hi", ["wit", 2]], ["q", "1"]]]
++        wits = [ledger.Witness(f"w{k}", f"窓 {k}") for k in range(3)]
++
++        def problem(require, start=None, tests="なし"):
++            start = ["hi", ["wit", 2]] if start is None else start
++            scan = ledger.Scan("F", "光の輪", f, df, start, ["q", "8"], tests=tests,
++                               roots=(0, 1))
++            rule = ledger.Rule("DECIDED", "rings=2", require, counts=[(0, 2)])
++            return ledger.Problem("Kerr", ["a"], "r(r - 3)^2 = 4a^2", probes, wits, [rule], [scan])
++
++        for require in ([(0, "POS")], [("ANY", ((1, "POS"), (0, "POS")))]):
++            with self.subTest(require=require), self.assertRaisesRegex(
++                    ValueError, "scan F refers to witness 2, which no plain requirement"):
++                problem(require)
++        problem([(1, "POS")])
++        problem([(0, "POS")], start=["q", "1"])
++        with self.assertRaisesRegex(ValueError, "refers to witness 2"):
++            problem([(0, "POS")], start=["q", "1"], tests=[ledger.ScanTest(
++                ["sub", ["var"], ["lo", ["wit", 2]]], "窓より下は数えない", "NEG")])
++        # Root windows alone need no requirement: each ROOT piece equals its witness.
++        self.assertEqual(problem([(0, "POS")], start=["q", "1"]).scans[0].roots, (0, 1))
++
+     def test_format_05_exact_ends(self):
+         # A start or end that is a non-dyadic constant or a witness end is compared exactly;
+         # on arb its conversion rounds outward (found by the 0.6.0 counterexample search).

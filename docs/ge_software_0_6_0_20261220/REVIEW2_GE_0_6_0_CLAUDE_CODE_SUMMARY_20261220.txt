@@ -1,0 +1,27 @@
+Second outside review of GeoEnclosure 0.6.0 (commit 156a35b) by Claude Code, 2026-12-20 21:45 JST.
+Summary as relayed by the Judge (the full report and scripts stayed on the reviewer's machine:
+REVIEW2_GE_0_6_0_CLAUDE_CODE.md, review_ge_0_6_0_scripts/ce_cover2.py).
+
+The reviewer noted that it is of the same model family as the first reviewer, so this review does
+not replace the different-family review the Judge asked for.
+
+Checks of the fixes:
+- zip hash matched the request; self-test with the network off, stdlib and arb: 91 tests, 0 failures each.
+- First-review counterexamples: A (cover reaching below start) fails with "root window outside the
+  counted range"; B (TEST of the wrong sign hiding a root) fails on the excludes check; both backends.
+- ANY accounting, no nested split, CHANGELOG in ZIP, §10 and design wording: fixed.
+- Audit fuzz (2 kinds, 100 trials each): 0 violations, 0 errors.
+
+New findings:
+- N1 (important): when a scan's start (or other expression) refers to a witness that the rule does
+  not bind, the maker can move the counted range leaf by leaf. Counterexample C: start = upper end of
+  the "outer horizon window", recorded as [2.9, 3], which is not a horizon. There are 2 light rings
+  outside the horizon; the ledger says 1 and passes full replay (stdlib and arb). Suggested fix: a
+  structural check that every witness a scan's expressions refer to is also referred to by the
+  requirements of the rule with counts; add it to §10 "what remains outside the ledger".
+- N2, N3 (documentation): API.md line 253 keeps the pre-fix ANY sentence; line 232 does not say that
+  split cannot be nested.
+- N4 (recommendation): a scan with tests but no admit passes a ROOT window in the excludes region;
+  §10 should recommend writing admit.
+
+The research-PC rerun (the request to Dig) was not run by the reviewer.
