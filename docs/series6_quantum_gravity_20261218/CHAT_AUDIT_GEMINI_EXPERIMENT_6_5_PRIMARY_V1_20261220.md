@@ -75,3 +75,15 @@
 - 深さは既定値 2 の一か所と、`limits` の文字列で決まっている。v2.1 では、ここと登録・README だけが変わる見込みである。
 
 v2.1 の zip を受け取ったら、v2 との差分だけを確かめる。
+
+## 追記 3：v2.1 の zip を読んだ（2026-12-20 15:4x JST）
+
+- zip `exp65_primary_v2_1_20261220.zip`：29,346 B、SHA-256 `efc43929945dbcc671dff59d4f8db47d20ea71750be2195ff494dd12c8b633f8`（Gemini の報告と一致）。7 ファイル、属性 0644。`SHA256SUMS.txt` 6 件すべて OK。新しい空のフォルダに展開し、コードは流していない。
+- v2 との差（diff）：
+  - `exp65_model.py`：差なし（`9dcc53a4…` で v2 と同じ）。
+  - `exp65_ledger.py`：`make_header` と `make_classifier` の `max_extra_depth` の既定値 2 → 3、問題名 v2 → v2.1 の 3 行だけ。`limits` は f 文字列で、既定値から「追加最大深さ3」になる。
+  - `run_exp65.py`：`run_one` と `--max-extra-depth` の既定値 2 → 3、CLI の説明文の 3 行だけ。
+  - `SOFTWARE_FINDINGS.md`：§5 の追補だけ。
+- 分割の順は `extra % 2`（w, a, w）、`w = 0` に接すると w 軸。内側の上限は `extra < max_extra_depth` で 13/220、末端で 15/500。深さ 3 でそのまま働く。
+- `REGISTRATION.md`：`57168d11d613d53324acf1cf216eb03b49423d31a70a6fd4d364d2d669d31a3f`。冒頭に v2 からの変更点。本番の backend は arb（128 ビット）推奨。
+- 判定：**受け入れ**。依頼 `REQUEST_DIG_EXPERIMENT_6_5_PRIMARY_TRIAL_AND_FULL_20261220.md` のとおり、研究 PC で試しと本番へ。
