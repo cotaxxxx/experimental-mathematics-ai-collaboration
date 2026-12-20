@@ -28,13 +28,14 @@ Judge の方針（2026-12-19）：「いろいろ試してからね」。修正�
 | 15 | 2026-12-20 | 実験 6-4、正の束（Gemini） | stdlib で `sqrtp` から得た端をそのまま `roots1d.isolate` の端に渡すと、Fraction の分母がふくらんで 6 次式の評価が極端に遅くなる（版 1 の試しが時間切れ） | API.md §8 に「端は簡単な二進有理数に丸めて渡す」と注意を書く。端を内側の二進有理数へ丸める小道具を足すことも検討 | 候補 |
 | 16 | 2026-12-20 | 実験 6-4、正の束（Gemini） | `Header(evidence_grade=...)` に DIAGNOSTIC_ONLY 以外を渡すと `ValueError: wrong evidence grade` だけが出て、受け付ける値が分からない | 誤りの文に受け付ける値（DIAGNOSTIC_ONLY）を書く | 候補 |
 | 17 | 2026-12-20 | 実験 6-4、突き合わせ | w = 0 の端を含む区画（Kerr の列）で、stdlib の囲みが γ の大きい所で広がり、正の束は 64 区画中 51 区画を未決にした（検算の束は全部数えた） | 端の多重根の近くでの囲み方（平均値形の中心の取り方、端で分ける規則）を、例として説明書に書くことを検討 | 候補 |
+| 18 | 2026-12-20 | 実験 6-4、答え合わせの i = 22 の原因調べ（`docs/series6_quantum_gravity_20261218/RECORD_EXPERIMENT_6_4_I22_CAUSE_20261220.md`） | `isolate` の区間の端を、パラメータとともに動く根が横切ると、呼び出し全体が `SIGN` になり、区画を分けても横切る点を含む小区画が残る。理由の文からは、どこで止まったか分からない | API.md §8 に注意を書く。端を選ぶ小道具 `roots1d.clear_end`。`Roots1D.detail` で止まった場所を返す | 候補 |
 
 ## 出どころのファイル
 
 - `docs/series6_quantum_gravity_20261218/GE_FINDINGS_FROM_6_1_20261219.md`（1〜4）
 - `docs/series6_quantum_gravity_20261218/ollama_trial/RECORD_OLLAMA_TRIAL_6_1_20261219.md` と `CHAT_AUDIT_OLLAMA_TRIAL_6_1_20261219.md`（5、6）、`CHAT_AUDIT_OLLAMA_TRIAL_3_6_1_20261219.md`（6 の補い、7）
 - 実験 6-3 の正の束の `SOFTWARE_FINDINGS.md`（8〜12）と、その監査 `docs/series6_quantum_gravity_20261218/CHAT_AUDIT_CLAUDE_CODE_EXPERIMENT_6_3_PRIMARY_V1_20261219.md`（13）
-- 実験 6-4 の正の束の `SOFTWARE_FINDINGS.md`（14〜16）と突き合わせの記録 `docs/series6_quantum_gravity_20261218/RECORD_EXPERIMENT_6_4_RESULT_20261220.md`（17）
+- 実験 6-4 の正の束の `SOFTWARE_FINDINGS.md`（14〜16）と突き合わせの記録 `docs/series6_quantum_gravity_20261218/RECORD_EXPERIMENT_6_4_RESULT_20261220.md`（17）、i = 22 の原因の記録 `RECORD_EXPERIMENT_6_4_I22_CAUSE_20261220.md`（18）
 - 0.4.0 の依頼書の控え（1、2 と説明書。保留）：`docs/series6_quantum_gravity_20261218/REQUEST_ASTRA_GE_PACKAGE_0_4_0_20261219.md`
 
 ## 書き足し方
