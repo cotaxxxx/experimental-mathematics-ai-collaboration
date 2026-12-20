@@ -53,3 +53,7 @@ stdlib では、dyadic・poly.enclose・near_zero・tail・shrink・clear_end �
 出力 JSON の SHA-256：arb 1 `2bb0b733…6930`、arb 2 `b89a4e64…29c3`、stdlib 1 `02621515…2466`、stdlib 2 `d900b07d…c169`。結果の zip：`results_ge050_v2.zip`（8,458 バイト、`dc5923f4…56f2`）、初版の `results_ge050.zip`（`d12d9881…85fe`）。どちらも研究 PC にある。この時に Judge が中継したファイルは初版のもの（前回と同じ）で、版 2 の zip はまだ届いていない。
 
 **判定：** 研究 PC での試験は、差し替え版（zip `df122199…6bfd`）で自己試験・反例探し・古い台帳の読み比べ（初版の結果を引き継ぐ。変えたのは誤りの文だけ）のすべてで合格。外の査読（Codex）に進む。
+
+## 版 2 の出力の受け取り（11:03 JST）
+
+Judge が版 2 の出力 14 本（自己試験 4、反例探しのログ 4 と JSON 4、hashes.txt、status.txt）を中継した。`results_v2/` に置いた。反例探しの JSON 4 本の SHA-256 は Dig の報告と一致し、`examples` はすべて空。status.txt では 8 本とも終了コード 0。

@@ -1,0 +1,8 @@
+selftest_py311 exit 0 elapsed 1 seconds
+selftest_py313 exit 0 elapsed 0 seconds
+selftest_py311-arb exit 0 elapsed 1 seconds
+selftest_py313-arb exit 0 elapsed 0 seconds
+fuzz_stdlib_1 exit 0 elapsed 3 seconds
+fuzz_stdlib_2 exit 0 elapsed 2 seconds
+fuzz_arb_1 exit 0 elapsed 3 seconds
+fuzz_arb_2 exit 0 elapsed 2 seconds

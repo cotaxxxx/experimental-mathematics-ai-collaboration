@@ -1,0 +1,56 @@
+{
+ "backend": "arb",
+ "seed": 1,
+ "n": 2000,
+ "stats": {
+  "dyadic": {
+   "cases": 2000,
+   "violations": 0,
+   "errors": 0,
+   "undecided": 0
+  },
+  "poly.enclose": {
+   "cases": 2000,
+   "violations": 0,
+   "errors": 0,
+   "undecided": 0
+  },
+  "poly.near_zero": {
+   "cases": 2000,
+   "violations": 0,
+   "errors": 0,
+   "undecided": 99
+  },
+  "poly.tail": {
+   "cases": 2000,
+   "violations": 0,
+   "errors": 0,
+   "undecided": 366
+  },
+  "roots1d.shrink": {
+   "cases": 2000,
+   "violations": 0,
+   "errors": 0,
+   "undecided": 0
+  },
+  "roots1d.clear_end": {
+   "cases": 2000,
+   "violations": 0,
+   "errors": 0,
+   "undecided": 76
+  },
+  "format_0.4 run+verify": {
+   "cases": 40,
+   "violations": 0,
+   "errors": 0,
+   "undecided": 0
+  },
+  "format_0.4 tamper rejected": {
+   "cases": 38,
+   "violations": 0,
+   "errors": 0,
+   "undecided": 0
+  }
+ },
+ "examples": {}
+}
