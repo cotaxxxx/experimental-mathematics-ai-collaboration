@@ -1,0 +1,64 @@
+OK  main both 
+OK  main conflicts 
+OK  check both 
+OK  check conflicts 
+OK  primary main counted 
+OK  checker main counted 
+OK  primary check counted 
+OK  checker check counted 
+OK  key counted 
+OK  key reasons 
+OK  primary differs from key 
+OK  primary counted where KEY_TUPLES 
+OK  primary special same 
+OK  primary special count 
+OK  primary degenerate counted 
+OK  primary undecided where key counts 
+OK  checker differs from key 
+OK  checker counted where KEY_TUPLES 
+OK  checker special same 
+OK  checker special count 
+OK  checker degenerate counted 
+OK  checker undecided where key counts 
+OK  degenerate band tuples 
+OK  degenerate band i range 
+OK  degenerate band j range 
+OK  primary vs float preview 
+OK  checker vs float preview 
+OK  main union counted 
+OK  main both undecided 
+OK  main union tuples 
+OK  main primary tuples 
+OK  main checker tuples 
+OK  primary only main 
+OK  checker only main 
+OK  key tuples 
+OK  check primary tuples 
+OK  check checker tuples 
+OK  check union (2,1,1,1,1) 
+OK  check union (0,0,2,0,1) 
+OK  main horizon i max / j max 
+OK  check horizon i max 
+OK  main (0,0,2,0,1) i/j range 
+OK  parity: horizonless p even, horizon p=1 
+OK  h values 
+OK  a=0 symmetric 
+OK  kerr col counted (Gm,Gc,Mm,Mc) 
+OK  kerr col tuples & a<1 
+OK  checker check cols 39-41 all undecided SIGN 
+OK  cols 39-41 key counted any 
+OK  a=0 row sequence (main) 
+OK  undecided reasons primary main 
+OK  undecided reasons primary check 
+OK  undecided reasons checker main 
+OK  undecided reasons checker check 
+OK  percentages 
+OK  cols 39-41 key counted 
+OK  cols 39-41 key undecided reasons 
+OK  main horizonless among union 
+OK  KEY_DEGENERATE not counted by checker 
+OK  primary/checker vs key COUNTED compared 
+OK  check union tuples 
+OK  check both undecided 
+OK  trivial share 
+claims 63 bad 0

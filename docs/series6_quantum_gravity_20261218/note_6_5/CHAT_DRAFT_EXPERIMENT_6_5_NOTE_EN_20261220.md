@@ -280,6 +280,9 @@ The package is planned to contain:
   - Review 1: ChatGPT 6.2 (OpenAI), which re-derived the formulas with sympy, confirmed counterexamples with rational numbers, and checked the intersections of candidate curves with cells, the tallies and the figure.
   - Review 2: Claude Code (Anthropic; the same model family as the audit), which checked the formulas with sympy and checked points inside counted cells with its own floating-point classifier written from the metric.
   - Review 3: Gemini (Google; the maker of the primary bundle, so this review covers a note that includes its own bundle), which checked the formulas and tallies with sympy and checked the figure.
+  - Japanese/English check 1: Claude Code (Anthropic; the same model family as the audit).
+  - Japanese/English check 2: Codex (OpenAI), which also read the figures cell by cell against the text.
+  - Audit of the English version and figure: Muse (Meta; the maker of the checking bundle, so this audit covers a note that includes its own bundle).
 
 Judgement and responsibility rest with the author.
 

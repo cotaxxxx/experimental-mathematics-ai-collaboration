@@ -1,0 +1,39 @@
+{
+ "cells": 4096,
+ "both_counted": 2536,
+ "conflicts": [],
+ "primary_only": 3,
+ "check_only": 948,
+ "neither": 609,
+ "primary_counted": 2539,
+ "primary_tuples": {
+  "0/0/0/0/0": 1458,
+  "0/0/0/0/2": 924,
+  "0/0/0/2/2": 4,
+  "0/0/2/0/1": 15,
+  "0/2/2/1/1": 3,
+  "2/1/1/1/1": 135
+ },
+ "primary_bad_values": [],
+ "primary_undecided_reasons": {
+  "SIGN": 1237,
+  "INNER_LIMIT": 286,
+  "DEPTH": 34
+ },
+ "check_counted": 3484,
+ "check_tuples": {
+  "0/0/0/0/0": 1462,
+  "0/0/0/0/2": 1063,
+  "0/0/0/2/2": 12,
+  "0/0/2/0/1": 742,
+  "0/0/2/2/1": 14,
+  "0/2/2/1/1": 2,
+  "2/1/1/1/1": 189
+ },
+ "check_bad_values": [],
+ "check_undecided_reasons": {
+  "DOMAIN": 10,
+  "SIGN": 585,
+  "LIMIT": 17
+ }
+}
