@@ -57,3 +57,7 @@ stdlib では、dyadic・poly.enclose・near_zero・tail・shrink・clear_end �
 ## 版 2 の出力の受け取り（11:03 JST）
 
 Judge が版 2 の出力 14 本（自己試験 4、反例探しのログ 4 と JSON 4、hashes.txt、status.txt）を中継した。`results_v2/` に置いた。反例探しの JSON 4 本の SHA-256 は Dig の報告と一致し、`examples` はすべて空。status.txt では 8 本とも終了コード 0。
+
+## 外の査読の直しの後（zip `da05664f…93c3`）の流し直し（11:29 JST 受領、途中）
+
+自己試験 4 本：3.11・3.13 × stdlib・arb、それぞれ 79 件、FAILURES 0、終了コード 0（回帰試験 `test_evaluate_uses_header_precision` を含む）。反例探し 4 本と古い台帳の読み比べ 2 本は実行中。
