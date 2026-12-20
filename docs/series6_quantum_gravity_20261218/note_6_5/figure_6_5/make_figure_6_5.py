@@ -67,7 +67,7 @@ for lang, t in T.items():
     ax.imshow(A, origin='lower', cmap=cm, vmin=-0.5, vmax=UND + 0.5, extent=EXT, aspect='auto', interpolation='nearest')
     ax.set_xlabel('w'); ax.set_ylabel('a'); ax.set_title(t['a'], fontsize=10)
     ax2 = fig.add_subplot(gs[0, 3:6])
-    wc = ['#74c476', '#fdae6b', '#9e9ac8', '#ffffff']
+    wc = ['#74c476', '#fdae6b', '#222222', '#ffffff']
     ax2.imshow(W, origin='lower', cmap=ListedColormap(wc), vmin=-0.5, vmax=3.5, extent=EXT, aspect='auto', interpolation='nearest')
     ax2.set_xlabel('w'); ax2.set_ylabel('a'); ax2.set_title(t['b'], fontsize=10)
     ax2.legend(handles=[mp.Patch(facecolor=c, edgecolor='#888', label=l) for c, l in zip(wc, t['wl'])],
