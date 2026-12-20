@@ -42,6 +42,7 @@
   - `make_answer_key_6_5.py` の SHA-256 は `3f23e390792e8e370ba43fdeef841d25e2964d3f261b13bc0d4f1d5ffcf083dd`。
   - `float_6_5.py` は変えていない。
 - 詳しくは依頼書の追記 3。
+- `float_6_5.py` は、r → 0 での打ち消しを直した（SHA-256 `9ea8e93c424a25d44d8ae9bf44a806763956b62a381185c6374a6af2f7fb9711`、追記 4）。
 
 ## 3. 研究 PC の出力（受け取ったら記入）
 
