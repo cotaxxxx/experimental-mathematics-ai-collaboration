@@ -48,7 +48,7 @@ T = {'ja': dict(
              '地平線なし (0,0,0,2,2)', '地平線なし (0,0,0,0,2)', '地平線なし (0,0,0,0,0)', '未決'],
         wl=['両方', '検算の束だけ', '正の束だけ', '両方とも未決'],
         foot='組は (h, p₊, p₋, i₊, i₋)。小さな四角は閉じた区画 w ∈ [i/40,(i+1)/40]、a ∈ [5j/256,5(j+1)/256]。'
-             '両方が数えた区画で組の食い違いは 0、答え合わせで封をした答えと違う組は 0。\n'
+             '両方が数えた区画で組の食い違いは 0。封をした答えが判定した区画と比べて違う組は 0。\n'
              '白は未決で、物理的な境そのものではない。(c) の封をした答えは、区画全体で組が決まると示した区画だけを塗った。'),
      'en': dict(
         a='(a) Main model γ = 9/2: counted tuple (either bundle)',
@@ -58,11 +58,11 @@ T = {'ja': dict(
              'no horizon (0,0,0,2,2)', 'no horizon (0,0,0,0,2)', 'no horizon (0,0,0,0,0)', 'undecided'],
         wl=['both', 'checking bundle only', 'primary bundle only', 'neither (both undecided)'],
         foot='Tuples are (h, p₊, p₋, i₊, i₋). Each small square is a closed cell w ∈ [i/40,(i+1)/40], a ∈ [5j/256,5(j+1)/256]. '
-             'No conflicting tuple in any cell counted by both; no tuple different from the sealed answers.\n'
+             'No conflicting tuple in any cell counted by both; no tuple different from the sealed answers where they decided.\n'
              'White = undecided, not a physical boundary as such. In (c) the sealed answers colour only cells proved to have one tuple throughout.')}
 for lang, t in T.items():
     fig = plt.figure(figsize=(12.5, 10.2))
-    gs = fig.add_gridspec(2, 6, height_ratios=[1.0, 0.62], hspace=0.30, wspace=0.55)
+    gs = fig.add_gridspec(2, 6, height_ratios=[1.0, 0.62], hspace=0.42, wspace=0.55)
     ax = fig.add_subplot(gs[0, 0:3])
     ax.imshow(A, origin='lower', cmap=cm, vmin=-0.5, vmax=UND + 0.5, extent=EXT, aspect='auto', interpolation='nearest')
     ax.set_xlabel('w'); ax.set_ylabel('a'); ax.set_title(t['a'], fontsize=10)
@@ -71,7 +71,7 @@ for lang, t in T.items():
     ax2.imshow(W, origin='lower', cmap=ListedColormap(wc), vmin=-0.5, vmax=3.5, extent=EXT, aspect='auto', interpolation='nearest')
     ax2.set_xlabel('w'); ax2.set_ylabel('a'); ax2.set_title(t['b'], fontsize=10)
     ax2.legend(handles=[mp.Patch(facecolor=c, edgecolor='#888', label=l) for c, l in zip(wc, t['wl'])],
-               loc='upper right', fontsize=8)
+               loc='upper center', bbox_to_anchor=(0.5, -0.11), ncol=4, fontsize=8, frameon=False)
     for n, (X, ttl) in enumerate(zip((K, PC, MC), t['c'])):
         axc = fig.add_subplot(gs[1, 2 * n:2 * n + 2])
         axc.imshow(grid(X), origin='lower', cmap=cm, vmin=-0.5, vmax=UND + 0.5, extent=EXT, aspect='auto', interpolation='nearest')

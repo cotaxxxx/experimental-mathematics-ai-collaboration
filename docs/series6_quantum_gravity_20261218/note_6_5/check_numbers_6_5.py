@@ -74,6 +74,16 @@ ok('undecided reasons primary check', dict(collections.Counter(GC[c]['reason'] f
 ok('undecided reasons checker main', dict(collections.Counter(MM[c]['reason'] for c in MM if c not in cMM)), {'SIGN': 585, 'LIMIT': 17, 'DOMAIN': 10})
 ok('undecided reasons checker check', dict(collections.Counter(MC[c]['reason'] for c in MC if c not in cMC)), {'SIGN': 636, 'DOMAIN': 15, 'LIMIT': 9})
 ok('percentages', [round(100 * x / 4096, 1) for x in (2539, 3484, 871, 3436)], [62.0, 85.1, 21.3, 83.9])
+
+cols = [(i, j) for i in (39, 40, 41) for j in range(64)]
+ok('cols 39-41 key counted', sum(1 for c in cols if c in cK), 169)
+ok('cols 39-41 key undecided reasons', dict(collections.Counter(K[c]['reason'] for c in cols if c not in cK)), {'KEY_TUPLES': 18, 'KEY_SPECIAL': 4, 'KEY_DEGENERATE': 1})
+ok('main horizonless among union', (sum(1 for t in U.values() if t[0] == 0), round(100 * sum(1 for t in U.values() if t[0] == 0) / len(U), 1)), (3298, 94.6))
+ok('KEY_DEGENERATE not counted by checker', [c for c in K if K[c]['reason'] == 'KEY_DEGENERATE' and c not in cMC], [(40, 0)])
+ok('primary/checker vs key COUNTED compared', (sum(1 for c in cGC if c in cK), sum(1 for c in cMC if c in cK)), (848, 3365))
+ok('check union tuples', dict(collections.Counter(UC.values())), {(2,1,1,1,1): 1094, (0,2,2,1,1): 15, (0,0,2,2,1): 21, (0,0,2,0,1): 2218, (0,0,0,2,2): 11, (0,0,0,0,2): 74, (0,0,0,0,0): 7})
+ok('check both undecided', 4096 - len(UC), 656)
+ok('trivial share', round(100 * 1818 / 4908, 1), 37.0)
 bad = [c for c in claims if not c[3]]
 for c in claims: print('OK ' if c[3] else 'BAD', c[0], '' if c[3] else (c[1], c[2]))
 print('claims', len(claims), 'bad', len(bad))
