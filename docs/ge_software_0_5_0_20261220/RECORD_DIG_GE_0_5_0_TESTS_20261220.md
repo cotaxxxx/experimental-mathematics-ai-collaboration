@@ -13,6 +13,24 @@
 
 4 本とも初回で合格（新しい 10 件を含む）。
 
-## 反例探し・古い台帳の読み比べ
+## 古い台帳の読み比べ（10:50 JST 受領）
 
-10:48 JST の時点で実行中。読み比べの対象は 6-3・6-4 の本番の台帳と、研究 PC にある 0.3.2 を作り直したときのリポジトリの `package/acceptance` と `package/evidence`。結果が届いたら追記する。
+- 0.4.0 と 0.5.0 の出力 JSON は同じ（SHA-256 どちらも `b38c8fc0…58e8`、`SAME`）。構造の誤り 0。
+- 読んだ台帳は 7 本：6-3 の本番 4 本（main・check・hayward・bardeen）、6-4 の本番 2 本、6-4 の出力フォルダの最上位の台帳 1 本（本題の台帳と同じバイト）。全葉の再生はすべて INTERVAL_MATCH（6-3 main 86,016、check 20,480、hayward 384、bardeen 1,088、6-4 main 22,014、check 210）。
+- 依頼で挙げた `package/acceptance` と `package/evidence` の台帳は、読んだ 7 本に入っていない（ledger.jsonl と CLAIMS.md の組がなかったと思われる）。
+
+## 反例探し（版 1、10:50 JST 受領）
+
+| 実行 | 結果 |
+|---|---|
+| stdlib 種 1 | 違反 0、誤り 14（すべて format 0.4 の項目） |
+| stdlib 種 2 | 違反 0、誤り 25（同上） |
+| arb 種 1・種 2 | 最初の項目で止まった（TypeError） |
+
+stdlib では、dyadic・poly.enclose・near_zero・tail・shrink・clear_end の各 2,000 例、format 0.4 の改ざんの検出 41 例で、違反は 0。
+
+**誤りの原因（監査が読んで確かめた）：**
+1. **arb の停止：** 監査の台本が、arb でも有理数を `Fraction` のまま部品に渡していた。arb が受け取るのは `flint.fmpq` か文字列なので、部品は約束どおり `TypeError` を出した。台本の誤り。ただし部品の文は「expected Fraction, int or a rational string …, got Fraction」で、arb では意味が通らない。**部品の文を直した**（使っている backend が受け取る型 `fractions.Fraction` か `flint.fmpq` を名指しし、文字列なら両方で使えると添える。GeoEnclosure commit `c6c5b06`。自己試験に arb のときの確かめを足した。試験は 78 件のまま）。
+2. **format 0.4 の `KeyError('observed')`：** 監査の台本が、改ざんする行を「"roots=1" を含む行」で選んでいたため、規則に同じ label を書いた見出しの行を選ぶことがあった。台本の誤りで、部品の誤りではない。葉の行だけを選ぶように直した。
+
+台本は版 2（`fuzz_ge_0_5_0.py`、SHA-256 `9fd9e2ce…a584`）。部品の zip も作り直した（`geoenclosure-0.5.0.zip`、SHA-256 `df1221994bade9f9bf35fe90d7191d68ff8b8136b3dad175a32fbf36346c6bfd`、371,239 バイト）。自己試験 4 本と反例探し 4 本を、この二つで流し直してもらう。

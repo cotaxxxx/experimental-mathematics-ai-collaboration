@@ -1,4 +1,7 @@
-"""Counterexample search for the additions of GeoEnclosure 0.5.0 (audit's script).
+"""Counterexample search for the additions of GeoEnclosure 0.5.0 (audit's script, version 2).
+
+Version 2: rational inputs go to the package as strings (version 1 passed Fraction on arb);
+the tamper step picks leaves only (version 1 could pick the header line).
 
 Usage (GeoEnclosure 0.5.0 on the import path):
     python fuzz_ge_0_5_0.py BACKEND SEED N OUT_DIR
@@ -52,7 +55,7 @@ def coef_intervals(deg):
     for _ in range(deg + 1):
         a = q()
         b = a + (F(rng.randint(0, 4), 64) if rng.random() < 0.5 else 0)
-        out.append(en.interval(a, b) if a != b else en.point(a))
+        out.append(en.interval(str(a), str(b)) if a != b else en.point(str(a)))
         exact.append((a, b))
     return out, exact
 
@@ -69,7 +72,7 @@ def run_dyadic():
     for _ in range(N):
         x, bits = q(8, 97), rng.randint(0, 20)
         try:
-            d, u = fr(en.dyadic(x, bits, "down")), fr(en.dyadic(x, bits, "up"))
+            d, u = fr(en.dyadic(str(x), bits, "down")), fr(en.dyadic(str(x), bits, "up"))
             s = 2 ** bits
             ok = (d <= x <= u and (d * s).denominator == 1 and (u * s).denominator == 1
                   and u - d <= F(1, s) and ((d == x) == (u == x)))
@@ -84,7 +87,7 @@ def run_poly_enclose():
         a = q(2, 8)
         b = a + F(rng.randint(1, 64), 64)
         try:
-            lo, hi = map(fr, poly.enclose(cs, en.interval(a, b)).bounds())
+            lo, hi = map(fr, poly.enclose(cs, en.interval(str(a), str(b))).bounds())
             ok = True
             for _ in range(20):
                 x = sample(a, b)
@@ -104,7 +107,7 @@ def run_near_zero_tail():
                 cs[k], exact[k] = en.point(0), (F(0), F(0))
         eps = F(1, rng.randint(1, 64))
         try:
-            s = poly.near_zero(cs, eps)
+            s = poly.near_zero(cs, str(eps))
             if s is None:
                 note("poly.near_zero", None)
             else:
@@ -118,7 +121,7 @@ def run_near_zero_tail():
             note("poly.near_zero", "error", repr(e))
         X = F(rng.randint(1, 64), rng.randint(1, 8))
         try:
-            s = poly.tail(cs, X)
+            s = poly.tail(cs, str(X))
             if s is None:
                 note("poly.tail", None)
             else:
@@ -137,10 +140,10 @@ def run_shrink_clear():
     for _ in range(N):
         c0 = F(rng.randint(1, 255), 256)
         w = F(rng.randint(0, 8), 1024)
-        c = en.interval(c0, c0 + w)
+        c = en.interval(str(c0), str(c0 + w))
         d = F(-rng.randint(1, 4))
-        p = lambda x: (x - c) * (x - en.point(d))
-        dp = lambda x: en.point(2) * x - c - en.point(d)
+        p = lambda x: (x - c) * (x - en.point(str(d)))
+        dp = lambda x: en.point(2) * x - c - en.point(str(d))
         try:
             r = roots1d.isolate(0, 2, p, dp, max_depth=12, max_evals=4000)
             if not r.complete:
@@ -157,7 +160,7 @@ def run_shrink_clear():
             note("roots1d.shrink", ok, [str(c0), str(w), str(lo), str(hi)])
             start = sample(c0, c0 + w)
             step = F(rng.choice([-1, 1]) * rng.randint(1, 64), 1024)
-            x, sg, n = roots1d.clear_end(p, start, step, max_steps=rng.randint(1, 30))
+            x, sg, n = roots1d.clear_end(p, str(start), str(step), max_steps=rng.randint(1, 30))
             if x is None:
                 note("roots1d.clear_end", None)
             else:
@@ -215,7 +218,8 @@ def run_format_04():
                 # Tamper: flip the sign of one recorded lower-end observation of a roots=1 leaf.
                 data = (out / "ledger.jsonl").read_bytes()
                 lines = data.split(b"\n")
-                idx = [i for i, ln in enumerate(lines) if b'"roots=1"' in ln]
+                # Leaves only: the header also names the label "roots=1" in its rules.
+                idx = [i for i, ln in enumerate(lines) if b'"type":"leaf"' in ln and b'"roots=1"' in ln]
                 if idx:
                     i = rng.choice(idx)
                     rec = json.loads(lines[i])
