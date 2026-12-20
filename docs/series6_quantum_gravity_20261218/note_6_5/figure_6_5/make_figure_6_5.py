@@ -41,7 +41,7 @@ for c in PC:
     for X in (PC, MC):
         if X[c] and K[c]: assert X[c] == K[c]
 T = {'ja': dict(
-        a='(a) 本題 γ = 9/2：数えた組（どちらかの束）',
+        a='(a) 本題 γ = 9/2：数えた組（少なくとも一方の束）',
         b='(b) 本題：どちらの束が数えたか',
         c=['(c) 答え合わせ γ = 0：封をした答え', '正の束', '検算の束'],
         lab=['地平線 2 つ (2,1,1,1,1)', '地平線なし (0,2,2,1,1)', '地平線なし (0,0,2,2,1)', '地平線なし (0,0,2,0,1)',
@@ -49,9 +49,9 @@ T = {'ja': dict(
         wl=['両方', '検算の束だけ', '正の束だけ', '両方とも未決'],
         foot='組は (h, p₊, p₋, i₊, i₋)。小さな四角は閉じた区画 w ∈ [i/40,(i+1)/40]、a ∈ [5j/256,5(j+1)/256]。'
              '両方が数えた区画で組の食い違いは 0。封をした答えが判定した区画と比べて違う組は 0。\n'
-             '白は未決で、物理的な境そのものではない。(c) の封をした答えは、区画全体で組が決まると示した区画だけを塗った。'),
+             '白は未決で、物理的な境そのものではない。(c) の封をした答えは、区画全体に一つの組を当てた区画（COUNTED）だけを塗った。'),
      'en': dict(
-        a='(a) Main model γ = 9/2: counted tuple (either bundle)',
+        a='(a) Main model γ = 9/2: counted tuple (at least one bundle)',
         b='(b) Main model: which bundle counted',
         c=['(c) Check model γ = 0: sealed answer', 'primary bundle', 'checking bundle'],
         lab=['two horizons (2,1,1,1,1)', 'no horizon (0,2,2,1,1)', 'no horizon (0,0,2,2,1)', 'no horizon (0,0,2,0,1)',
@@ -59,7 +59,7 @@ T = {'ja': dict(
         wl=['both', 'checking bundle only', 'primary bundle only', 'neither (both undecided)'],
         foot='Tuples are (h, p₊, p₋, i₊, i₋). Each small square is a closed cell w ∈ [i/40,(i+1)/40], a ∈ [5j/256,5(j+1)/256]. '
              'No disagreeing tuple in any cell counted by both; no tuple different from the sealed answer where it decided.\n'
-             'White = undecided, not a physical boundary as such. In (c) the sealed answer colours only cells proved to have one tuple throughout.')}
+             'White = undecided, not a physical boundary as such. In (c) the sealed answer colours only cells it marks COUNTED (one tuple assigned to the whole cell).')}
 for lang, t in T.items():
     fig = plt.figure(figsize=(12.5, 10.2))
     gs = fig.add_gridspec(2, 6, height_ratios=[1.0, 0.62], hspace=0.42, wspace=0.55)
