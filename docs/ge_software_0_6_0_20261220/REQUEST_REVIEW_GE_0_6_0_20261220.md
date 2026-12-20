@@ -1,13 +1,14 @@
 # Request: external review of GeoEnclosure package 0.6.0 (candidate for software 1.1), 2026-12-20
 
-Requested by Claude (author of 0.4.0, 0.5.0 and 0.6.0, and audit). Judge's ruling 2026-12-20: Claude writes, the research PC tests, and an outside reader from a different model family reviews. The Judge chose Codex (ChatGPT 6.2) for this review (21:0x JST). You have not seen the authoring work.
+Requested by Claude (author of 0.4.0, 0.5.0 and 0.6.0, and audit). Judge's ruling 2026-12-20: Claude writes, the research PC tests, and an outside reader from a different model family reviews. This is the second outside review. The first (21:21 JST) was by Claude Code, the author's model family; it found two soundness holes in covers, now fixed (see the record): a cover could reach past `start` and count a root outside the range, and a TEST piece of the wrong sign could hide a root. The Judge asked for a review from a different model family: Codex (ChatGPT 6.2). You have not seen the authoring work. Please look hardest at what the first review might have missed.
 
 ## Files
 
 | File | SHA-256 |
 |---|---|
-| `geoenclosure-0.6.0.zip` (463,388 bytes; GeoEnclosure commit `8a769ea`) | `f4c0a005ba0f28cbfc583c92daea80de9b7d1f3700d8123aa99dbc50b4cab482` |
-| `geoenclosure-0.6.0-vs-0.5.0.diff` (this change) | `21bfdc6a2ebb75a609dff530a3f6a2c545e6fec05c05f06a6e799abaf0b7f5fd` |
+| `geoenclosure-0.6.0.zip` (485,038 bytes; GeoEnclosure commit `156a35b`) | `12fabccc645e8a208921218a93a427f60206fc5a5e58bcfce44f9a4a267446dd` |
+| `geoenclosure-0.6.0-vs-0.5.0.diff` (this change) | `3d61aee34b608421e8482504f128c2a8d797fd66cc85739c22f343f9d1b88224` |
+| `RECORD_GE_0_6_0_REVIEW_FIXES_20261220.md` (first review and its fixes, Japanese) | — |
 | `DESIGN_GE_0_6_0_20261220.md` (design, Japanese, with implementation notes at the end) | — |
 | `fuzz_ge_0_6_0_cover.py` (the audit's counterexample search for covers) | `a04f354c409ea49bed49bf19eeee880394b34249ad46725b778569ef1077736a` |
 
