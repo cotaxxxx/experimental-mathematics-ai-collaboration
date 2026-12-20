@@ -34,7 +34,8 @@ rng = random.Random(seed)
 warnings.simplefilter("ignore", cover.LedgerWarning)
 MAXROOTS = 6
 stats = {"trials": 0, "decided_leaves": 0, "samples": 0, "violations": 0, "errors": 0,
-         "undecided_leaves": 0, "tamper_rejected": 0, "replayed_covers": 0}
+         "undecided_leaves": 0, "tamper_attempted": 0, "tamper_rejected": 0, "tamper_accepted": 0,
+         "replayed_covers": 0}
 examples = []
 
 
@@ -214,6 +215,7 @@ for t in range(trials):
                                           "range": [str(lo), str(hi)]})
             b = box.Box(leaf["box"], backend=backend)
             for name, bad in tampered(pieces):
+                stats["tamper_attempted"] += 1
                 lf = ledger.Leaf(tuple(map(tuple, leaf["path"])), b, "DECIDED", leaf["label"], "ANSWER",
                                  1, tuple(x if isinstance(x, str) else tuple(x) for x in leaf["observed"]),
                                  tuple(None if w is None else tuple(w) for w in leaf["witness"]),
@@ -225,12 +227,13 @@ for t in range(trials):
                 except ValueError:
                     stats["tamper_rejected"] += 1
                     continue
-                # A tampered cover can only be valid by accident (e.g. a flipped sign that
-                # happens to agree); count it as a violation only if it also changes the count.
-                if name in ("root as sign", "root removed", "gap", "short end"):
-                    stats["violations"] += 1
-                    if len(examples) < 20:
-                        examples.append({"kind": "tamper accepted", "trial": t, "tamper": name})
+                # Every tamper breaks a valid cover for sure (a strict sign cannot hold with
+                # both signs, a root cannot sit in a strict-sign piece, a gap or a short end
+                # fails the structure), so any acceptance is a violation (0.6.0 Codex review F-02).
+                stats["tamper_accepted"] += 1
+                stats["violations"] += 1
+                if len(examples) < 20:
+                    examples.append({"kind": "tamper accepted", "trial": t, "tamper": name})
     except Exception as e:
         stats["errors"] += 1
         if len(examples) < 20:
@@ -242,4 +245,6 @@ for k, v in stats.items():
 (outdir / f"fuzz_060_{backend}_{seed}.json").write_text(
     json.dumps({"backend": backend, "seed": seed, "stats": stats, "examples": examples},
                indent=1, sort_keys=True) + "\n", encoding="utf-8")
+print("TAMPER attempted = rejected + accepted:",
+      stats["tamper_attempted"] == stats["tamper_rejected"] + stats["tamper_accepted"])
 print("TOTAL VIOLATIONS+ERRORS", stats["violations"] + stats["errors"])

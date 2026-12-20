@@ -43,3 +43,18 @@ zip `7870c197…`（commit `9701397`）は、N1 の検査のエラー文 `f"... 
 原因：監査の環境では部品を流さない裁定のもとで、構文の検査（py_compile）しかしていなかった。この種の誤り（引数の先行評価）は構文の検査では見つからない。今後、`require` に渡す文で、条件が偽のときにしか意味を持たない値を参照しない。
 
 zip：`geoenclosure-0.6.0.zip` 490,127 B、`4f40a993…a8a2`。差分：`geoenclosure-0.6.0-vs-0.5.0.diff`（`33b7b9e7…`）、`geoenclosure-0.6.0-review2-fix.diff`（`034a3e35…`）。研究 PC の流し直しは追記 5。
+
+## 三度目の査読（Codex、ChatGPT 6.2、12-21 05:49 JST 中継）と直し
+
+Judge が選んだ別の系統の査読。対象 `dbff7b6`。判定 REVISION REQUIRED。全文は `REVIEW3_GE_0_6_0_CODEX_20261221.md`。ROOT 窓の範囲、端の符号、MONO、隙間、TEST の符号、証人の名指し、`loose[0]` の直し、二つの補題、`poly_mv`・`clip_ok`・`split` は所見なし（静的に読んだ範囲）。
+
+| # | 指摘 | 重さ | 監査の確認と直し |
+|---|---|---|---|
+| F-01 | NEAR_ZERO の補題は (0, eps] の符号しか示さないのに、閉じた start の走査でも使える。x、[0, 1]、覆い `[["NEAR_ZERO","1","POS"]]` で根 0 個が通る（x = 0 を見落とす）。宣言はどれも正しい | High（健全さ） | コードで確かめた：TAIL には `end = "oo"` の制限があるが、NEAR_ZERO には対の制限がなかった。NEAR_ZERO は `start = "0+"` のときだけにした（commit `415b7d0`、構造の検査なので全葉で効く）。試験 `test_format_05_review3_060`（"0+" は通り、start 0・−1 は拒む）。§10 の構造の文と CHANGELOG に書いた |
+| F-02 | 反例探しで、符号の反転の改ざんを受け入れても違反に数えない | Medium | 台本を直した：5 種類の改ざんはどれも正しい覆いを必ず壊すので、受け入れたら必ず違反。`tamper_attempted`・`tamper_accepted` を足し、attempted = rejected + accepted を出す（台本 `01c89188…`） |
+| F-03 | `to_cover` は狭めた窓が元の窓の中にあることしか見ない | Medium（API の約束） | 指摘どおり、台帳の検査（ROOT の端の符号）で拒まれるので誤った台帳は通らない。API.md に「`to_cover` は狭めた窓の根を確かめない。保証は `check_cover`」と書いた |
+| F-04 | 査読依頼書の試験件数が 90 件 × 4 のまま | Low | 依頼書の記載を最新（`dbff7b6` は 92 件 × 4）に直した。公開時の記録は最終版の数にそろえる |
+
+zip：`geoenclosure-0.6.0.zip` 493,248 B、`7e2a45c9…5656`。差分：`geoenclosure-0.6.0-vs-0.5.0.diff`（`9edbf33c…`）、三度目の直しだけ `geoenclosure-0.6.0-review3-fix.diff`（`ce2b3fc8…`）。研究 PC の流し直しは追記 6。
+
+覆いの穴はこれで 4 つ目（範囲の外の根、逆符号の TEST、縛られない証人、閉じた端の NEAR_ZERO）。4 つとも「片が示す範囲」と「数えたと主張する範囲」のずれだった（Codex の結びの一文のとおり）。

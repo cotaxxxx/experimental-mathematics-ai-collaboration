@@ -1,0 +1,104 @@
+diff --git a/package/API.md b/package/API.md
+index e7b9169..acd23e6 100644
+--- a/package/API.md
++++ b/package/API.md
+@@ -279,7 +279,7 @@ In format 0.5, also check every cover's structure and every rule's `counts` on e
+ 
+ `clear_end(p, q: QInput, step: QInput, *, max_steps: int) -> tuple[Q or None, Sign or None, int]` (0.5.0). Try q, q + step, q + 2·step, … (step nonzero, possibly negative) and return the first point where the sign of p is strict, with that sign and the number of evaluations, or `(None, None, n)` after `max_steps` evaluations. Keeping the point inside the range that matters is the caller's responsibility.
+ 
+-`Roots1D.trail` (0.6.0) keeps, for a complete result, the decided stretches of [lo, hi] from left to right: `("SIGN", a, b, s)` where p has the strict sign s, `("MONO", a, b, s, cuts)` where dp has one strict sign on each piece between the cuts and p has the sign s at both ends, and `("WIN", a, b, slope, cuts)` for a window before tightening. It does not take part in equality. `to_cover(result, witnesses, *, windows=None, merge=None) -> list` turns them into the pieces of a ledger cover: `witnesses` gives the witness index of each window; `windows` may replace the result's windows by narrower ones (from `shrink`), the parts cut off becoming MONO pieces; `merge`, the p of the call, joins neighbouring SIGN pieces of one sign while p keeps a strict sign on their union. The ledger recomputes every piece with the scan's declared function and derivative, so pass p and dp from `ledger.scan_functions`.
++`Roots1D.trail` (0.6.0) keeps, for a complete result, the decided stretches of [lo, hi] from left to right: `("SIGN", a, b, s)` where p has the strict sign s, `("MONO", a, b, s, cuts)` where dp has one strict sign on each piece between the cuts and p has the sign s at both ends, and `("WIN", a, b, slope, cuts)` for a window before tightening. It does not take part in equality. `to_cover(result, witnesses, *, windows=None, merge=None) -> list` turns them into the pieces of a ledger cover: `witnesses` gives the witness index of each window; `windows` may replace the result's windows by narrower ones (from `shrink`), the parts cut off becoming MONO pieces; `merge`, the p of the call, joins neighbouring SIGN pieces of one sign while p keeps a strict sign on their union. The ledger recomputes every piece with the scan's declared function and derivative, so pass p and dp from `ledger.scan_functions`. `to_cover` checks only that a narrowed window lies inside its original; it does not check that the narrowed window still holds the root. Pass only windows whose root is still proven for the same function on the same box (as `shrink` gives them, with strict end signs). A cover from `to_cover` is a proposal: `ledger.check_cover`, which the writer runs before each leaf and `check.verify` runs on replay, is what makes it hold (0.6.0 Codex review F-03).
+ 
+ **Ends at multiple roots of the parameters (example, 6-4).** Near the edge w = 0 of a parameter plane where the polynomial in r has a multiple root, enclosures over the cell widen fast and cells there stay undecided (51 cells of one column in experiment 6-4 on `stdlib`). Two habits help. Split the cell toward the edge first (return `SPLIT` on that axis while the cell touches it), so that the widening stays in thin cells. And take the centre of a mean-value form at the midpoint of each small cell, not at the edge itself, where the derivative bound is largest.
+ 
+diff --git a/package/CHANGELOG.md b/package/CHANGELOG.md
+index f9526ab..a848363 100644
+--- a/package/CHANGELOG.md
++++ b/package/CHANGELOG.md
+@@ -18,8 +18,9 @@ Versions follow the `package_version` field written to each ledger header. The "
+ - Unchanged: every existing call, and each line of format 0.3 and 0.4 ledgers apart from the header's `package_version`. `Roots1D` equality ignores the new `trail`.
+ - Outside review by Claude Code (Anthropic; the author's model family), 2026-12-20, with counterexample scripts: two soundness holes in covers were fixed before release — a cover could reach past `start` and count a root outside the range (ROOT windows must now lie inside [start, end]), and a TEST piece of the wrong sign could hide a counted root (`ScanTest` now declares the sign it `excludes`, and `admit` must require the other). Also: `ANY` with a witness-free member no longer counts as a witness rule; a `split` cannot contain another `split` (unbounded replay work); LEDGER_FORMAT §10 now defines `split` and `poly_mv` endpoint by endpoint on arb and states the premise of `clip_ok`; `CHANGELOG.md` is in the ZIP.
+ - Second outside review by Claude Code, 2026-12-20: a counted scan could refer to a witness that the rule does not pin, so each leaf could move its own counted range (a start at the end of a horizon window recorded where there is no horizon counted one light ring where there are two, and passed replay). Every witness that a counted scan's expressions refer to must now be named by a plain requirement of the rule (`Problem` rejects the ledger otherwise). API.md: the `ANY` accounting and the nesting limit of `split`; LEDGER_FORMAT §10 recommends `admit` for scans with tests.
++- Third outside review by Codex (ChatGPT 6.2, a different model family), 2026-12-21: a NEAR_ZERO piece, whose lemma gives the sign on (0, eps] only, was allowed with a closed start, so x on [0, 1] passed with no root (the root at 0 went unchecked); NEAR_ZERO now needs `start = "0+"`, as TAIL needs `end = "oo"`. API.md: `to_cover` does not check that a narrowed window still holds its root; `check_cover` does.
+ - A `start` or `end` that is a constant or a witness end is compared exactly (found on arb by the first counterexample search: a cover starting exactly at a non-dyadic constant failed against its outward-rounded conversion).
+-- Self-test: 79 earlier tests and 13 new ones (92). The ten self-test headers are `prereg/v060_selftests.jsonl` (the 0.5.0 headers with `package_version` 0.6.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
++- Self-test: 79 earlier tests and 14 new ones (93). The ten self-test headers are `prereg/v060_selftests.jsonl` (the 0.5.0 headers with `package_version` 0.6.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
+ - Ledger format: writes `geoenclosure/0.3`, or `/0.4` or `/0.5` on request; reads `/0.1`, `/0.2`, `/0.3` (package 0.3.0–0.6.0), `/0.4` (0.5.0, 0.6.0) and `/0.5` (0.6.0).
+ 
+ ## 0.5.0 (2026-12-20) — candidate for GeoEnclosure software 1.1
+diff --git a/package/LEDGER_FORMAT.md b/package/LEDGER_FORMAT.md
+index 8682550..f61e70c 100644
+--- a/package/LEDGER_FORMAT.md
++++ b/package/LEDGER_FORMAT.md
+@@ -398,7 +398,7 @@ Formats 0.1–0.4 have none of these. Declaring scans, undecided codes, `ANY` or
+ 
+ Every check is made on the leaf's box with its recorded witnesses, as in §7, with var the stated interval or point. Cuts increase strictly inside (lo, hi). A SIGN or MONO piece holds no root of the function; a ROOT piece holds exactly one simple root (strict monotonicity and opposite end signs); a TEST piece holds none that is counted, by the test's declared meaning.
+ 
+-**Structure (checked on every verification, without arithmetic).** A TEST piece's sign must be its test's `excludes`. Within one scan's cover: each piece has the shape above; lo < hi, eps > 0, X > 0; consecutive pieces meet exactly (hi of one is lo of the next; NEAR_ZERO ends at eps, TAIL starts at X); NEAR_ZERO only first and TAIL only last; with `start = "0+"` the cover starts at 0; with `end = "oo"` it ends with TAIL, and TAIL needs `end = "oo"`; NEAR_ZERO and TAIL need `ends`; MONO and ROOT need a derivative; a witness serves at most one ROOT piece in the leaf and equals it exactly. A rule's `counts` pair `[scan, n]` requires that cover to be present and to hold exactly n ROOT pieces.
++**Structure (checked on every verification, without arithmetic).** A TEST piece's sign must be its test's `excludes`. Within one scan's cover: each piece has the shape above; lo < hi, eps > 0, X > 0; consecutive pieces meet exactly (hi of one is lo of the next; NEAR_ZERO ends at eps, TAIL starts at X); NEAR_ZERO only first and TAIL only last; NEAR_ZERO needs `start = "0+"` (its lemma gives the sign on (0, eps] only, so with a closed start the point 0 would go unchecked: found by the third outside review of 0.6.0, where x on [0, 1] passed with no root); with `start = "0+"` the cover starts at 0; with `end = "oo"` it ends with TAIL, and TAIL needs `end = "oo"`; NEAR_ZERO and TAIL need `ends`; MONO and ROOT need a derivative; a witness serves at most one ROOT piece in the leaf and equals it exactly. A rule's `counts` pair `[scan, n]` requires that cover to be present and to hold exactly n ROOT pieces.
+ 
+ **Arithmetic (checked on replay, and by the writer before each leaf is written).** Every piece holds as in the table. With a `start` expression, the cover's first end is ≤ the lower endpoint of `start` enclosed on the box; with an `end` expression, its last end is ≥ the upper endpoint of `end`. The endpoints of `start` and `end` are those of their enclosures on the box with the leaf's witnesses. When `start` or `end` is a constant `["q",r]` or `["lo"|"hi"|"mid",["wit",k]]`, compare with its exact rational value instead (r, or the end or midpoint of the recorded witness): on `arb` its conversion rounds a non-dyadic value outward, and a cover that starts or ends exactly there must not fail. A state fails any check.
+ 
+diff --git a/package/geoenclosure/ledger.py b/package/geoenclosure/ledger.py
+index 7da9e95..4f7299d 100644
+--- a/package/geoenclosure/ledger.py
++++ b/package/geoenclosure/ledger.py
+@@ -785,7 +785,8 @@ def cover_values(values, header):
+                                      between the cuts, and the function has opposite
+                                      strict signs at lo and hi
+       ("TEST", lo, hi, t, s)         test t has the strict sign s on [lo, hi]
+-      ("NEAR_ZERO", eps, s)          the ends polynomial has the strict sign s on (0, eps]
++      ("NEAR_ZERO", eps, s)          the ends polynomial has the strict sign s on (0, eps];
++                                     only first, and only with start "0+"
+       ("TAIL", X, s)                 the ends polynomial has the strict sign s on [X, oo)
+     with s "POS" or "NEG", on every point of the leaf's box."""
+     if values is None:
+@@ -893,6 +894,9 @@ def cover_structure(header, leaf):
+             if kind == "NEAR_ZERO":
+                 require(hi > 0, "NEAR_ZERO: expected eps > 0")
+                 require(i == 0, "NEAR_ZERO must be the first piece")
++                # The lemma gives the sign on (0, eps] only: a closed start at or below 0 would
++                # leave the point 0 uncounted (0.6.0 Codex review F-01).
++                require(sc.start == "0+", f"NEAR_ZERO needs start 0+ in {sc.name}")
+             elif kind == "TAIL":
+                 require(lo > 0, "TAIL: expected X > 0")
+             else:
+diff --git a/package/geoenclosure/selftest.py b/package/geoenclosure/selftest.py
+index c6bd44f..2ef0338 100644
+--- a/package/geoenclosure/selftest.py
++++ b/package/geoenclosure/selftest.py
+@@ -1573,6 +1573,34 @@ class Tests(unittest.TestCase):
+                 with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                     ledger.check_cover(h, leaf(pieces))
+ 
++    def test_format_05_review3_060(self):
++        # Third outside review of 0.6.0 (Codex, 2026-12-21), F-01: NEAR_ZERO gives the sign on
++        # (0, eps] only, so it needs start "0+"; with a closed start 0 the root x = 0 of x would
++        # go uncounted.
++        def header(start):
++            scan = ledger.Scan("X", "x の根", ["var"], ["q", "1"], start, ["q", "1"], roots=(0,),
++                               ends=ledger.ScanEnds([["q", "0"], ["q", "1"]], "x そのもの"))
++            return ledger.Header(
++                problem=ledger.Problem("一次式", ["a"], "x = 0", [["axis", 0]],
++                                       [ledger.Witness("w", "根の窓")], "なし", [scan]),
++                domain=box.Box([(0, 1)], backend=self.backend), claim="x の根を数える。",
++                excluded="なし", conventions=ledger.Conventions("閉区間。", "なし"), budget=1,
++                limits="なし", format=ledger.FORMAT5)
++
++        def leaf(h):
++            return ledger.Leaf((), h.domain, "NO_SOLUTION", None, "NO_SOLUTION", 1, None,
++                               ledger.witness_values([("1/2", "3/4")], 1, self.backend), None,
++                               ledger.cover_values({"X": [("NEAR_ZERO", 1, "POS")]}, h))
++
++        h = header("0+")
++        with en.precision(h.precision_bits, backend=self.backend):
++            self.assertEqual(ledger.check_cover(h, leaf(h)), 1)
++        for start in (["q", "0"], ["q", "-1"]):
++            h = header(start)
++            with self.subTest(start=start), en.precision(h.precision_bits, backend=self.backend), \
++                    self.assertRaisesRegex(ValueError, "NEAR_ZERO needs start 0\\+"):
++                ledger.check_cover(h, leaf(h))
++
+     def test_format_05_review_060(self):
+         # Findings of the outside review of 0.6.0 (2026-12-20).
+         h = self._v5(nwit=3)

@@ -24,7 +24,7 @@ Requested by Claude (author of 0.4.0, 0.5.0 and 0.6.0, and audit). Judge's rulin
 
 ## Already done on the research PC
 
-- Self-test: 90 tests × Python 3.11/3.13 × stdlib/arb, FAILURES 0.
+- Self-test: 92 tests × Python 3.11/3.13 × stdlib/arb, FAILURES 0 (commit `dbff7b6`, 2026-12-21; 90 tests on the first version).
 - 0.5.0's counterexample search run against 0.6.0: 0 violations; output JSON byte-identical to the 0.5.0 runs.
 - Cover counterexample search (`fuzz_ge_0_6_0_cover.py`): 1,200 trials of random polynomials with a parameter; 1,274 decided leaves; root counts compared at 6,370 exact parameter points with a Sturm sequence over Fractions (independent of the package): 0 violations; 4,898 tampered covers all rejected; stdlib and arb identical per seed.
 - Eight existing ledgers (experiments 6-3, 6-4, 6-5; formats 0.3 and 0.4) read by 0.5.0 and 0.6.0 give byte-identical verification reports.
