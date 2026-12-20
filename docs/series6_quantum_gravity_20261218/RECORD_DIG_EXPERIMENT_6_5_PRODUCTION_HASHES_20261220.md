@@ -24,4 +24,16 @@
 
 ## 検算の束（Muse v2）
 
-依頼 `REQUEST_DIG_EXPERIMENT_6_5_CHECK_FULL_20261220.md`。まだ。
+依頼 `REQUEST_DIG_EXPERIMENT_6_5_CHECK_FULL_20261220.md`。照合 7 件 PASS、試験 562 件 PASS、試しの再現（cmp 2 つ same）PASS。
+
+- 本番：本題 16:25:06〜16:32:51（465 秒）、答え合わせ 16:32:51〜16:47:05（854 秒）。20 並列。終了コード 0。
+
+| ファイル | 行数 | SHA-256 |
+|---|---:|---|
+| `cells_main.csv` | 4,097 | `ae94e594873de2bfa717e41bb0138b5261b7430e1459baa80079b350fc7569e0` |
+| `cells_check.csv` | 4,097 | `136be2520ccaeb62e70f44802a7387d7af2fae826e8707751822778136bc0311` |
+| `run_main.log` | 1 | `37f9c21b5e1e9eeaa7bd6a30d7fbdcfcd3ed395b3e8672b0b1fa187994baa7a2` |
+| `run_check.log` | 1 | `c0908b63dfbecc8d5ae8aab385c7454bd34df2de56683b2cdccbbceb0d2fea04` |
+
+- 引き渡しの zip `production_check_6_5.zip`：19,190 B、SHA-256 `6d2a29ca4bfe06101cf630869cc16ac7fdbfdcc27734d027be25dcc90739de98`。
+- 2026-12-20 17:20 JST、Judge が CSV 2 本と log 2 本を監査に渡した（開封）。4 本の SHA-256 は上の表と一致。
