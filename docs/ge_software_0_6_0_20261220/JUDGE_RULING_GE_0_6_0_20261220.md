@@ -15,3 +15,4 @@ Judge：古田勝士。記録：Claude（監査）。
 | 二度目の査読 | Claude Code の二度目の査読（21:45）の N1〜N4 を直した（GeoEnclosure `9701397`、zip `7870c197…`）。Codex への再査読は残す | 同じ系統の査読なので Codex の代わりにしない |
 | 研究 PC の FAIL | 12-21 04:22 の Dig 報告（追記 4 の zip、IndexError）を受けて、監査が書き損じを直した（`dbff7b6`、zip `4f40a993…`）。追記 5 で流し直す | 同じ |
 | 三度目の査読 | Codex の査読（12-21 05:49 中継、REVISION REQUIRED）の F-01〜F-04 を直した（GeoEnclosure `415b7d0`、zip `7e2a45c9…`、台本 `01c89188…`）。研究 PC は追記 6 | 公開は保留のまま |
+| 再査読（差分） | 三度目の直しの差分だけを Codex に再査読（12-21 06:1x、Judge 選択）。研究 PC が通ってから渡す | 推奨どおり |
