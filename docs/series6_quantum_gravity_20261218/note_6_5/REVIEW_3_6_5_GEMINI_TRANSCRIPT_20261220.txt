@@ -1,0 +1,294 @@
+```python
+import sympy as sp
+
+r, w, g, a = sp.symbols('r w g a', positive=True)
+S = r**3 + w*(r + g)
+m = r**3 / S
+Delta = r**2 + a**2 - 2*m*r
+
+# 1. Check H = Delta * S
+H_calc = sp.expand(Delta * S)
+H_doc = r**5 - 2*r**4 + (a**2 + w)*r**3 + g*w*r**2 + a**2*w*r + a**2*g*w
+print("H match:", sp.simplify(H_calc - H_doc) == 0)
+
+# 2. Check k^2 = (m - r m') / r
+mp = sp.diff(m, r)
+k2_calc = sp.simplify((m - r*mp) / r)
+Ak_doc = r**3 - w*r - 2*g*w
+k2_doc = r**2 * Ak_doc / S**2
+print("k^2 match:", sp.simplify(k2_calc - k2_doc) == 0)
+
+# 3. Check F_sigma = G - 4*sigma*a*sqrt(Delta) = 2[r^2 k^2 - (sqrt(Delta) + sigma*a)^2]
+G_calc = sp.simplify(r*sp.diff(Delta, r) - 4*Delta)
+# Compare G with 2[r^2 k^2 - Delta - a^2]
+print("G = 2(r^2 k^2 - Delta - a^2):", sp.simplify(G_calc - 2*(r**2 * k2_doc - Delta - a**2)) == 0)
+# Then G - 4*sigma*a*sqrt(Delta) = 2(r^2 k^2 - Delta - a^2 - 2*sigma*a*sqrt(Delta)) = 2(r^2 k^2 - (sqrt(Delta) + sigma*a)^2). Matches!
+
+# 4. Check U0 = S^2 - r^3 (3 r^2 + w) for u_s
+# u_s = -(g_tt + 2 g_tphi Omega_s + g_phiphi Omega_s^2)
+g_tt = -(1 - 2*m/r)
+g_tphi = -2*m*a/r
+g_phiphi = r**2 + a**2 + 2*m*a**2/r
+k = sp.sqrt(k2_doc)
+# Let's check with s = 1: Omega_p = k / (r + a*k)
+Omega_p = k / (r + a*k)
+# numerator of u_p * (r + a*k)^2
+u_p_num = sp.simplify(-(g_tt*(r + a*k)**2 + 2*g_tphi*k*(r + a*k) + g_phiphi*k**2))
+# substitute k = r*sqrt(Ak)/S
+sAk = sp.symbols('sAk', positive=True)
+u_p_num_sub = sp.simplify(u_p_num.subs(sp.sqrt(Ak_doc), sAk) * S**2 / r**2)
+U0_doc = S**2 - r**3 * (3*r**2 + w)
+# Wait, let's check what u_p_num_sub is!
+print("u_p_num_sub - (U0 + 2*a*S*sAk):", sp.simplify(u_p_num_sub - (U0_doc + 2*a*S*sAk)))
+
+# 5. Check Reviewer 1's light ring example: g=0, w=3402/28561, a=189/169, r=63/169
+sub_lr = {g: 0, w: sp.Rational(3402, 28561), a: sp.Rational(189, 169), r: sp.Rational(63, 169)}
+k_lr = sp.sqrt(k2_doc.subs(sub_lr))
+Delta_lr = Delta.subs(sub_lr)
+G_lr = G_calc.subs(sub_lr)
+F_minus_lr = sp.simplify(G_lr + 4*sub_lr[a]*sp.sqrt(Delta_lr))
+print("LR example: k =", k_lr, "r - a*k =", sub_lr[r] - sub_lr[a]*k_lr, "F_- =", F_minus_lr)
+
+# 6. Check Reviewer 1's E=E'=0 example: w=0, a=sqrt(32/27), r=2/3, prograde (s=+1)
+sub_E = {g: 0, w: 0, a: sp.sqrt(sp.Rational(32, 27)), r: sp.Rational(2, 3)}
+# For w=0 (Kerr): m=1, k = 1/sqrt(r), Omega_p = 1/(r^(3/2) + a)
+r_k = sp.symbols('r_k', positive=True)
+a_k = sp.sqrt(sp.Rational(32, 27))
+g_tt_k = -(1 - 2/r_k)
+g_tphi_k = -2*a_k/r_k
+g_pp_k = r_k**2 + a_k**2 + 2*a_k**2/r_k
+Om_k = 1/(r_k**sp.Rational(3, 2) + a_k)
+u_k = -(g_tt_k + 2*g_tphi_k*Om_k + g_pp_k*Om_k**2)
+E_k = -(g_tt_k + g_tphi_k*Om_k) / sp.sqrt(u_k)
+print("E=E'=0 example: u =", sp.simplify(u_k.subs(r_k, sp.Rational(2, 3))),
+      "E =", sp.simplify(E_k.subs(r_k, sp.Rational(2, 3))),
+      "E' =", sp.simplify(sp.diff(E_k, r_k).subs(r_k, sp.Rational(2, 3))))
+
+# 7. Numerical consistency checks
+print("\n--- Numerical Consistency ---")
+# Main (gamma = 9/2)
+main_pos = [135, 3, 0, 15, 4, 924, 1458]
+main_chk = [189, 2, 14, 742, 12, 1063, 1462]
+main_either = [189, 4, 14, 743, 12, 1063, 1462]
+print("Main pos sum:", sum(main_pos), "undec:", 1557, "total:", sum(main_pos)+1557)
+print("Main chk sum:", sum(main_chk), "undec:", 612, "total:", sum(main_chk)+612)
+print("Main either sum:", sum(main_either), "both undec:", 609, "total:", sum(main_either)+609)
+print("Main both:", 2536, "pos_only:", sum(main_pos)-2536, "chk_only:", sum(main_chk)-2536)
+print("Main either check:", 2536 + (sum(main_pos)-2536) + (sum(main_chk)-2536))
+print("Main %:", round(sum(main_pos)/4096*100, 1), round(sum(main_chk)/4096*100, 1))
+print("Main horizonless %:", round((3487-189)/3487*100, 1))
+print("Main pos undec reasons:", 1237 + 286 + 34, "vs 1557")
+print("Main chk undec reasons:", 585 + 17 + 10, "vs 612")
+
+# Calib (gamma = 0)
+cal_key = [1104, 31, 48, 2494, 12, 77, 7]
+cal_pos = [816, 7, 0, 0, 1, 40, 7]
+cal_chk = [1090, 15, 21, 2218, 11, 74, 7]
+cal_either = [1094, 15, 21, 2218, 11, 74, 7]
+print("\nCalib key sum:", sum(cal_key), "undec:", 323, "total:", sum(cal_key)+323)
+print("Calib pos sum:", sum(cal_pos), "undec:", 3225, "total:", sum(cal_pos)+3225)
+print("Calib chk sum:", sum(cal_chk), "undec:", 660, "total:", sum(cal_chk)+660)
+print("Calib either sum:", sum(cal_either), "both undec:", 656, "total:", sum(cal_either)+656)
+print("Calib both:", 867, "pos_only:", sum(cal_pos)-867, "chk_only:", sum(cal_chk)-867)
+print("Calib either check:", 867 + (sum(cal_pos)-867) + (sum(cal_chk)-867))
+print("Calib %:", round(sum(cal_pos)/4096*100, 1), round(sum(cal_chk)/4096*100, 1))
+print("Calib pos undec reasons:", 2828 + 287 + 110, "vs 3225")
+print("Calib chk undec reasons:", 636 + 15 + 9, "vs 660")
+print("Calib key breakdown:", 3773 + 241 + 60 + 22, "pos:", 848 + 0 + 23 + 0, "chk:", 3365 + 0 + 50 + 21)
+print("Calib float check points:", 33957 + 540, "vs 34497")
+print("Main ruled leaves:", 4908, "zero-tuple:", 1818, "rest:", 4908-1818, "%:", round(1818/4908*100, 1))
+print("Cell (0, 55) a range:", 5*55/256, "to", 5*56/256, "sqrt(32/27) =", float(sp.sqrt(sp.Rational(32, 27))))
+print("Cell j=51 a range:", 5*51/256, "to", 5*52/256)
+print("w <= 1/5, a <= 215/256:", 215/256)
+
+
+```
+
+```text
+H match: True
+k^2 match: True
+G = 2(r^2 k^2 - Delta - a^2): True
+u_p_num_sub - (U0 + 2*a*S*sAk): a**2*(2*g**2*w**2 + g*r**3*w + 4*g*r**2*w + 3*g*r*w**2 + g*sAk**2*w - r**6 - 2*r**5 + r**3*sAk**2 + 2*r**3*w + 2*r**2*sAk**2 + r**2*w**2 + r*sAk**2*w)/(g*w + r**3 + r*w)
+LR example: k = 1/3 r - a*k = 0 F_- = 0
+E=E'=0 example: u = 1/18 E = 0 E' = 0
+
+--- Numerical Consistency ---
+Main pos sum: 2539 undec: 1557 total: 4096
+Main chk sum: 3484 undec: 612 total: 4096
+Main either sum: 3487 both undec: 609 total: 4096
+Main both: 2536 pos_only: 3 chk_only: 948
+Main either check: 3487
+Main %: 62.0 85.1
+Main horizonless %: 94.6
+Main pos undec reasons: 1557 vs 1557
+Main chk undec reasons: 612 vs 612
+
+Calib key sum: 3773 undec: 323 total: 4096
+Calib pos sum: 871 undec: 3225 total: 4096
+Calib chk sum: 3436 undec: 660 total: 4096
+Calib either sum: 3440 both undec: 656 total: 4096
+Calib both: 867 pos_only: 4 chk_only: 2569
+Calib either check: 3440
+Calib %: 21.3 83.9
+Calib pos undec reasons: 3225 vs 3225
+Calib chk undec reasons: 660 vs 660
+Calib key breakdown: 4096 pos: 871 chk: 3436
+Calib float check points: 34497 vs 34497
+Main ruled leaves: 4908 zero-tuple: 1818 rest: 3090 %: 37.0
+Cell (0, 55) a range: 1.07421875 to 1.09375 sqrt(32/27) = 1.0886621079036347
+Cell j=51 a range: 0.99609375 to 1.015625
+w <= 1/5, a <= 215/256: 0.83984375
+
+
+```
+
+```python
+import sympy as sp
+
+r, w, g, a = sp.symbols('r w g a', positive=True)
+S = r**3 + w*(r + g)
+m = r**3 / S
+Ak = r**3 - w*r - 2*g*w
+sAk = sp.symbols('sAk', positive=True)
+k = r * sAk / S
+
+g_tt = -(1 - 2*m/r)
+g_tphi = -2*m*a/r
+g_phiphi = r**2 + a**2 + 2*m*a**2/r
+
+# u_s = -(g_tt + 2 g_tphi Omega_s + g_phiphi Omega_s^2), Omega_s = s*k / (r + s*a*k)
+s = sp.symbols('s')
+Omega_s = s*k / (r + s*a*k)
+u_s = -(g_tt + 2*g_tphi*Omega_s + g_phiphi*Omega_s**2)
+# Multiply by (r + s*a*k)^2 * S^2 / r^2, using s^2 = 1 and sAk^2 = Ak
+num = sp.expand(sp.simplify(u_s * (r + s*a*k)**2 * S**2 / r**2))
+num = num.subs(s**2, 1).subs(sAk**2, Ak)
+num = sp.simplify(num)
+print("num =", num)
+
+# Check U0_doc = S^2 - r^3*(3*r^2 + w)
+U0_doc = sp.expand(S**2 - r**3*(3*r**2 + w))
+# Wait! What is num without the s*a*S*sAk term?
+coeff_s = sp.simplify(sp.diff(num, s))
+const_s = sp.simplify(num.subs(s, 0))
+print("const_s =", sp.expand(const_s))
+print("U0_doc  =", U0_doc)
+print("const_s - U0_doc =", sp.expand(const_s - U0_doc))
+print("coeff_s =", sp.factor(coeff_s))
+
+
+```
+
+```text
+num = 2*a*g*s*w*sqrt(-2*g*w + r**3 - r*w) + 2*a*r**3*s*sqrt(-2*g*w + r**3 - r*w) + 2*a*r*s*w*sqrt(-2*g*w + r**3 - r*w) + g**2*w**2 + 2*g*r**3*w + 2*g*r*w**2 + r**6 - 3*r**5 + 2*r**4*w - r**3*w + r**2*w**2
+const_s = g**2*w**2 + 2*g*r**3*w + 2*g*r*w**2 + r**6 - 3*r**5 + 2*r**4*w - r**3*w + r**2*w**2
+U0_doc  = g**2*w**2 + 2*g*r**3*w + 2*g*r*w**2 + r**6 - 3*r**5 + 2*r**4*w - r**3*w + r**2*w**2
+const_s - U0_doc = 0
+coeff_s = 2*a*sqrt(-2*g*w + r**3 - r*w)*(g*w + r**3 + r*w)
+
+
+```
+
+```python
+import sympy as sp
+
+r, w, g, a = sp.symbols('r w g a', positive=True)
+S = r**3 + w*(r + g)
+m = r**3 / S
+Delta = r**2 + a**2 - 2*m*r
+G = sp.simplify(r*sp.diff(Delta, r) - 4*Delta)
+P12 = sp.expand(sp.simplify((G**2 - 16*a**2*Delta) * S**4 / (4*r**4)))
+
+Ak = r**3 - w*r - 2*g*w
+U0 = S**2 - r**3*(3*r**2 + w)
+Du_prod = sp.expand(U0**2 - 4*a**2*S**2*Ak)
+
+print("Du_+ * Du_- == P12:", sp.simplify(Du_prod - P12) == 0)
+
+
+```
+
+```text
+Du_+ * Du_- == P12: True
+
+
+```
+
+独立した査読者（第 3 査読）の立場から、数式・数値の整合性、図 1（`figure_6_5_ja(2).png`）と本文の一致、および英語版正本に向けた整備点の 3 軸で査読しました。
+
+---
+
+### 総評
+
+すでに 2 名の査読（査読 1・査読 2）を経ていることもあり、数式・数値・論理の堅牢性は極めて高い水準に仕上がっています。とくに **§7（示すこと／示さないこと）** での「形 0.4 の台帳が保証する範囲（局所事実の再生であって窓外の除外ではない）」と「`(0,0,0,0,0)` の規則（`w + 1 > 0` のみ）が 1,818 葉を占める点」の明示、および **§8** での検算の束の版 1 にあった健全性の穴の開示は、実験報告として申し分のない透明性です。
+
+重大な誤り（Major Issue）は見つかりませんでした。以下、独立検証の結果と、英語版正本に向けて整えるとさらに完成度が上がる軽微な指摘（Minor Comments）をまとめます。
+
+---
+
+### 1. 数式・数値の独立検証結果
+
+SymPy および Python により、本文中の主要な関係式とすべての集計値を独立に再計算しました。
+
+* **数式と恒等式（§2・§3）：** $H = \Delta S$、$k^2 = r^2 A_k / S^2$、$F_\sigma = 2[r^2 k^2 - (\sqrt{\Delta} + \sigma a)^2]$、$u_s$ の分子 $D_s = U_0 + 2 s a S \sqrt{A_k}$、および $D_{u,+} D_{u,-} = P_{12}$ の有理化恒等式は、すべて厳密に一致しました。
+
+
+* **反例・境界例の検証（§2・§5）：**
+* 光の輪が $r = ak$ に乗る例（$\gamma = 0, w = 3402/28561, a = 189/169, r = 63/169$）で $k = 1/3$、$r - ak = 0$、$F_- = 0$ を確認しました。
+
+
+* $E = E' = 0$ の例（$w = 0, a = \sqrt{32/27}, r = 2/3$、順行）で $u = 1/18$、$E = 0$、$E' = 0$、および $a \approx 1.0887$ が区画 `(0, 55)`（$a \in [1.0742, 1.0938]$）に入ることを確認しました。
+
+
+
+
+* **集計表と割合（要旨・§5・§6）：** 本題・答え合わせの全 4,096 区画の内訳（両束の一致数・単独数・両方未決数）、割合（62.0 %、85.1 %、21.3 %、83.9 %、地平線なし 94.6 %）、未決理由の合計、封をした答えの分類表、浮動小数点検証点数（$33,957 + 540 = 34,497$）、台帳の葉数（$4,908 - 1,818 = 3,090$、37.0 %）に不整合はありませんでした。
+
+
+
+---
+
+### 2. 図 1（`figure_6_5_ja(2).png`）の検証
+
+* **本文との整合性：**
+* パネル (a)・(b) において、正の束だけが数えた 3 区画 `(9, 0)`・`(9, 1)`（組 `(0,2,2,1,1)`）および `(9, 20)`（組 `(0,0,2,0,1)`）が、数値表の差分（`(0,2,2,1,1)` で $+2$、`(0,0,2,0,1)` で $+1$）とピクセル単位で一致しています。
+
+
+* パネル (c) の検算の束における $w \approx 1$ 付近の白い縦帯（$i = 39\text{--}41$ の 3 列）および正の束で `(0,0,2,0,1)` が欠落している様子も本文の記述と完全に整合しています。
+
+
+
+
+* **視認性に関する軽微な提案：** パネル (b) の凡例で `正の束だけ` に使われている紫色は、すぐ左のパネル (a) の `地平線なし (0,2,2,1,1)` と同じ系統の色です。3 区画しかない `正の束だけ` を (b) でより際立たせるには、パネル (a) の凡例と被らない色（濃いマゼンタや黒など）に変えるとさらに見やすくなります。
+
+
+
+---
+
+### 3. 軽微な指摘・英語版正本に向けた整備点（Minor Comments）
+
+1. **記号の統一（$D_s$ と $D_{u,s}$、$\sigma$ と $s$）：**
+* §2 では $u_s$ の分子を $D_s$ と書いていますが、§3 では $D_{u,s}$ と書いています。外側の領域 $D$ と紛らわしいため、§2 から一貫して **$D_{u,s}$** に揃えると読みやすくなります。
+
+
+* 同様に、§2 では光の輪の枝を $\sigma = \pm 1$（$F_\sigma$）、円軌道の族を $s = \pm 1$（$E_s$）と丁寧に区別していますが、§3 では光の輪にも $\hat{F}_s$（$F_s$）と $s$ が使われています。§3 も $\hat{F}_\sigma$ に統一すると記号体系がきれいになります。
+
+
+
+
+2. **本文中の「査読 1」「査読 2」の扱い（英語版正本）：**
+* 日本語下書きでは、査読で追加された検証や反例に「（査読 1）」「（査読 2 の指摘）」と細かく出所が記されています。作業記録としては非常に誠実ですが、英語版正本（公開版）では、すでに本文に取り込んだ数学的事実・反例は地の文に自然に溶け込ませ、査読者の貢献は「AI の利用（Acknowledgments / AI Usage）」節にまとめて記載すると、論文としての読みやすさが一段上がります。
+
+
+
+
+3. **文献 [16] の書誌情報：**
+* 文献 [16]（Eichhorn–Held–Johannsen, `arXiv:2204.02429`）のみ「雑誌の書誌は確かめていない」と残っています。英語版正本の確定前に出版誌（*JCAP* 等）を確認して補完するか、そのままプレプリントとして整えるか決めておくと収まりがよいです。
+
+
+
+
+
+---
+
+このまま日本語下書きの記号統一などの微修正を行うか、英語版正本の作成に進みましょうか？
