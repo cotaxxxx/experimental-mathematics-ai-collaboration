@@ -82,7 +82,7 @@
 | `KEY_6_5_LOG.txt` | `2b415077a5ea644f9f1ae402b37f5b5f95a28c89169a8d4ed766897858c48744` |
 | `FLOAT_CROSSCHECK_6_5_OUTPUT.txt` | `cd0dd047f384dec7b07dc1b49181ffbc948431ed346c0ff2e01a7dfd98e5f5e0` |
 | `FLOAT_PREVIEW_6_5_GAMMA9_2.csv` | `90c86bf61bf9853bc468e03a846387b197df757a552772b4b5598efdf65880d0` |
-| `SEALED_6_5_answer_key_v2.zip` | （Dig の最終報告を待つ） |
+| `SEALED_6_5_answer_key_v2.zip`（38,949 B、14:17:27 完成、14:50:45 再照合） | `514bcea6a5982ebbca43edeb416ce9265741646da03e713c760e898fcefee428` |
 
 **使わない zip。** Dig は追記 4 を、v1 の控えと直した浮動小数点の台本で別に流した（`SEALED_6_5_answer_key_v3.zip`、`281370ca1045c807fcf84313faea93b621d6171da2812cf271677e339d3df2de`）。名前は v3 だが、使う控えではない。
 
