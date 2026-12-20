@@ -1,6 +1,6 @@
 # Zenodo 投稿票：GeoEnclosure 実験数学 6-4（ブラックホールの影は、どこから平らになるのか）
 
-2026-12-20 · Claude（監査）が用意（査読 2 回、日英の照合 3 回、台帳の全葉の再生、i = 22 の原因を反映した版）。**投稿するのは Judge。** DOI は新しく予約してよいが、短報と zip には書き入れない。
+2026-12-20 · Claude（監査）が用意（査読 2 回、日英の照合 3 回、台帳の全葉の再生、i = 22 の原因、確かめ 3 の範囲を反映した版）。**投稿するのは Judge。** DOI は新しく予約してよいが、短報と zip には書き入れない。
 
 ## 入力する項目
 
@@ -58,8 +58,8 @@ Use of AI: GeoEnclosure software 1.0 by ChatGPT (OpenAI) under the author's dire
 
 | ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
 |---|---:|---|---|
-| `GeoEnclosure_Experiment_6-4_EN.md` | 40,589 B | `e0cded59cfbc8b19123e7f688551ba8d4d8366e26ac7caaaa1b366cf9cdb66f5` | `3020b3c4238a950bd85e6be9ae5424e7` |
-| `GeoEnclosure_Experiment_6-4_package_v1.0.zip` | 3,087,691 B | `45fb2392c3fecc26823897e4ae0e5a3f140da03d63b78e7b4866ae1a922a24be` | `e729abef0461b66dca9fcecb572f06e4` |
+| `GeoEnclosure_Experiment_6-4_EN.md` | 40,615 B | `ba1e223c018071552cc95770b297f9e167a3f08bf74558c652f2c48fb1fe5f10` | `32527e91e6f0c9992d221702ba22c541` |
+| `GeoEnclosure_Experiment_6-4_package_v1.0.zip` | 3,088,135 B | `bff10860e1da2149ab9b0f9c7125b2a037042c34c72e0d52bf29b092f59b5b70` | `e6338c4d4d13b46a5368116e37793d81` |
 | `GeoEnclosure_Experiment_6-4_figures.zip` | 335,690 B | `2e31a5f5b6cc864a70cc9e4c51684a5e8d33e93d03b500f84bd9f41655d3aaf7` | `62d73735829a1a313c72a888d19772b5` |
 
 - 短報は一式の zip の `note/` のものと同じバイト（図へのリンクは `../figure/`）。下書きとの違いは、頭書きの「Version 1.0」と図へのリンクだけ。日本語版の頭書きは「版 1.0（英語版が正本。これは日本語の参考訳）」。
