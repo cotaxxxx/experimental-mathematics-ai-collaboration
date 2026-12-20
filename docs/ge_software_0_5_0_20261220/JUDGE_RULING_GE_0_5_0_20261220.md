@@ -28,3 +28,5 @@ Judge：「codex に依頼します」。外の査読は ChatGPT 6.2 ではな�
 ## 公開の保留（11:41 JST）
 
 Judge：「まだ公開しません」。GeoEnclosure software 1.1（部品 0.5.0、zip `da05664f…93c3`、GeoEnclosure commit `cdda823`）の Zenodo への公開は保留。投稿票 `ZENODO_SUBMISSION_SHEET_GE_1_1_20261220.md` と zip は用意したまま置く。公開するときは、その時点の部品で zip と投稿票のハッシュ・日付を確かめ直す。
+
+Judge（11:41 JST）：「難問２題後ね」。1.1 は、難問 2 題を解いた（試した）あとに公開する。0.5.0 で難問 2 題に取り組み、そこで見つかった弱点を直してから出す（Judge の方針「いろいろ試してからね」と同じ）。
