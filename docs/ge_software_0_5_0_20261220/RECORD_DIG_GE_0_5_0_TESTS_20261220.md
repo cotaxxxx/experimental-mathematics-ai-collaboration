@@ -34,3 +34,7 @@ stdlib では、dyadic・poly.enclose・near_zero・tail・shrink・clear_end �
 2. **format 0.4 の `KeyError('observed')`：** 監査の台本が、改ざんする行を「"roots=1" を含む行」で選んでいたため、規則に同じ label を書いた見出しの行を選ぶことがあった。台本の誤りで、部品の誤りではない。葉の行だけを選ぶように直した。
 
 台本は版 2（`fuzz_ge_0_5_0.py`、SHA-256 `9fd9e2ce…a584`）。部品の zip も作り直した（`geoenclosure-0.5.0.zip`、SHA-256 `df1221994bade9f9bf35fe90d7191d68ff8b8136b3dad175a32fbf36346c6bfd`、371,239 バイト）。自己試験 4 本と反例探し 4 本を、この二つで流し直してもらう。
+
+## 差し替え版（zip `df122199…6bfd`、台本 版 2）の流し直し（10:54 JST 受領）
+
+自己試験 4 本：3.11.18・3.13.18 × stdlib・arb、それぞれ 78 件、FAILURES 0、終了コード 0。反例探し 4 本は実行中。読み比べは流し直していない（変えたのは誤りの文だけ）。
