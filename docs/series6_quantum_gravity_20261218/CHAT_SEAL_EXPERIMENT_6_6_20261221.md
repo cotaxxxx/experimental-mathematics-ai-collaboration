@@ -18,3 +18,19 @@
 | `production_check_6_6.zip`（Dig、研究 PC） | `d3aec7116760fe1046718f2a343dc860fb16837ccad57e1f778b633b3f521fe2` | 2026-12-21 13:57 JST、Judge が中継（ハッシュだけ） |
 
 中身は、正の束の本番が終わるまで監査も開けない。
+
+## 正の束（Codex v1）の本番の結果（開けずに受け取ったハッシュ）
+
+2026-12-21 18:45 JST、Judge が中継した Dig の報告。関門：照合 21 件、自己試験 93 件・失敗 0、試しの CSV と台帳 4 本が同一。本番（本題 64 秒・RN 39 秒）と全葉の再生（42 秒・28 秒）はすべて終了コード 0。CSV は見出しを除き各 4,096 行。
+
+| ファイル | SHA-256 |
+|---|---|
+| `production_primary_6_6.zip`（642,129 B） | `8ffa676409e7fabdbab373cd5a237dbb5692701be3086e862dabb352e3d012af` |
+| `main/cells_main.csv` | `175952870f98ee16c7bccffead4b23896529b50b05e5f99a3f89284b6789eaef` |
+| `check/cells_check.csv` | `2325448118e8b303f9dc3c8a0bd8a757de1aecbf28b6cf4226ff34ef0943a681` |
+| `main/ledger/ledger.jsonl` | `1537ee4d005cd856cfb44525bea2e5dade2ce29f56516e9342d3be0f582f82d5` |
+| `check/ledger/ledger.jsonl` | `e78efd8e8401e5374d2c42f3516f34643b37fa35f63fb35b1076e28014ed9496` |
+| `verify_main.log` | `eef01f17961e878efdc04b4db6b1d62d3595d24ea246077ab743ef2c89df71a4` |
+| `verify_check.log` | `e6a2619893d7a3b0232800c06324670b6da6ce2acbfae388d6f8a24c7af3cfa1` |
+
+検算の束の結果 zip（`production_check_6_6.zip`、24,492 B）は、13:57 に記録したハッシュ `d3aec711…` のもの。両方の本番が揃った。開けるのは Judge の裁定のあと。
