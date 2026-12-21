@@ -32,3 +32,7 @@ Judge：「6-5　回転する量子補正ブラックホール　6-6　準固有
 | 7-1 で測るもの | 安定な円軌道の帯の数と、帯の間の隙間（区間で包む） | 同じ |
 
 設計書：`DESIGN_EXPERIMENT_6_6_20261221.md`、`../series7_stability_width_20261221/DESIGN_EXPERIMENT_7_1_20261221.md`（どちらも承認待ちの下書き）。
+
+## 6-6 の正の束の作り手の変更（2026-12-21 17:1x JST）
+
+携帯の Gemini は、一つのテキストにした一式（約 500 KB）が途中で切れ、Python も動かせなかったため、計算の前に止まって報告した（`GEMINI_STOP_REPORT_EXPERIMENT_6_6_20261221.md`、導出は設計書と一致、登録案つき）。Judge は正の束の作り手を **Codex（ChatGPT 6.2）** に替えた（監査の推奨は「PC の Gemini でやり直す」）。Gemini の途中の成果は Codex に渡さない。依頼書 `REQUEST_CODEX_EXPERIMENT_6_6_PRIMARY_20261221.md`。
