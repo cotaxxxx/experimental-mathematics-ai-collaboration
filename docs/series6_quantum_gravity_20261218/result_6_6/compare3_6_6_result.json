@@ -1,0 +1,64 @@
+{
+ "main": {
+  "gem_counted": 3620,
+  "tuples": {
+   "0,0,0,none,none,none": 2997,
+   "0,1,1,+,-,+": 170,
+   "2,1,0,+,-,+": 453
+  },
+  "undecided": {
+   "U_BOUNDARY_W0": 64,
+   "U_SIGN_ZERO": 194,
+   "U_DEGENERATE_ROOT": 207,
+   "U_DEGENERATE_ROOT;U_SIGN_ZERO": 11
+  },
+  "csv_vs_ledger_mismatch": 0,
+  "both_with_codex": 3345,
+  "both_with_muse": 3600,
+  "disagreements": 0,
+  "dis_examples": [],
+  "gemini_only": 20,
+  "union3": 3669,
+  "none_of_three": 427,
+  "union3_tuples": {
+   "2,1,0,+,-,+": 498,
+   "0,1,1,+,-,+": 174,
+   "0,0,0,none,none,none": 2997
+  },
+  "sL_not_minus_where_ring": 0
+ },
+ "check": {
+  "gem_counted": 3392,
+  "tuples": {
+   "0,0,0,none,none,none": 1152,
+   "0,1,1,+,-,+": 192,
+   "2,1,0,+,+,+": 1792,
+   "2,1,0,+,-,+": 256
+  },
+  "undecided": {
+   "U_BOUNDARY_W0": 64,
+   "U_SIGN_ZERO": 384,
+   "U_DEGENERATE_ROOT": 256
+  },
+  "csv_vs_ledger_mismatch": 0,
+  "both_with_codex": 3264,
+  "both_with_muse": 3392,
+  "disagreements": 0,
+  "dis_examples": [],
+  "gemini_only": 0,
+  "union3": 3456,
+  "none_of_three": 640,
+  "union3_tuples": {
+   "2,1,0,+,+,+": 1792,
+   "2,1,0,+,-,+": 320,
+   "0,1,1,+,-,+": 192,
+   "0,0,0,none,none,none": 1152
+  }
+ },
+ "check_vs_key": {
+  "key_decided": 3712,
+  "agree": 3392,
+  "wrong": 0,
+  "counted_where_key_undecided": 0
+ }
+}
