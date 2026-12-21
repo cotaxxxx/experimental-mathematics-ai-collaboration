@@ -1,5 +1,5 @@
-# GeoEnclosure Experimental Mathematics 6-6: In the Quantum-Corrected Model, Light-Ring Damping Is Slower than Schwarzschild Everywhere — Signs of Oscillation, Damping and Their Ratio Counted on 4,096 Cells, Then Proved after Unsealing
-## Oscillation is faster, damping is slower, and their ratio is larger. Each pair of separately built implementations agreed on every cell both counted. All three matched the sealed RN answer wherever they returned a tuple (the third was checked after unsealing). The rule seen in the experiment was then proved without a perturbative expansion
+# GeoEnclosure Experimental Mathematics 6-6: In the Quantum-Corrected Model, Damping at the Outer Unstable Light Ring Is Slower than Schwarzschild Everywhere — Signs of Oscillation, Damping and Their Ratio Examined on 4,096 Cells per Model, Then Proved after Unsealing
+## Oscillation is faster, damping is slower, and their ratio is larger (for w > 0, γ ≥ 0, wherever the outer unstable light ring in the static exterior is a simple root). Each pair of separately built implementations agreed on every cell both counted. All three matched the sealed RN answer wherever they returned a tuple (the third was checked after unsealing). The rule seen in the experiment was then proved without a perturbative expansion
 
 2026-12-21 · DAYBREAK · English version (authoritative)
 
