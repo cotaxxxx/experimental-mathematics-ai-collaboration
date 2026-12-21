@@ -50,7 +50,7 @@ for wv, lab in ((0.8144166, "λ = λ_S"), (1.0, "地平線が消える"), (1.125
     axs[1].axvline(wv, color="#222222", lw=0.6, ls=(0, (3, 2)))
 handles = [Patch(color=cols[k], label=LABEL[k]) for k in range(4)] + [Patch(color=cols[UND], label="未決（二つの束のどちらも数えなかった）")]
 fig.legend(handles=handles, loc="lower center", ncol=2, fontsize=8, frameon=False, bbox_to_anchor=(0.5, 0.045))
-fig.text(0.5, 0.005, "両方の束の和（二つが共に数えた区画で食い違い 0）。光の輪のある区画はすべて Q > 1/2。右の破線は封をした答えの境 w ≈ 0.814、1、9/8。",
+fig.text(0.5, 0.005, "二つの束の和（共に数えた区画で食い違い 0）。光の輪があると判定した区画はすべて Q > 1/2。RN は γ に依らない。右の破線は封をした答えの境 w ≈ 0.814、1、9/8。",
          ha="center", fontsize=7.5, color="#555555")
 fig.tight_layout(rect=(0, 0.2, 1, 1))
 fig.savefig(sys.argv[2], dpi=200)
