@@ -1,5 +1,5 @@
 # GeoEnclosure Experimental Mathematics 6-6: In the Quantum-Corrected Model, Light-Ring Damping Is Slower than Schwarzschild Everywhere — Signs of Oscillation, Damping and Their Ratio Counted on 4,096 Cells, Then Proved after Unsealing
-## Oscillation is faster, damping is slower, and their ratio is larger. Three separately built implementations disagreed in no cell that they both counted, and made no error against the sealed answer. The rule seen in the experiment was then proved without a perturbative expansion
+## Oscillation is faster, damping is slower, and their ratio is larger. Each pair of separately built implementations agreed on every cell both counted. All three matched the sealed RN answer wherever they returned a tuple (the third was checked after unsealing). The rule seen in the experiment was then proved without a perturbative expansion
 
 2026-12-21 · DAYBREAK · English version (authoritative)
 
@@ -19,7 +19,7 @@ GeoEnclosure is a way of working assembled from existing theory. The steps are:
 
 This note is the sixth in series 6 (candidate theories of quantum gravity). Up to 6-5 we counted geometric properties: the **numbers** of horizons, light rings and circular orbits, and the shape of the shadow. In 6-6 we move on to quantities tied to time. The evidence grade of the computational records is DIAGNOSTIC_ONLY. We keep them apart from the proposition obtained by analysis after unsealing (§10).
 
-**Question.** A perturbed black hole rings at definite frequencies and dies away at definite rates (quasinormal modes). On the branch where the light-ring correspondence holds, with time dependence e^{−iωt}, large angular multipole number ℓ and fixed overtone number n,
+**Question.** After a black hole is perturbed, its ringing can be described by quasinormal modes, each with a characteristic frequency and damping rate. On the branch where the light-ring correspondence holds, with time dependence e^{−iωt}, large angular multipole number ℓ and fixed overtone number n,
 
   ω_{ℓn} ≃ (ℓ + 1/2) Ω_c − i (n + 1/2) λ
 
@@ -61,11 +61,11 @@ A cell is **counted** only when it is shown that one tuple holds for every (w, �
 
 **What we saw.**
 - In the main model, 3,669 of the 4,096 cells were counted by at least one of the three bundles. Of these, 672 cells have an outer unstable light ring (498 with a horizon, 174 without a horizon and with a stable light ring as well), and **in all of them (s_Ω, s_λ) = (+, −)**: oscillation is faster than for Schwarzschild and damping is slower. The remaining 2,997 cells have no light ring.
-- For RN, while the charge is small (w < 0.8144…, charge-to-mass ratio q < 0.9025…), damping is **faster** than for Schwarzschild; beyond that it is slower.
+- For RN, while the charge is small (0 < w < w*, w* ≈ 0.8144, charge-to-mass ratio q < q* ≈ 0.9025), damping is **faster** than for Schwarzschild; for w* < w < 9/8 it is slower.
 - The same direction (higher frequency, lower damping) has already been reported for the Bonanno–Reuter black hole [5]: both numerical examples for the fundamental mode at low multipoles and a 1/M² expansion in the eikonal regime on the slice γ = 9/2. Expanding our formulas for small w reproduces those first-order coefficients (§10).
 - What this note newly shows is that the Lyapunov exponent of the outer unstable light ring lies strictly below the Schwarzschild value over the whole two-parameter domain, proved without a perturbative expansion (§10). Our search found no earlier report of the same conclusion. However, the author is not a specialist in this field and the literature search was not exhaustive. We therefore make no claim of priority.
 
-**What we found after unsealing.** During review, this rule of the main model was proved (§10). For w > 0, γ ≥ 0, if the outer unstable light ring is a simple root, then always Ω_c > Ω_S, λ < λ_S and Q > 1/2. This proposition fixes the correct answer for each cell of the main model (3,828 cells decided). Every cell counted by the three bundles agrees with that answer. These are results about the light-ring formulas; we do not estimate the approximation error with respect to actual quasinormal modes.
+**What we found after unsealing.** During review, this rule of the main model was proved (§10). For w > 0, γ ≥ 0, if the outer unstable light ring is a simple root, then always Ω_c > Ω_S, λ < λ_S and Q > 1/2. Together with a two-corner test for root counts, the proposition fixes the correct answer for each cell of the main model (3,828 cells decided). In the 3,669 cells counted by at least one of the three bundles, every tuple reported by any bundle agrees with that answer. These are results about the light-ring formulas; we do not estimate the approximation error with respect to actual quasinormal modes.
 
 **Figure 1.** Union of the two bundles compared under the sealing rules (0 disagreements in cells both counted). Left: main model. Right: RN. The third bundle is not in the figure (§5).
 
@@ -77,7 +77,7 @@ A cell is **counted** only when it is shown that one tuple holds for every (w, �
 
 This note encloses the correspondence formulas themselves and claims nothing about the difference from actual quasinormal modes. For horizonless cells we assume neither the same wave boundary conditions nor the existence of the same modes, and read the results only as diagnostic quantities of the light ring. Cells with a stable light ring are marked by t ≥ 1.
 
-**The quantum-corrected model.** The model of 6-1 extends the form of the mass function m(x) = x³/N(x) of the asymptotic-safety correction of Bonanno and Reuter [4] by two parameters, w and γ. Quasinormal modes of the Bonanno–Reuter black hole have been studied by time-domain integration, WKB, spectral methods and others [5–8]. In particular, §5 of [5] gives, from first-order WKB, the ℓ → ∞ frequency as an expansion in inverse powers of the mass M. The real part is larger than for Schwarzschild and the imaginary part (damping) smaller, in agreement with our signs. Our result shows that this direction holds not only in the limit of a small correction but over the whole range w > 0, γ ≥ 0. For gravitational perturbations, a report that the quantum correction raises the quality factor also exists [10].
+**The quantum-corrected model.** The model of 6-1 extends the form of the mass function m(x) = x³/N(x) of the asymptotic-safety correction of Bonanno and Reuter [4] by two parameters, w and γ. Quasinormal modes of the Bonanno–Reuter black hole have been studied by time-domain integration, WKB, spectral methods and others [5–8]. In particular, §5 of [5] gives, from first-order WKB, the ℓ → ∞ frequency as an expansion in inverse powers of the mass M. The real part is larger than for Schwarzschild and the magnitude of the imaginary part (damping) smaller, in agreement with our signs. Our result shows that this direction holds not only in the limit of a small correction but over the whole range w > 0, γ ≥ 0. For gravitational perturbations, a report that the quantum correction raises the quality factor also exists [10].
 
 **Relation to earlier work.** After unsealing we surveyed earlier work again (survey: ChatGPT; the audit checked the bibliography and the formulas).
 
@@ -87,7 +87,7 @@ This note encloses the correspondence formulas themselves and claims nothing abo
 | Faster oscillation, slower damping | Figs. 1–3 and Eqs. (5.1)–(5.3) of [5] | Reported on a fixed slice. First-order coefficients agree with ours |
 | Ω_c > Ω_S | General upper bound on shadow size [14] (b_c ≤ 3√3 under energy conditions) | Our proof uses no energy condition and also covers the horizonless branch |
 | Q > 1/2 | Relation to strong lensing [12], general upper bound [11], expression by local matter quantities [15] | Our 2 − D = 4m′ − 2xm″ is the same combination as ρ + p_t in [15] |
-| λ < λ_S | First-order expansion and numerical examples on a fixed slice [5] | We found no earlier proof over the whole two-parameter domain without expansion |
+| λ < λ_S | First-order expansion and numerical examples on a fixed slice [5] | Our search found no earlier work establishing this inequality throughout the stated domain without a perturbative expansion |
 | Pairs of light rings without a horizon | Light-ring pairs in ultracompact objects [16]; regular black holes with two, then zero, photon spheres [17] | Places our (0, 1, 1) band |
 | RN damping | Fastest damping at q ≈ 0.726 [18] | Our w* is a different point: where damping equals Schwarzschild again |
 
@@ -99,7 +99,7 @@ This note encloses the correspondence formulas themselves and claims nothing abo
 Which way the product of the shrinking b_c and the growing ā moves is the damping question. Knowing the first two does not decide the third.
 
 **Aims of this note:**
-- Examine, in all cells, which way oscillation, damping and their ratio move away from Schwarzschild. In cells that could be decided, record the sign for the whole cell.
+- Examine, in all cells, which way oscillation, damping and their ratio move away from Schwarzschild. In each counted cell, record the signs for the entire cell.
 - Contrast with RN on the same plane.
 - Prove after unsealing the rule seen in the experiment, and compare with the correct answer for each cell (§10).
 
@@ -107,7 +107,7 @@ Which way the product of the shrinking b_c and the growing ā moves is the dampi
 
 **Formulas.** The audit derived them from f in the design, and each maker re-derived them (no disagreement). H = N − 2x² (f = H/N). We write 𝒟 for the search region (outside the outer horizon, or x > 0 if there is no horizon) to distinguish it from the function D(x) = 2f − x²f″.
 
-- Light ring: 2f − xf′ = 2P/N², P = x⁶ − 3x⁵ + 2wx⁴ + (2γ − 1)wx³ + w²x² + 2γw²x + γ²w². With V = f/x², V′ = −2P/(x³N²). A root where P crosses from negative to positive is a maximum of V (unstable light ring); from positive to negative, a minimum (stable light ring).
+- Light ring: 2f − xf′ = 2P/N², P = x⁶ − 3x⁵ + 2wx⁴ + (2γ − 1)wx³ + w²x² + 2γw²x + γ²w². With V = f/x², V′ = −2P/(x³N²). A root where P crosses from negative to positive is a local maximum of V (unstable light ring); from positive to negative, a local minimum of V (stable light ring).
 - Oscillation: Ω_c² = f/x². Ω_c² − 1/27 = G_Ω/(27x²N), G_Ω = −x⁵ + (27 − w)x³ − (54 + γw)x² + 27wx + 27γw.
 - Damping: λ² = f(2f − x²f″)/(2x²) [1]. λ² − 1/27 = G_λ/(27x²N⁴), G_λ = 27H(N³ − 2x³K) − x²N⁴.
 - Ratio: Q² = 1/(2D), 2 − D = 4x³K/N³.
@@ -120,7 +120,7 @@ x_c is the largest root of P in 𝒟, used when it is simple. Since V decreases 
 
   Ω_c² − 1/27 = (3 − x)(2x² + 6x − 9)/(54x³),　λ² − 1/27 = (3 − x)(2x³ + 6x² − 36x + 27)/(54x⁴).
 
-In this range the sign of λ can be read from the cubic C(x) = 2x³ + 6x² − 36x + 27 alone. C has a single root in this range, giving w* = 0.8144166…. Q − 1/2 has the sign of 4w/x².
+In this range the sign of λ − λ_S can be read from the cubic C(x) = 2x³ + 6x² − 36x + 27 alone. C has a single root in this range, giving w* = 0.8144166…. Q − 1/2 has the sign of 4w/x².
 
 The audit built the answer for each cell by exact rational computation. It left the following 6 columns, 384 cells, undecided:
 - column 0, containing w = 0 (all three comparisons are equalities)
@@ -191,8 +191,8 @@ Of the 3,712 cells decided by the sealed answer, the primary bundle counted 3,26
 - Third bundle: all leaves were replayed. In all claimed leaves (main 4,764 of 6,033 leaves, RN 4,096 of 6,208), witnesses and covers were reproduced (unruled 0). The remaining leaves are undecided leaves.
 
 **Reasons for undecided cells:**
-- Primary bundle: main 751 (sign not decided 460, light-ring scan 116, horizon scan 100, column w = 0 64, P < 0 not shown on the horizon window 11); RN 832.
-- Checker bundle: main 447 (root 242, sign 205); RN 640.
+- Primary bundle: of the 751 undecided cells in the main model, 460 had unresolved signs, 116 an inconclusive light-ring scan, 100 an inconclusive horizon scan, 64 touched w = 0, and 11 lacked a proof of P < 0 throughout the outer-horizon window. For RN, 832 cells were undecided.
+- Checker bundle: of the 447 undecided cells in the main model, 242 failed on roots and 205 on signs. For RN, 640 cells were undecided.
 
 Undecided cells of the main model gather in the small-w columns (where the signs approach 0) and along the borders where the tuple changes (Figure 1).
 
@@ -207,13 +207,13 @@ Undecided cells of the main model gather in the small-w columns (where the signs
 ## 7　What this shows and what it does not
 
 **Shows:**
-- In cells counted by both bundles, the tuples of two separately built implementations agreed. For RN they did not disagree with the sealed answer. The third implementation, built after unsealing without seeing the results, disagreed with neither.
-- In the model of 6-1 and in RN, Q > 1/2 at a non-degenerate unstable light ring in the static region (one-line formula).
-- In counted cells of the main model, oscillation is always faster and damping always slower. For RN the direction of damping reverses at w ≈ 0.814. After unsealing, this rule of the main model was proved over the whole range w > 0 (§10).
+- In cells counted by both bundles, the tuples of two separately built implementations agreed. For RN they did not disagree with the sealed answer. The third implementation, developed without access to the results and received after unsealing, disagreed with neither.
+- In the model of 6-1 (w > 0) and in RN (w > 0), Q > 1/2 at a non-degenerate unstable light ring in the static region (one-line formula).
+- In the 672 counted cells of the main model with an outer unstable light ring, oscillation is always faster and damping always slower. For RN the damping rate crosses the Schwarzschild value at w ≈ 0.814. After unsealing, this rule of the main model was proved over the whole range w > 0 (§10).
 
 **Does not show:**
 - The values of actual quasinormal modes, or the error of the eikonal approximation. In cells with a stable light ring (171 in Figure 1, 174 in the union of three bundles) the approximation itself may fail [3].
-- Monotonicity in the parameters of the presence and number of light rings, or the existence of a light ring itself. The proposition of §10 only states the inequalities when a light ring exists.
+- Monotonicity in the parameters of the presence and number of light rings, or the existence of a light ring itself. The proposition of §10 alone does not establish existence (it states the inequalities only when a light ring exists). The two-corner test of §10 addresses existence and root counts separately.
 - That the model of 6-1 solves any field equations.
 - Priority. Because the author is not a specialist in this field and the literature search was not exhaustive, we make no claim of priority, including for the proposition of §10. Where earlier reports exist, they take precedence.
 
@@ -224,7 +224,7 @@ Undecided cells of the main model gather in the small-w columns (where the signs
 - The maker of the primary bundle was changed from Gemini to Codex (§4). Gemini's stop report is kept in the records.
 - Codex had earlier served as operator of the research PC (§4).
 - Gemini's second attempt arrived after unsealing and was treated separately as the third bundle (§4, §5). By default the third bundle replays only about 1% of leaves in production, so a replay of all leaves was run separately.
-- The audit forgot to record per-file hashes of the checker bundle's result CSVs in the seal (only the hash of the whole zip). This was covered by the count check of §6. From now on each CSV will be recorded.
+- The audit forgot to record per-file hashes of the checker bundle's result CSVs in the seal (only the hash of the whole zip). The count check in §6 provided a partial cross-check; it could not establish file identity. From now on each CSV will be recorded.
 - At the draft stage the audit wrote that w = 1 and 9/8 for RN were "kept away from cell boundaries". In fact these two are grid lines themselves, and the closed cells on both sides were left undecided (corrected in §2). This was found in review.
 
 ## 9　Reproduction
@@ -237,7 +237,7 @@ The research repository `docs/series6_quantum_gravity_20261218/` holds:
 - Record of the review and the analysis after unsealing: `CHAT_AUDIT_REVIEW_6_6_JA_20261221.md`
 - Results: `result_6_6/` (cell tables of the three bundles, the sealed answer and its script, comparison scripts and outputs)
 
-The comparison script is kept in its original form, which contains absolute paths of the work machine, together with its hash. The public package adds a version that runs with relative paths. The three bundles and their production outputs go into the reproduction package.
+The comparison script is kept in its original form, which contains absolute paths of the work machine, together with its hash. The public package will also include a version that uses relative paths. The reproduction package will contain all three bundles and their production outputs.
 
 ## 10　What we found after unsealing
 
@@ -277,7 +277,7 @@ The numbers of positive roots of the polynomials at the grid points were counted
 | decided in total | 3,649 | 3,669 | **3,828** |
 | undecided | 447 | 427 | **268** |
 
-Every cell counted by the three bundles agrees with the correct answer (0 errors).
+In the 3,669 cells counted by at least one of the three bundles, every tuple reported by any bundle agrees with the correct answer (0 errors).
 - The 268 cells undecided in the correct answer are the 64 cells containing w = 0 and 204 cells that contain a double root or whose lower-left and upper-right corners give different tuples. The latter are not uniform over the cell and cannot be counted under the rules.
 - The 159 cells by which the union of three bundles falls short of the correct answer are undecided because the implementations' enclosures were not tight enough. 144 of them lie in the small-w columns (i = 1–8).
 
@@ -285,9 +285,9 @@ Every cell counted by the three bundles agrees with the correct answer (0 errors
 
   x_c = 3 − (5 + 2γ)w/9 + O(w²),　Ω_c/Ω_S = 1 + (3 + γ)w/27 + O(w²),　λ/λ_S = 1 − 2(1 + γ)w/27 + O(w²),　Q/Q_S = 1 + (5 + 3γ)w/27 + O(w²).
 
-dx_c/dw follows by hand from implicit differentiation of P (∂P/∂x = 243 and ∂P/∂w = 135 + 54γ, both at x = 3, w = 0). The audit also checked the four coefficients by numerical differences at γ = 0, 3, 9/2, 8. The Bonanno–Reuter metric of [5] corresponds to γ = 9/2, w = 118/(15πM²) here. The coefficients of 1/(πM²) are then −1652/135 for x_c, 59/27 for Ω_c and −1298/405 for λ, in agreement with Eqs. (5.1)–(5.3) of [5]. The first-order terms tell only the direction when the correction is switched on. That the direction does not reverse at finite correction is what the proposition shows.
+dx_c/dw follows by hand from implicit differentiation of P (∂P/∂x = 243 and ∂P/∂w = 135 + 54γ, both at x = 3, w = 0). The audit also checked the four coefficients by numerical differences at γ = 0, 3, 9/2, 8. The Bonanno–Reuter metric of [5] corresponds to γ = 9/2, w = 118/(15πM²) here. The coefficients of 1/(πM²) are then −1652/135 for x_c, 59/27 for Ω_c/Ω_S and −1298/405 for λ/λ_S, in agreement with Eqs. (5.1)–(5.3) of [5]. The first-order terms tell only the direction when the correction is switched on. That the direction does not reverse at finite correction is what the proposition shows.
 
-**How to read this.** The experiment found the rule, and the analysis after unsealing proved it. The proof fixed the correct answer for the main model, so the cells counted by the three bundles could be checked afterwards. This check is not, however, an answer check under the sealing rules. Also, the reviewer is of the same OpenAI family as the primary bundle, so this check is not treated as a fourth blind bundle.
+**How to read this.** The experiment found the rule, and the analysis after unsealing proved it. Together, the proposition and the two-corner test fixed the correct answer for the main model, so the cells counted by at least one of the three bundles could be checked afterwards. This check is not, however, an answer check under the sealing rules. Also, the reviewer is of the same OpenAI family as the primary bundle, so this check is not treated as a fourth blind bundle.
 
 ## Use of AI
 
