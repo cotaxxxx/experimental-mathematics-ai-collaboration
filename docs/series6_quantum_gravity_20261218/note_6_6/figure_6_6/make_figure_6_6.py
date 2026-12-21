@@ -25,7 +25,7 @@ T = {
  "en": dict(lab=["horizon: faster oscillation, faster damping", "horizon: faster oscillation, slower damping",
                  "no horizon, stable light ring: faster oscillation, slower damping", "no light ring"],
             und="undecided (counted by neither bundle)",
-            t0="Main model (quantum-corrected model of 6-1)", t1="Check (Reissner–Nordström)",
+            t0="Main model (quantum-corrected model of 6-1)", t1="Check model (Reissner–Nordström)",
             xl="w (strength of the correction / squared charge for RN)",
             note="Union of the two bundles (0 disagreements where both counted). Every cell judged to have a light ring has Q > 1/2.\nRN does not depend on γ. Dashed lines: sealed-answer boundaries w ≈ 0.814, 1, 9/8."),
 }[LANG]
