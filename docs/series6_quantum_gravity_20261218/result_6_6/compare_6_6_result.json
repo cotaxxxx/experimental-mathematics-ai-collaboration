@@ -1,0 +1,62 @@
+{
+ "main": {
+  "primary_counted": 3345,
+  "muse_counted": 3649,
+  "primary_tuples": {
+   "2,1,0,+,-,+": 249,
+   "0,1,1,+,-,+": 99,
+   "0,0,0,none,none,none": 2997
+  },
+  "muse_tuples": {
+   "2,1,0,+,-,+": 481,
+   "0,1,1,+,-,+": 171,
+   "0,0,0,none,none,none": 2997
+  },
+  "both_counted": 3345,
+  "primary_vs_muse_disagree": 0,
+  "dis_examples": [],
+  "neither": 447,
+  "union_counted": 3649,
+  "sQ_not_plus_where_ring": 0
+ },
+ "check": {
+  "primary_counted": 3264,
+  "muse_counted": 3456,
+  "primary_tuples": {
+   "2,1,0,+,+,+": 1728,
+   "2,1,0,+,-,+": 192,
+   "0,1,1,+,-,+": 192,
+   "0,0,0,none,none,none": 1152
+  },
+  "muse_tuples": {
+   "2,1,0,+,+,+": 1792,
+   "2,1,0,+,-,+": 320,
+   "0,1,1,+,-,+": 192,
+   "0,0,0,none,none,none": 1152
+  },
+  "both_counted": 3264,
+  "primary_vs_muse_disagree": 0,
+  "dis_examples": [],
+  "neither": 640,
+  "union_counted": 3456,
+  "sQ_not_plus_where_ring": 0
+ },
+ "check_vs_key_primary": {
+  "key_decided": 3712,
+  "agree": 3264,
+  "wrong": 0,
+  "wrong_examples": [],
+  "counted_where_key_undecided": 0,
+  "ex": [],
+  "undecided_where_key_decided": 448
+ },
+ "check_vs_key_muse": {
+  "key_decided": 3712,
+  "agree": 3456,
+  "wrong": 0,
+  "wrong_examples": [],
+  "counted_where_key_undecided": 0,
+  "ex": [],
+  "undecided_where_key_decided": 256
+ }
+}
