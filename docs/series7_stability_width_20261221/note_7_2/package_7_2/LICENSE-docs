@@ -1,0 +1,15 @@
+The documents in this package (the Markdown and text files under note/,
+audit/, review/, chat_checks/, results/ and the top level, and the figures
+under figure/) are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+
+Copyright (c) 2026 Katsushi Furuta (DAYBREAK)
+
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:   https://creativecommons.org/licenses/by/4.0/
+
+The code (the Python scripts under figure/, results/, exact_map_7_1/, review/ and
+chat_checks/, and the code inside the zip files under component/, primary/,
+check/ and third_trial/) is licensed under the MIT License; see LICENSE. The zip
+files under component/, primary/, check/ and third_trial/ are kept byte for byte
+as received; the GeoEnclosure component inside carries its own LICENSE.
