@@ -1,0 +1,32 @@
+event disc_S in [0, 0] ~ 0.000000000000000
+event const_S in [0, 0] ~ 0.000000000000000
+event const_H in [0, 0] ~ 0.000000000000000
+event disc_A in [0, 0] ~ 0.000000000000000
+event const_A in [0, 0] ~ 0.000000000000000
+event disc_L in [0, 0] ~ 0.000000000000000
+event const_L in [0, 0] ~ 0.000000000000000
+event res_SH in [0, 0] ~ 0.000000000000000
+event res_SA in [0, 0] ~ 0.000000000000000
+event res_SL in [0, 0] ~ 0.000000000000000
+event res_HA in [0, 0] ~ 0.000000000000000
+event res_HL in [0, 0] ~ 0.000000000000000
+event res_AL in [0, 0] ~ 0.000000000000000
+event disc_S in [19781005748734537491/461168601842738790400, 4945251437183634373/115292150460684697600] ~ 0.042893218813452
+event disc_S in [1, 1] ~ 1.000000000000000
+event disc_H in [1, 1] ~ 1.000000000000000
+event res_SH in [1, 1] ~ 1.000000000000000
+event res_SA in [1, 1] ~ 1.000000000000000
+event res_SL in [1, 1] ~ 1.000000000000000
+event res_HA in [1, 1] ~ 1.000000000000000
+event res_HL in [1, 1] ~ 1.000000000000000
+event res_AL in [1, 1] ~ 1.000000000000000
+event disc_L in [279472566002106363877/230584300921369395200, 111789026400842545551/92233720368547758080] ~ 1.212019052838329
+event res_SL in [279472566002106363877/230584300921369395200, 111789026400842545551/92233720368547758080] ~ 1.212019052838329
+event disc_S in [167992974253843412027/115292150460684697600, 671971897015373648109/461168601842738790400] ~ 1.457106781186547
+undecided columns: [0, 39, 40, 48, 58]
+re-admitted columns (event outside D): [(1, 'disc_S')]
+column 39 events ['disc_S', 'disc_H', 'res_SH', 'res_SA', 'res_SL', 'res_HA', 'res_HL', 'res_AL'] ends/mid (2, 0, 1, 'I-∞') (2, 0, 1, 'I-∞') (1, 0, 1, 'I-∞')
+column 40 events ['disc_S', 'disc_H', 'res_SH', 'res_SA', 'res_SL', 'res_HA', 'res_HL', 'res_AL'] ends/mid (1, 0, 1, 'I-∞') (0, 1, 2, 'S-P|I-∞') (0, 1, 2, 'S-P|I-∞')
+column 48 events ['disc_L', 'res_SL'] ends/mid (0, 1, 2, 'S-P|I-∞') (0, 1, 2, 'S-O|I-∞') (0, 1, 2, 'S-O|I-∞')
+column 58 events ['disc_S'] ends/mid (0, 1, 2, 'S-O|I-∞') (0, 1, 1, 'S-∞') (0, 1, 1, 'S-∞')
+labels: {None: 5, 'h=2,a=0,b=1,e=I-∞': 38, 'h=0,a=1,b=2,e=S-P|I-∞': 7, 'h=0,a=1,b=2,e=S-O|I-∞': 9, 'h=0,a=1,b=1,e=S-∞': 5}
