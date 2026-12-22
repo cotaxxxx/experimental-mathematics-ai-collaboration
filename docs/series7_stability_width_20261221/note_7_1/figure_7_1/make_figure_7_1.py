@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
-from matplotlib.patches import Patch
+from matplotlib.patches import Patch, Rectangle
 from matplotlib.lines import Line2D
 from matplotlib import font_manager as fm
 import numpy as np
@@ -17,20 +17,20 @@ plt.rcParams["font.family"] = "Noto Sans CJK JP"
 R = sys.argv[1]; OUT = sys.argv[2]; LANG = sys.argv[3] if len(sys.argv) > 3 else "ja"
 CATS = ["h=2,a=0,b=1,e=I-inf", "h=0,a=1,b=1,e=S-inf", "h=0,a=1,b=2,e=S-P|I-inf", "h=0,a=1,b=2,e=S-O|I-inf"]
 T = {
- "ja": dict(lab=["地平線あり：帯 1 本 [I, ∞)", "地平線なし：帯 1 本 [S, ∞)",
+ "ja": dict(lab=["地平線あり：帯 1 本 (I, ∞)", "地平線なし：帯 1 本 [S, ∞)",
                  "地平線なし：帯 2 本 [S, P) と (I, ∞)", "地平線なし：帯 2 本 [S, O) と (I, ∞)"],
             und="未決（二つの束のどちらも測らなかった）",
             t0="(a) 本題：安定な帯の型", t1="(b) 答え合わせ（γ = 0）：内側の帯の幅 $\\ell_1$ と隙間 $g_1$",
             xl="w（量子補正の強さ）", yl1="幅（x の差）",
-            l1="$\\ell_1$（内側の帯の幅）", g1="$g_1$（帯の間の隙間）", ex="正確な値", bp="正の束の区間", bc="検算の束の区間",
-            note="(a) 二つの束の和（共に測った区画で食い違い 0）。(b) 縦の棒は列ごとの区間（区画の全点で成り立つ）。\n破線：w = 1（地平線が消える）、w ≈ 1.2120（内側の帯の外端が P から O に替わる）、w = 3/4 + 1/√2 ≈ 1.4571（二つの帯がつながる）。"),
- "en": dict(lab=["horizon: one band [I, ∞)", "no horizon: one band [S, ∞)",
+            l1="$\\ell_1$（内側の帯の幅）", g1="$g_1$（帯の間の隙間）", ex="代数式からの曲線", bp="正の束の区間（枠）", bc="検算の束の区間（塗り）", only="検算の束だけが測った（183 区画）", hz="地平線が消える境（正確な式）",
+            note="(a) 共に測った 3,483 区画で食い違い 0。桃色の 148 区画はすべて検算の束だけによる。(b) 長方形は、その列の w の全範囲で成り立つ区間。\n破線：w = 1、w_P = 9/16 + 3√3/8（内側の帯の外端が P から O に替わる）、w_m = 3/4 + 1/√2（二つの帯がつながる）。"),
+ "en": dict(lab=["horizon: one band (I, ∞)", "no horizon: one band [S, ∞)",
                  "no horizon: two bands [S, P) and (I, ∞)", "no horizon: two bands [S, O) and (I, ∞)"],
             und="undecided (measured by neither bundle)",
             t0="(a) Main model: type of the stable bands", t1="(b) Check model (γ = 0): inner width $\\ell_1$ and gap $g_1$",
             xl="w (strength of the correction)", yl1="width (difference in x)",
-            l1="$\\ell_1$ (width of the inner band)", g1="$g_1$ (gap between the bands)", ex="exact value", bp="primary bundle interval", bc="checker bundle interval",
-            note="(a) Union of the two bundles (0 disagreements where both measured). (b) Vertical bars: per-column intervals valid at every point of the cell.\nDashed: w = 1 (horizon disappears), w ≈ 1.2120 (outer end of the inner band changes from P to O), w = 3/4 + 1/√2 ≈ 1.4571 (the bands join)."),
+            l1="$\\ell_1$ (width of the inner band)", g1="$g_1$ (gap between the bands)", ex="curve from the algebraic formula", bp="primary bundle interval (outline)", bc="checker bundle interval (filled)", only="measured by the checker bundle only (183 cells)", hz="horizon disappears (exact formula)",
+            note="(a) 0 disagreements in the 3,483 cells measured by both; all 148 pink cells rest on the checker bundle only. (b) Rectangles: intervals valid for every w in the column.\nDashed: w = 1, w_P = 9/16 + 3√3/8 (outer end of the inner band changes from P to O), w_m = 3/4 + 1/√2 (the bands join)."),
 }[LANG]
 cols = ["#08306b", "#00b894", "#ee7fac", "#6a4ce2", "#d9d9d9"]; UND = 4
 
@@ -67,22 +67,29 @@ for w in ws:
 fig, axs = plt.subplots(1, 2, figsize=(10.4, 4.8), dpi=200, gridspec_kw=dict(width_ratios=[1, 1.15]))
 ax = axs[0]
 ax.imshow(A, origin="lower", cmap=ListedColormap(cols), vmin=-0.5, vmax=4.5, extent=[0, 1.6, 0, 8], aspect="auto", interpolation="nearest")
+for k in a:
+    if b[k] and not a[k]:
+        ax.add_patch(Rectangle((k[0]/40, k[1]/8), 1/40, 1/8, fill=False, hatch="////////", edgecolor="#333333", lw=0))
+gs = np.linspace(0, 8, 400); q = 27*gs**2 + 36*gs - 4
+ax.plot((-q + np.sqrt(q*q + 512*gs))/8, gs, color="white", lw=1.3)
 ax.set_title(T["t0"], fontsize=10); ax.set_xlabel(T["xl"], fontsize=9); ax.set_ylabel("γ", fontsize=9); ax.tick_params(labelsize=8)
 ax = axs[1]
 for (nm, colr) in (("l1", "#d62728"), ("g1", "#1f77b4")):
     for i in range(64):
-        w0 = i / 40
-        for d, off, alpha, lw in ((wp, -0.004, 0.35, 2.2), (wc, 0.004, 0.95, 2.2)):
-            if (i, nm) in d:
-                lo, hi = d[(i, nm)]; ax.plot([w0 + 0.0125 + off] * 2, [lo, hi], color=colr, alpha=alpha, lw=lw, solid_capstyle="butt")
+        if (i, nm) in wc:
+            lo, hi = wc[(i, nm)]; ax.add_patch(Rectangle((i/40, lo), 1/40, hi-lo, facecolor=colr, alpha=0.35, lw=0))
+        if (i, nm) in wp:
+            lo, hi = wp[(i, nm)]; ax.add_patch(Rectangle((i/40, lo), 1/40, hi-lo, fill=False, edgecolor=colr, lw=0.9))
 ax.plot(ws, L1, color="#222222", lw=0.9); ax.plot(ws, G1, color="#222222", lw=0.9)
 for wv in (1.0, WLR, WM): ax.axvline(wv, color="#555555", lw=0.6, ls=(0, (3, 2)))
 ax.set_xlim(0.98, 1.6); ax.set_ylim(0, 3.8)
 ax.set_title(T["t1"], fontsize=10); ax.set_xlabel(T["xl"], fontsize=9); ax.set_ylabel(T["yl1"], fontsize=9); ax.tick_params(labelsize=8)
-ax.text(1.10, 0.25, "$\\ell_1$", color="#d62728", fontsize=10); ax.text(1.10, 3.05, "$g_1$", color="#1f77b4", fontsize=10)
+ax.text(1.10, 0.25, "$\\ell_1$", color="#d62728", fontsize=10); ax.text(1.05, 2.95, "$g_1$", color="#1f77b4", fontsize=10)
 h1 = [Patch(color=cols[k], label=T["lab"][k]) for k in range(4)] + [Patch(color=cols[UND], label=T["und"])]
-h2 = [Line2D([], [], color="#222222", lw=0.9, label=T["ex"]), Line2D([], [], color="#888888", alpha=0.35, lw=2.2, label=T["bp"]),
-      Line2D([], [], color="#888888", lw=2.2, label=T["bc"])]
+h1 += [Patch(facecolor="white", edgecolor="#333333", hatch="////////", lw=0.4, label=T["only"]),
+       Line2D([], [], color="#aaaaaa", lw=1.6, label=T["hz"])]
+h2 = [Line2D([], [], color="#222222", lw=0.9, label=T["ex"]), Patch(facecolor="white", edgecolor="#777777", lw=0.9, label=T["bp"]),
+      Patch(color="#777777", alpha=0.35, label=T["bc"])]
 fig.legend(handles=h1 + h2, loc="lower center", ncol=3, fontsize=7.5, frameon=False, bbox_to_anchor=(0.5, 0.06))
 fig.text(0.5, 0.005, T["note"], ha="center", fontsize=7.2, color="#555555")
 fig.tight_layout(rect=(0, 0.2, 1, 1))

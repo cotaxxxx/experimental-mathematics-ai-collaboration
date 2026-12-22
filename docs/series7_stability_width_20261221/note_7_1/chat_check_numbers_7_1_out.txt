@@ -19,7 +19,7 @@ OK C main W_ZERO 64
 OK C main ROOT 366
 OK C check W_ZERO 64
 OK C check ROOT 256
-MISSING width rows primary check 1792
+OK width rows primary check 1792
 MISSING width rows checker check 2048
 OK width rows primary main 624
 cmp output has 'both_agree': 3483 True
@@ -29,4 +29,3 @@ cmp output has disjoint 0 True
 cmp output has 'C': 621 True
 cmp output has outside 0 True
 CHECK
-注：幅の行数 1,792・2,048 は本文に書かず、端点の確認数 3,584・4,096（= 行数 × 2）として書いた。
