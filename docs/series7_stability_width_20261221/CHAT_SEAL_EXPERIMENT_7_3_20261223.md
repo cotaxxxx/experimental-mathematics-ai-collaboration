@@ -23,3 +23,16 @@
 | make_key_main_float_7_3.py | f585f34223c0201f07d1547b5ca50ae9508c9568c7a474fd9d8e0e907125175d |
 
 区間の保証はない。打ち切りの偏りがあるので、V が 0 に近い組の符号は、これだけでは決めない。
+
+## 追記（2026-12-23 09:0x）：正の束の本番
+
+研究 PC で一回。08:37:36〜08:42:11、終了コード 0。verify は 08:46:11 に終了コード 0。監査は、ハッシュ、行数、区画の並び、ラベルの語だけを確かめた。判定の数は見ていない。突き合わせは検算の束の本番の後。
+
+| ファイル | SHA-256 |
+|---|---|
+| cells_main.csv | d7aef798154a818ba95f88d437342c0e2bc258a0250faf3ece27a7eae5d326ae |
+| cells_check.csv | acf82b06ed35e12d2e0962d188057cab26057bf4eddbd4df96a1f5ab1d361768 |
+| edges_main.csv | 348201667caa37acbc613b0d2213530d6289843654422ba71b93bbbb3834b548 |
+| ledger.jsonl（8,120 行、研究 PC に保管） | 5ced757d997f6a5a4b48db3ee2c5481ceec67b66863c07c94463d95e86cc0ecc |
+| production_primary_7_3_small.zip | 62e69d1973b2be1785ec9c51fcec506d2f06590a41484612f7d243e44ede7257 |
+| production_primary_7_3_ledger.zip（76,136,942 B、研究 PC に保管） | b4de6e32535c896d366df740965b622d0880563c36104a4aa9dd91e9134d5500 |
