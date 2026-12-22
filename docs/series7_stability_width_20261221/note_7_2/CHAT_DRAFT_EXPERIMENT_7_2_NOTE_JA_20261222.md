@@ -68,6 +68,7 @@ GeoEnclosure は既存の理論から組み立てた仕事の進め方である�
 - 同じ著者たちは、Kerr–Newman の裸の特異点で、不安定な有限の領域が安定な領域を二つに分ける場合があることを示した [4]。
 - 回転しない正則な時空でも、地平線のない場合に安定な領域が二つに分かれることが知られている（Stuchlík–Schee [5, 6]）。
 - 回転する時空の赤道面に、粒子が遠くの観測者から見て止まっていられる輪が現れうることは、Collodel–Kleihaus–Kunz が調べた [7]。
+- 回転する別の計量（Manko–Novikov）でも、ISCO の内側に、離れた安定な領域がありうることを、Bambi–Lukes-Gerakopoulos が論じている [10]。
 - 質量関数 M(r) を一般のままにした同じ形の回転する計量で、赤道面の円軌道・光の輪・限界安定の軌道の式を、Dymnikova–Dobosz–Sołtysek が書き、正則なブラックホールと地平線のないソリトンの軌道を分類している [9]。
 - 一般の超コンパクトな物体で、光の輪の安定性が、その近くの時間的な円軌道の有無と安定性を決めることは、Delgado–Herdeiro–Radu が示した [8]。
 - 同じ質量関数の回転する計量で、束縛軌道と ISCO はすでに調べられている（6-5 の §1 に挙げた文献）。
@@ -234,6 +235,7 @@ C₂ = 0 は、一般の質量関数で 3m − 3rm′ + r²m″ = 0 と書ける
 - 正の束：Codex（OpenAI）
 - 検算の束：Muse（Meta）
 - 研究 PC の運用：ChatGPT（OpenAI、作り手とは別の会話）
+- 先行研究の検索：Perplexity（判定は監査が原典で直した）
 - 問い・方針・裁定・公開の判断：著者
 
 ## 文献
@@ -242,9 +244,10 @@ C₂ = 0 は、一般の質量関数で 3m − 3rm′ + r²m″ = 0 と書ける
 1. A. Bonanno, M. Reuter, Phys. Rev. D 62, 043008 (2000).
 2. M. Gürses, F. Gürsey, J. Math. Phys. 16, 2385 (1975).
 3. D. Pugliese, H. Quevedo, R. Ruffini, Equatorial circular motion in Kerr spacetime, Phys. Rev. D 84, 044030 (2011), arXiv:1105.2959.
-4. D. Pugliese, H. Quevedo, R. Ruffini, Equatorial circular orbits of neutral test particles in the Kerr–Newman spacetime, arXiv:1303.6250.
+4. D. Pugliese, H. Quevedo, R. Ruffini, Equatorial circular orbits of neutral test particles in the Kerr–Newman spacetime, Phys. Rev. D 88, 024042 (2013), arXiv:1303.6250.
 5. Z. Stuchlík, J. Schee, Circular geodesic of Bardeen and Ayon-Beato-Garcia regular black-hole and no-horizon spacetimes, Int. J. Mod. Phys. D 24, 1550020 (2015), arXiv:1501.00015.
-6. J. Schee, Z. Stuchlík, Gravitational lensing and ghost images in the regular Bardeen no-horizon spacetimes, arXiv:1501.00835.
-7. L. G. Collodel, B. Kleihaus, J. Kunz, Static Orbits in Rotating Spacetimes, arXiv:1711.05191.
-8. J. F. M. Delgado, C. A. R. Herdeiro, E. Radu, Equatorial timelike circular orbits around generic ultracompact objects, arXiv:2107.03404.
+6. J. Schee, Z. Stuchlík, Gravitational lensing and ghost images in the regular Bardeen no-horizon spacetimes, JCAP 06 (2015) 048, arXiv:1501.00835.
+7. L. G. Collodel, B. Kleihaus, J. Kunz, Static Orbits in Rotating Spacetimes, Phys. Rev. Lett. 120, 201103 (2018), arXiv:1711.05191.
+8. J. F. M. Delgado, C. A. R. Herdeiro, E. Radu, Equatorial timelike circular orbits around generic ultracompact objects, Phys. Rev. D 105, 064026 (2022), arXiv:2107.03404.
 9. I. Dymnikova, A. Dobosz, B. Sołtysek, Classification of circular equatorial orbits around regular rotating black holes and solitons with the de Sitter/phantom interiors, Universe 8, 65 (2022), doi:10.3390/universe8020065.
+10. C. Bambi, G. Lukes-Gerakopoulos, Testing the existence of regions of stable orbits at small radii around black hole candidates, Phys. Rev. D 87, 083006 (2013), arXiv:1302.0565.
