@@ -26,7 +26,7 @@
    for f in trial_main.csv trial_widths_main.csv trial_check.csv trial_widths_check.csv; do cmp "$W/$f" "C/$f" && echo "$f same"; done
    ```
    **関門：** 終了コードが三つとも 0、cmp の 4 行がすべて same。違えば止まって報告する。
-4. **本番**（模型ごとに 1 回ずつ、RN の代わりに答え合わせ check を先に流す。やり直さない。並列 20）
+4. **本番**（模型ごとに 1 回ずつ、答え合わせ（check）を先に流す。やり直さない。並列 20）
    ```sh
    mkdir -p "$W/RESULT71C"
    date; python3 -B C/solver.py production check "$W/RESULT71C/cells_check.csv" "$W/RESULT71C/widths_check.csv" 20 > "$W/run_check.log" 2>&1; echo "check exit $?"; date
