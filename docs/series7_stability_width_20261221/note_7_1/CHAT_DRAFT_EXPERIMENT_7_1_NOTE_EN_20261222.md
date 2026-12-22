@@ -66,8 +66,9 @@ The answer check depends on w only, so its 64 rows in γ repeat the same computa
   - w > w_m: the gap between the bands has closed. One band [S, ∞).
 - **The inner band is born with width 0, and the gap closes to 0.** As w → 1⁺, ℓ₁ → 0 and g₁ → 1 + √7 ≈ 3.646. As w → w_m⁻, g₁ → 0 and ℓ₁ → 1 + √2/2 ≈ 1.707. At w_P the outer end of the inner band changes from P to O, but ℓ₁ and g₁ are continuous.
 - **In the main model, too, the measured cells showed these four types.** Three types appear in the 3,483 cells measured by both bundles, and all of them agree. The 148 cells of the remaining type, [S, P) and (I, ∞), rest entirely on the checker bundle. Adding the 183 cells measured by the checker bundle only gives 3,666 cells; in no row of γ does the order of the types, as w increases, contradict that of the answer check. The places where the type changes tend to move to smaller w as γ grows (Figure 1(a)).
+- **After unsealing, the main model was also given an exact answer for each cell (§11).** The type can change only on three algebraic curves, and the type of 3,716 cells is decided exactly. All 3,483 cells of the primary bundle, and 3,665 of the 3,666 cells of the checker bundle, match it (the remaining one is not decided by this method). The 148 cells are included.
 
-**Figure 1.** (a) Type of the stable bands in the main model. Hatching marks the 183 cells measured by the checker bundle only (this includes every pink cell). The white curve is the exact formula for where the horizon disappears (§3). (b) Width ℓ₁ of the inner band and gap g₁ in the answer check (γ = 0). Each rectangle is an interval valid over the whole range of w in its column (outline: primary bundle; fill: checker bundle). The black lines are curves computed from the algebraic formulas. Columns 41 and 47 have no outline because the primary bundle left them undecided.
+**Figure 1.** (a) Type of the stable bands in the main model. Hatching marks the 183 cells measured by the checker bundle only (this includes every pink cell). The three white curves are the exact boundaries between types (after unsealing, §11). (b) Width ℓ₁ of the inner band and gap g₁ in the answer check (γ = 0). Each rectangle is an interval valid over the whole range of w in its column (outline: primary bundle; fill: checker bundle). The black lines are curves computed from the algebraic formulas. Columns 41 and 47 have no outline because the primary bundle left them undecided.
 
 ![Figure 1](figure_7_1/figure_7_1_en.png)
 
@@ -187,7 +188,7 @@ Types of the 3,666 cells measured by at least one bundle: [S, ∞) 2,554; (I, �
 - The hashes of both bundles' results were written into the seal record before the comparison (§5). The individual hashes of the primary bundle's CSV files were not in the operator's report; the audit computed them on receipt. The 4 CSV files and 3 logs of the checker bundle match the hashes the operator reported right after production. The hash of the primary bundle's ledger matches the bundle's own replay record.
 - For both bundles the trial output was reproduced byte for byte on the research PC before production.
 - The comparison with the sealed answer and the comparison between the two bundles were done with the audit's own scripts (reading the values as rationals).
-- The main model has no sealed answer. For the 3,483 cells measured by both, the support is the agreement of two separate implementations. For the 183 cells measured by the checker bundle only, the support is the computation of the checker bundle (some of the 148 cells have the partial support of §6).
+- The main model has no sealed answer. For the 3,483 cells measured by both, the support is the agreement of two separate implementations. For the 183 cells measured by the checker bundle only, the support is the computation of the checker bundle (some of the 148 cells have the partial support of §6). The exact answer made after unsealing (§11) also matches the types of 182 of these cells, all except (1, 0).
 - Inspection after unsealing (for reference): the audit computed 5 points in each of the 3,666 measured cells, 18,330 points, in floating point, and found 0 mismatches of type and 0 widths outside the intervals. One reviewer examined 9 points per cell with a separate script that certifies the roots, and also reported 0 mismatches. Both are checks at points, not proofs for whole cells.
 
 ## 8　What this shows and what it does not
@@ -198,8 +199,8 @@ Types of the 3,666 cells measured by at least one bundle: [S, ∞) 2,554; (I, �
 - Four types appeared in the measured cells of the main model, and in no row of γ does their order contradict that of the answer check. Of the four, [S, P) and (I, ∞) rests, in the main model, on the checker bundle only.
 
 **What it does not show:**
-- A proof that each cell of the main model is right. The main model has no sealed answer; the only thing established exactly after unsealing is the boundary of the horizon (§3).
-- That there is no fifth type. The primary bundle is built to leave everything outside the four registered types undecided.
+- A proof that each cell of the main model is right. The main model has no sealed answer. The answer of §11 concerns the types only and was made by the audit after unsealing; it is not a proof of the width intervals.
+- That there is no fifth type, from the results of the two bundles alone. The primary bundle is built to leave everything outside the four registered types undecided (in the answer of §11, no decided cell has a fifth type).
 - That the boundaries between types are monotone in γ.
 - Any check of the dependence on γ by the answer check, which depends on w only.
 - The types of the undecided cells. Near the boundaries between types, both bundles are undecided.
@@ -229,9 +230,46 @@ The following are in the research repository under `docs/series7_stability_width
 
 The sealed answer with its script, the two bundles and the ledgers will be included in the reproduction package.
 
+## 11　What we found after unsealing
+
+This section is an analysis made by the audit after the results were opened. It is not an answer check under the rules of the seal, and it has not yet been reviewed externally.
+
+**An identity on light rings.** Put p = 2f − xf′. For any f,
+
+  σ = p · (3f′ + xf″)/2 − (xf′/2) · p′
+
+(expand the right-hand side to check). On a light ring (p = 0) this gives σ = −(xf′/2) p′. If f′ > 0, then:
+- The sign of σ is opposite to that of p′. This is a short form, for the static and spherically symmetric case, of the general result of [7].
+- Where two light rings merge (p = p′ = 0), σ is necessarily 0. That the outer end of the inner band passes from P to O without a break (w_P in §3) is therefore not special to this model. It is part of the reason why the order of the types is the same as for Reissner–Nordström.
+
+**The type can change only on three curves.** Let w > 0 and t = wγ > 0. The number and order of the positive roots of H, A, P and M can change only when a double root forms or when roots of two of the polynomials coincide (the leading coefficients are 1 and the values at x = 0 are not 0). The discriminants and resultants, obtained exactly by rational interpolation, all factor into powers of w and t, constants, and the following.
+- D_H = −4w³ + 4w² − 36wt − 27t² + 32t (the two horizons merge)
+- D_P = −4096w⁹ + 4608w⁸ − 46080w⁷t + 432w⁷ − 82944w⁶t² + 48384w⁶t − 32832w⁵t² + 2916w⁵t − 622080w⁴t³ + 116640w⁴t² − 559872w³t⁴ + 602640w³t³ + 277020w²t⁴ − 2099520wt⁵ − 1259712t⁶ + 2278125t⁵ (the two light rings merge)
+- D_M = −3732480w⁹ + 5598720w⁸ − 40684032w⁷t − 233280w⁷ + 100683648w⁶t² + 55893888w⁶t − 261436896w⁵t² − 1492992w⁵t + 790889184w⁴t³ + 126904320w⁴t² − 1573114932w³t⁴ − 1076820480w³t³ + 2811490560w²t⁴ − 14419503360wt⁵ − 6188965056t⁶ + 18662400000t⁵ (two roots of σ merge)
+- 4w³ + 27t² (positive, so never 0), and w³ − 27t² (a double root of A, on the side x < 0 and therefore irrelevant)
+
+As γ → 0, D_P reduces to 256w² − 288w − 27 and D_M to 16w² − 24w + 1, up to powers of w and constants, which gives w_P and w_m of §3. No positive root in x tends to 0 even in the limit γ → 0 (near x → 0, M is negative, and P is dominated by (wx + t)² > 0).
+
+**The answer for each cell of the main model.** If rational Bernstein coefficients show that none of the three curves vanishes on the closed cell, one type holds in the whole cell, and it is enough to determine it exactly at one point inside.
+
+| | Cells |
+|---|---:|
+| One type is decided | 3,716 |
+| A boundary curve between types passes through | 315 |
+| Cell (1, 0): the curve D_M passes through, but the double root appears to lie inside the horizon | 1 |
+| Column w = 0 | 64 |
+
+- Types of the 3,716 decided cells: [S, ∞) 2,556; (I, ∞) 643; [S, O) and (I, ∞) 330; [S, P) and (I, ∞) 187. There was no fifth type.
+- **All 3,483 cells measured by the primary bundle match this answer. Of the 3,666 cells measured by the checker bundle, all 3,665 other than (1, 0) match.** This includes the 148 cells of type [S, P) and (I, ∞), which in production rest on the checker bundle only.
+- The 315 cells crossed by a boundary curve had been left undecided by both bundles.
+- Of the 3,716 decidable cells, 51 were measured by neither bundle. Of these, 39 lie in the narrow region of [S, P) and (I, ∞).
+- The 46 cells decided in the row containing γ = 0 (j = 0) also match the sealed answer.
+
+This answer concerns the types only; it does not cover the correctness of the width intervals. The scripts and the table are in `exact_map_7_1/`.
+
 ## Use of AI
 
-- Audit, design, sealed answer, comparison and drafting of this note: Claude (Anthropic)
+- Audit, design, sealed answer, comparison, the analysis of §11 and drafting of this note: Claude (Anthropic)
 - Primary bundle: Codex (OpenAI, ChatGPT 6.2)
 - Checker bundle: Muse (Meta)
 - Operation of the research PC (separate conversations for the two bundles): ChatGPT (OpenAI)

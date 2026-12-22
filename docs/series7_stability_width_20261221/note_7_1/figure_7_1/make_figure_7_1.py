@@ -22,15 +22,15 @@ T = {
             und="未決（二つの束のどちらも測らなかった）",
             t0="(a) 本題：安定な帯の型", t1="(b) 答え合わせ（γ = 0）：内側の帯の幅 $\\ell_1$ と隙間 $g_1$",
             xl="w（量子補正の強さ）", yl1="幅（x の差）",
-            l1="$\\ell_1$（内側の帯の幅）", g1="$g_1$（帯の間の隙間）", ex="代数式からの曲線", bp="正の束の区間（枠）", bc="検算の束の区間（塗り）", only="検算の束だけが測った（183 区画）", hz="地平線が消える境（正確な式）",
-            note="(a) 共に測った 3,483 区画で食い違い 0。桃色の 148 区画はすべて検算の束だけによる。(b) 長方形は、その列の w の全範囲で成り立つ区間。\n破線：w = 1、w_P = 9/16 + 3√3/8（内側の帯の外端が P から O に替わる）、w_m = 3/4 + 1/√2（二つの帯がつながる）。"),
+            l1="$\\ell_1$（内側の帯の幅）", g1="$g_1$（帯の間の隙間）", ex="代数式からの曲線", bp="正の束の区間（枠）", bc="検算の束の区間（塗り）", only="検算の束だけが測った（183 区画）", hz="型の替わる境（正確な曲線、開封の後）",
+            note="(a) 共に測った 3,483 区画で食い違い 0。桃色の 148 区画は本番では検算の束だけが測った（開封の後の正確な答えと一致）。(b) 長方形は、その列の w の全範囲で成り立つ区間。\n破線：w = 1、w_P = 9/16 + 3√3/8（内側の帯の外端が P から O に替わる）、w_m = 3/4 + 1/√2（二つの帯がつながる）。"),
  "en": dict(lab=["horizon: one band (I, ∞)", "no horizon: one band [S, ∞)",
                  "no horizon: two bands [S, P) and (I, ∞)", "no horizon: two bands [S, O) and (I, ∞)"],
             und="undecided (measured by neither bundle)",
             t0="(a) Main model: type of the stable bands", t1="(b) Check model (γ = 0): inner width $\\ell_1$ and gap $g_1$",
             xl="w (strength of the correction)", yl1="width (difference in x)",
-            l1="$\\ell_1$ (width of the inner band)", g1="$g_1$ (gap between the bands)", ex="curve from the algebraic formula", bp="primary bundle interval (outline)", bc="checker bundle interval (filled)", only="measured by the checker bundle only (183 cells)", hz="horizon disappears (exact formula)",
-            note="(a) 0 disagreements in the 3,483 cells measured by both; all 148 pink cells rest on the checker bundle only. (b) Rectangles: intervals valid for every w in the column.\nDashed: w = 1, w_P = 9/16 + 3√3/8 (outer end of the inner band changes from P to O), w_m = 3/4 + 1/√2 (the bands join)."),
+            l1="$\\ell_1$ (width of the inner band)", g1="$g_1$ (gap between the bands)", ex="curve from the algebraic formula", bp="primary bundle interval (outline)", bc="checker bundle interval (filled)", only="measured by the checker bundle only (183 cells)", hz="boundaries between types (exact curves, after unsealing)",
+            note="(a) 0 disagreements in the 3,483 cells measured by both; the 148 pink cells were measured by the checker only (they match the exact answer made after unsealing). (b) Rectangles: intervals valid for every w in the column.\nDashed: w = 1, w_P = 9/16 + 3√3/8 (outer end of the inner band changes from P to O), w_m = 3/4 + 1/√2 (the bands join)."),
 }[LANG]
 cols = ["#08306b", "#00b894", "#ee7fac", "#6a4ce2", "#d9d9d9"]; UND = 4
 
@@ -72,6 +72,14 @@ for k in a:
         ax.add_patch(Rectangle((k[0]/40, k[1]/8), 1/40, 1/8, fill=False, hatch="////////", edgecolor="#333333", lw=0))
 gs = np.linspace(0, 8, 400); q = 27*gs**2 + 36*gs - 4
 ax.plot((-q + np.sqrt(q*q + 512*gs))/8, gs, color="white", lw=1.3)
+WW, GG = np.meshgrid(np.linspace(0.03, 1.6, 900), np.linspace(0, 8, 900)); TT = WW*GG
+DP = (-4096*WW**9+4608*WW**8-46080*WW**7*TT+432*WW**7-82944*WW**6*TT**2+48384*WW**6*TT-32832*WW**5*TT**2+2916*WW**5*TT
+      -622080*WW**4*TT**3+116640*WW**4*TT**2-559872*WW**3*TT**4+602640*WW**3*TT**3+277020*WW**2*TT**4-2099520*WW*TT**5-1259712*TT**6+2278125*TT**5)
+DM = (-3732480*WW**9+5598720*WW**8-40684032*WW**7*TT-233280*WW**7+100683648*WW**6*TT**2+55893888*WW**6*TT-261436896*WW**5*TT**2-1492992*WW**5*TT
+      +790889184*WW**4*TT**3+126904320*WW**4*TT**2-1573114932*WW**3*TT**4-1076820480*WW**3*TT**3+2811490560*WW**2*TT**4-14419503360*WW*TT**5-6188965056*TT**6+18662400000*TT**5)
+OUTSIDE = 4*WW**2 + (27*GG**2+36*GG-4)*WW - 32*GG <= 0   # with a horizon: the remaining branch of DM is behind it
+for Z in (DP, DM):
+    ax.contour(WW, GG, np.ma.array(Z/WW**7, mask=OUTSIDE), levels=[0], colors="white", linewidths=1.3)
 ax.set_title(T["t0"], fontsize=10); ax.set_xlabel(T["xl"], fontsize=9); ax.set_ylabel("γ", fontsize=9); ax.tick_params(labelsize=8)
 ax = axs[1]
 for (nm, colr) in (("l1", "#d62728"), ("g1", "#1f77b4")):
