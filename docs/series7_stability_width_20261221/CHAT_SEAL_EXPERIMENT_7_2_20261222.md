@@ -37,3 +37,21 @@
 - 組 (h, n, e₊, e₋) が一致すること。
 - 束の幅・隙間の区間が、控えの 9 点の値を含むこと（10⁻⁹ の余裕を認める）。
 - 照らすのは、両方の束の本番の結果の SHA-256 を CSV ごとに記録してから。
+
+## 検算の束（Muse v1）の本番の結果：ハッシュのみ（2026-12-22 21:49 受領、未開封）
+
+Dig 報告：研究 PC（Ryzen 9 9900X、Python 3.13.18）、bwrap 隔離・ネットワーク遮断。入力の zip と内部ハッシュ 9 件一致。tests exit 0。試しの再現 4 本完全一致。再試行なし。
+本番：答え合わせ 21:40:23–21:41:41（77.06 s、exit 0、3,080/4,096 measured）、本題 21:41:41–21:43:03（82.49 s、exit 0、3,345/4,096 measured）、20 並列。
+
+| ファイル | 行数 | SHA-256 |
+|---|---:|---|
+| cells_check.csv | 4,097 | a31d6643e2dbaeac449a01955cda8cb4de53141d9f65404390da593632d327fe |
+| widths_check.csv | 2,429 | 626fbb3965d5494dfe59bc4129c1f59bbb5fa02a1d24366902df44fc41f23e64 |
+| cells_main.csv | 4,097 | 8f26de98fdd9ee0852384bcd840a9f72b18b01c9994b7076fabd04088b51b317 |
+| widths_main.csv | 3,427 | f01f6490e56e416ff614141e0e843b437385a452da2520b2ea0bf587abbc4aea |
+| run_check.log | 1 | 0c0c64362350815039902b27d6750100d65de8d8aa7a3201808d82d6c2392170 |
+| run_main.log | 1 | 57ad33ccf67395ded62307f89593d7bc4502afe4a16de5b83a493c3b63796b17 |
+| tests.log | 1 | 798424f140d9475e239ba2917dd33cde588198f40c17307e06e5bf7ebbe6d3a6 |
+
+結果の zip：production_check_7_2.zip、SHA-256 851f9f6ace9bb1f8a1f1400e65f0f71218ae5447eec51f886ca1d9cb84fb8690（研究 PC の保存先でもハッシュ一致、Judge が預かる）。
+Dig は CSV の中身を見ていない。監査も受け取っていない。開封は正の束（Codex）の本番の後。
