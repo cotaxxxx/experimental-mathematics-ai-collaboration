@@ -45,3 +45,24 @@ Dig 報告：bwrap 隔離・ネットワーク遮断。入力束 18,793 B の SH
 
 結果の zip：production_check_7_1.zip、SHA-256 6ad68f33ed34486919d21268af08b119b1b7616e8553baff6f44106ba2f16315（Judge 保管、研究 PC の保存先でもハッシュ一致）。
 Dig は CSV の中身を見ておらず、正の束には関与していない。監査も中身を開いていない。開封は正の束（Codex）の本番の後。
+
+## 正の束（Codex v1）の本番の結果：ハッシュ（2026-12-22 18:5x 受領、照合の前に記録）
+
+Dig 報告：18:41:35–18:48:51、終了コード 0、関門 4/4、一回のみ。結果の zip：production_primary_7_1_result.zip、1,189,404 B、SHA-256 1644f80c50886a873787491d442d4de0caffd6e732c4dc8ef0bca2b70147deae（Judge 保管）。
+Judge が個別のファイルとして中継したものを、監査が受け取った時点で計算した値（行数は Dig の報告と一致。台帳の値は verify.json の ledger_sha256 と一致）。
+
+| ファイル | 行数 | SHA-256 |
+|---|---:|---|
+| cells_main.csv | 4,097 | 34bbcf90bb39abcce96db276de6e701656432f7efe27d739746a30e2e45bf45b |
+| widths_main.csv | 625 | 9eba406fe6949ef532b66e6d7745091bbbe6473122a6ff673cede1d4f07a264f |
+| cells_check.csv | 4,097 | 0f28343f13e4b8339b9a840917fe6f993890d67ab05f2d130878fcc8eb43fb3a |
+| widths_check.csv | 1,793 | caf46df5c54275af1e937518f303af38dadb617810731fb85066f09b16e910d5 |
+| main/ledger.jsonl | 5,785 | 2d25b53a7511080651dfeb7c4cd92f6fa6e59b7d0d09ffa18859cea2e5deb999 |
+| check/ledger.jsonl | 5,761 | 533b081fd89b2f63e2eacf36cac4e58912ae7b46fbb9157730ac6344cd135d6d |
+| main/verify.json | 27 | 339f3434da496fac76639e32668e4a2bad898099368ec74aba03174dc11c59f2 |
+| check/verify.json | 28 | 9d35f773790d2dde8d47d223f2370394c086d18a41d89276b63a91505097e683 |
+| approval.txt | 1 | e20161937d11e4e50e159cc487fd17f58d74819c60e56ee5e1cf9608350fc5dc |
+| run_full.log | 2 | 2f04eb233b3db45ccc7d7df258a8912a79e3e2c2df054e4558c79ffc680c216a |
+
+approval.txt の中身は承認の commit d4a5d5dbaedd67638a6812f6d638dc5541ab55fb と一致。
+これで正と検算の両方の本番が終わった。以後、結果を開いて照合してよい。
