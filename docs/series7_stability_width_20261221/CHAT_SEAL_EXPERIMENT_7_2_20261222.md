@@ -55,3 +55,23 @@ Dig 報告：研究 PC（Ryzen 9 9900X、Python 3.13.18）、bwrap 隔離・ネ�
 
 結果の zip：production_check_7_2.zip、SHA-256 851f9f6ace9bb1f8a1f1400e65f0f71218ae5447eec51f886ca1d9cb84fb8690（研究 PC の保存先でもハッシュ一致、Judge が預かる）。
 Dig は CSV の中身を見ていない。監査も受け取っていない。開封は正の束（Codex）の本番の後。
+
+## 正の束（Codex v1）の本番の結果：ハッシュ（2026-12-22 22:18 受領、照合の前に記録）
+
+Judge から結果の zip を直接受け取った。Dig の報告文はまだ届いていない（この節の値は、監査が受け取った zip から計算した）。
+zip：production_primary_7_2_result.zip、72,695,689 B、SHA-256 e3ef94e525f2e2c7dcbab5462b2096a747df7f6262e556d82f4655d93c4cda70。
+
+| ファイル | 行数 | SHA-256 |
+|---|---:|---|
+| cells_main.csv | 4,097 | 28f589eb94a0ba136717b3ecc7ec3f23b4dd988e62a016b648e6b992293fab63 |
+| widths_main.csv | 3,245 | 9c2aa925388b9b49f5715a4431ffea2c0d2738a6aee276d996ca85b4470321f4 |
+| cells_check.csv | 4,097 | 6b0e87451b85746bb73587459ae1c51c531517d5251c08da71dedd05dca1e946 |
+| widths_check.csv | 2,015 | 6c66790c03038fd26bd6ae68b5f006db5a9ed0c43a791a0b32ea00e7da945f2e |
+| summary_main.json | 50 | 1b3e4ff99c25fbb576e3173d044b3f18f744c25dc39724196c3eede5933583f8 |
+| summary_check.json | 50 | ea17c3c0f8bdc5ec334068b4ad63ff14a2b23f56082e0347d2241a5d8a9e3f7e |
+| execution.json | 22 | 34a9033645760bfc26af4d9bf6d861ed39c7e7c186eaab16a50d14a04c17339b |
+| finished.json | 4 | 5847d7faad708cc3fc9c65a4b4e5f9586a4035452cae46fa6fc3d7ff10c6338c |
+| run_full.log | 2 | d149c29b57c86c76fb17e82ae8341efc618197a51201e4966fa09f80e4342806 |
+| LEDGERS.sha256（台帳 8,192 本の一覧。監査が計算し直して一致） | 8,192 | ddb81bb2e827b4ac6f9d47c1a33e0871def808e568a94cda0ba2c3ffd3a9d7b3 |
+
+この時点で、結果の CSV と summary の中身は見ていない。
