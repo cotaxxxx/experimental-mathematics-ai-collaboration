@@ -1,0 +1,16 @@
+sections 15 15
+# GeoEnclosure 実験数学 7-2：回転 | JA only {} | EN only {}
+## 別々に作った二つの実装と封をした答えは、比べた | JA only {'22': 1} | EN only {'23': 1}
+## 要旨 | JA only {'1': 1, '2': 1} | EN only {}
+## 1　この短報の位置 | JA only {} | EN only {}
+## 2　何を測るか | JA only {} | EN only {}
+## 3　封をした答え | JA only {} | EN only {}
+## 4　二つの束 | JA only {'6': 1} | EN only {}
+## 5　本番までの経過 | JA only {'1': 1} | EN only {}
+## 6　結果 | JA only {'1': 1} | EN only {}
+## 7　式と点の計算から分かること | JA only {} | EN only {}
+## 8　これが示すこと、示さないこと | JA only {} | EN only {}
+## 9　逸脱・失敗・止めた所の記録 | JA only {'2': 2, '1': 1} | EN only {}
+## 10　再現 | JA only {} | EN only {}
+## AI の利用 | JA only {} | EN only {}
+## 付録 A　場合が五つで足りる理由 | JA only {'0': 1} | EN only {}
