@@ -232,7 +232,7 @@ The sealed answer with its script, the two bundles and the ledgers will be inclu
 
 ## 11　What we found after unsealing
 
-This section is an analysis made by the audit after the results were opened. It is not an answer check under the rules of the seal. An AI of the same family as the audit (Claude Code) recomputed it without seeing the audit's scripts, and the identity, the formulas of the curves and the cell counts agreed. The proof for cell (1, 0) and the reason why the end O remains were added following its remarks.
+This section is an analysis made by the audit after the results were opened. It is not an answer check under the rules of the seal. An AI of the same family as the audit (Claude Code) recomputed it without seeing the audit's scripts, and the identity, the formulas of the curves and the cell counts agreed. The proof for cell (1, 0) and the reason why the end O remains were added following its remarks. An AI of a different family (Gemini) also reviewed it: it recomputed the identity, the four discriminants and the six resultants symbolically and found agreement, and proved cell (1, 0) with the same conclusion. Only the former reproduced all 3,717 cells.
 
 **An identity on light rings.** Put p = 2f − xf′. For any f,
 
@@ -248,7 +248,7 @@ This section is an analysis made by the audit after the results were opened. It 
 - D_M = −3732480w⁹ + 5598720w⁸ − 40684032w⁷t − 233280w⁷ + 100683648w⁶t² + 55893888w⁶t − 261436896w⁵t² − 1492992w⁵t + 790889184w⁴t³ + 126904320w⁴t² − 1573114932w³t⁴ − 1076820480w³t³ + 2811490560w²t⁴ − 14419503360wt⁵ − 6188965056t⁶ + 18662400000t⁵ (two roots of σ merge)
 - 4w³ + 27t² (positive, so never 0), and w³ − 27t² (a double root of A, on the side x < 0 and therefore irrelevant)
 
-As γ → 0, D_P reduces to 256w² − 288w − 27 and D_M to 16w² − 24w + 1, up to powers of w and constants, which gives w_P and w_m of §3. No positive root in x tends to 0 even in the limit γ → 0 (near x → 0, M is negative, and P is dominated by (wx + t)² > 0).
+As γ → 0, D_P reduces to 256w² − 288w − 27 and D_M to 16w² − 24w + 1, up to powers of w and constants, which gives w_P and w_m of §3. No positive root in x tends to 0 even in the limit γ → 0 (near x → 0, H is dominated by wx + t > 0, A by −wx − 2t < 0 and P by (wx + t)² > 0, and M is negative).
 
 **The answer for each cell of the main model.** If rational Bernstein coefficients show that none of the three curves vanishes on the closed cell, one type holds in the whole cell, and it is enough to determine it exactly at one point inside.
 
@@ -261,7 +261,7 @@ As γ → 0, D_P reduces to 256w² − 288w − 27 and D_M to 16w² − 24w + 1,
 - The curve D_M passes through cell (1, 0), but the type there is still decided to be (I, ∞). Rational intervals show that, at every point of this cell, the outer horizon lies at x > 19/10, A > 0 for x ≥ 1, M is negative for 1 ≤ x < 28/5 and has exactly one simple positive root beyond, and P > 0 there (the double root of σ is at x < 1 and does not affect the bands).
 - Types of the 3,717 decided cells: [S, ∞) 2,556; (I, ∞) 644; [S, O) and (I, ∞) 330; [S, P) and (I, ∞) 187. There was no fifth type.
 - **All 3,483 cells measured by the primary bundle match this answer. All 3,666 cells measured by the checker bundle match it as well.** This includes the 148 cells of type [S, P) and (I, ∞), which in production rest on the checker bundle only.
-- The 315 cells crossed by a boundary curve had been left undecided by both bundles.
+- In each of the 315 cells crossed by a boundary curve, two or more types actually occur, so no single type can be decided (confirmed by exact computation; in cell (40, 0) alone, the curve only touches the corner w = 1, γ = 0). Both bundles had left all 315 cells undecided.
 - Of the 3,717 decidable cells, 51 were measured by neither bundle. Of these, 39 lie in the narrow region of [S, P) and (I, ∞).
 - The 46 cells decided in the row containing γ = 0 (j = 0) also match the sealed answer.
 
@@ -275,6 +275,7 @@ This answer concerns the types only; it does not cover the correctness of the wi
 - Operation of the research PC (separate conversations for the two bundles): ChatGPT (OpenAI)
 - Reviews of the Japanese draft: Claude Code (Anthropic; same family as the audit and drafting) and ChatGPT (OpenAI; same family as the primary bundle and the operation)
 - Review of the second version in both languages and recomputation of §11: Claude Code (Anthropic)
+- Review of §11 and comparison of its two language versions: Gemini (Google)
 - Judgements and rulings: the author
 
 ## References

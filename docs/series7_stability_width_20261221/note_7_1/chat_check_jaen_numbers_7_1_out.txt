@@ -10,7 +10,7 @@ sections 14 14
 8　これが示すこと、示さないこと | 8　What this shows and what it does not | JA-EN {'11': 1} | EN-JA {'11,': 1}
 9　逸脱・失敗・止めた所の記録 | 9　Record of deviations, failures and stops | JA-EN {} | EN-JA {}
 10　再現 | 10　Reproduction | JA-EN {} | EN-JA {}
-11　開封の後に分かったこと | 11　What we found after unsealing | JA-EN {'0': 4, '1': 2, '10': 1} | EN-JA {'1,': 2, '0,': 3, '10,': 1}
+11　開封の後に分かったこと | 11　What we found after unsealing | JA-EN {'0': 6, '1': 3, '10': 1} | EN-JA {'1,': 3, '0,': 5, '10,': 1}
 AI の利用 | Use of AI | JA-EN {'2': 1} | EN-JA {}
 文献 | References | JA-EN {} | EN-JA {}
 ℓ₁ 13 13

@@ -1,0 +1,2 @@
+one type only 40 0 {'h=0,a=1,b=2,e=S-P|I-inf'}
+cells 36 with two or more types at the corners 35
