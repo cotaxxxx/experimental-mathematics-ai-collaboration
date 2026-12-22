@@ -1,0 +1,14 @@
+E5-1 U_ORDER vs checker Counter({'S-P|I-inf': 44, 'ROOT': 38})
+E5-3 seconds 435.797 recorded 436
+R2 check rows primary narrower 192 [(42, 'g1'), (43, 'g1'), (44, 'g1')]
+R1 primary distinct (i,name) 28 j-independent True
+R1 checker distinct (i,name) 32 j-independent True
+E1 PAIR leaves: checker label of the parent cell {'S-P|I-inf': 50} width intervals meeting 100 disjoint 0
+S2 disc H = -w*(4w^2+(27g^2+36g-4)w-32g): mismatches 0
+S2 corners: horizon cells not all q<0: 0  no-horizon cells not all q>0: 0
+own float points 18330 type mismatch 0 width checks 7870 outside 0
+gamma 0.125 w_H 0.8913832 ('S-P|I-inf', {'l1': np.float64(8.6625249196004e-09), 'g1': np.float64(3.7198899766547138)})
+gamma 1 w_H 0.5237736 ('S-P|I-inf', {'l1': np.float64(6.194415425042621e-09), 'g1': np.float64(3.955221878953664)})
+gamma 4.5 w_H 0.2040914 ('S-P|I-inf', {'l1': np.float64(5.00654517843202e-09), 'g1': np.float64(4.1403580538327835)})
+gamma 8 w_H 0.1272044 ('S-P|I-inf', {'l1': np.float64(4.781604445724952e-09), 'g1': np.float64(4.182559063354807)})
+S1 256w^2-288w-27 at 9/16+3sqrt3/8: 0.0 l1 0.5151080350240356
