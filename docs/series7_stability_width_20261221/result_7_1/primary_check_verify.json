@@ -1,0 +1,28 @@
+{
+  "ruled_with_witness": 4544,
+  "ruled_without_witness": 0,
+  "covered": 4544,
+  "unruled": 0,
+  "model": "check",
+  "leaves": 5760,
+  "replayed": 5760,
+  "excluded": 0,
+  "undecided_leaves": 1216,
+  "ledger_sha256": "533b081fd89b2f63e2eacf36cac4e58912ae7b46fbb9157730ac6344cd135d6d",
+  "cells": {
+    "UNDECIDED": 576,
+    "MEASURED": 3520
+  },
+  "details": {
+    "U_EDGE": 64,
+    "U_SCAN": 448,
+    "I-inf": 2304,
+    "S-P|I-inf": 320,
+    "U_HULL": 64,
+    "S-O|I-inf": 576,
+    "S-inf": 320
+  },
+  "width_rows": 1792,
+  "run_seconds": 200.91160643612966,
+  "verify_export_seconds": 48.39375930395909
+}
