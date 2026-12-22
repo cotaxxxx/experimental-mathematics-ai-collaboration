@@ -1,0 +1,13 @@
+primary check vs key: {'undecided_keyU': 320, 'undecided_keyD': 256, 'agree': 3520} bad [] | widths 1792 rows, endpoint checks 3584 outside 0 | missed columns [1, 2, 41, 47]
+checker check vs key: {'undecided_keyU': 320, 'agree': 3776} bad [] | widths 2048 rows, endpoint checks 4096 outside 0 | missed columns []
+check primary vs checker: {'neither': 320, 'checker_only': 256, 'both_agree': 3520} disagree []
+   widths common 1792 disjoint 0 [] | primary-only 0 checker-only 256
+   narrower in common rows: {'C': 1600, 'P': 192}
+main primary vs checker: {'neither': 430, 'checker_only': 183, 'both_agree': 3483} disagree []
+   widths common 624 disjoint 0 [] | primary-only 0 checker-only 326
+   narrower in common rows: {'C': 621, 'P': 3}
+main union labels: {None: 430, 'h=2,a=0,b=1,e=I-inf': 637, 'h=0,a=1,b=2,e=S-P|I-inf': 148, 'h=0,a=1,b=2,e=S-O|I-inf': 327, 'h=0,a=1,b=1,e=S-inf': 2554}
+P main finite-band cells 312 with widths 312 mismatch 0
+C main finite-band cells 475 with widths 475 mismatch 0
+P check finite-band cells 896 with widths 896 mismatch 0
+C check finite-band cells 1024 with widths 1024 mismatch 0
