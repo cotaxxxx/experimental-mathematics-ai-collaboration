@@ -37,6 +37,7 @@ Judge の方針（2026-12-19）：「いろいろ試してからね」。修正�
 - 実験 6-3 の正の束の `SOFTWARE_FINDINGS.md`（8〜12）と、その監査 `docs/series6_quantum_gravity_20261218/CHAT_AUDIT_CLAUDE_CODE_EXPERIMENT_6_3_PRIMARY_V1_20261219.md`（13）
 - 実験 6-4 の正の束の `SOFTWARE_FINDINGS.md`（14〜16）と突き合わせの記録 `docs/series6_quantum_gravity_20261218/RECORD_EXPERIMENT_6_4_RESULT_20261220.md`（17）、i = 22 の原因の記録 `RECORD_EXPERIMENT_6_4_I22_CAUSE_20261220.md`（18）
 - 実験 6-6 の正の束（Codex）と第三の束（Gemini）の `SOFTWARE_FINDINGS.md`、監査 `docs/series6_quantum_gravity_20261218/CHAT_AUDIT_GEMINI_EXPERIMENT_6_6_PRIMARY_V1_20261221.md`（27〜31）
+- 実験 7-1 の正の束（Codex）の `SOFTWARE_FINDINGS.md`（32、33）と突き合わせの記録（34）
 - 実験 6-5 の正の束の `SOFTWARE_FINDINGS.md`（v1・v2・v2.1、19〜26）と監査 `docs/series6_quantum_gravity_20261218/CHAT_AUDIT_GEMINI_EXPERIMENT_6_5_PRIMARY_V1_20261220.md`（19〜22）
 - 0.4.0 の依頼書の控え（1、2 と説明書。保留）：`docs/series6_quantum_gravity_20261218/REQUEST_ASTRA_GE_PACKAGE_0_4_0_20261219.md`
 
@@ -56,3 +57,6 @@ Judge の方針（2026-12-19）：「いろいろ試してからね」。修正�
 | 29 | 2026-12-21 | 実験 6-6、第三の束（Gemini） | `ScanEnds` に宣言した係数を、`ledger.scan_functions` から取り出せない。`poly.near_zero` と `poly.tail` に渡すため、作り手が同じ係数を区間演算で組み直した（二重の記述） | `scan_functions` が ends の係数の区間も返す | 候補 |
 | 30 | 2026-12-21 | 実験 6-6、正の束（Codex）・第三の束（Gemini） | `cover.run` の後の既定の確かめは、構造と勘定だけ。全葉の再生は、別に `check.verify(out, leaves=range(n))` を呼ぶ必要がある。Gemini の束は本番で葉の約 1% しか再生しない設定だった | `check.verify(out, leaves="all")` のような全葉の指定か、`python -m geoenclosure.check OUT` の入口を足す。説明書の「本番の手順」に全葉の再生を書く | 候補 |
 | 31 | 2026-12-21 | 実験 6-6、正の束（Codex）の SOFTWARE_FINDINGS 4 | 並列で分類しても、`cover.run` の書き込みと再計算は一本なので、全格子では所要時間の多くを占めうる（本番 64 秒、全葉の再生 42 秒） | 測ってから決める。書き込みの再計算を並列にするかどうか | 候補（測定待ち） |
+| 32 | 2026-12-22 | 実験 7-1、正の束（Codex）の SOFTWARE_FINDINGS | 証人の窓から読む量（幅）を台帳が確かめない。`check.verify` は幅の CSV、子葉をまとめた親区画の窓、端の引き算と丸めを検証しない。作り手は台帳を読み直す自前の `extract` で照合した（改変・転記の検出にとどまる） | 量を宣言できる形にする：根の順と証人番号の対応、差の上下限の作り方、子葉の窓の包、出力の桁数を台帳に書き、`check` が独立に読み直せるようにする | 候補 |
+| 33 | 2026-12-22 | 実験 7-1、正の束（Codex）の SOFTWARE_FINDINGS | 未決の葉には覆いを保存できない。途中で成功した走査（例 H と A は決まり、P で止まった）を、未決の証拠として残せない | 未決の葉にも、成功した走査の覆いを任意で添えられるようにする（判定には使わない） | 候補 |
+| 34 | 2026-12-22 | 実験 7-1、突き合わせ（`docs/series7_stability_width_20261221/result_7_1/RECORD_COMPARE_7_1.md`） | 部品を使う正の束が、自前の検算の束より取りこぼしが多く（答え合わせ 256 区画、本題 183 区画）、幅の区間も広い（共通の 624 行のうち 621 行で検算が狭い）。正の束は `isolate` の深さ 9・評価 1,200 回・追加の分割 2 段、検算の束は分割の深さ 7 | 既定の予算と分割の例を説明書に書く。根の窓をパラメータの箱について狭める道具（箱を分けて窓の包を取る）を検討する | 候補 |
