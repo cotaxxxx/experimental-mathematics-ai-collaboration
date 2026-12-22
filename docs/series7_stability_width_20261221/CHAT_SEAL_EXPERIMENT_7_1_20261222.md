@@ -27,3 +27,21 @@
 - 組 (h, a, b, e) が一致すること。
 - 束の幅・隙間の区間が、控えの両端の値を含むこと。
 - 照らすのは、両方の束の本番の結果の SHA-256 を CSV ごとに記録してから（6-6 の教訓）。
+
+## 検算の束（Muse v2）の本番の結果：ハッシュのみ（2026-12-22 18:3x 受領、未開封）
+
+Dig 報告：bwrap 隔離・ネットワーク遮断。入力束 18,793 B の SHA-256 一致、内部ハッシュ 9 件一致。tests.py exit 0。試しの再現 4 本 SAME。再試行なし。
+本番：答え合わせ 18:08:51–18:09:00（8.91 s、exit 0）、本題 18:09:00–18:09:27（26.78 s、exit 0）、20 並列。
+
+| ファイル | 行数 | SHA-256 |
+|---|---:|---|
+| cells_check.csv | 4,097 | e586f23eeaa7ec67617dff096fdd0f9b3e544da2c0404ea826ffc0c965125f97 |
+| widths_check.csv | 2,049 | c26092047e738e47c9dff756622726397733ec8168bcdbc362bc2d202ab1f877 |
+| cells_main.csv | 4,097 | f2183a1056e4ba4e69886b370dff92e53d82706947e46cac4123580d174c21c9 |
+| widths_main.csv | 951 | 02cf83355c8481cb02a3f0900ca0b5f8bf0e71ab6c5ac4c22dc6a9c533a40ae8 |
+| run_check.log | 1 | 9ac0b2bf96eec4138be03648a425bad1a5a929523893e2b31fba91c2cd4ce7e9 |
+| run_main.log | 1 | dd1576da8c69d65bb5fc0ab35e30d1caf3d5c04422ed7c4cdb40c5958b50c47e |
+| tests.log | 1 | 37e693ea5083f8090081faca6297535995cfb379066d52cccdecdc66b54d9cc3 |
+
+結果の zip：production_check_7_1.zip、SHA-256 6ad68f33ed34486919d21268af08b119b1b7616e8553baff6f44106ba2f16315（Judge 保管、研究 PC の保存先でもハッシュ一致）。
+Dig は CSV の中身を見ておらず、正の束には関与していない。監査も中身を開いていない。開封は正の束（Codex）の本番の後。
