@@ -20,7 +20,7 @@ OK C main ROOT 366
 OK C check W_ZERO 64
 OK C check ROOT 256
 OK width rows primary check 1792
-MISSING width rows checker check 2048
+OK width rows checker check 2048
 OK width rows primary main 624
 cmp output has 'both_agree': 3483 True
 cmp output has 'checker_only': 183 True
@@ -28,4 +28,4 @@ cmp output has 'neither': 430 True
 cmp output has disjoint 0 True
 cmp output has 'C': 621 True
 cmp output has outside 0 True
-CHECK
+ALL OK

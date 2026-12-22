@@ -1,7 +1,7 @@
 # GeoEnclosure Experimental Mathematics 7-1: Deciding the Number of Bands of Stable Circular Orbits and Enclosing Their Widths in a Quantum-Corrected Model — 4,096 Cells per Model
 ## For γ = 0, once w exceeds 1 and the horizon disappears, the band of stable orbits splits in two; the inner band is born with width 0, and the gap between the bands closes to 0, leaving one band again. In the main model, too, the types of the measured cells never contradict this order. Two separately built implementations had 0 disagreements on the cells both measured, and 0 mismatches with the sealed answer for γ = 0
 
-2026-12-22 · DAYBREAK · English version (authoritative; draft)
+2026-12-22 · DAYBREAK · English version (authoritative)
 
 Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043. Related:
 - GeoEnclosure 1.0 doi:10.5281/zenodo.25378300
@@ -216,7 +216,7 @@ Types of the 3,666 cells measured by at least one bundle: [S, ∞) 2,554; (I, �
 - The audit's first floating-point exploration was stopped on a time limit and replaced by computing the roots of polynomials.
 - The rounding that was not outward in v1 of the checker bundle (§5). After its trial, the checker bundle restricted the region of certification to D and limited the splitting for widths to depth 4 (disclosed in its design document; what is counted did not change).
 - The reviews found errors in the notation of the band ends, the Reissner–Nordström range, the description of the origin of the model, and the reasoning about rounding (§5). They have been corrected. The numbers in the results did not change.
-- A third bundle has been requested from another maker. The results of this note rest on the two bundles only.
+- A third bundle was requested from another maker (Perplexity). The audit read the code of v1 and found no hole that would produce a wrong decision, and the 18 cells measured in its trial did not disagree with the two bundles. However, it was built not to split cells, and it measured no width in the main model. Since §11 gave the exact types for the main model, it was ended without a production run. The results of this note rest on the two bundles only.
 
 ## 10　Reproduction
 
@@ -225,10 +225,11 @@ The following are in the research repository under `docs/series7_stability_width
 - Seal: `CHAT_SEAL_EXPERIMENT_7_1_20261222.md`
 - Audit records: `CHAT_AUDIT_*_7_1_*`; approval record `APPROVAL_EXPERIMENT_7_1_PRIMARY_20261222.md`
 - Results: `result_7_1/` (cell tables and widths of the two bundles, comparison scripts and outputs, hashes)
+- Exact answer after unsealing: `exact_map_7_1/`
 - Figure: `note_7_1/figure_7_1/make_figure_7_1.py`
 - Reviews and responses: `review_7_1/`, `CHAT_AUDIT_REVIEW_7_1_JA_20261222.md`
 
-The sealed answer with its script, the two bundles and the ledgers will be included in the reproduction package.
+The sealed answer with its script, the two bundles and the ledgers are in the reproduction package published with this note.
 
 ## 11　What we found after unsealing
 
@@ -272,6 +273,7 @@ This answer concerns the types only; it does not cover the correctness of the wi
 - Audit, design, sealed answer, comparison, the analysis of §11 and drafting of this note: Claude (Anthropic)
 - Primary bundle: Codex (OpenAI, ChatGPT 6.2)
 - Checker bundle: Muse (Meta)
+- Third bundle, ended at the trial stage: Perplexity
 - Operation of the research PC (separate conversations for the two bundles): ChatGPT (OpenAI)
 - Reviews of the Japanese draft: Claude Code (Anthropic; same family as the audit and drafting) and ChatGPT (OpenAI; same family as the primary bundle and the operation)
 - Review of the second version in both languages and recomputation of §11: Claude Code (Anthropic)
