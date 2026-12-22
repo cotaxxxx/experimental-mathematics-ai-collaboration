@@ -1,0 +1,22 @@
+{
+  "ge_sha256": "b6ec8fe10672c962af8aa1131cbd7de2f325cc18704153582f3c3e8829827c0a",
+  "mode": "production",
+  "models": [
+    "main",
+    "check"
+  ],
+  "python": "3.13.18 (main, Dec 15 2026, 20:42:28) [Clang 23.1.3 ]",
+  "registration_sha256": "dde6aef1140058657b93cdc7f1d396272ea67f6437990904537eb61f007f02d6",
+  "sources": {
+    "algebra_check.py": "5df037faf22a0419ab07af71d87ff250fe2a7df1bebc79ab7fcd9494e8372f4d",
+    "audit.py": "f6b61879fe3cc2888c978a5b71c647b8eb9bf6d037a7a4964622e70f307be155",
+    "lock.py": "6e1c275f354a70afd899510ffc60a0a704def6f63fcc52b52947d0ad62f63b22",
+    "model.py": "7466920f6820e5146b5d333453afaf04e497f5998712d636e670c81571602925",
+    "run.py": "12e5d3ced0506cd91d77c06c887a0c5a0ab422b5a6389479fbd71a40c6b0d7e8",
+    "solve.py": "b7418e9417b0ee9158ccebd0a14a8b2bd631be6ee4fce6ccc99377076b46808b",
+    "timing.py": "9a2095cb35fa14781902a00682cc2337e9f25b506a66b5463d7fbb5f6ad41487",
+    "validate_trial.py": "604ae94d122ffcd91509bd56ebfcb7b1500ae57e4f1489f1a6a395581ad98809"
+  },
+  "start_utc": "2026-12-22T13:06:58.766449+00:00",
+  "workers": 20
+}

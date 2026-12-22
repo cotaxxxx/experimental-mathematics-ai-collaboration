@@ -1,0 +1,26 @@
+===== main
+{'primary': 3471, 'check': 3345, 'key': 3662, 'both': 3201, 'either': 3615, 'all three': 3191, 'key & primary': 3420, 'key & check': 3335, 'KEY_NEAR/W0 measured by P': 51, 'KEY_NEAR/W0 measured by C': 10, 'key only': 98, 'KEY_TUPLES measured by P': 0, 'KEY_TUPLES measured by C': 0}
+disagreements []
+P undecided reasons Counter({'U_SIGMA': 168, 'U_LIGHT': 153, 'U_JOIN': 151, 'U_LIMIT': 96, 'U_ORDER': 34, 'U_KERR': 12, 'U_H': 7, 'U_START': 2, 'U_ORIGIN': 1, 'U_EXTREME': 1})
+C undecided reasons Counter({'ROOT': 629, 'W_ZERO': 64, 'SIGN': 58})
+K undecided reasons Counter({'KEY_TUPLES': 357, 'KEY_NEAR': 60, 'KEY_W0': 17})
+P width rows 3244 missing 0 extra 0
+C width rows 3426 missing 0 extra 0
+common width rows 3132 disjoint 0 [] check narrower 2099
+P width rows with key 3202 key points 28818 rows missing a key value 0 []
+C width rows with key 3414 key points 30726 rows missing a key value 0 []
+tuples (either): [(('0', '1', 'S-inf', 'S-inf'), 1462), (('0', '1', 'S-inf', 'S-O|I-inf'), 1072), (('0', '1', 'S-inf', 'S-P|I-inf'), 631), (('2', '0', 'I-inf', 'I-inf'), 209), (('0', '0', 'P-inf', 'I-inf'), 207), (('0', '1', 'S-O|I-inf', 'S-P|I-inf'), 15), (('0', '1', 'S-O|I-inf', 'S-O|I-inf'), 13), (('0', '1', 'S-P|I-inf', 'S-P|I-inf'), 4), (('0', '0', 'P-O|I-inf', 'I-inf'), 2)]
+tuples (key): [(('0', '1', 'S-inf', 'S-inf'), 1456), (('0', '1', 'S-inf', 'S-O|I-inf'), 1057), (('0', '1', 'S-inf', 'S-P|I-inf'), 711), (('0', '0', 'P-inf', 'I-inf'), 208), (('2', '0', 'I-inf', 'I-inf'), 187), (('0', '1', 'S-O|I-inf', 'S-P|I-inf'), 21), (('0', '1', 'S-O|I-inf', 'S-O|I-inf'), 13), (('0', '1', 'S-P|I-inf', 'S-P|I-inf'), 8), (('0', '0', 'P-O|I-inf', 'I-inf'), 1)]
+===== check
+{'primary': 3258, 'check': 3080, 'key': 3683, 'both': 2810, 'either': 3528, 'all three': 2805, 'key & primary': 3216, 'key & check': 3075, 'KEY_NEAR/W0 measured by P': 42, 'KEY_NEAR/W0 measured by C': 5, 'KEY_TUPLES measured by P': 0, 'KEY_TUPLES measured by C': 0, 'key only': 197}
+disagreements []
+P undecided reasons Counter({'U_JOIN': 256, 'U_LIMIT': 203, 'U_LIGHT': 170, 'U_SIGMA': 99, 'U_ORDER': 73, 'U_KERR': 12, 'U_START': 12, 'U_H': 11, 'U_ORIGIN': 1, 'U_EXTREME': 1})
+C undecided reasons Counter({'ROOT': 889, 'W_ZERO': 64, 'SIGN': 63})
+K undecided reasons Counter({'KEY_TUPLES': 341, 'KEY_NEAR': 58, 'KEY_W0': 14})
+P width rows 2014 missing 0 extra 0
+C width rows 2428 missing 0 extra 0
+common width rows 1888 disjoint 0 [] check narrower 976
+P width rows with key 1980 key points 17820 rows missing a key value 0 []
+C width rows with key 2418 key points 21762 rows missing a key value 0 []
+tuples (either): [(('0', '0', 'P-inf', 'I-inf'), 1176), (('2', '0', 'I-inf', 'I-inf'), 1129), (('0', '1', 'S-inf', 'S-P|I-inf'), 1068), (('0', '1', 'S-inf', 'S-O|I-inf'), 78), (('0', '1', 'S-O|I-inf', 'S-P|I-inf'), 32), (('0', '1', 'S-P|I-inf', 'S-P|I-inf'), 17), (('0', '1', 'S-O|I-inf', 'S-O|I-inf'), 12), (('0', '0', 'P-O|I-inf', 'I-inf'), 9), (('0', '1', 'S-inf', 'S-inf'), 7)]
+tuples (key): [(('0', '1', 'S-inf', 'S-P|I-inf'), 1228), (('0', '0', 'P-inf', 'I-inf'), 1193), (('2', '0', 'I-inf', 'I-inf'), 1107), (('0', '1', 'S-inf', 'S-O|I-inf'), 73), (('0', '1', 'S-O|I-inf', 'S-P|I-inf'), 35), (('0', '1', 'S-P|I-inf', 'S-P|I-inf'), 21), (('0', '1', 'S-O|I-inf', 'S-O|I-inf'), 11), (('0', '0', 'P-O|I-inf', 'I-inf'), 7), (('0', '1', 'S-inf', 'S-inf'), 7), (('0', '0', 'P-P|I-inf', 'I-inf'), 1)]

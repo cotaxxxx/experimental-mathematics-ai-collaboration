@@ -1,0 +1,25 @@
+H 0.025 3221
+H 0.0 1125
+P 0.025 1703
+P 0.0 0
+SI 0.025 26
+SI 0.0 0
+/home/claude/chat72_tools/key_7_2.py:45: RuntimeWarning: overflow encountered in divide
+  g=I(np.where(q.h>0,dn(.5/q.h),0),np.where(q.l>0,up(.5/q.l),INF))
+/home/claude/chat72_tools/key_7_2.py:16: RuntimeWarning: overflow encountered in multiply
+  o=c(o); p=[s.l*o.l,s.l*o.h,s.h*o.l,s.h*o.h]
+/home/claude/chat72_tools/key_7_2.py:16: RuntimeWarning: invalid value encountered in multiply
+  o=c(o); p=[s.l*o.l,s.l*o.h,s.h*o.l,s.h*o.h]
+F 0.025 140077
+F 0.0 2938
+SP 0.025 512
+SP 0.0 0
+  centre roots D not certified: 0
+  centre roots A not certified: 0
+  centre roots U+ not certified: 0
+  centre roots U- not certified: 0
+  centre roots G+ not certified: 0
+  centre roots G- not certified: 0
+{'UNDECIDEDKEY_W0': 14, 'UNDECIDEDKEY_NEAR': 58, 'MEASURED': 3683, 'UNDECIDEDKEY_TUPLES': 341}
+4efac0e5c4dfe6fb3120835fb2806239af550505b098b4a069c1f512c4a4350e key_check.csv
+023d38fbb36b93b6125d604376f4ec850d264b0d95069b24987898cf0e1392ef keywidth_check.csv
