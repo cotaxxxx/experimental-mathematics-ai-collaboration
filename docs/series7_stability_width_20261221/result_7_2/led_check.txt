@@ -1,0 +1,8 @@
+check problem declarations: 1
+{'leaves': 14677, 'undecided leaves': 3664, 'decided leaves': 11013, 'pieces': 556638, 'measured cells': 3258, 'width rows': 2014, 'undecided by join only': 256}
+[]
+check sign tests H 884820 opposite: 0 within rounding of 0: 854 worst 1.626303517222198e-19
+check sign tests A 533390 opposite: 0 within rounding of 0: 0 worst 1.6865396792591592e-08
+check sign tests U 491025 opposite: 0 within rounding of 0: 0 worst 2.568349972492434e-05
+check sign tests Z 3238665 opposite: 0 within rounding of 0: 0 worst 1.474262043286982e-08
+check sign tests T 2193285 opposite: 0 within rounding of 0: 0 worst 4.524524485519833e-06
