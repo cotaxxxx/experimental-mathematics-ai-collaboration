@@ -25,8 +25,8 @@
    python3 -B C/run.py --ge "$GE" --mode trial --out C/trial --workers 20 --replay > "$W/replay.log" 2>&1; echo "replay exit $?"
    python3 -B C/run.py --ge "$GE" --mode trial --out "$W/trial2" --workers 20 > "$W/trial2.log" 2>&1; echo "trial exit $?"
    for m in main check; do for k in cells widths; do cmp "$W/trial2/trial_${k}_$m.csv" "C/trial/trial_${k}_$m.csv" && echo "$k $m same"; done; done
-   (cd "$W/trial2" && find main check -name ledger.jsonl | LC_ALL=C sort | xargs sha256sum) > "$W/l2.txt"
-   (cd C/trial && find main check -name ledger.jsonl | LC_ALL=C sort | xargs sha256sum) > "$W/l1.txt"
+   (cd "$W/trial2" && find main check -name ledger.jsonl -exec sha256sum {} + | LC_ALL=C sort -k2) > "$W/l2.txt"
+   (cd C/trial && find main check -name ledger.jsonl -exec sha256sum {} + | LC_ALL=C sort -k2) > "$W/l1.txt"
    cmp "$W/l1.txt" "$W/l2.txt" && echo "ledgers same"
    ```
    **通る条件：** 終了コードが三つとも 0、CSV の 4 行がすべて same、ledgers same。違えば止まって報告する。
@@ -49,8 +49,13 @@
   - `RESULT72P/summary_main.json`、`summary_check.json`、`execution.json`、`finished.json`、`run_full.log`
 - **台帳の一覧：** 次で作り、その SHA-256 と行数（8,192 行のはず）
   ```sh
-  (cd "$W/RESULT72P" && find main check -name ledger.jsonl | LC_ALL=C sort | xargs sha256sum) > "$W/LEDGERS.sha256"
+  (cd "$W/RESULT72P" && find main check -name ledger.jsonl -exec sha256sum {} + | LC_ALL=C sort -k2) > "$W/LEDGERS.sha256"
   ```
 - 終了コードが 0 でなければ、run_full.log の最後の 3 行
 
 `RESULT72P/`、`LEDGERS.sha256`、log を一つの zip（`production_primary_7_2_result.zip`）にまとめ、`~/ダウンロード/` に置いて、大きさと SHA-256 を書いてください。zip は Judge が預かります。
+
+## 改訂の記録
+
+- 22:0x：台帳の一覧の作り方を `xargs` から `find -exec` に変えた。研究 PC の bwrap の中で `xargs` が `/dev/null` を開けず、台帳の照合だけが作れなかったため（束の問題ではない）。一覧は隔離の外で作ってよい。
+- 経過（Dig の報告）：1 回目はクラウドの環境（Python 3.13.5）で行われ、replay が終了コード 1 で停止（原因は調べていない）。2 回目は研究 PC（daybreak-works、Python 3.13.18）で、validate・replay・trial がどれも 0、CSV 4 本 same、台帳の照合だけ上の理由で未判定。**どちらの回も本番は 0 回。**
