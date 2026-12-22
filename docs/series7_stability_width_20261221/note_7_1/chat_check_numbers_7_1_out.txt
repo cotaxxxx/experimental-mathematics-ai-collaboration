@@ -1,0 +1,32 @@
+OK primary check measured 3520
+OK checker check measured 3776
+OK primary main measured 3483
+OK checker main measured 3666
+OK both main 3483
+OK checker only main 183
+OK neither main 430
+OK union S-inf 2554
+OK union I-inf 637
+OK union S-O|I-inf 327
+OK union S-P|I-inf 148
+OK P main U_EDGE 64
+OK P main U_SCAN 467
+OK P main U_ORDER 82
+OK P check U_EDGE 64
+OK P check U_SCAN 448
+OK P check U_HULL 64
+OK C main W_ZERO 64
+OK C main ROOT 366
+OK C check W_ZERO 64
+OK C check ROOT 256
+MISSING width rows primary check 1792
+MISSING width rows checker check 2048
+OK width rows primary main 624
+cmp output has 'both_agree': 3483 True
+cmp output has 'checker_only': 183 True
+cmp output has 'neither': 430 True
+cmp output has disjoint 0 True
+cmp output has 'C': 621 True
+cmp output has outside 0 True
+CHECK
+注：幅の行数 1,792・2,048 は本文に書かず、端点の確認数 3,584・4,096（= 行数 × 2）として書いた。
