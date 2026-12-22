@@ -9,9 +9,9 @@ R,OUT,LANG=sys.argv[1:4]; sys.path.insert(0,os.path.dirname(os.path.abspath(__fi
 names={x.name for x in fm.fontManager.ttflist}
 plt.rcParams["font.family"]=next((n for n in("Noto Sans CJK JP","IPAGothic") if n in names),"DejaVu Sans") if LANG=="ja" else "DejaVu Sans"
 T={"ja":dict(m="本題 γ = 9/2",c="答え合わせ γ = 0",p="順行（回転と同じ向き）",r="逆行（回転と逆の向き）",x="w（量子補正の強さ）",y="a（回転）",
- L=["帯 1 本、地平線あり","帯 1 本、地平線なし","帯 2 本、内側の帯の外端が O（安定でなくなる点）","帯 2 本、内側の帯の外端が P（光の輪）","どちらの束も測らなかった"],e="w = w_e（右側にだけ静止の輪がある）",f="二つの光の輪が重なる曲線（地平線の外の部分）",h="地平線が消える曲線",z="順行の帯が二本の領域（点の計算、開封の後に追加）"),
- "en":dict(m="main model γ = 9/2",c="check model γ = 0",p="prograde",r="retrograde",x="w (strength of the correction)",y="a (rotation)",
- L=["one band, with a horizon","one band, no horizon","two bands, inner band ends at O (stability lost)","two bands, inner band ends at P (light ring)","measured by neither bundle"],e="w = w_e (static ring only to the right)",f="two light rings merge (outside the horizon)",h="horizon disappears",z="two prograde bands (point calculation, added after opening)")}[LANG]
+ L=["帯 1 本、地平線あり","帯 1 本、地平線なし","帯 2 本、内側の帯の外端が O（安定でなくなる点）","帯 2 本、内側の帯の外端が P（光の輪）","どちらの束も測らなかった"],e="$w = w_e$（右側にだけ静止の輪がある）",f="二つの光の輪が重なる曲線（地平線の外の部分）",h="地平線が消える曲線",z="順行の帯が二本の領域（点の計算、開封の後に追加）"),
+ "en":dict(m="main model γ = 9/2",c="answer check γ = 0",p="prograde",r="retrograde",x="w (strength of the correction)",y="a (rotation)",
+ L=["one band, with a horizon","one band, no horizon","two bands, inner band ends at O (stability lost)","two bands, inner band ends at P (light ring)","measured by neither bundle"],e="$w = w_e$ (static ring only to the right)",f="two light rings merge (outside the horizon)",h="horizon disappears",z="two prograde bands (point calculation, added after unsealing)")}[LANG]
 col=["#ffffff","#c9d3df","#e6ebdc","#e07b39","#2f6db5"]
 fig,ax=plt.subplots(2,2,figsize=(11,9),sharex=True,sharey=True)
 for row,(m,g) in enumerate((("main",4.5),("check",0.))):

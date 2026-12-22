@@ -1,5 +1,5 @@
 # GeoEnclosure Experimental Mathematics 7-2: Counting the Bands of Stable Circular Orbits, Prograde and Retrograde, and Enclosing Their Widths in a Rotating Quantum-Corrected Model — 4,096 Cells per Model
-## Two separately built implementations and a sealed answer agreed on every cell compared. Pairs of retrograde bands were measured in every row of a examined. Many pairs of prograde bands lie in regions too thin for the cells and remained among the undecided
+## Two separately built implementations and a sealed answer agreed on every cell compared. In both models, pairs of retrograde bands were measured in every row of a. Many pairs of prograde bands lie in regions too thin for the cells and remained among the undecided
 
 2026-12-23 · DAYBREAK · English version (authoritative)
 
@@ -30,7 +30,7 @@ The main model has γ = 9/2 (the value chosen in [1]); the answer-check model ha
 **What is measured.** In each cell we count the tuple (h, n, e₊, e₋) and enclose the finite widths and gaps.
 - h: the number of horizons
 - n: the number of static rings (radii outside the horizon with K = 0 and U > 0; see §2)
-- e₊, e₋: the sequence of the kinds of band ends, prograde and retrograde. An end is S (static ring), P (light ring), I (going outward, stability begins; ISCO type), O (stability is lost), or ∞
+- e₊, e₋: the sequence of the kinds of band ends, prograde and retrograde. An end is S (static ring), P (light ring), I (the point where stability begins, going outward; ISCO type), O (stability is lost), or ∞
 
 A cell is **measured** only when it is shown that one tuple holds for every (w, a) in the closed cell, that every band end is a simple root, and that a window (an interval containing exactly one end radius) is established for each end. Otherwise it is undecided.
 
@@ -49,21 +49,23 @@ A cell is **measured** only when it is shown that one tuple holds for every (w, 
 | Tuple disagreements: primary and sealed answer (cells compared) | 0 (3,420) | 0 (3,216) |
 | Tuple disagreements: checker and sealed answer (cells compared) | 0 (3,335) | 0 (3,075) |
 
-For the widths and gaps, no row had disjoint intervals in the two bundles, and no sealed value fell outside a bundle's interval (§6).
+For the widths and gaps, no width or gap had disjoint intervals in the two bundles, and no sealed value fell outside a bundle's interval (§6).
 
 **What we saw** (in the cells measured by at least one bundle: 3,615 in the main model, 3,528 in the answer check).
-- **Pairs of retrograde bands were measured widely.** In the main model, 1,735 cells have two retrograde bands, and they occur in all 64 rows of a. Their number per row grows with a (6 in the lowest row, 51 in the highest).
+- **Pairs of retrograde bands were measured widely.** In the main model, 1,735 cells have two retrograde bands, and they occur in all 64 rows of a. Their number is 6 in the lowest row and 51 in the highest. In the answer check, 1,207 cells have two retrograde bands, also in all 64 rows.
 - **Pairs of prograde bands could be measured only in part.** In the main model, 34 cells have two prograde bands, and the upper edge of every one of them is at a ≤ 105/256. **This is not an upper limit of where two bands occur.** A point calculation made after unsealing shows that the region with two prograde bands stretches as a thin strip just above the curve on which the horizon disappears, and that at small w it reaches a > 1 (purple in Figure 1; §7(c)). Where the strip is thinner than a cell, or w is close to 0, both bundles and the sealed answer left the cells undecided.
 - **The inner band ends in two ways.** In the main model, the outer end of the inner retrograde band is a light ring (P) in 650 cells and a point where stability is lost (O) in 1,085 cells. At the same a, the former lie at smaller w.
-- **At most two bands.** Neither the bundles nor the sealed answer had a cell with three or more bands. In cells with a horizon, each direction had one band.
-- **Whether there is a static ring does not depend on the rotation.** Static rings exist only for w > w_e, and w_e is determined by γ alone (about 0.2041 for γ = 9/2, and 1 for γ = 0). It equals the value of w at which the horizon disappears in the model without rotation (§7).
+- **At most two bands in the decided cells.** Neither the bundles nor the sealed answer had a cell with three or more bands. In the decided cells with a horizon, each direction had one band.
+
+**What the formulas tell (§7).**
+- **Whether there is a static ring does not depend on the rotation.** This is a property of the model, and the measured cells agree with it. Static rings exist only for w > w_e, and w_e is determined by γ alone (about 0.2041 for γ = 9/2, and 1 for γ = 0). It equals the value of w at which the horizon disappears in the model without rotation (§7).
 
 ![Figure 1](figure_7_2/figure_7_2_en.png)
 
 **Figure 1.** Types of the stable bands. Each small rectangle is one closed cell, coloured by the result measured by at least one bundle. Left: prograde; right: retrograde; top: main model; bottom: answer check.
-- **The lines and the purple region are not computed by the bundles.** The dashed line (w = w_e) and the solid line (the part, outside the horizon, of the curve on which two light rings merge) come from the formulas of §7. The dotted line (the curve on which the horizon disappears) and the purple region (two prograde bands) were drawn after unsealing by floating-point calculation at points. The purple is placed under the colours of the measured cells. At the left edge of (a) there is also a thin purple strip with a > 1, where w is below about 0.002.
+- **The lines and the purple region are not computed by the bundles.** The dashed line (w = w_e) and the solid line (the part, outside the horizon, of the curve on which two light rings merge) come from the formulas of §7. The dotted line (the curve on which the horizon disappears) and the purple region (two prograde bands) were drawn after unsealing by floating-point calculation at points. The purple is placed under the colours of the measured cells. At the left edge of (a) there is also a purple strip with a > 1, where w is below about 0.002; it is barely visible at this scale.
 - **White means "not measured", not "nothing there".** It includes the boundaries between types and also places left undecided by the limits of the method. Because the prograde and retrograde tuple is decided together, a white strip in one panel may come from a boundary in the other direction.
-- The colour "one band, no horizon" covers P–∞ and S–∞ in the prograde panels, and I–∞ and S–∞ in the retrograde panels. The type differs between the left and the right of the dashed line.
+- The colour "one band, no horizon" covers P–∞ and S–∞ in the prograde panels, and I–∞ and S–∞ in the retrograde panels. The type differs between the left and the right of the dashed line. In the same way, orange in the prograde panels covers P–O and I–∞ to the left of the line and S–O and I–∞ to the right.
 
 ## 1　Where this note stands
 
@@ -89,7 +91,7 @@ Our search of the literature was not exhaustive. We claim no priority.
 
 ## 2　What is measured
 
-**Circular orbits.** K(r) = (m − rm′)/r = r²(r³ − wr − 2γw)/S². A real solution for the angular velocity needs K ≥ 0, and a circular orbit of a particle needs in addition U > 0 below. Put k = s√K (prograde s = +1, retrograde s = −1). The angular velocity is Ω = k/(r + ak). Where K = 0, Ω = 0, and the prograde and retrograde families join there.
+**Circular orbits.** K(r) = (m − rm′)/r = r²(r³ − wr − 2γw)/S². A real solution for the angular velocity needs K ≥ 0, and a circular orbit of a particle requires in addition U > 0 (defined below). Put k = s√K (prograde s = +1, retrograde s = −1). The angular velocity is Ω = k/(r + ak). For w > 0, K = 0 at exactly one positive radius, which we call r_S. There Ω = 0, and the prograde and retrograde families join. When r_S is outside the horizon and U(r_S) > 0, it is a static ring.
 
 **Timelike condition.** U = Δ − (rk − a)² > 0. U = 0 is a light ring.
 
@@ -110,11 +112,11 @@ Stable means σ > 0. The audit derived this, and each bundle derived it again. F
 **How it was made.** For w > 0 and at finite positive radius, the tuple can change only when one of the following five things happens (reasons in Appendix A). The limits r → 0 and r → ∞, and the edge w = 0, are treated separately.
 1. Two horizons merge.
 2. Two light rings of the same direction merge.
-3. σ = 0 at the static ring.
+3. σ = 0 at r_S.
 4. Two roots of σ merge.
-5. U = 0 at the static ring.
+5. U = 0 at r_S.
 
-The (r, w, a) satisfying each condition are enclosed by subdivision into boxes with outward-rounded interval arithmetic. In a cell that no box possibly containing a curve touches, the tuple is taken to be the same throughout, and it was determined at the centre of the cell. At the centre, for each of six functions, interval arithmetic confirmed that, within the range searched, the number of clusters of intervals that may contain 0 equals the number of roots counted in floating point, and that the derivative has a constant sign on each cluster. The order of the roots of different functions and the signs between them were read in floating point. Part of the column containing w = 0 was separately left undecided.
+The (r, w, a) satisfying each condition are enclosed by subdivision into boxes with outward-rounded interval arithmetic. In any cell untouched by the boxes that may contain a curve, the tuple is taken to be the same throughout, and it was determined at the centre of the cell. At the centre, for each of six functions, interval arithmetic confirmed that, within the range searched, the number of clusters of intervals that may contain 0 equals the number of roots counted in floating point, and that the derivative has a constant sign on each cluster. The order of the roots of different functions and the signs between them were read in floating point. Part of the column of cells containing w = 0 was separately left undecided.
 
 **Range searched.** r goes up to 16. For r ≥ 16, U > 0 and σ > 0 everywhere with |a| ≤ 5/4 and w ≤ 8/5, so there are no ends there (Appendix A). For the columns with w ≥ 1/40 the lower end is 0.0117, and there is neither a horizon nor a band below it. In the column w ≤ 1/40, answers were given only to cells with a horizon; the outer horizon is at r > 1, so it is enough to look for band ends at r ≥ 0.9.
 
@@ -132,14 +134,14 @@ There was no cell in which the tuples at the sample points differed although no 
 **Weak points of the sealed answer.**
 - The answer in 7-1 was an exact calculation in rational numbers. This one is floating-point interval arithmetic, and the tuples at the centres also use ordinary floating-point calculation. The widths are approximate values at sample points and are not guaranteed over the whole cell.
 - When the answer was sealed, the audit had already received the trial of the checker bundle (24 cells per model). It was not compared with the answer. That there are no ends at r ≥ 16 had, at that time, been accepted by reading the argument of the checker bundle. The argument in Appendix A was given by a reviewer after unsealing.
-- The audit knew its own preview when it audited the checker bundle, and knew the sealed answer as well when it audited the primary bundle. Both bundles were accepted without asking for changes.
+- At the design stage the audit had made a preview, a floating-point calculation at the cell centres. It knew this preview when it audited the checker bundle, and knew the sealed answer as well when it audited the primary bundle. Both bundles were accepted without asking for changes.
 - When the answer was sealed, no third party had checked it. After unsealing, one of the reviewers reran the script and obtained the same CSV files.
 
 The commit of the seal record is e8dd934 (21:32, Japan time); the first production run started at 21:40:23.
 
 ## 4　Two bundles
 
-**Primary bundle (package 0.6.0, standard backend, 96 bits).** For each leaf it builds covers (ledger format 0.5) of six scans, for the horizon, K, U and σ. It does not square both sides of an equation to remove the square root. Where there is no horizon, it first encloses the static-ring radius b and scans U as a function of t = √(r − b). The function is then smooth even at t = 0, and a light ring just outside the static ring is not missed. A cell is bisected to at most 9 levels and 47 decisions.
+**Primary bundle (package 0.6.0, standard backend, 96 bits).** For each leaf it builds covers (ledger format 0.5) of six scans, for the horizon, K, U and σ. It does not square both sides of an equation to remove the square root. Where there is no horizon, it first encloses the radius b = r_S and scans U as a function of t = √(r − b). The function is then smooth even at t = 0, and a light ring just outside r_S is not missed. A cell is bisected to at most 9 levels and 47 decisions.
 
 **Checker bundle (its own interval arithmetic, standard library only).** Every operation is rounded outward. The argument of the square root is cut at 0 before the root is taken; nothing is squared. Roots are shown by windows (opposite signs at the two ends and a constant sign of the derivative over the window) and by exclusion outside the windows. A cell is bisected to at most 6 levels. The whole column w = 0 is left undecided.
 
@@ -197,15 +199,15 @@ Much of the interval length comes from the change of the width itself as w and a
 - **During production:** the package recomputed and checked every leaf.
 - **After unsealing:** the audit read all the ledgers with its own script, using neither the package nor the maker's code. It checked that the leaves fill each cell without gaps or overlaps, that the covers have no breaks, and that the tuples and widths assembled from the root windows agree with the CSV files; there were 0 problems. It also examined the sign written for each range of the covers, in floating point, at the corners and centre of the subcell and at the ends and an interior point of the range (about 11.92 million evaluations); there were 0 opposite signs. This is a check at points, not a proof over the whole intervals.
 
-## 7　What the formulas and point calculations tell
+## 7　What the formulas and point calculations show
 
-All of this was put together after the results were opened. The facts underlying (a) and (b) are already in the literature. (c) was pointed out in review. The property of light rings in (b) had been used by the audit when it chose the curves for the sealed answer.
+All of this was put together after unsealing. The facts underlying (a) and (b) are already in the literature. (c) was pointed out in review. The property of light rings in (b) had been used by the audit when it chose the curves for the sealed answer.
 
 **(a) Static rings exist only for w > w_e, and w_e does not depend on a.** Let w > 0. The radius r_S where K = 0 is determined by w and γ alone and increases with w. There k = 0, so U = r² − 2mr and a drops out. Combining K = 0 with r = 2m gives
 
   2r² + (3γ − 2)r − 4γ = 0,　w_e = r³/(r + 2γ)
 
-with exactly one positive root. U > 0 for w > w_e and U < 0 for w < w_e. For γ = 9/2, w_e ≈ 0.2041; for γ = 0, w_e = 1. Since r = 2m and K = 0 are f = 0 and f′ = 0 of the model without rotation, w_e **equals the w at which the horizon disappears in 7-1**. Moreover, f = 1 − 2m/r satisfies f′ = 2K/r, so f is smallest at r_S. Hence for w > w_e we have r > 2m at every r. On a horizon, r² − 2mr = −a² ≤ 0, that is r ≤ 2m, so for w > w_e there is no horizon for any a. Among the measured cells, every cell with n = 1 contains points to the right of w_e, and every cell with n = 0 contains points to the left.
+with exactly one positive root. U > 0 for w > w_e and U < 0 for w < w_e. For γ = 9/2, w_e ≈ 0.2041; for γ = 0, w_e = 1. Since r = 2m and K = 0 are f = 0 and f′ = 0 of the model without rotation, w_e **equals the w at which the horizon disappears in 7-1**. Moreover, f = 1 − 2m/r satisfies f′ = 2K/r, and K is negative for r < r_S and positive for r > r_S, so f is smallest at r_S. Hence for w > w_e we have r > 2m at every r > 0. On a horizon, r² − 2mr = −a² ≤ 0, that is r ≤ 2m, so for w > w_e there is no horizon for any a. Among the measured cells, every cell with n = 1 lies entirely to the right of w_e, and every cell with n = 0 entirely to the left.
 
 That the radius of the static ring does not depend on the angular momentum was stated for Kerr–Newman (r = Q²/M) by Collodel et al. [7]. The condition K = 0, that is m = rm′, does not contain a, so the same holds for metrics of this form whatever the mass function. For Kerr–Newman (m = M − Q²/(2r)) it gives back r = Q²/M.
 
@@ -213,7 +215,7 @@ That the radius of the static ring does not depend on the angular momentum was s
 
   3r⁵ − 6wr³ − 15γwr² − w²r − 3γw² = 0
 
-The coefficients change sign once, so there is exactly one positive root r for each w. Solving U = 0 for a there gives the merging curve a(w) (the solid line in Figure 1; its sign separates prograde from retrograde). Moreover, where U = 0 we have σ = −r²C₂(rk − a)², so σ is also 0 at the merging point. This is the rotating form of what we saw in 7-1, where the outer end of the inner band passes from P to O.
+The coefficients change sign once, so there is exactly one positive root r for each w. Solving U = 0 for a there with k = +√K gives a signed value a(w); a positive value is the merging curve for prograde orbits and a negative one that for retrograde orbits. The solid line in Figure 1 is |a(w)|. Moreover, where U = 0 we have σ = −r²C₂(rk − a)², so σ is also 0 at the merging point. This is the rotating form of what we saw in 7-1, where the outer end of the inner band passes from P to O.
 
 For a general mass function, C₂ = 0 can be written 3m − 3rm′ + r²m″ = 0. This is the same equation as (54) of [9] (V″ = 0 for light; it does not contain a). What this note did was to draw it as a curve in the plane (w, a) and compare it with the measured map.
 
@@ -223,6 +225,8 @@ At still smaller w the region widens again and reaches a > 1. At every point of 
 - γ = 9/2: w ∈ [1/2000, 1/1000], a ∈ [1, 5/4]
 - γ = 0: w ∈ [1/100, 1/40], a ∈ [1, 5/4]
 
+A third reviewer (Gemini) computed eight points independently, from the definitions of §2 and with exact root isolation. Six of them, four with a = 1 or 5/4 and two just above a_H, have two prograde bands (P–O and I–∞), and two comparison points at slightly larger a have one.
+
 The preview made at the design stage (a point calculation at the centres of the cells) also contained cells with two prograde bands above the measured range, 13 in the main model and 41 in the answer check, all of them left undecided by the bundles and the sealed answer. The audit had this preview but overlooked it when summarising the results, and wrote in the first draft that pairs of prograde bands occur only at small rotation. This was corrected after a reviewer pointed it out. **If a trend is read only from the cells that could be measured, what lies where measurement is hard is mistaken for something that is not there.**
 
 The audit checked the formulas of (a) and (b) with 50-digit calculation (`chat_check_lemmas_7_2.py`). The agreement with the equations of [9] was checked with `chat_check_prior_formulas_7_2.py`.
@@ -231,11 +235,11 @@ The audit checked the formulas of (a) and (b) with 50-digit calculation (`chat_c
 
 **It shows:**
 - For any two of the primary bundle, the checker bundle and the sealed answer, there were 0 tuple disagreements on the cells both decided. All three decided 3,191 cells in the main model and 2,805 in the answer check.
-- Among the measured cells, places with two retrograde bands occur in every row of a.
+- In both models, cells with two retrograde bands were measured in every row of a.
 
 **It does not show:**
 - The types of the undecided cells. The measured cells with two prograde bands lie at a ≤ 105/256 (main model) and a ≤ 95/256 (answer check), but these numbers are not the positions of a bifurcation. Beyond them there **are** places with two bands (§7(c)).
-- The exact shape of the purple region in Figure 1. Only the two rectangles of §7(c) were confirmed with intervals.
+- The exact shape of the purple region in Figure 1. Only the two rectangles of §7(c) were confirmed with intervals, and that by the audit alone, after unsealing.
 - That three or more bands occur nowhere.
 - Stability against displacement out of the equatorial plane.
 - That this metric follows from asymptotic safety, or that it is realised as an astronomical object.
@@ -243,13 +247,13 @@ The audit checked the formulas of (a) and (b) with 50-digit calculation (`chat_c
 ## 9　Record of deviations, failures and stops
 
 - **Bands missed by the preview.** The preview at the design stage (cell centres, floating point) missed thin bands of width 1.2–1.4 × 10⁻⁴ in 6 cells of the answer check. This was found by comparison with the sealed answer, and a finer grid gave agreement. The preview is not used as a basis for the results.
-- **Two stops at the gate of the primary bundle.** The first time, the operator ran it in a cloud environment instead of the research PC, and the ledger replay failed (the cause was not investigated). The second time, on the research PC, a command written by the audit to list the ledger hashes did not work inside the isolation. The command was corrected, and production started after the remaining gate had been passed. Production had not been run at either stop.
+- **Two stops at the gate of the primary bundle.** The first time, the operator ran it in a cloud environment instead of the research PC, and the ledger replay failed (the cause was not investigated). The second time, on the research PC, a command written by the audit to list the ledger hashes did not work inside the isolation. The command was corrected, and production started after the remaining gate had been passed. Production had not started at either stop.
 - **Misread trend.** The first draft was written so that pairs of prograde bands seemed to occur only at small rotation. Review showed this to be wrong, and it was corrected (§7(c)).
 - **Reviewers and makers.** One reviewer is the same product (Codex) that built the primary bundle. The other is a separate conversation of the same product (Claude) as the audit.
 - **Misreading in the registration.** The registration of the primary bundle misread a formula of the design in its description of the Kerr limit. The frozen registration was not changed, and the correction was given in the report. It does not affect the formulas or the calculation.
 - **Disclosure by the maker of the checker bundle.** The maker disclosed that it had read the draft of 7-1 as an auditor and knew the results of 6-5. It states that it did not use them in the calculation of this bundle.
 - **A check outside the audit.** A conversation of Claude separate from the audit ran the code of the primary bundle before production (no disagreement was reported). The audit does not count this as evidence.
-- **Receipt of the checker results.** The results of the checker bundle reached the audit as separate files, not as the zip. The hash of each file matched the record.
+- **Receipt of the checker results.** The results of the checker bundle reached the audit as separate files, not as a zip archive. The hash of each file matched the record.
 
 ## 10　Reproduction
 
@@ -262,18 +266,20 @@ The design, the seal record, the audit records, the results of the two bundles, 
 - Checker bundle: Muse (Meta)
 - Operation of the research PC: ChatGPT (OpenAI; a conversation separate from the maker)
 - Reviews of the Japanese draft: Claude (Anthropic; a conversation separate from the audit) and Codex (OpenAI)
+- Second review, of the parts written after the first reviews: Gemini (Google)
 - Search for prior work: Perplexity (its verdicts were corrected by the audit against the sources)
 - Question, policy, rulings and the decision to publish: the author
 
 ## Appendix A　Why five cases are enough
 
-This combines arguments given independently by the two reviewers. Let w > 0 and X = rk − a.
+This combines arguments given independently by the first two reviewers, with additions by the third. Let w > 0 and X = rk − a.
 
-1. **When U = 0 and σ = 0 happen together.** Where U = 0, σ = −r²C₂X² and U′ is proportional to XC₂. So both vanish only if C₂ = 0 (then U′ = 0, case 2) or X = 0 (then Δ = 0, on a horizon).
+1. **When U = 0 and σ = 0 happen together.** Where K > 0 and U = 0, σ = −r²C₂X² and U′ = (r⁴/k)XC₂. (K = 0 belongs to cases 3 and 5.) So both vanish only if C₂ = 0 (then U′ = 0, case 2) or X = 0 (then Δ = 0, on a horizon).
 2. **When a band end reaches a horizon.** On a horizon, U = −X² ≤ 0. If U = 0, then X = 0 and Δ′ = 2(r²K − a²)/r = 0, so two horizons merge (case 1). If only σ = 0 passes through the horizon, U < 0 there and the bands do not change.
-3. **Everything else.** Two roots of U or two roots of σ merge in cases 2 and 4; a root passes the static ring in cases 3 and 5. For w > 0 there is always exactly one zero of K, and it is simple. If none of these happens, the order of the roots and the signs between them do not change. At a = 0 the two directions merely coincide, and no new case arises.
+3. **Everything else.** Two roots of U or two roots of σ merge in cases 2 and 4; a root passes r_S in cases 3 and 5. For w > 0 the zero r_S of K is always unique and simple. If r_S lies on a horizon, U(r_S) = −a². For a > 0 this is negative, so there is no static ring and no band end on either side; for a = 0 it is 0 and Δ′ = 0, which is in cases 1 and 5. If none of these happens, the order of the roots and the signs between them do not change. At a = 0 the two directions merely coincide, and no new case arises.
 4. **The edge w = 0.** As a decreases to 0, the inner horizon of Kerr escapes to r = 0. This is not among the five, so the cell containing the origin was left undecided.
-5. **r ≥ 16.** U ≥ r² − 3r − 2.5√r > 0. The quantity σS³/r⁸, σ times a positive factor, is at least 1 − 6/r − 3w²/r⁴ − 9γw²/r⁵ − 8γ²w²/r⁶ − 3a²/r² − 8|a|/r^{3/2}, which is greater than 0.44.
+5. **r → 0.** For w > 0, r_S > 0 and there are no circular orbits below it. Δ = a² + r²(1 − 2r²/S), and 2r²/S → 0 as r → 0, so Δ > 0 near r = 0 even for a = 0. Neither a horizon nor a band end escapes to r = 0.
+6. **r ≥ 16** (0 ≤ w ≤ 8/5, |a| ≤ 5/4, 0 ≤ γ ≤ 9/2). K > 0. U ≥ r² − 3r − 2.5√r > 0, and so Δ = U + X² > 0. The quantity σS³/r⁸, σ times a positive factor, is at least 1 − 6/r − 3w²/r⁴ − 9γw²/r⁵ − 8γ²w²/r⁶ − 3a²/r² − 8|a|/r^{3/2}, which is greater than 0.44.
 
 ## References
 
