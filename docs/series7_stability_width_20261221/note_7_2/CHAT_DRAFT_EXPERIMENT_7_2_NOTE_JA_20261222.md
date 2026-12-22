@@ -68,6 +68,7 @@ GeoEnclosure は既存の理論から組み立てた仕事の進め方である�
 - 同じ著者たちは、Kerr–Newman の裸の特異点で、不安定な有限の領域が安定な領域を二つに分ける場合があることを示した [4]。
 - 回転しない正則な時空でも、地平線のない場合に安定な領域が二つに分かれることが知られている（Stuchlík–Schee [5, 6]）。
 - 回転する時空の赤道面に、粒子が遠くの観測者から見て止まっていられる輪が現れうることは、Collodel–Kleihaus–Kunz が調べた [7]。
+- 地平線のない正則な時空で、二つの光の輪が母数の臨界値で重なって消えることは、Kumar–Ghosh が三つの質量関数について調べている [11]。
 - 回転する別の計量（Manko–Novikov）でも、ISCO の内側に、離れた安定な領域がありうることを、Bambi–Lukes-Gerakopoulos が論じている [10]。
 - 質量関数 M(r) を一般のままにした同じ形の回転する計量で、赤道面の円軌道・光の輪・限界安定の軌道の式を、Dymnikova–Dobosz–Sołtysek が書き、正則なブラックホールと地平線のないソリトンの軌道を分類している [9]。
 - 一般の超コンパクトな物体で、光の輪の安定性が、その近くの時間的な円軌道の有無と安定性を決めることは、Delgado–Herdeiro–Radu が示した [8]。
@@ -251,3 +252,4 @@ C₂ = 0 は、一般の質量関数で 3m − 3rm′ + r²m″ = 0 と書ける
 8. J. F. M. Delgado, C. A. R. Herdeiro, E. Radu, Equatorial timelike circular orbits around generic ultracompact objects, Phys. Rev. D 105, 064026 (2022), arXiv:2107.03404.
 9. I. Dymnikova, A. Dobosz, B. Sołtysek, Classification of circular equatorial orbits around regular rotating black holes and solitons with the de Sitter/phantom interiors, Universe 8, 65 (2022), doi:10.3390/universe8020065.
 10. C. Bambi, G. Lukes-Gerakopoulos, Testing the existence of regions of stable orbits at small radii around black hole candidates, Phys. Rev. D 87, 083006 (2013), arXiv:1302.0565.
+11. R. Kumar, S. G. Ghosh, Photon ring structure of rotating regular black holes and no-horizon spacetimes, arXiv:2004.07501（Class. Quantum Grav. の巻と論文番号は公開の前に確かめる）.

@@ -16,3 +16,11 @@
 **書誌：** 引用の一覧の出版社の URL から、[4]・[6]・[7]・[8] の巻と論文番号を補った（DOI の番号からの読み取り。頁面は開いていない）。[5]（World Scientific）は 7-1 と同じ書誌。
 
 **次に見る候補（まだ読んでいない）：** Shadow of a renormalization group improved rotating black hole（EPJC, s10052-024-13398-x）、Quantum Improved Regular Kerr Black Holes（arXiv:2308.16356）、Symmetry 15, 273 (2023)（Dymnikova–Dobosz の総説）。
+
+## 追記（2026-12-23 01:33 受領：文献番号入りの版）
+
+- 本文の A〜C の判定は前の案と同じで、上の表の誤りもそのまま残る。使わない。
+- 未確認事項に「[2]（Dymnikova ら）の出版社ページは今回開いていない」とある。A と C の見落としの理由と見られる。
+- 書誌：Kerr（PRD 84, 044030）、Kerr–Newman（PRD 88, 024042）、静止の輪（PRL 120, 201103）、Delgado ら（PRD 105, 064026）は、短報に入れた値と一致。
+- 短報に [11] Kumar–Ghosh を足した。
+- 依頼した元の報告書（PRIOR_ART_7_2_PERPLEXITY_20261222.md）は届いていないが、これ以上は求めない。
