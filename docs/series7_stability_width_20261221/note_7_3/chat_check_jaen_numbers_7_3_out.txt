@@ -1,0 +1,14 @@
+12 12
+'# GeoEnclosure Experimental ' JA only {'4': 1} EN only {}
+'Summary\n\nDe Luca, Silverstei' JA only {'0': 1} EN only {}
+'1\u3000Where this note stands\n\n**' JA only {} EN only {}
+'2\u3000Model\n\nThere are 11 variab' JA only {'2': 1, '1': 1} EN only {}
+'3\u3000Decisions\n\n| Label | Meani' JA only {'1': 2, '2': 1} EN only {}
+'4\u3000Two bundles\n\n- **Primary b' JA only {'2': 1} EN only {}
+'5\u3000Results\n\n**Comparison.**\n-' JA only {'0': 3, '1': 2} EN only {}
+'6\u3000What this shows and what i' JA only {} EN only {}
+'7\u3000Record of deviations, fail' JA only {'2': 3, '1': 5, '3': 3} EN only {}
+'8\u3000Reproduction\n\nThe design, ' JA only {} EN only {}
+'Use of AI\n\n- Design, audit, ' JA only {'1': 1, '2': 1} EN only {}
+'References\n\n[1] G. B. De Luc' JA only {'10': 1} EN only {}
+CJK left in EN: set()
