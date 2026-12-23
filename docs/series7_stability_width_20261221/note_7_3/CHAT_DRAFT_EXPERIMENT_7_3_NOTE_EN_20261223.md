@@ -54,6 +54,8 @@ De Luca, Silverstein and Torroba presented a valley with positive energy, a cand
 
 Within what we searched, we found no publication giving a map of this model with n₁ varied, the upper end in g, or the number of positive valleys. The search was not exhaustive. We claim no priority. The author is not a specialist in this field.
 
+The authors of [1] were not involved in this note. Any error in how their formulas are used or read is the responsibility of this note.
+
 Notes 7-1 and 7-2 examined circular orbits in quantum-corrected spacetimes. The model here is a different one. What they share is only the question: over how wide a range of the parameters does something stable remain?
 
 ## 2　Model
