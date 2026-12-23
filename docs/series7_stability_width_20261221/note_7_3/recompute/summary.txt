@@ -1,0 +1,10 @@
+labels {'P': 967, 'N': 1925, 'X': 1156} cells 4048
+P with V < 279 ppm of D: 91
+smallest V (V, n1, g_eff, ppm of D): [(0.10259987460449338, '22/3', 79586, 1.24498579841624), (0.3489957333076745, '-2', 79838, 4.1764760538001156), (0.46915245334093925, '-14', 78890, 5.899263576790207)]
+step of V across zero: 5.296 - 5.622
+ref. column: zero 79855.643246 fold 80204.4922
+fold - zero: 348.85 - 354.71  drop of zero, |n1| 2/3 -> 14: 966.35
+slope at n1 = 2/3, 14: -5.1059 -4.7889
+integrated slope vs zeros, max error: 0.00029
+fit of the note, max error: 0.0753
+n1 vs -n1: zero 0.000158 fold 0.000146
