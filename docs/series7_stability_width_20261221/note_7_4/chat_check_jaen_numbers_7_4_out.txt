@@ -1,0 +1,11 @@
+9 9
+'# GeoEnclosure Experimental ' JA only {'0': 1} EN only {}
+'Summary\n\nNote 7-3 [2] counte' JA only {'2': 1, '1': 3, '0': 2, '6': 1} EN only {}
+'1\u3000Question and range\n\nThe mo' JA only {'1': 1, '2': 1} EN only {}
+'2\u3000Results\n\n**Small V.** The ' JA only {'2': 1} EN only {'20': 1}
+'3\u3000What this does not show\n\n-' JA only {} EN only {}
+'4\u3000Procedure, and changes fro' JA only {'2': 1, '1': 2, '10': 1} EN only {}
+'5\u3000Reproduction\n\nThe design, ' JA only {} EN only {}
+'Use of AI\n\n- Design, audit, ' JA only {} EN only {}
+'References\n\n[1] G. B. De Luc' JA only {} EN only {}
+CJK left in EN: {'に', '開', 'の', '入', 'れ', 'る', '公', 'と', 'あ'}
