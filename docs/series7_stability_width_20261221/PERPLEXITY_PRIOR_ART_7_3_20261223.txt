@@ -1,0 +1,140 @@
+2026年12月23日時点で、論文の arXiv HTML・PDF・LaTeX 原稿、INSPIRE、Semantic Scholar、GitHub、ブログ、質問サイトを確認しました。以下、項目ごとに「確認した」「見つからなかった」「確認できなかった」を分けます。
+
+## 1. 第三者の検証・再計算・批判
+
+### 確認した
+
+- 独立な数値再計算や、de Sitter の谷そのものを再現した第三者の論文・記事は見つかりませんでした。INSPIRE の記録は citation_count 0、Semantic Scholar の citations は空（[Semantic Scholar](https://api.semanticscholar.org/graph/v1/paper/arXiv:2612.30255/citations)）です。arXiv 自体は被引用データを提供しないため、この2つで確認しました。 [inspirehep](https://inspirehep.net/literature/3245831)
+- 著者らの GitHub リポジトリは issue 0。Hacker News のコメント検索は "2612.30255" で 0 件、"Frontier de Sitter" で 4 件でしたが、いずれも論文の式や数値の検討ではありません（[HN Algolia](https://hn.algolia.com/api/v1/search?query=Frontier%20de%20Sitter&tags=comment)）。Physics Stack Exchange も "2612.30255" で 0 件（[StackExchange API](https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=2612.30255&site=physics)）。 [github](https://github.com/gbdl/ds-frontier)
+- GitHub には第三者の技術文書が2件あります。ただし、谷の独立再計算ではありません。
+  - todd866 の PR「The Frontier de Sitter model in M theory, built in Lean, and what the whole says about its Λ」（2026-12-22、closed）は、論文の主張を Lean で条件付きに再構成したものです。PR 本文によれば、論文の近似を明示的な入力として結論を定理化し、28 個の主張を分類しています。一方で「論文より弱い点」として、§5.1 の Brouwer saddle を relaxed energy \(V_{\rm eff}\) に置き換えていること、§5.2 の一様な valley radius を論文が仮定していることを挙げています（[PR #451](https://github.com/todd866/nine-fourths/pull/451)）。査読はなく、数値最小値の独立計算でもありません。
+  - h2ocoder の PR「SCRUM-111 Compare arXiv 2612.30255 wall bundle with the A2 colour lattice」（2026-12-22）は、付録 A・F の wall gauge bundle と A2 格子の比較だけを行い、「de Sitter 極小についての主張はしない」と明記しています（[PR #5](https://github.com/h2ocoder/colored-carry-geometry/pull/5)）。
+- ブログ反応は確認しました。Peter Woit の「The Anti-Singularity」（2026-12-21）は研究プログラム全体への批判で、式・数値の具体的な誤りは挙げていません。Nige Cook の Substack 記事（2026-12-21）は論文の引用と記事独自の桁の比較が中心で、独立な再計算は見当たりません。 [quantumfieldtheory.substack](https://quantumfieldtheory.substack.com/p/string-theorys-last-hope-a-frontier)
+
+### Substack 記事の技術的な指摘の要点
+
+1. 論文の \(\Lambda/M_4^2\simeq 7\times10^{-35}\) と観測値 \(\sim10^{-120}\) を比べ、85桁違うと述べています。これは記事側の比較で、論文は観測値の再現を主張していません。
+2. 論文 §1.1 が「de Sitter 極小で内部曲率の寄与は Casimir エネルギーの約1200倍（式 (4.15), (4.25)）」と述べている点を引用し、それでも Casimir が安定化の主役になれるのかという疑問を提示しています。ただし記事は直後に、論文自身の説明（体積を2通りに変える）も引用しており、記事独自の反証計算にはなっていません。
+3. 論文 §6 の記述として、E8 wall の内部体積が大きいためゲージ結合が非現実的に弱く、electroweak symmetry が破れないこと、Standard Model のループ補正を cosmological constant から「explicitly tuned away」する必要があることを挙げています。これは論文 §6 の記述と概ね一致しますが、論文は「Standard Model を作れないと明言」しているのではなく、「基本的困難」として述べています。
+4. 論文の「proof」という表現は、abstract 自身が「stated assumptions の下で」と条件付きであることを指摘しています。これは記事の要点ですが、論文の式の誤りを具体的に指摘したものではありません。
+5. \(N=4\), \(g=79968\), \(V_{\rm ref,min}/M_4^4\sim7.02\times10^{-35}\) という数値は論文の式 (4.26) と整合します。
+
+### 確認できなかった
+
+- SciRate は Cloudflare の画面になり、コメントを読めませんでした。
+- alphaXiv はページ自体は取得できましたが、コメント欄の本文は確認できませんでした。
+
+検索語: `"2612.30255"`, `"A Frontier de Sitter model in M theory"`, `"Frontier de Sitter model" flaws analysis`, `de Luca Silverstein Torroba de Sitter minimum checked independently`。場所: arXiv abs/HTML、INSPIRE API、Semantic Scholar API、GitHub API、Hacker News Algolia、StackExchange API、Web 検索。
+
+## 2. 流束の整数を動かし、極小がある範囲を調べた研究
+
+### 見つからなかった
+
+\(g,p_1,p_2,p'_1,p'_2\) の整数を動かして、極小が存在する範囲を調べたり、極小の個数を数えたりした第三者の研究は見つかりませんでした。
+
+検索語: `"2612.30255" flux scan`, `"Frontier de Sitter" g 79968`, `de Sitter twisted torus flux integer scan`, `nilmanifold de Sitter number of minima`。場所: Web 検索、arXiv API のメタデータ、GitHub の issue/PR 検索、INSPIRE。
+
+### 確認した（論文自身と supplement code の限定的な変化）
+
+- 論文 §5.5 は \(g\) だけを動かし、他の5つの流束係数は固定しています。示されているのは \(g=79968\) の極小、上方向の1点 \(g=79976\)、下方向の \(g=79856\) と \(g=79864\) です。 [arxiv](https://arxiv.org/abs/2612.30255)
+- 著者らの supplement code `section5/check_flux_steps.py` の 149 行は、`for gflux in [79968, 79976, *range(79960, 79855, -8)]` として \(g\) を8刻みで動かしています（[check_flux_steps.py](https://github.com/gbdl/ds-frontier/blob/main/section5/check_flux_steps.py#L149)）。これは \(g\) のみで、\(p_1,p_2,p'_1,p'_2\) を同時に動かす走査ではありません。
+- 付録 A.5 は「8ずつ独立に動かせる」という構成を与えますが、動かした範囲を数え上げる研究ではありません。
+
+## 3. 原文の確認
+
+### a. 式 (4.9) の \(n_1,n_2,g_{\rm eff}\)
+
+原文の式 (4.9) は次の形です。 [arxiv](https://arxiv.org/abs/2612.30255)
+
+\[
+n_i=p_i-\frac{p'_i p'_3}{c_0},\qquad
+g_{\rm eff}=g+\frac{p'_1 p'_2}{c_0}.
+\]
+
+したがって \(n_1=p_1-\frac{p'_1p'_3}{c_0}\)、\(n_2=p_2-\frac{p'_2p'_3}{c_0}\) です。式 (4.10) の例は
+
+\[
+(p_1,p_2,p'_1,p'_2,p'_3,g)=(4,4,-4,-4,20/3,79968),
+\]
+\[
+n_1=n_2=\frac23,\qquad g_{\rm eff}=79966.
+\]
+
+\(c_0\) は式 (2.26) の \(Nc_0=-32\) から、\(N=4\) で \(c_0=-8\) と論文が述べています（式 (2.26) の直後）。
+
+### b. 付録 A.5 の「8ずつ動かせる」記述
+
+原文の該当文は次のとおりです。 [arxiv](https://arxiv.org/abs/2612.30255)
+
+- 「Six further integral fluxes shift the entries independently by multiples of eight while preserving the wall and link data.」
+- 「Their integral relative duals therefore give steps of 16/2 = 8 and preserve all wall and link data.」
+
+保たれる条件として明示されているのは「wall and link data」です。付録 A.5 には Horava–Witten の境界条件 (A.30)（\(p_1(TD|_{\rm wall})\) を含む）と link のデータが出てきますが、8刻みの shift について tadpole 条件や独立の異常条件に触れている記述は見当たりません。A.5 の範囲に "tadpole" という語はありません（PDF 全文検索）。
+
+### c. §5.5 の隣の \(g\) の値
+
+原文の数値は次のとおりです。 [arxiv](https://arxiv.org/abs/2612.30255)
+
+- \(g=79968\) から \(g=79976\) へ1段上げると、\(V_{\rm ref,min}/M_4^4\) は \(4.55\times10^{-36}\) 上昇する。
+- 小さい \(g\) へ同じ列をたどると、\(g=79856\) と \(g=79864\) で \(V_{\rm ref,min}/M_4^4=-1.15\times10^{-36}\) と \(+4.42\times10^{-36}\)。
+- この交差での local spacing は \(5.57\times10^{-36}\)（Planck 単位）。
+- 両側で11個の安定化方向の homogeneous Hessian は正のまま。
+
+\(g\) を増やしたときの上限や、\(g\) を増やして極小が消える位置の記述は §5.5 には見当たりません。脚注22は「許された step \(g\to g+8\) は、元の fitted fields で homogeneous potential を local Casimir magnitude の約66 ppm 上げる。その場合は新しい flux sector で極小を探し直し安定性を調べる必要がある。ここでは元の \(g\) で両方のテストが成功する」と述べるだけです。極小が消える位置を追う解析は §5.6 の高次元演算子の係数についてで、\(g\) についてではありません（§5.6 とその表の "coefficient at which the minimum disappears"）。
+
+## 4. 類似模型で流束整数の全範囲を調べ、極小の個数や端を示した研究
+
+### 見つからなかった
+
+Casimir エネルギー、nilmanifold、O 平面を同時に含み、流束整数の全範囲を調べて de Sitter 極小の個数や端を示した研究は、条件を満たすものとしては見つかりませんでした。
+
+検索語: `twisted torus Casimir energy de Sitter vacuum scan flux integers nilmanifold`, `nilmanifold de Sitter solutions number of minima flux integers`, `OM5 plane de Sitter vacuum M theory flux scan`, `smallest positive cosmological constant explicit flux compactification tune near zero`。場所: Web 検索、arXiv API のメタデータ。
+
+### 確認した（近いが条件を満たさないもの）
+
+- David Andriot, Paul Marconnet, Timm Wrase, "New de Sitter solutions of 10d type IIB supergravity", 2020, arXiv:2005.12930（[arXiv](https://arxiv.org/abs/2005.12930)）。6次元 group manifold 上の D5-brane と O5-plane を含む17個の de Sitter 解を数値的に求めていますが、要旨では「すべて摂動的に不安定」と述べられ、流束整数の全範囲を尽くしたとは述べていません。根拠は要旨のみです。
+- Adam R. Brown, Alex Dahlen, Ali Masoumi, "Flux Compactifications on \((S_2)^N\)", 2014, arXiv:1401.7321（[arXiv](https://arxiv.org/abs/1401.7321)）。二形式 flux と正の cosmological constant の模型で、1つの cycle の flux 単位数に上限がないこと、de Sitter 真空が二重指数的に多く、その cosmological constant が \(V_4=0^+\) に集積すること、generic な \(g\) では数が有限になることを述べています。ただし内部空間は \((S_2)^N\) で、Casimir・nilmanifold・O 平面の組み合わせではありません。根拠は要旨と本文冒頭の抜粋で、節番号は確認していません。
+- Adam R. Brown, Alex Dahlen, Ali Masoumi, "Compactifying de Sitter Naturally Selects a Small Cosmological Constant", 2013, arXiv:1311.2586（[arXiv](https://arxiv.org/abs/1311.2586)）。\(q\)-form flux による de Sitter のコンパクト化で、de Sitter 真空が二重指数的または無限個あり、有効 cosmological constant が0に集積すると述べています。根拠は要旨のみです。
+
+## 5. 区間演算などで極小の存在を厳密に示した先行例
+
+### 確認した
+
+- Matthew D. Schwartz, "Exact methods for string flux vacua", 2026（arXiv 番号・DOI なし、Web preprint: [stringvac.pdf](https://bootloops.ai/stringvac.pdf) [bootloops](https://bootloops.ai/stringvac.pdf)）。区間演算と Krawczyk 検定で、DKMM superpotential の F-term critical point が小さな箱の中に存在し一意であることを示し、\(|W_0|\) を誤差付きで囲んでいます。ただし本文抜粋に「Nothing in this paper certifies a de Sitter vacuum」とあり、de Sitter 極小の存在証明ではありません。根拠は要旨と §5、Eq. (65)–(66) 周辺の抜粋で、全文は未読です。
+- Netta Engelhardt, Richard Nally, "Cosmic Censorship in the Landscape of SUSY-Broken AdS Vacua", 2026, arXiv:2611.21722（[arXiv](https://arxiv.org/abs/2611.21722)）。§6 で interval arithmetic を「rigorous proof strategy」として使い、箱の中で \(E\) の非負下界を厳密に示すと述べています。AdS 側の安定性・エネルギー下界の例で、de Sitter 極小の存在証明ではありません。根拠は要旨と §6 の抜粋です。
+
+### 見つからなかった
+
+弦理論・超重力のスカラーポテンシャルの de Sitter 極小の存在を、区間演算で丸め誤差込みに厳密化した先行例は見つかりませんでした。
+
+検索語: `interval arithmetic rigorous proof scalar potential minimum string theory supergravity`, `computer-assisted proof de Sitter vacuum existence interval arithmetic`, `rigorous numerical verification flux compactification minimum rounding error`。場所: Web 検索、arXiv API のメタデータ、BootLoops の PDF 抜粋。
+
+## 6. 流束整数を選び、正の真空エネルギーを0に近づける研究
+
+### 見つからなかった
+
+流束整数を選んで正の真空エネルギーをできるだけ0に近づけ、明示的な模型で最小値を具体的に求めた研究は、条件を満たすものとしては見つかりませんでした。特に、今回の模型で5つの整数を同時に最適化した研究はありません。
+
+検索語: `smallest positive cosmological constant explicit flux compactification tune near zero`, `de Sitter vacua accumulate at zero cosmological constant number of minima`, `flux integers minimize positive vacuum energy explicit string model value`。場所: Web 検索、arXiv API のメタデータ。
+
+### 確認した（部分的に近いもの）
+
+- 今回の論文 §5.5 は、\(g\) だけを動かして \(g=79864\) で \(V_{\rm ref,min}/M_4^4=+4.42\times10^{-36}\)、\(g=79856\) で \(-1.15\times10^{-36}\) という近接した値を与えています。ただし1つの流束だけの変化で、5つの整数を回した最小化ではありません。 [arxiv](https://arxiv.org/abs/2612.30255)
+- Brown–Dahlen–Masoumi の 2014 年論文は、de Sitter 真空の cosmological constant が0に集積することを示しますが、特定の流束選択に対する最小の正の値を具体的に求めているわけではありません（[arXiv:1401.7321](https://arxiv.org/abs/1401.7321)）。
+- C. Escoda, M. Gomez-Reino, F. Quevedo, "Saltatory de Sitter String Vacua", 2003, arXiv:hep-th/0307160（[arXiv](https://arxiv.org/abs/hep-th/0307160)）。KKLT 型の模型で、\(N\) ごとの極小数と \(V_{\rm min}\) を表4に列挙しています。ただし0に近づけることを目的とした流束整数の最適化ではなく、表の全数値も未確認です（根拠は要旨と表4の抜粋）。
+
+## 文献・資料一覧
+
+1. G. Bruno De Luca, Eva Silverstein, Gonzalo Torroba, "A Frontier de Sitter model in M theory", 2026, arXiv:2612.30255, [arXiv](https://arxiv.org/abs/2612.30255)。根拠: 式 (4.9), (4.10), (2.26)、§1.1、§5.5、§5.6、§6、付録 A.5。原文 PDF/LaTeX を確認。 [arxiv](https://arxiv.org/abs/2612.30255)
+2. Nige Cook, "String theory's last hope: AI's Frontier de Sitter model in M theory, arxiv paper 2612.30255 ... plus an analysis of the accompanying AI paper, Hamiltonian Formulation of Chiral Lattice Gauge Theories", Quantum Field Theory (Substack), 2026-12-21, [記事](https://quantumfieldtheory.substack.com/p/string-theorys-last-hope-a-frontier)。根拠: 記事本文。独立計算は見当たらず。 [quantumfieldtheory.substack](https://quantumfieldtheory.substack.com/p/string-theorys-last-hope-a-frontier)
+3. Peter Woit, "The Anti-Singularity", Not Even Wrong, 2026-12-21, [記事](https://www.math.columbia.edu/~woit/wordpress/?p=16057)。根拠: 記事本文の抜粋。具体的な式・計算への言及は確認できず。 [math.columbia](https://www.math.columbia.edu/~woit/wordpress/?p=16057)
+4. todd866, "The Frontier de Sitter model in M theory, built in Lean, and what the whole says about its Λ", GitHub PR #451, 2026-12-22, [PR](https://github.com/todd866/nine-fourths/pull/451)。根拠: PR 本文とファイル差分（`docs/DESITTER_M_CENSUS.md`, `Unification/DeSitterM/*.lean`）。査読なし、closed。
+5. h2ocoder, "SCRUM-111 Compare arXiv 2612.30255 wall bundle with the A2 colour lattice", GitHub PR #5, 2026-12-22, [PR](https://github.com/h2ocoder/colored-carry-geometry/pull/5)。根拠: PR 本文。wall bundle の格子比較のみ。
+6. gbdl/ds-frontier, 著者らの supplement repository, 2026, [GitHub](https://github.com/gbdl/ds-frontier)。根拠: `README.md`、`section5/check_flux_steps.py` 149行、GitHub API の issue 数。 [github](https://github.com/gbdl/ds-frontier)
+7. INSPIRE-HEP record 3245831, [INSPIRE](https://inspirehep.net/literature/3245831)。根拠: API の citation_count。 [inspirehep](https://inspirehep.net/literature/3245831)
+8. David Andriot, Paul Marconnet, Timm Wrase, "New de Sitter solutions of 10d type IIB supergravity", 2020, arXiv:2005.12930, [arXiv](https://arxiv.org/abs/2005.12930)。根拠: 要旨のみ。
+9. Adam R. Brown, Alex Dahlen, Ali Masoumi, "Flux Compactifications on \((S_2)^N\)", 2014, arXiv:1401.7321, [arXiv](https://arxiv.org/abs/1401.7321)。根拠: 要旨と本文冒頭の抜粋。節番号は未確認。
+10. Adam R. Brown, Alex Dahlen, Ali Masoumi, "Compactifying de Sitter Naturally Selects a Small Cosmological Constant", 2013, arXiv:1311.2586, [arXiv](https://arxiv.org/abs/1311.2586)。根拠: 要旨のみ。
+11. Matthew D. Schwartz, "Exact methods for string flux vacua", 2026, arXiv 番号・DOI なし, [PDF](https://bootloops.ai/stringvac.pdf)。根拠: 要旨と §5、Eq. (65)–(66) 周辺の抜粋。全文未読。 [bootloops](https://bootloops.ai/stringvac.pdf)
+12. Netta Engelhardt, Richard Nally, "Cosmic Censorship in the Landscape of SUSY-Broken AdS Vacua", 2026, arXiv:2611.21722, [arXiv](https://arxiv.org/abs/2611.21722)。根拠: 要旨と §6 の抜粋。
+13. C. Escoda, M. Gomez-Reino, F. Quevedo, "Saltatory de Sitter String Vacua", 2003, arXiv:hep-th/0307160, [arXiv](https://arxiv.org/abs/hep-th/0307160)。根拠: 要旨と表4の抜粋。全表は未確認。
