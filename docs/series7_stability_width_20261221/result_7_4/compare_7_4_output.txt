@@ -1,0 +1,20 @@
+labels equal 400 of 400; primary interval inside checker interval 400 ; every column N then P at neighbours True
+sealed float key: same points in 200 of 200 columns; largest |V difference| 3.29272366382E-7
+points shared with 7-3 44 same label and overlapping intervals; largest difference of lower ends 3.744344091E-9
+smallest positive V per column:
+ k=-51 n1=-202/3 g=64466  primary [0.006144925544964206, 0.006145026934684415]  checker [0.000929046656040, 0.00910134911968] stage 2
+ k=-41 n1=-54 g=68906  primary [0.074287916005762343, 0.074288005348056067]  checker [0.0202496148416, 0.119155984627] stage 1
+ k=5 n1=22/3 g=79586  primary [0.102599821275027994, 0.102599928459197450]  checker [0.0461663239460, 0.150611391634] stage 1
+ k=-79 n1=-314/3 g=51282  primary [0.162868736377783241, 0.162868952759551606]  checker [0.121509022487, 0.196399925729] stage 1
+ k=63 n1=254/3 g=58410  primary [0.169776592157736826, 0.169776733572094328]  checker [0.123211816539, 0.208314816504] stage 1
+ k=32 n1=130/3 g=72206  primary [0.181043733357794006, 0.181043817129603613]  checker [0.125560114695, 0.227276885876] stage 1
+ k=52 n1=70 g=63550  primary [0.189188344905477418, 0.189188449955631382]  checker [0.139044015055, 0.231054849725] stage 1
+ k=-47 n1=-62 g=66274  primary [0.194147391098933132, 0.194147479558491859]  checker [0.141191444104, 0.237762374686] stage 1
+the smallest is below all others in the primary bundle: True ; in the checker bundle: True
+negative value nearest 0: (Decimal('-0.170517147047300372'), 35, 71002)
+median width primary 1.06e-07 checker 0.0931
+u: KS 0.0682 limit 0.0962; step of V per 8 in g: 4.75 to 41.38; expected size of the smallest 1/sum(1/s)=0.0355; chance of one as small or smaller 0.159
+ columns 22 smallest V 0.1026 expected size 0.2492
+ columns 50 smallest V 0.1026 expected size 0.1039
+ columns 100 smallest V 0.0743 expected size 0.0513
+ columns 200 smallest V 0.0061 expected size 0.0355

@@ -34,3 +34,7 @@ ab51bcde2e677a8d62318ca6d2f27dce8ebe51c81927ab5604dbd9c9cf239a40  cells_primary.
 a97f39d8c36d2282d38e9d7e6dc5968eca44626787a3b1b070f7cf3b7d5ef0ca  ledger_primary.jsonl
 b2afc60ac7bf5907367c96eaa350bf4546a779c0276c088175057d2bf76295a1  check_log.jsonl
 ```
+
+## 開封（2026-12-24 08:1x、両方の本番が終わり、ハッシュを記録したあと）
+`compare_7_4.py`、出力 `result_7_4/compare_7_4_output.txt`。400 点でラベル一致、主の区間はすべて検算の区間の中。封の控えとは 200 列すべてで点が同じ、V の差は最大 3.3e-7。7-3 と重なる 44 点も一致。台帳 401 件の読み取りは誤り 0（`result_7_4/ledger_read_7_4_output.txt`）。控えと下見のファイルは `result_7_4/key/` に置いた。
+台帳 `ledger_primary.jsonl`（46,783,414 バイト）はリポジトリに入れず、公開の一式に入れる。
