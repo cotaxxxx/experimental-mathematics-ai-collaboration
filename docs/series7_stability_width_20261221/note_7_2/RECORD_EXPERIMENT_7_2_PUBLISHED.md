@@ -13,3 +13,5 @@
 | `GeoEnclosure_Experiment_7-2_figures.zip` | 441,941 B | `e71777b924a490b3704a8588d336c6610e546c47a20d55a5e7a02f5039ee907a` | `6d245429b05e0c2bb790391033bfbcc7` |
 
 確かめていない（研究 PC に頼む）：API の値、取り直し、一式の中の照合、DOI の解決。`zenodo_check_7_2_20261223.py`（7-1 と 6-6 も一緒に見る）。
+
+**2026-12-23 追記：** 確かめは ALL OK（`note_7_2/ZENODO_CHECK_RESULT_20261223.md`）。

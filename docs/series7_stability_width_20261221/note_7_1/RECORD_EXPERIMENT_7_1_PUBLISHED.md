@@ -3,7 +3,7 @@
 記録：Claude（監査）。公開したのは Judge（古田勝士）。20:39 JST に Judge の画面の写真（一覧の「December 22, 2026 (1.0)」、Working paper、Open、公開済みの印）で確認した。
 
 - 全版共通の DOI：`10.5281/zenodo.25523451`（プレビューの表示による）
-- 版の DOI：まだ見ていない。研究 PC の確かめの出力で記入する。
+- 版の DOI：`10.5281/zenodo.25523452`（2026-12-23、研究 PC の確かめで記入）
 - 表題：GeoEnclosure Experimental Mathematics 7-1: Deciding the Number of Bands of Stable Circular Orbits and Enclosing Their Widths in a Quantum-Corrected Model — 4,096 Cells per Model
 - 公開日 2026-12-22。Working paper、Open。CC BY 4.0・MIT。English。Keywords 16 語、Related works 9 行。
 
@@ -16,3 +16,5 @@
 確かめていない（研究 PC に頼む）：API の値、取り直し、一式の中の照合、DOI の解決。`zenodo_check_7_1_20261222.py`。
 
 公開までの経緯で残すこと：Claude Code の査読のうち、第 2 版の査読の本文と「前回の英語版の査読」は、監査に届いていない（第 2 版は要約だけを読んで反映した）。後で届いて直しが要れば、新しい版で出す。
+
+**2026-12-23 追記：** 確かめは ALL OK（`note_7_2/ZENODO_CHECK_RESULT_20261223.md`）。
