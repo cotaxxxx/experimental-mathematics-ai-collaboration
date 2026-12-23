@@ -198,6 +198,7 @@ T は曲率・流束・壁などの項、D は Casimir エネルギーの項で�
 - 検算の束：Muse（Meta）
 - 研究 PC の運用：ChatGPT（OpenAI、作り手とは別の会話）
 - 日本語の下書きの査読：Gemini（Google）、Claude Code（Anthropic）、Codex（OpenAI。主の束を作ったのと同じ製品の、別の会話）
+- 英語版と英語の図の査読：Gemini（Google）
 - 第 2 稿の執筆と、§5 の「再計算」：Claude Code（Anthropic。査読をしたのと同じ会話）
 - 先行研究の検索：Perplexity と Claude
 - 問い・方針・裁定・公開の判断：著者

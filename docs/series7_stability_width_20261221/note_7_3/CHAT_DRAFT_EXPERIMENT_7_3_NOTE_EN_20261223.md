@@ -198,6 +198,7 @@ The design, the specification, the requests, the audit records, the results of t
 - Checker bundle: Muse (Meta)
 - Operation of the research PC: ChatGPT (OpenAI; a conversation separate from the maker)
 - Reviews of the Japanese draft: Gemini (Google), Claude Code (Anthropic) and Codex (OpenAI; the same product as the maker of the primary bundle, in a separate conversation)
+- Review of the English version and its figure: Gemini (Google)
 - Writing of the second draft, and "the recomputation" of §5: Claude Code (Anthropic; the same conversation as the review)
 - Search for prior work: Perplexity and Claude
 - Question, policy, rulings and the decision to publish: the author
