@@ -1,5 +1,6 @@
-import re,collections
-f=lambda l:open(f'/home/claude/experimental-mathematics-ai-collaboration/docs/series7_stability_width_20261221/note_7_3/CHAT_DRAFT_EXPERIMENT_7_3_NOTE_{l}_20261223.md',encoding='utf-8').read()
+# usage: python3 -I chat_check_jaen_numbers_7_3.py JA.md EN.md
+import re,collections,sys
+f=lambda l:open(sys.argv[1 if l=='JA' else 2],encoding='utf-8').read()
 def secs(t):
     return re.split(r'\n## (?=\d　|Use of AI|AI の利用|References|文献|Summary|要旨)',t)
 def nums(t): return collections.Counter(x.replace(',','').rstrip('.') for x in re.findall(r'[−-]?\d[\d,]*(?:\.\d+)?',t))

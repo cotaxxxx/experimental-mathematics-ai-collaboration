@@ -1,5 +1,6 @@
+# usage: python3 -I note_7_3/check_codex_interim_7_3.py   (from the folder that holds result_7_3/ and note_7_3/)
 import csv,numpy as np
-D='/home/claude/experimental-mathematics-ai-collaboration/docs/series7_stability_width_20261221/'
+D=''
 R=lambda f:list(csv.DictReader(open(D+f)))
 c={int(r['k'])+11:r for r in R('note_7_3/recompute/recompute_7_3_columns.csv')}; e={int(r['i']):(float(r['zero_lo']),float(r['zero_hi'])) for r in R('result_7_3/primary/edges_main.csv')}
 n=lambda i:(4*i-42)/3

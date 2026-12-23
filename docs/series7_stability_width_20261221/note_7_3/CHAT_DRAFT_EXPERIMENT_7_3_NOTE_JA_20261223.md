@@ -1,7 +1,7 @@
 # GeoEnclosure 実験数学 7-3：M 理論の de Sitter 模型で、正のエネルギーの谷をもつ流束の値の組 (n₁, g_eff) を数える — 4,048 組
 ## De Luca–Silverstein–Torroba の式をそのまま使い、二つの流束の値を動かした。正のエネルギーの谷は、二つの束がともに示したものが 887 組、主の束だけが示したものを足すと 967 組
 
-（下書き・第 4 稿）2026-12-23 · DAYBREAK · 日本語参考版（正本は英語版）
+2026-12-23 · DAYBREAK · 日本語参考版（正本は英語版）
 
 著者：古田勝士（DAYBREAK）、ORCID 0009-0005-3129-8043。関連：
 - GeoEnclosure 1.0 doi:10.5281/zenodo.25378300
@@ -192,7 +192,7 @@ T は曲率・流束・壁などの項、D は Casimir エネルギーの項で�
 
 ## 8　再現
 
-設計、仕様書、依頼書、監査の記録、二つの束の結果、封の答え、照合と図の台本は、研究リポジトリ github.com/cotaxxxx/experimental-mathematics-ai-collaboration の `docs/series7_stability_width_20261221/` にある（結果は `result_7_3/`、再計算の台本と表は `note_7_3/recompute/`。列ごとの範囲と、組ごとの整数の代表も、この表にある）。二つの束、台帳、再計算の台本と表は、読み方の説明を付けて、公開する再現の一式に入れる。
+設計、仕様書、依頼書、監査の記録、二つの束の結果、封の答え、照合と図の台本は、研究リポジトリ github.com/cotaxxxx/experimental-mathematics-ai-collaboration の `docs/series7_stability_width_20261221/` にある（結果は `result_7_3/`、再計算の台本と表は `note_7_3/recompute/`。列ごとの範囲と、組ごとの整数の代表も、この表にある）。二つの束、台帳、再計算の台本と表は、読み方の説明を付けて、この短報と一緒に公開する再現の一式に入れた。
 
 ## AI の利用
 

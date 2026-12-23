@@ -1,7 +1,7 @@
 # GeoEnclosure Experimental Mathematics 7-3: Counting the Pairs of Flux Values (n₁, g_eff) with a Positive-Energy Valley in an M-Theory de Sitter Model — 4,048 Pairs
 ## The formulas of De Luca, Silverstein and Torroba are used as they are, and two flux values are varied. Both bundles showed a positive-energy valley for 887 pairs; with those shown by the primary bundle alone, the number is 967
 
-(Draft) 2026-12-23 · DAYBREAK · English version (authoritative)
+2026-12-23 · DAYBREAK · English version (authoritative)
 
 Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043. Related:
 - GeoEnclosure 1.0 doi:10.5281/zenodo.25378300
@@ -192,7 +192,7 @@ The smallest is about 1/43 of 4.42, the smallest positive value printed in [1]. 
 
 ## 8　Reproduction
 
-The design, the specification, the requests, the audit records, the results of the two bundles, the sealed answers, and the scripts for the comparison and the figure are in the research repository github.com/cotaxxxx/experimental-mathematics-ai-collaboration, under `docs/series7_stability_width_20261221/` (results in `result_7_3/`; the script and the tables of the recomputation in `note_7_3/recompute/`, which also give the range in each column and representative integers for each pair). The two bundles, the ledgers, and the script and tables of the recomputation are included, with an explanation of how to read them, in the reproduction package to be published with this note.
+The design, the specification, the requests, the audit records, the results of the two bundles, the sealed answers, and the scripts for the comparison and the figure are in the research repository github.com/cotaxxxx/experimental-mathematics-ai-collaboration, under `docs/series7_stability_width_20261221/` (results in `result_7_3/`; the script and the tables of the recomputation in `note_7_3/recompute/`, which also give the range in each column and representative integers for each pair). The two bundles, the ledgers, and the script and tables of the recomputation are included, with an explanation of how to read them, in the reproduction package published with this note.
 
 ## Use of AI
 

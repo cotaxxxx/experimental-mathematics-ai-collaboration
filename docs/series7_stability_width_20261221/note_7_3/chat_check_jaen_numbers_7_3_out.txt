@@ -1,5 +1,5 @@
 12 12
-'# GeoEnclosure Experimental ' JA only {'4': 1} EN only {}
+'# GeoEnclosure Experimental ' JA only {} EN only {}
 'Summary\n\nDe Luca, Silverstei' JA only {'0': 1} EN only {}
 '1\u3000Where this note stands\n\n**' JA only {} EN only {}
 '2\u3000Model\n\nThere are 11 variab' JA only {'2': 1, '1': 1} EN only {}
