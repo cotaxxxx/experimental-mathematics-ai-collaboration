@@ -17,6 +17,6 @@ n={k:len(v[0]) for k,v in pts.items()}
 h=[Line2D([],[],marker='s',ls='',mfc=sty[k][0],mec=sty[k][1],ms=7,label=l) for k,l in (('P2',f'谷があり、エネルギーが正（二つの束が示した）{n["P2"]}'),('P1',f'同じ（主の束だけが示した。検算は未決）{n["P1"]}'),('N',f'谷があり、エネルギーが負（二つの束が示した）{n["N"]:,}'),('X',f'谷が見つからない（証明ではない）{n["X"]:,}'))]+[Line2D([],[],color='#333',lw=1,label='エネルギー 0 の境に当てはめた曲線'),Line2D([],[],marker='o',ls='',mfc='none',mec='#c62f2f',mew=2,ms=9,label='赤丸：論文の基準点'),Line2D([],[],marker='o',ls='',mfc='none',mec='#222',mew=1.6,ms=7,label='黒丸：主の束の正のエネルギーの最小')]
 ax.legend(handles=h,loc='upper center',bbox_to_anchor=(.5,-.09),ncol=2,frameon=False,fontsize=9.5)
 ax.set_xlim(-14.8,14.8); ax.set_ylim(78785,80285); ax.set_xlabel('流束 n1'); ax.set_ylabel('流束 g（実効値）')
-ax.set_title('7-3：正のエネルギーの谷ができる流束の値の組（4,048 組）',loc='left',fontsize=12.5)
+ax.set_title('7-3：調べた 4,048 組と、正のエネルギーの谷がある所',loc='left',fontsize=12.5)
 for s in('top','right'): ax.spines[s].set_visible(False)
 fig.tight_layout(); fig.savefig('result_7_3/map_7_3_ja.png')

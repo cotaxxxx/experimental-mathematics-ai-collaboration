@@ -123,7 +123,7 @@ The rules and the script for the comparison were fixed before the results of eit
 - Answer check: both bundles have 0 errors in the 4,025 cases they decided. The undecided cases are 23: the 22 in which V is exactly 0 and the 1 in which the valley disappears exactly. "Cannot be decided" is the right answer there.
 - The median width of the interval of V is 1.3 × 10⁻⁷ for the primary bundle (over its 2,892 pairs P and N) and 0.074 for the checker bundle (likewise 2,812 pairs), in units of 10⁻³⁶ M₄⁴.
 - Reading of the ledger: the audit read the production ledger of the primary bundle (8,120 lines) again with its own script, in exact integer arithmetic. For all 2,892 pairs of the main problem, the 22 enclosures of the g at which V = 0, and 3,180 cases of the answer check, it derived once more, from the numbers in the ledger, that there is exactly one stationary point in the box, that the Hessian is positive definite on the whole box, and the sign of V (for the g at which V = 0, that the interval of V contains 0). There were 0 errors. The intervals of the derivatives and of the infinite sum recorded in the ledger, however, are the primary bundle's own calculation, and this reading did not derive them again. For 238 pairs, V, the gradient and the curvature at the center of the box were compared with the audit's floating-point calculation, and they agreed.
-- Recomputation: after the first draft, the AI Claude that had reviewed it (in a conversation separate from the audit) wrote another script from the formulas of §2 and recomputed the 4,048 pairs in floating point. We call this "the recomputation" below. Its labels are the same as those of the primary bundle for all 4,048 pairs, and its values of V agree with the primary bundle's intervals to within 5 × 10⁻⁷ (in units of 10⁻³⁶ M₄⁴; compared by the audit). It has no interval guarantee, and it was made after the results were known.
+- Recomputation: after the first draft, the AI Claude that had reviewed it (in a conversation separate from the audit) wrote another script from the formulas of §2 and recomputed the 4,048 pairs in floating point. We call this "the recomputation" below. It followed the valley to every lattice point below the g at which it calculated that the valley disappears, and gave X to all points above that g without searching each of them. Its labels are the same as those of the primary bundle for all 4,048 pairs, and its values of V agree with the primary bundle's intervals to within 5 × 10⁻⁷ (in units of 10⁻³⁶ M₄⁴; compared by the audit). It has no interval guarantee, and it was made after the results were known.
 
 **Comparison with the values in [1]** (in units of 10⁻³⁶ M₄⁴; column n₁ = 2/3).
 
@@ -144,9 +144,9 @@ The coefficients were determined by fitting, but the shape of the curve can be e
 
   dg₀/d(n₁²) ≈ −(Y F/(V_ℓ W))²/(2g₀).
 
-The right-hand side is −5.106 at n₁ = 2/3 and −4.789 at n₁ = 14 (recomputation). Joining the slopes at the points V = 0 smoothly and integrating over n₁² reproduces g₀ to within 0.0003 (floating point; the audit's calculation and the recomputation agree). The fitted formula above may be regarded as a summary of this.
+The right-hand side is −5.106 at n₁ = 2/3 and −4.789 at n₁ = 14 (recomputation). Joining the slopes at the points V = 0 by a polynomial of degree 4 in n₁² and integrating from n₁ = 2/3 reproduces g₀ to within 0.0005 in all 22 columns (floating point; about 0.0003 in the 11 columns with n₁ > 0). The fitted formula above may be regarded as a summary of this.
 
-**Left and right columns.** The columns at n₁ and −n₁ nearly coincide. The g at which V = 0 differs by at most 0.00016 (primary bundle); the two are not exactly the same, because n₂ is fixed. The 22 columns are in effect 11 curves.
+**Left and right columns.** The columns at n₁ and −n₁ nearly coincide. The centers of the intervals enclosing the g at which V = 0 differ by at most 0.00016 (primary bundle); allowing for the widths of the intervals, the difference is at most 0.00019. The two columns are not exactly the same, because n₂ is fixed. The 22 columns are in effect 11 curves.
 
 **The upper end.** The g at which the valley disappears could not be enclosed rigorously. In floating point it is 80204.49 in the column of [1] (the audit's calculation and the recomputation agree). If it lies between the last pair for which a valley was shown and the first for which none was found, its distance from the lower end is between 342 and 362 in every column. As n₁ moves from near 0 out to ±14, the lower end of the band falls by 966. The distance between the ends varies little, from 348.8 to 354.7 depending on the column (recomputation).
 
@@ -199,7 +199,7 @@ The design, the specification, the requests, the audit records, the results of t
 - Checker bundle: Muse (Meta)
 - Operation of the research PC: ChatGPT (OpenAI; a conversation separate from the maker)
 - Reviews of the Japanese draft: Gemini (Google), Claude Code (Anthropic) and Codex (OpenAI; the same product as the maker of the primary bundle, in a separate conversation)
-- Review of the English version and its figure: Gemini (Google)
+- Review of the English version and its figure: Gemini (Google), and Codex (OpenAI; a separate conversation, which reached its usage limit before the report was finished; its interim findings were used)
 - Writing of the second draft, and "the recomputation" of §5: Claude Code (Anthropic; the same conversation as the review)
 - Search for prior work: Perplexity and Claude
 - Question, policy, rulings and the decision to publish: the author

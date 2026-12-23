@@ -17,6 +17,6 @@ n={k:len(v[0]) for k,v in pts.items()}
 h=[Line2D([],[],marker='s',ls='',mfc=sty[k][0],mec=sty[k][1],ms=7,label=l) for k,l in (('P2',f'Valley, V > 0 (both bundles): {n["P2"]}'),('P1',f'Valley, V > 0 (primary only; checker undecided): {n["P1"]}'),('N',f'Valley, V < 0 (both bundles): {n["N"]:,}'),('X',f'No valley found (not a proof): {n["X"]:,}'))]+[Line2D([],[],color='#333',lw=1,label='Curve fitted to V = 0'),Line2D([],[],marker='o',ls='',mfc='none',mec='#c62f2f',mew=2,ms=9,label='Red circle: reference flux of [1]'),Line2D([],[],marker='o',ls='',mfc='none',mec='#222',mew=1.6,ms=7,label='Black circle: smallest positive V (primary)')]
 ax.legend(handles=h,loc='upper center',bbox_to_anchor=(.5,-.09),ncol=2,frameon=False,fontsize=9.5)
 ax.set_xlim(-14.8,14.8); ax.set_ylim(78785,80285); ax.set_xlabel('Flux $n_1$'); ax.set_ylabel('Flux $g_{eff}$')
-ax.set_title('7-3: pairs of flux values with a positive-energy valley (4,048 pairs)',loc='left',fontsize=12.5)
+ax.set_title('7-3: the 4,048 pairs examined, and where the positive-energy valleys are',loc='left',fontsize=12.5)
 for s in('top','right'): ax.spines[s].set_visible(False)
 fig.tight_layout(); fig.savefig('result_7_3/map_7_3_en.png')
