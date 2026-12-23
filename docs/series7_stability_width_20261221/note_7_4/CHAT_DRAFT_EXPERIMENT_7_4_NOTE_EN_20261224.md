@@ -7,17 +7,17 @@ Author: Katsushi Furuta (DAYBREAK), ORCID 0009-0005-3129-8043
 
 ## Summary
 
-Note 7-3 [2] counted the valleys with positive energy in the reference potential of the M-theory model of De Luca, Silverstein and Torroba [1]. This short additional report widens the range of the flux n₁ from 22 columns to 200 and **encloses in intervals, for each column, the first energy that is positive.**
+Note 7-3 [2] counted the valleys with positive energy in the reference potential of the M-theory model of De Luca, Silverstein and Torroba [1]. This short additional report widens the range of the flux n₁ from 22 columns to 200 and **encloses in intervals, for each column, the first energy that is positive when g increases along the valley followed from [1].**
 
-- In all 200 columns, both bundles showed the two neighbouring points between which V changes from negative to positive (400 points; 0 disagreements, 0 undecided).
+- In all 200 columns, both bundles showed the two neighbouring points between which V changes from negative to positive (400 points; 0 disagreements, 0 undecided). The points were chosen by a calculation with the primary bundle, and the same points were given to both.
 - The smallest positive value is **V = 0.006145 × 10⁻³⁶ M₄⁴** (n₁ = −202/3, g_eff = 64466). It is about 1/17 of the smallest value in 7-3 and about 1/11,400 of the value at the reference flux of [1].
-- It is about one sixth of the size to be expected (about 0.035) if the lattice points of the flux hit the line V = 0 at random. Under that assumption, the chance of a value this small or smaller is about 16%. As the outcome of a search over 200 columns, it is not unusually small.
+- It is about one sixth of the expected scale (about 0.035) if the lattice points of the flux hit the line V = 0 at random. Under that assumption, the chance of a value this small or smaller is about 16%. As the outcome of a search over 200 columns, it is not unusually small. (The range was chosen after the preview, so the 16% is a guide, not a statistical test.)
 
 **The model and the mechanism are the work of the authors of [1].** They were not involved in this report. Only the reference potential was examined, without corrections. The smallest V is about 1/4,000 of the size of the corrections that [1] estimates for the reference flux, so **it is not known whether the energy with corrections is positive.** 200 is not a number of vacua. The evidence grade is DIAGNOSTIC_ONLY (for diagnosis).
 
 ![Figure 1](figure_7_4/fig_7_4_en.png)
 
-**Figure 1.** Left: one point is one column; the height is the first positive V in that column (primary bundle, logarithmic scale). The red point is the smallest of the 200 columns, the black point the smallest of 7-3, and the yellow band the range of 7-3. Right: the smallest value as columns are added from the center outward, one left and one right at a time (red), and the size to be expected if the hits are random (gray dashed line). The vertical line marks the 22 columns of 7-3.
+**Figure 1.** Left: one point is one column; the height is the first positive V in that column (primary bundle, logarithmic scale). The red point is the smallest of the 200 columns, the black point the smallest of 7-3, and the yellow band the range of 7-3. Right (both axes logarithmic): the smallest value as columns are added from the center outward, one left and one right at a time (red), and the expected scale if the hits are random (gray dashed line). The vertical line marks the 22 columns of 7-3.
 
 ## 1　Question and range
 
@@ -46,18 +46,18 @@ The interval of the smallest point is [0.0061449, 0.0061451] in the primary bund
 
 **Overlap with 7-3.** At the 44 points of the 22 shared columns, the labels of the primary bundle are the same as in 7-3 and the intervals overlap.
 
-**The size expected for random hits.** Where V crosses 0, a step of 8 in g changes V by 4.8 to 41.4, depending on the column (4.8 to 5.9 in the 100 inner columns). If the lattice points hit the line V = 0 at random, the smallest value is on average about 1/Σ(1/s), where s is this change in each column (a guide for many columns). Columns are added from the center, one left and one right at a time.
+**The scale expected for random hits.** Where V crosses 0, a step of 8 in g changes V by 4.8 to 41.4, depending on the column (4.8 to 5.9 in the 100 inner columns). If the lattice points hit the line V = 0 at random, the smallest value is on average about 1/Σ(1/s), where s is this change in each column (a guide for many columns). In detail: assume that the position u = (first positive V)/s is spread uniformly from 0 to 1 and that the columns are independent; then the chance that the smallest value is m or less is 1 − Π(1 − min(1, m/s)). Here s is measured as (first positive V) − (last negative V). The actual columns are fixed by formulas; they are not a lottery. Columns are added from the center, one left and one right at a time.
 
-| Number of columns (from the center) | Smallest found | Expected size |
+| Number of columns (from the center) | Smallest found | Expected scale |
 |---:|---:|---:|
 | 22 (7-3) | 0.103 | 0.25 |
 | 50 | 0.103 | 0.10 |
 | 100 | 0.074 | 0.051 |
 | 200 | 0.0061 | 0.035 |
 
-**"At random" is a rule of thumb.** The left and right columns (n₁ and −n₁) lie on nearly the same curve, and their lattices are only shifted by 4 (half a step). The 200 columns are therefore not independent, and the right count is 100 pairs. For the pairs, the place where the lattice points straddle the line V = 0 is at the border of a visible deviation from uniformity (Kolmogorov–Smirnov distance 0.136, probability 4.6%). Indeed, near n₁ ≈ ±98 on the left of Figure 1, points line up in smooth arcs. There the g at which V = 0 changes from one column to the next by very nearly 476, a multiple of 4, so the lattice points fall in almost the same way in each column. Even so, the expected size above and the chance of 16% do not change when the pairs are taken into account.
+**"At random" is a rule of thumb.** The left and right columns (n₁ and −n₁) lie on nearly the same curve, and their lattices are only shifted by 4 (half a step). The 200 columns are therefore not independent, and the right count is 100 pairs. For the pairs, the place where the lattice points straddle the line V = 0 is at the border of a visible deviation from uniformity (Kolmogorov–Smirnov distance 0.136, probability 4.6%). Indeed, near n₁ ≈ ±98 on the left of Figure 1, points line up in smooth arcs. There the g at which V = 0 changes from one column to the next by very nearly 476, a multiple of 4, so the lattice points fall in almost the same way in each column. Even so, the expected scale above and the chance of 16% do not change when the pairs are taken into account.
 
-This expectation was formed after looking at the 200 columns in floating point. We therefore fixed it first in the public record and then tested it on 103 columns with n₂ = 2, which had not been looked at. In 51 pairs no deviation from uniformity was seen (distance 0.090, probability 77%). The smallest value, 1.18 × 10⁶, is consistent with the expected size, 1.63 × 10⁶ (for n₂ = 2 the internal space is much smaller and V is larger by many orders of magnitude). This test is the audit's floating-point calculation, without interval guarantee.
+This expectation was formed after looking at the 200 columns in floating point. We therefore fixed it first in the public record and then tested it on 103 columns with n₂ = 2, which had not been looked at. In 51 pairs no deviation from uniformity was seen (distance 0.090, probability 77%). The smallest value, 1.18 × 10⁶, is consistent with the expected scale, 1.63 × 10⁶ (for n₂ = 2 the internal space is much smaller and V is larger by many orders of magnitude). This test is the audit's floating-point calculation, without interval guarantee.
 
 ## 3　What this does not show
 
@@ -87,7 +87,7 @@ The design, the request, the seal record, the scripts, the tables of results and
 - Design, audit, sealed answers, comparison, test of the expectation, figure, draft and English version: Claude (Anthropic)
 - Scripts that hand the points to the two bundles, and the calculation: Claude Code (Anthropic, a separate conversation)
 - Primary bundle: Codex (OpenAI); checker bundle: Muse (Meta). Both were made for 7-3
-- Review of the English and Japanese versions: Gemini (Google)
+- Review of the English and Japanese versions: Gemini (Google) and Muse (Meta; the same product as the maker of the checker bundle)
 - Question, policy, rulings and the decision to publish: the author
 
 ## References
