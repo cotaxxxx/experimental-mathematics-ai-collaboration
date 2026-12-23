@@ -1,0 +1,21 @@
+{
+  "caution": "Sparse trial uses longer direct target jumps; estimate includes mean row/edge overhead but not row-load imbalance or verification.",
+  "check_cell_seconds": 19.395783388754353,
+  "counts": {
+    "check": {
+      "N": 660,
+      "P": 2520,
+      "U": 23,
+      "X": 845
+    },
+    "main": {
+      "N": 1925,
+      "P": 967,
+      "X": 1156
+    }
+  },
+  "estimated_production_seconds_20_workers": 226.35944985378302,
+  "main_cell_seconds": 4449.835338195786,
+  "row_anchor_edge_seconds": 36.87160680349916,
+  "wall_seconds": 273.0906865741126
+}

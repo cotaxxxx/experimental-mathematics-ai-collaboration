@@ -1,0 +1,23 @@
+i,zero_lo,zero_hi,fold_lo,fold_hi,reason
+0,78889.291769018748098574,78889.291798821070486270,,,fold not certified: third derivative enclosure unavailable
+1,79060.494324617453329118,79060.494354419775716814,,,fold not certified: third derivative enclosure unavailable
+2,79216.205218749665281308,79216.205248551987669004,,,fold not certified: third derivative enclosure unavailable
+3,79355.955691260687298260,79355.955721063009685957,,,fold not certified: third derivative enclosure unavailable
+4,79479.305760041376124558,79479.305789843698512254,,,fold not certified: third derivative enclosure unavailable
+5,79585.850912927881858571,79585.850942730204246268,,,fold not certified: third derivative enclosure unavailable
+6,79675.228809714598951163,79675.228839516921338860,,,fold not certified: third derivative enclosure unavailable
+7,79747.125752212347701508,79747.125782014670089204,,,fold not certified: third derivative enclosure unavailable
+8,79801.282655750939517780,79801.282685553261905476,,,fold not certified: third derivative enclosure unavailable
+9,79837.500248404961014303,79837.500278207283401999,,,fold not certified: third derivative enclosure unavailable
+10,79855.643238799929292337,79855.643268602251680033,,,fold not certified: third derivative enclosure unavailable
+11,79855.643231105748111264,79855.643260908070498961,,,fold not certified: third derivative enclosure unavailable
+12,79837.500225339748108011,79837.500255142070495707,,,fold not certified: third derivative enclosure unavailable
+13,79801.282617345314115642,79801.282647147636503338,,,fold not certified: third derivative enclosure unavailable
+14,79747.125698521887706915,79747.125728324210094611,,,fold not certified: third derivative enclosure unavailable
+15,79675.228740813226898875,79675.228770615549286572,,,fold not certified: third derivative enclosure unavailable
+16,79585.850828907979212178,79585.850858710301599875,,,fold not certified: third derivative enclosure unavailable
+17,79479.305661007912972237,79479.305690810235359934,,,fold not certified: third derivative enclosure unavailable
+18,79355.955577340994730128,79355.955607143317117825,,,fold not certified: third derivative enclosure unavailable
+19,79216.205090075694025486,79216.205119878016413182,,,fold not certified: third derivative enclosure unavailable
+20,79060.494181334062732346,79060.494211136385120043,,,fold not certified: third derivative enclosure unavailable
+21,78889.291611270194323424,78889.291641072516711120,,,fold not certified: third derivative enclosure unavailable

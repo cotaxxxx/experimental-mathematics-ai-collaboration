@@ -1,0 +1,58 @@
+hashes OK 8
+
+== main
+primary {'N': 1925, 'P': 967, 'X': 1156}
+checker {'N': 1925, 'P': 887, 'U': 80, 'X': 1156}
+U reasons primary {}
+U reasons checker {'KRAWCZYK': 80}
+pairs (primary, checker) {('N', 'N'): 1925, ('P', 'P'): 887, ('P', 'U'): 80, ('X', 'X'): 1156}
+rule 1: P/N conflicts 0 [] | disjoint V intervals 0 [] | sign/interval inconsistencies 0
+rule 3: valley vs X 0 []
+P: at least one 967 both 887
+N: at least one 1925 both 1925
+float key (reference only) vs primary {('N', 'N'): 1925, ('P', 'P'): 967, ('X', 'X'): 1156}
+float key (reference only) vs checker {('N', 'N'): 1925, ('P', 'P'): 887, ('P', 'U'): 80, ('X', 'X'): 1156}
+max |float key - primary midpoint| (0.0075011963829183514, (10, 0))
+
+== check
+primary {'N': 660, 'U': 23, 'P': 2520, 'X': 845}
+checker {'N': 660, 'U': 23, 'P': 2520, 'X': 845}
+U reasons primary {'energy_sign_unproved': 22, 'near_degenerate_stationary': 1}
+U reasons checker {'V_SIGN': 22, 'KRAWCZYK': 1}
+pairs (primary, checker) {('N', 'N'): 660, ('P', 'P'): 2520, ('U', 'U'): 23, ('X', 'X'): 845}
+rule 1: P/N conflicts 0 [] | disjoint V intervals 0 [] | sign/interval inconsistencies 0
+rule 3: valley vs X 0 []
+P: at least one 2520 both 2520
+N: at least one 660 both 660
+key vs primary {('FOLD', 'U'): 1, ('N', 'N'): 660, ('P', 'P'): 2520, ('X', 'X'): 845, ('ZERO', 'U'): 22}
+rule 4: wrong 0 []
+   undecided although the key is P/N/X []
+key vs checker {('FOLD', 'U'): 1, ('N', 'N'): 660, ('P', 'P'): 2520, ('X', 'X'): 845, ('ZERO', 'U'): 22}
+rule 4: wrong 0 []
+   undecided although the key is P/N/X []
+
+== g_zero
+0 78889.291769018748098574 78889.291798821070486270 | 78889.0000000 78889.5000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=79242-79250 max_certified_g=79210
+1 79060.494324617453329118 79060.494354419775716814 | 79060.0000000 79060.7500000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=79414-79422 max_certified_g=79382
+2 79216.205218749665281308 79216.205248551987669004 | 79216.0000000 79216.5000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=79562-79570 max_certified_g=79538
+3 79355.955691260687298260 79355.955721063009685957 | 79355.5000000 79356.2500000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=79702-79710 max_certified_g=79678
+4 79479.305760041376124558 79479.305789843698512254 | 79479.0000000 79479.5000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=79826-79834 max_certified_g=79802
+5 79585.850912927881858571 79585.850942730204246268 | 79585.5000000 79586.0000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=79934-79942 max_certified_g=79902
+6 79675.228809714598951163 79675.228839516921338860 | 79675.0000000 79675.5000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=80018-80026 max_certified_g=79994
+7 79747.125752212347701508 79747.125782014670089204 | 79747.0000000 79747.5000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=80094-80102 max_certified_g=80062
+8 79801.282655750939517780 79801.282685553261905476 | 79801.0000000 79801.5000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=80146-80154 max_certified_g=80114
+9 79837.500248404961014303 79837.500278207283401999 | 79837.0000000 79837.7500000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=80182-80190 max_certified_g=80150
+10 79855.643238799929292337 79855.643268602251680033 | 79855.5000000 79856.0000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=80202-80210 max_certified_g=80170
+11 79855.643231105748111264 79855.643260908070498961 | 79855.5000000 79856.0000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=80198-80206 max_certified_g=80174
+12 79837.500225339748108011 79837.500255142070495707 | 79837.0000000 79837.7500000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=80186-80194 max_certified_g=80154
+13 79801.282617345314115642 79801.282647147636503338 | 79801.0000000 79801.5000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=80150-80158 max_certified_g=80118
+14 79747.125698521887706915 79747.125728324210094611 | 79747.0000000 79747.5000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=80090-80098 max_certified_g=80066
+15 79675.228740813226898875 79675.228770615549286572 | 79675.0000000 79675.5000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=80022-80030 max_certified_g=79990
+16 79585.850828907979212178 79585.850858710301599875 | 79585.5000000 79586.0000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=79930-79938 max_certified_g=79906
+17 79479.305661007912972237 79479.305690810235359934 | 79479.0000000 79479.5000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=79830-79838 max_certified_g=79798
+18 79355.955577340994730128 79355.955607143317117825 | 79355.5000000 79356.2500000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=79706-79714 max_certified_g=79674
+19 79216.205090075694025486 79216.205119878016413182 | 79216.0000000 79216.5000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=79566-79574 max_certified_g=79534
+20 79060.494181334062732346 79060.494211136385120043 | 79060.0000000 79060.7500000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=79410-79418 max_certified_g=79378
+21 78889.291611270194323424 78889.291641072516711120 | 78889.0000000 78889.5000000 | overlap | FOLD_NOT_CERTIFIED approx_fold_bracket=79238-79246 max_certified_g=79214
+
+NO DISAGREEMENT 0

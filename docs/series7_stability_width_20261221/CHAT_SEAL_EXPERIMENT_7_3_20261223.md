@@ -66,3 +66,6 @@
 | production_check_7_3_result.zip（100,354 B） | c3dc82bf37ad3b75d0e32d3e05e9477ca82135f51fb95f386ef9f5a1b13786fc |
 
 突き合わせの台本 `compare_7_3.py` は、この記録と同時に commit した（どちらの本番の判定も、まだ開いていない）。
+
+## 開封（2026-12-23 20:1x）
+突き合わせを行った。控えの本体は `result_7_3/key/`、記録は `result_7_3/RECORD_COMPARE_7_3.md`。
