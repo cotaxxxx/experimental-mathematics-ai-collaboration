@@ -1,0 +1,294 @@
+{
+ "rehearse": false,
+ "package": "geoenclosure-1.1.0.zip",
+ "sha256": "36f9244589fe8f142aa7dab48f05539364b6072b8a6b31335dde5a8252d580f9",
+ "ok": true,
+ "compat_same": true,
+ "missing": [],
+ "jobs": [
+  {
+   "job": "selftest_3.11_stdlib",
+   "ok": true,
+   "exit": 0,
+   "tests": "Ran 106 tests in 0.899s",
+   "seconds": 1.1,
+   "command": [
+    "-m",
+    "geoenclosure.selftest",
+    "--backend",
+    "stdlib"
+   ],
+   "python": "/home/daybreak/.local/bin/python3.11"
+  },
+  {
+   "job": "selftest_3.11_arb",
+   "ok": true,
+   "exit": 0,
+   "tests": "Ran 106 tests in 0.909s",
+   "seconds": 1.1,
+   "command": [
+    "-m",
+    "geoenclosure.selftest",
+    "--backend",
+    "arb"
+   ],
+   "python": "/home/daybreak/GE040_TEST_20261219_FBVw0s/py311-arb/bin/python"
+  },
+  {
+   "job": "selftest_3.13_stdlib",
+   "ok": true,
+   "exit": 0,
+   "tests": "Ran 106 tests in 0.647s",
+   "seconds": 0.8,
+   "command": [
+    "-m",
+    "geoenclosure.selftest",
+    "--backend",
+    "stdlib"
+   ],
+   "python": "/home/daybreak/.local/bin/python3.13"
+  },
+  {
+   "job": "selftest_3.13_arb",
+   "ok": true,
+   "exit": 0,
+   "tests": "Ran 106 tests in 0.963s",
+   "seconds": 1.2,
+   "command": [
+    "-m",
+    "geoenclosure.selftest",
+    "--backend",
+    "arb"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "fuzz110_stdlib_1",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 2.7,
+   "command": [
+    "fuzz_ge_1_1_0.py",
+    "stdlib",
+    "1",
+    "2000"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "fuzz060_stdlib_1",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 4.0,
+   "command": [
+    "fuzz_ge_0_6_0_cover.py",
+    "stdlib",
+    "1",
+    "300",
+    "fuzz060_out"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "fuzz050_stdlib_1",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 3.7,
+   "command": [
+    "fuzz_ge_0_5_0.py",
+    "stdlib",
+    "1",
+    "2000",
+    "fuzz050_out"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "fuzz110_stdlib_2",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 2.6,
+   "command": [
+    "fuzz_ge_1_1_0.py",
+    "stdlib",
+    "2",
+    "2000"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "fuzz060_stdlib_2",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 3.5,
+   "command": [
+    "fuzz_ge_0_6_0_cover.py",
+    "stdlib",
+    "2",
+    "300",
+    "fuzz060_out"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "fuzz050_stdlib_2",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 3.8,
+   "command": [
+    "fuzz_ge_0_5_0.py",
+    "stdlib",
+    "2",
+    "2000",
+    "fuzz050_out"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "fuzz110_arb_1",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 3.4,
+   "command": [
+    "fuzz_ge_1_1_0.py",
+    "arb",
+    "1",
+    "2000"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "fuzz060_arb_1",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 5.0,
+   "command": [
+    "fuzz_ge_0_6_0_cover.py",
+    "arb",
+    "1",
+    "300",
+    "fuzz060_out"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "fuzz050_arb_1",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 3.8,
+   "command": [
+    "fuzz_ge_0_5_0.py",
+    "arb",
+    "1",
+    "2000",
+    "fuzz050_out"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "fuzz110_arb_2",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 3.3,
+   "command": [
+    "fuzz_ge_1_1_0.py",
+    "arb",
+    "2",
+    "2000"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "fuzz060_arb_2",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 4.2,
+   "command": [
+    "fuzz_ge_0_6_0_cover.py",
+    "arb",
+    "2",
+    "300",
+    "fuzz060_out"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "fuzz050_arb_2",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 3.6,
+   "command": [
+    "fuzz_ge_0_5_0.py",
+    "arb",
+    "2",
+    "2000",
+    "fuzz050_out"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "guide_examples",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 0.3,
+   "command": [
+    "run_guide_examples.py",
+    "guide.md",
+    "guide_out"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "check_all",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 0.4,
+   "command": [
+    "-m",
+    "geoenclosure.check",
+    "old_ledgers/6-5/001"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "compat_060",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 10.5,
+   "command": [
+    "compat_ge_0_5_0.py",
+    "compat_060.json",
+    "old_ledgers"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  },
+  {
+   "job": "compat_110",
+   "ok": true,
+   "exit": 0,
+   "tests": "",
+   "seconds": 10.5,
+   "command": [
+    "compat_ge_0_5_0.py",
+    "compat_110.json",
+    "old_ledgers"
+   ],
+   "python": "/home/daybreak/basepoint-geometry-c6a45866/.venv/bin/python"
+  }
+ ]
+}

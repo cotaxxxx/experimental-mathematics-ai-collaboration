@@ -1,0 +1,20 @@
+{
+ "backend": "arb",
+ "seed": 2,
+ "trials": 2000,
+ "counts": {
+  "decimal": 2000,
+  "definite": 5710,
+  "not shown": 3293,
+  "samples": 29004,
+  "shown": 2417,
+  "shown plain": 587,
+  "shown random S": 390,
+  "shown suggest": 1440,
+  "significant": 2000
+ },
+ "errors": 0,
+ "examples": []
+}
+NONTRIVIAL True
+TOTAL VIOLATIONS+ERRORS 0

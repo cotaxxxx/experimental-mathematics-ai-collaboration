@@ -1,0 +1,2273 @@
+{
+ "dirs": 67,
+ "ledgers": {
+  "old_ledgers/6-5/001": {
+   "replay": {
+    "INTERVAL_MATCH": 619,
+    "STATE_MATCH": 11757
+   },
+   "structure": {
+    "budget": 4000,
+    "calls": 475,
+    "sha256": "4e44f00f7c52039e585c5a712469ed4a7d01bef6885781d4d38f93c246411c47",
+    "tiling": [
+     238,
+     237,
+     "2"
+    ],
+    "totals": [
+     [
+      15,
+      "17/4096"
+     ],
+     [
+      161,
+      "509/256"
+     ],
+     [
+      62,
+      "31/4096"
+     ],
+     [
+      238,
+      "2"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/6-5/002": {
+   "replay": {
+    "INTERVAL_MATCH": 464,
+    "STATE_MATCH": 11340
+   },
+   "structure": {
+    "budget": 4000,
+    "calls": 453,
+    "sha256": "38c722bc6bcc7660034c3cc5583acc05f37d9261c417f188ea669c3bea2a4ab8",
+    "tiling": [
+     227,
+     226,
+     "2"
+    ],
+    "totals": [
+     [
+      21,
+      "51/8192"
+     ],
+     [
+      161,
+      "509/256"
+     ],
+     [
+      45,
+      "45/8192"
+     ],
+     [
+      227,
+      "2"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/6-6/003": {
+   "replay": {
+    "INTERVAL_MATCH": 77,
+    "STATE_MATCH": 2548
+   },
+   "structure": {
+    "budget": 8191,
+    "calls": 349,
+    "sha256": "f2f34fef5c89c6b78a86ff0016338bb229d5cae1576395219ebeea6fc8aad649",
+    "tiling": [
+     175,
+     174,
+     "64/5"
+    ],
+    "totals": [
+     [
+      14,
+      "7/160"
+     ],
+     [
+      151,
+      "509/40"
+     ],
+     [
+      10,
+      "1/32"
+     ],
+     [
+      175,
+      "64/5"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/6-6/004": {
+   "replay": {
+    "INTERVAL_MATCH": 33,
+    "STATE_MATCH": 6792
+   },
+   "structure": {
+    "budget": 8191,
+    "calls": 349,
+    "sha256": "ab6ac78b39e008ee322c3c2871380765b85d20f9681e640dd314af89a1b67f8e",
+    "tiling": [
+     175,
+     174,
+     "64/5"
+    ],
+    "totals": [
+     [
+      16,
+      "1/20"
+     ],
+     [
+      151,
+      "509/40"
+     ],
+     [
+      8,
+      "1/40"
+     ],
+     [
+      175,
+      "64/5"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-1/005": {
+   "replay": {
+    "INTERVAL_MATCH": 651,
+    "STATE_MATCH": 4574
+   },
+   "structure": {
+    "budget": 32767,
+    "calls": 417,
+    "sha256": "32dca87d7bfd5fdcb47b8ff385a082ced16e491d255310d66e86509ef4951010",
+    "tiling": [
+     209,
+     208,
+     "64/5"
+    ],
+    "totals": [
+     [
+      26,
+      "19/320"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      183,
+      "4077/320"
+     ],
+     [
+      209,
+      "64/5"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-1/006": {
+   "replay": {
+    "INTERVAL_MATCH": 420,
+    "STATE_MATCH": 5355
+   },
+   "structure": {
+    "budget": 32767,
+    "calls": 461,
+    "sha256": "26762684829d96865776c55e705565e41b77b1601e9d54de272ed3553e049aa3",
+    "tiling": [
+     231,
+     230,
+     "64/5"
+    ],
+    "totals": [
+     [
+      14,
+      "21/640"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      217,
+      "8171/640"
+     ],
+     [
+      231,
+      "64/5"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/007": {
+   "replay": {
+    "INTERVAL_MATCH": 1,
+    "STATE_MATCH": 7
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "d32ce66e66f4fe0480243bec5779c0d2649145b065a53382942f52bbaa304992",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/008": {
+   "replay": {
+    "INTERVAL_MATCH": 4,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "a21ecfe1adb77884e09397ff4fb7dadc15ddcfbe7e3ccb0fbe2f07c6734e7156",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/009": {
+   "replay": {
+    "INTERVAL_MATCH": 4,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "1dc6222d2ba7effbd31c9475fbd149d19e70617bf0fe4bf71155f9d37fb45779",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/010": {
+   "replay": {
+    "INTERVAL_MATCH": 1,
+    "STATE_MATCH": 7
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "34662d911a150bc9b7438ffe986d1a9e8c05d166863e1d05930fb5cb47cb891f",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/011": {
+   "replay": {
+    "INTERVAL_MATCH": 1,
+    "STATE_MATCH": 7
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "e1d2be1f5da46228176090a190bd9368adf1a711abee689e90b8d078d11971ca",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/012": {
+   "replay": {
+    "INTERVAL_MATCH": 1,
+    "STATE_MATCH": 7
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "d43c9d6d4d3ea27d6bb689ce18da67e309796db0225509c8832d5442d1206e19",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/013": {
+   "replay": {
+    "INTERVAL_MATCH": 4,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "92ba4d7d5f8dadeed5ade75584d099241641d3cf7daa88fcc1194bc14cf05791",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/014": {
+   "replay": {
+    "INTERVAL_MATCH": 4,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "1896fc2b17e8e1f53ef6bb8f72850beff1c2353bcbdf01826e7085b52029ce39",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/015": {
+   "replay": {
+    "INTERVAL_MATCH": 10,
+    "STATE_MATCH": 6
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 3,
+    "sha256": "8761fedd85197a040897cba39e89663c48bbf859192fd3f72dd392340fe09da6",
+    "tiling": [
+     2,
+     1,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      2,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      2,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/016": {
+   "replay": {
+    "INTERVAL_MATCH": 4,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "ee3b46842d00b02a6b9c6936218dc1a44f9ab9235e714518ede4229860943b07",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/017": {
+   "replay": {
+    "INTERVAL_MATCH": 4,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "eb05b4ada9f1d94b91a61b809d8ceb1cceadf0be5e5c3bdbe8b518f85af6e034",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/018": {
+   "replay": {
+    "INTERVAL_MATCH": 4,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "c04d90e607bf805fe67d2269bb422d6e000b3b5b121a0f57278ce423ffbf438f",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/019": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "e40bfc97f9fba248d920ea237bdee93c9326e44194a01d39207c4e93ce4819b8",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/020": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "739d2338071b8982b8e75ccb59567821a173975f675cb06b8c54d1e0d7c63740",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/021": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "4d12a9e9e3a19eb54a3909dc7f7ccd04f3b9db7bcf716872b63a5a59bb293ae0",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/022": {
+   "replay": {
+    "INTERVAL_MATCH": 4,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "6efdf54788a52679e644516bd4a104081e35fa1c19d11dd94caf442cc0918c9b",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/023": {
+   "replay": {
+    "INTERVAL_MATCH": 63,
+    "STATE_MATCH": 57
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 29,
+    "sha256": "ac391dd6d88e85990d158ca4c3853f4e04990a14dfd80223f839d16364b278d3",
+    "tiling": [
+     15,
+     14,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      12,
+      "431/1048576"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      3,
+      "81/1048576"
+     ],
+     [
+      15,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/024": {
+   "replay": {
+    "INTERVAL_MATCH": 30,
+    "STATE_MATCH": 50
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 19,
+    "sha256": "370d99361cb478871f3358d76357337d653c31a58a5ffe9dc48e7ab33b610f7c",
+    "tiling": [
+     10,
+     9,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      5,
+      "341/1048576"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      5,
+      "171/1048576"
+     ],
+     [
+      10,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/025": {
+   "replay": {
+    "INTERVAL_MATCH": 10,
+    "STATE_MATCH": 6
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 3,
+    "sha256": "c7c2edbc659636f2e7bbbf20a21baa29a43f6187afcdb3d14d4a7988277289af",
+    "tiling": [
+     2,
+     1,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      2,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      2,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/026": {
+   "replay": {
+    "INTERVAL_MATCH": 89,
+    "STATE_MATCH": 79
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 41,
+    "sha256": "c00885613297b9ef5204d9096908e0f5c846c2f25c64445a216098f45f8c3156",
+    "tiling": [
+     21,
+     20,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      17,
+      "427/1048576"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      4,
+      "85/1048576"
+     ],
+     [
+      21,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/027": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "4076126583639af4e9699e56fc59b08aa4779f7e8c9c7803b1b0e4e7446db116",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/028": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "09da228178d4d0d5b5e0cd86b74b87348659f328608f17834c29a039f749a3d3",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/029": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "e124960d20ebde649607b78f0d86e93bfe6d0ec3f029bb8e1bf87d54fde3f4de",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/030": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "e43fba983335ae67d9047ae026548b89a6d606b8df7e5b806b6d63c6cab266f2",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/031": {
+   "replay": {
+    "INTERVAL_MATCH": 1,
+    "STATE_MATCH": 7
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "89a633641671f2d79c2887cd48c619d1dcaa7bcfa8addc56eec7817663c53183",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/032": {
+   "replay": {
+    "INTERVAL_MATCH": 4,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "f7fc2258f7aa5f7683966dcc0043c86006108755f85c8d70314887c7860563eb",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/033": {
+   "replay": {
+    "INTERVAL_MATCH": 20,
+    "STATE_MATCH": 20
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 9,
+    "sha256": "d8b41e37b51a4561d91ee0bb43a235078dbe4f4da45b611d4545e633e2e8b4a9",
+    "tiling": [
+     5,
+     4,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      5,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      5,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/034": {
+   "replay": {
+    "INTERVAL_MATCH": 1,
+    "STATE_MATCH": 7
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "0380316ec60c835675d12bd9e08e950ca359b76bc9376f26eb75b7bed187415d",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/035": {
+   "replay": {
+    "INTERVAL_MATCH": 1,
+    "STATE_MATCH": 7
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "0fa4242448f3576a20174cc9a3077afe5378f6db5156de00e5b7478ea8c8df7e",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/036": {
+   "replay": {
+    "INTERVAL_MATCH": 1,
+    "STATE_MATCH": 7
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "9c0af87dd0974cc19cfbcf99147a791d7da4df358d9503f10e916ca9ba8c6711",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/037": {
+   "replay": {
+    "INTERVAL_MATCH": 56,
+    "STATE_MATCH": 72
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 31,
+    "sha256": "2447c27cb60b874298af04b015cf9016ac2c5af7452f1d6351798803b5afeaef",
+    "tiling": [
+     16,
+     15,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      10,
+      "29/1048576"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      6,
+      "483/1048576"
+     ],
+     [
+      16,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/038": {
+   "replay": {
+    "INTERVAL_MATCH": 4,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "ed05d1931ce07eb268ff05a620f71e873bcaff232b99308ca4fcc32287f45f7d",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/039": {
+   "replay": {
+    "INTERVAL_MATCH": 18,
+    "STATE_MATCH": 62
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 19,
+    "sha256": "84e904d26c5761a062f549f426fbc945038906c9b7fd5b36f28c7715dce88b83",
+    "tiling": [
+     10,
+     9,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      2,
+      "17/1048576"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      8,
+      "495/1048576"
+     ],
+     [
+      10,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/040": {
+   "replay": {
+    "INTERVAL_MATCH": 22,
+    "STATE_MATCH": 58
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 19,
+    "sha256": "bc6a0ba6302923b25dd6207e2141aaff4049ce90e6fc34b6896a79538a5e0c8b",
+    "tiling": [
+     10,
+     9,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      3,
+      "69/524288"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      7,
+      "187/524288"
+     ],
+     [
+      10,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/041": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "04147d15eb98f62c1deda18f17bf7136cd99d679e932d9326510c21ce0c77ab6",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/042": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "0b9771c3effe6a057974dbdfde1f16029c588d5da58d46a9f1b4b97db865e1a3",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/043": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "56db84845ab4f5637571ebaf0529f9b9f130d2a798875df8f14904d653752534",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/044": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "402492022c0848190afb765ad79e8527c1aa246e86f48db61481c41283f5c1b0",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/045": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "1c53e414acbebe3ae4823244e56fb1bd7ee1515da379319f7f30ee22405b3943",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/046": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "707a9a780dfff3f95ace13ce18a2a0c4b3608ba751c00671ef5cd9f7d9720129",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/047": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "bf477d1a8eb8927e049456617f5077918560701201fc6de1bd8945c6407e3ee8",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/048": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "4152d67bdbb50f36d95652d40968bd7f39766c21d3e8730776e259a23a45f4c9",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/049": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "3bc17960ad91383b394f5cf7fb094d83d0f7360fcc106616f6ee2045508a821a",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/050": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "afe602cd406a3e98f1951672f24e9424b80ee7dde0e5eefebddfd5767c72462c",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/051": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "2abb4db3723d591282182caee22465f38f34b38e273af8fbf76954bbcd659b59",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/052": {
+   "replay": {
+    "INTERVAL_MATCH": 22,
+    "STATE_MATCH": 58
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 19,
+    "sha256": "898478239de6030ab77841f28177b33d8d9b72c5192d5744db58accbe78a874a",
+    "tiling": [
+     10,
+     9,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      3,
+      "69/1048576"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      7,
+      "443/1048576"
+     ],
+     [
+      10,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/053": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "33916fb29cb8ec4fca57426f1254d10776389083f409923461105b4e8331c57b",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-2/054": {
+   "replay": {
+    "INTERVAL_MATCH": 5,
+    "STATE_MATCH": 3
+   },
+   "structure": {
+    "budget": 47,
+    "calls": 1,
+    "sha256": "78c16aac4af61b7945ed16b9fce8744091a8a4cdcc0db1efe4c1758fb83983e3",
+    "tiling": [
+     1,
+     0,
+     "1/2048"
+    ],
+    "totals": [
+     [
+      1,
+      "1/2048"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1/2048"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/055": {
+   "replay": {
+    "INTERVAL_MATCH": 5
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "c9dc293b3ca88bf6e867206011bde32fadcf7ac4c148697dded22716b4cd8188",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      1,
+      "1"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/056": {
+   "replay": {
+    "INTERVAL_MATCH": 5
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "98be44fb051cdd44a94e602217a08be10fdde6bf4d7c96a388da1df38ef6166c",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/057": {
+   "replay": {
+    "INTERVAL_MATCH": 5
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "8e119f56d39262cb544db1a6273922d4d2fb78fde8cb915d595911f442210c1c",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      1,
+      "1"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/058": {
+   "replay": {
+    "INTERVAL_MATCH": 5
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "72445c04bbcbb18a935898605b258cc838ee86b9a72202b4a9825c6038d92879",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      1,
+      "1"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/059": {
+   "replay": {
+    "INTERVAL_MATCH": 5
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "a1ea0b351d603d5c9e444d8b95c63470c0b2d4676f60f1c5dbf6ed28515dc726",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      1,
+      "1"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/060": {
+   "replay": {
+    "INTERVAL_MATCH": 1,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "7c36e376ae00f2c2ebebaec0df3615f618f57f80b616118cf7cb739a24863257",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/061": {
+   "replay": {
+    "INTERVAL_MATCH": 1,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "31920a38e6a8b468170c9d800f1fa956dafba1d0d7eac17b21f237a8be56d667",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/062": {
+   "replay": {
+    "INTERVAL_MATCH": 5
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "018f340d4acbe8bdb0a957d6d2bc2c059012b0a505656ae3ce6782982e54f825",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      1,
+      "1"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/063": {
+   "replay": {
+    "INTERVAL_MATCH": 5
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "b665580117970cd43ba9a93a96c4c177ab120ab39127cafb1955ed18565918e3",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      1,
+      "1"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/064": {
+   "replay": {
+    "INTERVAL_MATCH": 5
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "2eafbb07eb6e4ed7f86ac3a00ba19fa1aa76653e49bb72889f24b44e3710aeda",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      1,
+      "1"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/065": {
+   "replay": {
+    "INTERVAL_MATCH": 5
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "7d7ffa923ef46b7f64af9e92e734c5ac23f774c8001372b282ad2be44ce71d5b",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      1,
+      "1"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/066": {
+   "replay": {
+    "INTERVAL_MATCH": 5
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "bec8cea22d91c39666fa0200f792aff6637ab141935ab2a52d28b62d128fd63a",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      1,
+      "1"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  },
+  "old_ledgers/7-3/067": {
+   "replay": {
+    "INTERVAL_MATCH": 1,
+    "STATE_MATCH": 4
+   },
+   "structure": {
+    "budget": 1,
+    "calls": 1,
+    "sha256": "402c55cd36ef26b66e90e260c63f16c9e1a4581336b0c3cc98809f474ebd6b49",
+    "tiling": [
+     1,
+     0,
+     "1"
+    ],
+    "totals": [
+     [
+      0,
+      "0"
+     ],
+     [
+      0,
+      "0"
+     ],
+     [
+      1,
+      "1"
+     ],
+     [
+      1,
+      "1"
+     ]
+    ]
+   }
+  }
+ }
+}
