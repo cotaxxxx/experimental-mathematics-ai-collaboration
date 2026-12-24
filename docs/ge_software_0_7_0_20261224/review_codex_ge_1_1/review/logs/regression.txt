@@ -1,0 +1,5 @@
+check_matrix OK
+check_coarsen OK
+check_expr OK
+check_cli OK
+check_pieces OK

@@ -1,0 +1,3 @@
+3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+matrix {'matrix vertex evaluations': 38391, 'matrix tests': 1127, 'identity': 308, 'shown': 359, 'rational': 308, 'singular': 308, 'not shown': 768, 'all vertices PD, not shown': 459, 'suggest': 203, 'identity size limits': 4, 'shape or symmetry rejection': 3}
+all {'matrix vertex evaluations': 38391, 'matrix tests': 1127, 'identity': 308, 'shown': 359, 'rational': 308, 'singular': 308, 'not shown': 768, 'all vertices PD, not shown': 459, 'suggest': 203, 'identity size limits': 4, 'shape or symmetry rejection': 3, 'significant pairs + coarsen(point)': 10174, 'decimal pairs + decimals(point)': 270, 'two-endpoint tests': 1200}

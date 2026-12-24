@@ -1,0 +1,67 @@
+case ('example.py',) exit 0
+-1 2
+CONTAINS_ZERO
+('1.414213', '1.414214')
+case ('example.py',) exit 0
+主張 6 除外 0 未決 2
+未決の割合 1/8
+stderr example.py:29: LedgerWarning: rules that refer to no witness and no cover: DECIDED roots=2 (check.verify reports their leaves as ruled_without_witness)
+  summary = cover.run(header, classify, out="result")
+case ('example.py',) exit 0
+True 3
+case ('example.py',) exit 0
+False
+True
+case ('-m', 'geoenclosure.check', 'result') exit 0
+geoenclosure.check 1.1.0
+ledger: geoenclosure/0.4, written by package 1.1.0, backend stdlib, 128 bits
+ledger_sha256: 9b06c2470aafec114d6cecfa6f2f5acc021127d6a1743fece36f9497b4b1f591
+leaves: 8 = claimed 6 + excluded 0 + undecided 2
+replayed: 8 leaves; 0 were never evaluated in the run
+claimed leaves with a rule: 0 referring to a witness or a count, 6 not; without a rule: 0
+covers recomputed: 0
+PASS
+DIAGNOSTIC_ONLY: the ledger agrees with its own records. This is not a mathematical proof.
+case ('-m', 'geoenclosure.check', 'result', '--leaves', 'none') exit 0
+geoenclosure.check 1.1.0
+ledger: geoenclosure/0.4, written by package 1.1.0, backend stdlib, 128 bits
+ledger_sha256: 9b06c2470aafec114d6cecfa6f2f5acc021127d6a1743fece36f9497b4b1f591
+leaves: 8 = claimed 6 + excluded 0 + undecided 2
+replayed: none (structure and accounting only; use --leaves all to replay)
+claimed leaves with a rule: 0 referring to a witness or a count, 6 not; without a rule: 0
+covers recomputed: 0
+PASS (nothing was replayed)
+DIAGNOSTIC_ONLY: the ledger agrees with its own records. This is not a mathematical proof.
+case ('-m', 'geoenclosure.check', 'result', '--backend', 'arb') exit 1
+stderr FAIL ledger.jsonl line 1: requested backend differs from ledger
+case ('-m', 'geoenclosure.check', 'result', '--leaves', 'other') exit 2
+stderr usage: python -m geoenclosure.check [-h] [--leaves {all,none}]
+                                    [--backend {arb,stdlib}]
+                                    OUT
+python -m geoenclosure.check: error: argument --leaves: invalid choice: 'other' (choose from all, none)
+case ('-m', 'geoenclosure.check', 'missing') exit 1
+stderr FAIL [Errno 2] No such file or directory: 'missing/ledger.jsonl'
+case ('-m', 'geoenclosure.check', '/workspace/scratch/GE_1_1_review/checked/ge_review_UM5o0t0Z/isolated/r312/big_1.1.0') exit 1
+geoenclosure.check 1.1.0
+stderr Traceback (most recent call last):
+  File "[base]/review/offline.py", line 58, in <module>
+    runpy.run_module(sys.argv[0], run_name="__main__", alter_sys=True)
+  File "<frozen runpy>", line 226, in run_module
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "[base]/geoenclosure-1.1.0.zip/geoenclosure/check.py", line 288, in <module>
+  File "[base]/geoenclosure-1.1.0.zip/geoenclosure/check.py", line 269, in main
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+traceback seen for precision integer True
+case ('/workspace/scratch/GE_1_1_review/checked/ge_review_UM5o0t0Z/fuzz_ge_1_1_0.py', 'stdlib', '20261224', '0') exit 0
+{
+ "backend": "stdlib",
+ "seed": 20261224,
+ "trials": 0,
+ "counts": {},
+ "errors": 0,
+ "examples": []
+}
+NONTRIVIAL False
+TOTAL VIOLATIONS+ERRORS 0
+no trials returns 0

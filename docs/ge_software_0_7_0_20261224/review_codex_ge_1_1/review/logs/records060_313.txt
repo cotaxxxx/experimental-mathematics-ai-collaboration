@@ -1,0 +1,10 @@
+version 0.6.0 Python 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+format 3 leaves 4 digest 71bbe3803965e53efe4daf17bc3506f52127feb0496138a4fe12afc9093b4e22
+format 4 leaves 4 digest 9915cadc5431a37b36f27319840713923f5009229142abf7af971b018e0b5a16
+format 5 leaves 1 digest 8ddd889c500cfbe0486c16698e3863836af58eaf1c3f11c30ebd042033cecbcf
+cover none None covered 0
+cover empty [None] covered 1
+cover one [[['SIGN', '1', '2', 'POS']]] covered 1
+cover two [[['SIGN', '1', '2', 'POS']], [['SIGN', '1', '2', 'POS']]] covered 1
+required missing cover correctly rejected rule for NO_SOLUTION -: no cover for scan 0
+huge precision verified 4

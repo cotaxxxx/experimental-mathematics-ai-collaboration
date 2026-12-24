@@ -1,0 +1,22 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+binary operator checks 56
+Expr ('mul', ('add', ('axis', 0), ['q', '1']), ('q', '3')) -> ('mul', ('add', ('axis', 0), ['q', '9']), ('q', '3'))
+Problem frozen earlier: (('mul', ('add', ('axis', 0), ('q', '1')), ('q', '3')),)
+Problem made later: (('mul', ('add', ('axis', 0), ('q', '9')), ('q', '3')),)
+hash TypeError("unhashable type: 'list'")
+decimal False ValueError direction: expected "down" or "up"
+decimal 1.5 ValueError direction: expected "down" or "up"
+decimal None ValueError direction: expected "down" or "up"
+decimal 'LEFT' ValueError direction: expected "down" or "up"
+significant False ValueError direction: expected "down" or "up"
+significant 1.5 ValueError direction: expected "down" or "up"
+significant None ValueError direction: expected "down" or "up"
+significant 'LEFT' ValueError direction: expected "down" or "up"
+legacy exact huge Fraction: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+decimal huge Fraction OK 5003
+NumPy 2.3.5
+component types <class 'numpy.int64'> <class 'numpy.int64'>
+rng 4611686018427387904 1/2 builder accepted ('range', '4611686018427387904', '1/2')
+Problem rejected ValueError('reversed probe range')
+rng 1/2 4611686018427387904 builder rejected ValueError('reversed range')
+fixed-width controls q, point, matrix, decimal, significant OK

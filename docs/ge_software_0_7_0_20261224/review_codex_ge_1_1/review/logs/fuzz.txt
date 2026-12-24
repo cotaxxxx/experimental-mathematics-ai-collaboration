@@ -1,0 +1,20 @@
+{
+ "backend": "stdlib",
+ "seed": 20261224,
+ "trials": 4000,
+ "counts": {
+  "decimal": 4000,
+  "definite": 11394,
+  "not shown": 6702,
+  "samples": 56304,
+  "shown": 4692,
+  "shown plain": 1140,
+  "shown random S": 720,
+  "shown suggest": 2832,
+  "significant": 4000
+ },
+ "errors": 0,
+ "examples": []
+}
+NONTRIVIAL True
+TOTAL VIOLATIONS+ERRORS 0

@@ -1,0 +1,18 @@
+1 group sign suite: hit fuzz: hit failures: test_definite_110
+2 strict positive suite: hit fuzz: hit failures: test_definite_110
+extra check for mutant 3 detected by ['File "review/regression.py", line 22, in check_matrix']
+3 drop later columns suite: miss fuzz: hit failures: 
+4 break downward rounding suite: hit fuzz: hit failures: test_decimal_110,test_significant_110
+extra check for mutant 5 detected by ['File "review/regression.py", line 26, in check_coarsen']
+5 no coarsening of positive point suite: miss fuzz: miss failures: 
+6 swap decimals endpoints suite: hit fuzz: miss failures: test_decimal_110
+7 ignore all suite: hit fuzz: NA failures: test_check_command_110,test_verify_all_110,test_verify_all_finds_a_late_change_110,test_verify_all_formats_110
+extra check for mutant 8 detected by ['File "review/regression.py", line 55, in check_pieces']
+8 omit replay of covers suite: miss fuzz: NA failures: 
+extra check for mutant 9 detected by ['File "review/regression.py", line 35, in check_cli']
+9 skip CLI backend suite: miss fuzz: NA failures: 
+10 reverse division suite: hit fuzz: NA failures: test_expr_trees_110
+extra check for mutant 11 detected by ['File "review/regression.py", line 30, in check_expr']
+11 reverse multiplication suite: miss fuzz: NA failures: 
+12 loose range check suite: hit fuzz: NA failures: test_expr_rejects_110
+{'hit': 7, 'fuzz_hit': 4, 'miss': 5, 'fuzz_miss': 2}

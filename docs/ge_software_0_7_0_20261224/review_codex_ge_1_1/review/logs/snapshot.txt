@@ -1,0 +1,24 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+OK 61d54ac75a43e1640077889920b4055d0a47874bfb98c49333770ed5d0cc77b6 GeoEnclosure_software_1.1_Guide_JA.md
+OK 8c30e3f795c225d2941b2e487f6bfcfc8057de1c5cd631dd540cee0707ca0699 GeoEnclosure_software_1.1_Specification_JA.md
+OK 565e26273144b6eafb74fc494a4296c87bea067a79b5b7f8b1e9f9ee2a7601b0 REQUEST_CODEX_GE_1_1_REVIEW_20261224.md
+OK 9037ddd739a4a5a87ac72521a5077226786d673739e37a2135caf3cad10953e6 SPEC_GE_0_7_0_20261224.md
+OK 8fedb1f356a19a67fa1207c3596ee88b74b697ac31818a88d1ef6e778194e1f6 fuzz_ge_1_1_0.py
+OK b6ec8fe10672c962af8aa1131cbd7de2f325cc18704153582f3c3e8829827c0a geoenclosure-0.6.0.zip
+OK d566604c699db289ba810c851de346752f3e7c53cae95863d3242cdd83378313 geoenclosure-1.1.0-vs-0.6.0.diff
+OK 36f9244589fe8f142aa7dab48f05539364b6072b8a6b31335dde5a8252d580f9 geoenclosure-1.1.0.zip
+old 38 new 41 same 29
+changed API.md
+changed CHANGELOG.md
+changed LEDGER_FORMAT.md
+changed README.md
+changed geoenclosure/__init__.py
+changed geoenclosure/check.py
+changed geoenclosure/enclose.py
+added geoenclosure/expr.py
+added geoenclosure/matrix.py
+changed geoenclosure/selftest.py
+added prereg/v110_selftests.jsonl
+changed pyproject.toml
+prereg versions OK
+diff hunks identical ignoring filenames and timestamps
