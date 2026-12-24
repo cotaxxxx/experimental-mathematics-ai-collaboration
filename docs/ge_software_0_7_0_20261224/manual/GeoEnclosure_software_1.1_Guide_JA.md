@@ -209,7 +209,7 @@ True
 
 ## 9　AI に使わせるとき
 
-AI に zip を渡し、次のように頼む。
+きちんと頼むときは、**依頼書のひな型**（`GeoEnclosure_software_1.1_AI_Request_Forms_JA.md`）を使う。設計の相談、計算の依頼、独立の検算の三つがある。ちょっと試すだけなら、AI に zip を渡し、次のように頼む。
 
 > 添付の GeoEnclosure の zip にある README.md、API.md、LEDGER_FORMAT.md を先に読んでください。
 > 計算の前に、問い、測る量、範囲、除外、境目、上限を書いて見せてください。私が承認してから流してください。
