@@ -1,0 +1,63 @@
+python 3.12.14 linux
+guide 0765537654f22499bad575f0bc5d2d072b60c964c812dd4677652f6ede3f95d2
+package 36f9244589fe8f142aa7dab48f05539364b6072b8a6b31335dde5a8252d580f9
+self-test 106, FAILURES 0
+example 1 stdout OK
+-1 2
+CONTAINS_ZERO
+('1.414213', '1.414214')
+example 2 stdout OK
+主張 6 除外 0 未決 2
+未決の割合 1/8
+<string>:29: LedgerWarning: rules that refer to no witness and no cover: DECIDED roots=2 (check.verify reports their leaves as ruled_without_witness)
+example 3 stdout OK
+True 3
+example 4 stdout OK
+False
+True
+check result -> 0
+geoenclosure.check 1.1.0
+ledger: geoenclosure/0.4, written by package 1.1.0, backend stdlib, 128 bits
+ledger_sha256: 9b06c2470aafec114d6cecfa6f2f5acc021127d6a1743fece36f9497b4b1f591
+leaves: 8 = claimed 6 + excluded 0 + undecided 2
+replayed: 8 leaves; 0 were never evaluated in the run
+claimed leaves with a rule: 0 referring to a witness or a count, 6 not; without a rule: 0
+covers recomputed: 0
+PASS
+DIAGNOSTIC_ONLY: the ledger agrees with its own records. This is not a mathematical proof.
+check result --leaves all --backend stdlib -> 0
+guide vs earlier ZIP [('claimed leaves with a recomputed cover: 0', 'covers recomputed: 0')]
+check -> 2
+python -m geoenclosure.check: error: the following arguments are required: OUT
+check result/ledger.jsonl -> 1
+FAIL [Errno 20] Not a directory: 'result/ledger.jsonl/ledger.jsonl'
+check result --leaves all --backend arb -> 1
+FAIL ledger.jsonl line 1: requested backend differs from ledger
+reusing result FileExistsError: [Errno 17] File exists: '[tmp]/result'
+sign -1 0 CONTAINS_ZERO
+sign 0 1 CONTAINS_ZERO
+sign 0 0 EXACT_ZERO
+rounded -1/3 ('-0.34', '-0.33')
+x*(x+1/2) 0 1 complete False reason SIGN windows 0
+x*(x+1/2) -1 1 complete True reason None windows 2
+first line incl LF matches planned header True
+other-precision matches 128-bit plan False
+check other-precision --leaves all --backend stdlib -> 0
+64-bit run passed independently of 128-bit plan
+cell 0 1 D -4 -3 label 0
+cell 1 3/2 D -3 -7/4 label 0
+cell 3/2 7/4 D -7/4 -15/16 label 0
+cell 7/4 2 D -15/16 0 label U
+cell 2 9/4 D 0 17/16 label U
+cell 9/4 5/2 D 17/16 9/4 label 2
+cell 5/2 3 D 9/4 5 label 2
+cell 3 4 D 5 12 label 2
+comparison by length, no exclusions; 32 subintervals
+agree 28 7/8
+disagree 0 0
+B-only-U 2 1/16
+C-only-U 0 0
+both-U 2 1/16
+B at 7/4 (two adjacent closed cells) ['0', 'U']
+B at 2 (two adjacent closed cells) ['U', 'U']
+All observations reproduced on the earlier ZIP.
