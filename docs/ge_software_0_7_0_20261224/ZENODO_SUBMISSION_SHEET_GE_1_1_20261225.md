@@ -92,3 +92,8 @@ Use of AI: decisions and responsibility rest with the author. Software 1.0 by Ch
 
 `geoenclosure-1.1.0.zip` は、研究 PC の試験と Codex の査読を受けた候補 2 と同じバイト。文書の zip は `build_documents_1_1.py` で 2 回組み立てて同じバイト。
 Default preview は `GeoEnclosure_software_1.1_Guide_EN.md` がよい。
+
+## 通読の記録
+
+- 手引き・プロンプト集（日本語版）：Judge「通読済」2026-12-24 17:37
+- 仕様書（日本語版）：Judge「通読済」2026-12-25 07:49。修正なし
