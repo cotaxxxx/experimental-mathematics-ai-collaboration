@@ -1,37 +1,32 @@
 #!/usr/bin/env python3
-"""研究 PC で GeoEnclosure 0.7.0 の試験を全部流す（監査の台本、2026-12-24）。
-使い方：  python3 run_tests_0_7_0.py --rehearse     練習。今ある 0.6.0 で環境だけを確かめる（数分）
-          python3 run_tests_0_7_0.py                 本番。0.7.0 を試す
-同じフォルダか「ダウンロード」に GE_0_7_0_request.zip を、本番では GE_0_7_0_return.zip も置く。
-すべて bwrap の中（ネットワークなし、書けるのは新しい作業フォルダだけ）。何も導入しない。結果は一つの zip。"""
-import hashlib, io, json, os, pathlib, shutil, subprocess, sys, tempfile, time, zipfile
+"""研究 PC で GeoEnclosure 0.7.0 の試験を全部流す（監査の台本、2026-12-24 版 2）。
+使い方：  python3 run_tests_0_7_0.py          0.7.0 を試す（本番）
+          python3 run_tests_0_7_0.py --rehearse   今ある 0.6.0 で環境だけを確かめる
+同じフォルダの kit/ を使う。すべて bwrap の中（ネットワークなし、書けるのは新しい作業フォルダだけ）。
+何も導入しない。結果は一つの zip。"""
+import hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, time, zipfile
 from concurrent.futures import ThreadPoolExecutor
-REQ = "d0c4ef0665c7e95f8c9b99c96759d264d85155a86b76b2d6a628142ba2e774f7"
 sha = lambda b: hashlib.sha256(b).hexdigest(); H = pathlib.Path.home(); here = pathlib.Path(__file__).resolve().parent
 rehearse = "--rehearse" in sys.argv[1:]
 def stop(m): print("\n止まりました：" + m); sys.exit(2)
-def find(stem):
-    c = [p for d in dict.fromkeys((here, pathlib.Path.cwd(), H / "Downloads", H / "ダウンロード", H)) if d.is_dir() for p in d.glob(stem + "*.zip")]
-    return sorted(c, key=lambda p: p.stat().st_mtime, reverse=True)
 if not shutil.which("bwrap"): stop("bwrap がありません。")
-r = next((p for p in find("GE_0_7_0_request") if sha(p.read_bytes()) == REQ), None)
-if r is None: stop("GE_0_7_0_request.zip（監査が送ったもの）が見つかりません。")
+K = here / "kit"
+if not (K / "SHA256SUMS.txt").is_file(): stop("kit フォルダがありません。zip を展開したフォルダの中で流してください。")
+for l in (K / "SHA256SUMS.txt").read_text().splitlines():
+    h, n = l.split("  ", 1)
+    if sha((K / n).read_bytes()) != h: stop(n + " のハッシュが合いません。zip を展開し直してください。")
+print("受け取ったファイルのハッシュ：すべて一致")
 W = pathlib.Path(tempfile.mkdtemp(prefix="GE070_REHEARSE_" if rehearse else "GE070_TEST_", dir=here)); logs = W / "logs"; logs.mkdir()
-z = zipfile.ZipFile(r); get = lambda n: z.read("GE_0_7_0_request/" + n)
-old = W / "geoenclosure-0.6.0.zip"; old.write_bytes(get("base/geoenclosure-0.6.0.zip"))
-for n in ("fuzz_ge_0_7_0.py", "fuzz_ge_0_6_0_cover.py", "fuzz_ge_0_5_0.py", "compat_ge_0_5_0.py"): (W / n).write_bytes(get("tests/" + n))
-L = zipfile.ZipFile(io.BytesIO(get("tests/old_ledgers.zip")))
+get = lambda n: (K / n).read_bytes()
+old = W / "geoenclosure-0.6.0.zip"; old.write_bytes(get("geoenclosure-0.6.0.zip"))
+for n in ("fuzz_ge_0_7_0.py", "fuzz_ge_0_6_0_cover.py", "fuzz_ge_0_5_0.py", "compat_ge_0_5_0.py"): (W / n).write_bytes(get(n))
+L = zipfile.ZipFile(K / "old_ledgers.zip")
 for i in L.infolist():
     p = W / i.filename
     if not p.resolve().is_relative_to(W.resolve()): stop("台帳の zip の名前がおかしい。")
     p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(L.read(i))
-if rehearse: G = old
-else:
-    c = find("GE_0_7_0_return")
-    if not c: stop("GE_0_7_0_return.zip が見つかりません。")
-    q = zipfile.ZipFile(c[0]); n = [x for x in q.namelist() if x.split("/")[-1] == "geoenclosure-0.7.0.zip"]
-    if len(n) != 1: stop("返却の zip の中に geoenclosure-0.7.0.zip が一つだけありません。")
-    G = W / "geoenclosure-0.7.0.zip"; G.write_bytes(q.read(n[0])); print("使った返却 zip:", c[0], sha(c[0].read_bytes()))
+G = old if rehearse else W / "geoenclosure-0.7.0.zip"
+if not rehearse: G.write_bytes(get(G.name))
 print("試す部品:", G.name, sha(G.read_bytes()))
 def box(py, pkg, args):
     return ["bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--cap-drop", "ALL", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp",
