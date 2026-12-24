@@ -1,0 +1,12 @@
+trials 300
+decided_leaves 319
+samples 1595
+violations 0
+errors 0
+undecided_leaves 17
+tamper_attempted 1190
+tamper_rejected 1190
+tamper_accepted 0
+replayed_covers 319
+TAMPER attempted = rejected + accepted: True
+TOTAL VIOLATIONS+ERRORS 0
