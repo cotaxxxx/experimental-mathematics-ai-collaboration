@@ -1,5 +1,5 @@
-"""Counterexample search for the additions of 0.7.0 (audit's script; checks use only Python's exact Fractions).
-usage: python fuzz_ge_0_7_0.py BACKEND SEED TRIALS     Last line: TOTAL VIOLATIONS+ERRORS n (exit 1 if n > 0)."""
+"""Counterexample search for the additions of 1.1.0 (audit's script; checks use only Python's exact Fractions).
+usage: python fuzz_ge_1_1_0.py BACKEND SEED TRIALS     Last line: TOTAL VIOLATIONS+ERRORS n (exit 1 if n > 0)."""
 import json, random, sys, traceback
 from collections import Counter
 from fractions import Fraction as F

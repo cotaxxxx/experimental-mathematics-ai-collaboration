@@ -1,15 +1,15 @@
-diff -ruN ge060_l6Ww/API.md ge070/package/API.md
+diff -ruN ge060_l6Ww/API.md ge070/package110/API.md
 --- ge060_l6Ww/API.md	2026-12-24 11:04:16.011238040 +0900
-+++ ge070/package/API.md	2026-12-24 11:51:05.179852087 +0900
++++ ge070/package110/API.md	2026-12-24 12:37:16.937126237 +0900
 @@ -1,8 +1,8 @@
 -# GeoEnclosure v0.6 public API
-+# GeoEnclosure v0.7 public API
++# GeoEnclosure v1.1 public API
  
 -2026-12-20 · Astra (through 0.3.2), Claude (0.4.0, 0.5.0 and 0.6.0 additions) · [Angle design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/ea8217dc8554f6f4a4e2da1ac869b27cbf14ab75/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_TRIG_20261213.md) · [Exponential and logarithm design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/af81e18ae1bfbd555ccd5fe82140c812dd443e69/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_EXP_LOG_20261213.md)
-+2026-12-24 · Astra (through 0.3.2), Claude (additions from 0.4.0 to 0.7.0) · [Angle design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/ea8217dc8554f6f4a4e2da1ac869b27cbf14ab75/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_TRIG_20261213.md) · [Exponential and logarithm design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/af81e18ae1bfbd555ccd5fe82140c812dd443e69/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_EXP_LOG_20261213.md)
++2026-12-24 · Astra (through 0.3.2), Claude (additions from 0.4.0 to 1.1.0) · [Angle design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/ea8217dc8554f6f4a4e2da1ac869b27cbf14ab75/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_TRIG_20261213.md) · [Exponential and logarithm design addendum](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/af81e18ae1bfbd555ccd5fe82140c812dd443e69/docs/ge_tool_20261213/DESIGN_GE_TOOL_ADDENDUM_EXP_LOG_20261213.md)
  
 -**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.6.0`. Version 0.6.0 adds ledger format 0.5 with scans and covers that let a ledger show a root count by itself, the probe operations `poly_mv`, `clip_ok` and `split`, `ANY` requirements and `counts` in rules, declared undecided codes `U_*` (§§5–7), `roots1d.to_cover` and `Roots1D.trail` (§8), `poly.enclose_split` (§9) and `enclose.fraction` and `enclose.exact` (§2); `CheckReport` separates rules that refer to a witness from those that do not (§7). Version 0.4.0 added `Interval.midpoint`, `powi`, `horner` (§2) and the module `roots1d` (§8). Version 0.5.0 adds `dyadic` (§2), `roots1d.shrink`, `roots1d.clear_end` and `Roots1D.detail` (§8), the module `poly` (§9), and ledger format 0.4 with witnesses, rules and leaf notes (§§5–7). Without witnesses or rules the writer still emits format 0.3: each line of `ledger.jsonl` is byte for byte as 0.4.0 wrote it apart from `package_version` in the header, so the ledger's SHA-256, and the `ledger_sha256` line of `CLAIMS.md`, change with the version. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
-+**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `0.7.0`. Version 0.7.0 adds `decimal`, `decimals`, `significant` and `coarsen` (§2), `leaves="all"` and the command `python -m geoenclosure.check` (§7), and the modules `matrix` (§10) and `expr` (§11); the ledger formats are unchanged. Version 0.6.0 added ledger format 0.5 with scans and covers that let a ledger show a root count by itself, the probe operations `poly_mv`, `clip_ok` and `split`, `ANY` requirements and `counts` in rules, declared undecided codes `U_*` (§§5–7), `roots1d.to_cover` and `Roots1D.trail` (§8), `poly.enclose_split` (§9) and `enclose.fraction` and `enclose.exact` (§2); `CheckReport` separates rules that refer to a witness from those that do not (§7). Version 0.4.0 added `Interval.midpoint`, `powi`, `horner` (§2) and the module `roots1d` (§8). Version 0.5.0 adds `dyadic` (§2), `roots1d.shrink`, `roots1d.clear_end` and `Roots1D.detail` (§8), the module `poly` (§9), and ledger format 0.4 with witnesses, rules and leaf notes (§§5–7). Without witnesses or rules the writer still emits format 0.3: each line of `ledger.jsonl` is byte for byte as 0.4.0 wrote it apart from `package_version` in the header, so the ledger's SHA-256, and the `ledger_sha256` line of `CLAIMS.md`, change with the version. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
++**Python 3.10 or later. No mandatory external dependencies.** The distribution and import names are both `geoenclosure`. The package version is `1.1.0`. Version 1.1.0 adds `decimal`, `decimals`, `significant` and `coarsen` (§2), `leaves="all"` and the command `python -m geoenclosure.check` (§7), and the modules `matrix` (§10) and `expr` (§11); the ledger formats are unchanged. Version 0.6.0 added ledger format 0.5 with scans and covers that let a ledger show a root count by itself, the probe operations `poly_mv`, `clip_ok` and `split`, `ANY` requirements and `counts` in rules, declared undecided codes `U_*` (§§5–7), `roots1d.to_cover` and `Roots1D.trail` (§8), `poly.enclose_split` (§9) and `enclose.fraction` and `enclose.exact` (§2); `CheckReport` separates rules that refer to a witness from those that do not (§7). Version 0.4.0 added `Interval.midpoint`, `powi`, `horner` (§2) and the module `roots1d` (§8). Version 0.5.0 adds `dyadic` (§2), `roots1d.shrink`, `roots1d.clear_end` and `Roots1D.detail` (§8), the module `poly` (§9), and ledger format 0.4 with witnesses, rules and leaf notes (§§5–7). Without witnesses or rules the writer still emits format 0.3: each line of `ledger.jsonl` is byte for byte as 0.4.0 wrote it apart from `package_version` in the header, so the ledger's SHA-256, and the `ledger_sha256` line of `CLAIMS.md`, change with the version. The [additional ruling b294a92](https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/blob/b294a92eb9bcaebbdb29dc30c475b6029c82adef/docs/ge_tool_20261213/JUDGE_RULING_GE_TOOL_FORM_SCOPE_20261213.md) permits two backends.
  
  - The primary backend `arb` uses the optional extra `geoenclosure[arb]`. Only this extra in `pyproject.toml` specifies `python-flint==0.9.0`. See [distribution information](https://pypi.org/project/python-flint/0.9.0/).
  - The fallback `stdlib` is pure Python using only the standard library. The ZIP contains `geoenclosure/` at its root. Add the ZIP or its extracted directory to the Python search path to use it without a network connection, pip or additional C extensions. Importing the package never requires `flint`. Explicit `stdlib` selection does not import `flint`.
@@ -17,10 +17,10 @@ diff -ruN ge060_l6Ww/API.md ge070/package/API.md
  | Reading `unruled = 0` as "the counts are proved" | Format 0.4 rules check local facts of each window only. To show from the ledger that no root lies outside the windows, use a cover (format 0.5, §6) |
  | A rule such as `w + 1 > 0` for a label | It checks nothing found for the leaf. `check.verify` counts such leaves as `ruled_without_witness`; `cover.run` warns (0.6.0) |
  | `clip` of a direct and a rationalized form where one side can be undefined | A state on either side is the result. Use `clip_ok` (format 0.5), which keeps the side that is defined |
-+| `float(x.lo)` or `f"{…:.6f}"` for a printed bound | Rounds to nearest, so the printed interval can miss the value. Use `enclose.decimals(x, places)` (0.7.0) |
-+| `dyadic` for numbers of very different sizes | Its grid is absolute: near 10⁻⁴⁰ it gives 0 or a huge relative error. Use `enclose.significant` or `coarsen` (0.7.0) |
++| `float(x.lo)` or `f"{…:.6f}"` for a printed bound | Rounds to nearest, so the printed interval can miss the value. Use `enclose.decimals(x, places)` (1.1.0) |
++| `dyadic` for numbers of very different sizes | Its grid is absolute: near 10⁻⁴⁰ it gives 0 or a huge relative error. Use `enclose.significant` or `coarsen` (1.1.0) |
 +| Reading a false `matrix.definite` as "not positive definite" | It means that this S did not show it. Try `matrix.suggest`, or a smaller box (§10) |
-+| Assuming that `cover.run` or a plain `check.verify(out)` replayed the leaves | Both check structure and accounting only. Run `python -m geoenclosure.check OUT` or `check.verify(out, leaves="all")` (0.7.0) |
++| Assuming that `cover.run` or a plain `check.verify(out)` replayed the leaves | Both check structure and accounting only. Run `python -m geoenclosure.check OUT` or `check.verify(out, leaves="all")` (1.1.0) |
  | Passing a `Fraction` on `arb`, or an `fmpq` between processes | Convert with `enclose.fraction(q)` to a `Fraction` and back with `enclose.exact(q)` (0.6.0) |
  
  ## Backend selection
@@ -28,10 +28,10 @@ diff -ruN ge060_l6Ww/API.md ge070/package/API.md
  | `dyadic(q: QInput, bits: int, direction: str) -> Q` | Round q to the grid 2^−bits, `"down"` or `"up"` (0.5.0). Exact, with equality only for q already on the grid. Use it to keep denominators short, for example for an end from `sqrtp` before `roots1d.isolate` on `stdlib` |
  | `fraction(q) -> fractions.Fraction` | The exact value of a `Fraction`, `flint.fmpq`, built-in int or rational string as a `Fraction` (0.6.0). Use it to pass values between processes or backends. Raise `TypeError` for anything else, such as a float |
  | `exact(q) -> Q` | A `Fraction`, `flint.fmpq`, int or rational string as an exact rational of the active backend (0.6.0); the inverse of `fraction`. Unlike `point` and `interval`, it accepts a `Fraction` on `arb` |
-+| `decimal(q, places: int, direction: str) -> str` | q rounded outward to a decimal string with exactly `places` digits after the point, 0 ≤ places ≤ 4096 (0.7.0, fix log 37). `"down"` rounds towards −∞ and `"up"` towards +∞, not towards or away from zero. No exponent, no decimal point when `places` is 0, no sign on zero. Takes what `fraction` takes. `decimal("-1/3", 2, "down")` is `"-0.34"` |
-+| `decimals(x: Interval, places: int) -> tuple[str, str]` | The endpoints of x, lower rounded down and upper rounded up (0.7.0). The printed interval contains x |
-+| `significant(q, bits: int, direction: str) -> Q` | Round q to `bits` ≥ 1 significant binary digits, `"down"` or `"up"` (towards −∞ or +∞) (0.7.0, fix log 39). With 2^e ≤ \|q\| < 2^(e+1) the grid is 2^(e+1−bits), so the error is at most \|q\|·2^(1−bits) at any size. Exact, with equality only for q on the grid. The sign is kept, and a nonzero q never becomes 0. Takes what `fraction` takes |
-+| `coarsen(x: Interval, bits: int) -> Interval` | An interval containing x with endpoints rounded outward to `bits` significant digits (0.7.0). Use it to keep exact endpoints short on `stdlib` in long calculations. On `arb`, an endpoint with more digits than the working precision is rounded outward once more |
++| `decimal(q, places: int, direction: str) -> str` | q rounded outward to a decimal string with exactly `places` digits after the point, 0 ≤ places ≤ 4096 (1.1.0, fix log 37). `"down"` rounds towards −∞ and `"up"` towards +∞, not towards or away from zero. No exponent, no decimal point when `places` is 0, no sign on zero. Takes what `fraction` takes. `decimal("-1/3", 2, "down")` is `"-0.34"` |
++| `decimals(x: Interval, places: int) -> tuple[str, str]` | The endpoints of x, lower rounded down and upper rounded up (1.1.0). The printed interval contains x |
++| `significant(q, bits: int, direction: str) -> Q` | Round q to `bits` ≥ 1 significant binary digits, `"down"` or `"up"` (towards −∞ or +∞) (1.1.0, fix log 39). With 2^e ≤ \|q\| < 2^(e+1) the grid is 2^(e+1−bits), so the error is at most \|q\|·2^(1−bits) at any size. Exact, with equality only for q on the grid. The sign is kept, and a nonzero q never becomes 0. Takes what `fraction` takes |
++| `coarsen(x: Interval, bits: int) -> Interval` | An interval containing x with endpoints rounded outward to `bits` significant digits (1.1.0). Use it to keep exact endpoints short on `stdlib` in long calculations. On `arb`, an endpoint with more digits than the working precision is rounded outward once more |
  
  ### Outward rounding
  
@@ -40,7 +40,7 @@ diff -ruN ge060_l6Ww/API.md ge070/package/API.md
  | `render_claims(header: Header, summary: Summary) -> str` | Copy `limits` and `backend` on separate lines and use bilingual category names in both table and breakdown. Return Markdown matching ledger §§6 and 8 including the final LF. |
  
 -The writer emits `geoenclosure/0.3` or, when the header asks for it, `geoenclosure/0.4` or `geoenclosure/0.5`, all with `package_version="0.6.0"`. Format 0.5 adds the probe operations `poly_mv` (Horner intersected with the mean-value form, as `poly.enclose`), `clip_ok` (an intersection that keeps the defined side when the other is a state), `split` (hull over n^d equal sub-boxes, 2 ≤ n ≤ 8, n^d ≤ 512; a `split` cannot contain another) and, inside scans only, `var` (LEDGER_FORMAT §10). For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
-+The writer emits `geoenclosure/0.3` or, when the header asks for it, `geoenclosure/0.4` or `geoenclosure/0.5`, all with `package_version="0.7.0"`. Format 0.5 adds the probe operations `poly_mv` (Horner intersected with the mean-value form, as `poly.enclose`), `clip_ok` (an intersection that keeps the defined side when the other is a state), `split` (hull over n^d equal sub-boxes, 2 ≤ n ≤ 8, n^d ≤ 512; a `split` cannot contain another) and, inside scans only, `var` (LEDGER_FORMAT §10). For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
++The writer emits `geoenclosure/0.3` or, when the header asks for it, `geoenclosure/0.4` or `geoenclosure/0.5`, all with `package_version="1.1.0"`. Format 0.5 adds the probe operations `poly_mv` (Horner intersected with the mean-value form, as `poly.enclose`), `clip_ok` (an intersection that keeps the defined side when the other is a state), `split` (hull over n^d equal sub-boxes, 2 ≤ n ≤ 8, n^d ≤ 512; a `split` cannot contain another) and, inside scans only, `var` (LEDGER_FORMAT §10). For `["exp",u]` and `["logp",u]` invalid inputs give `"EXP_RANGE"` and `"LOG_DOMAIN"`, respectively. For `["sin",u]` and `["cos",u]` an endpoint outside [−1024,1024] gives `"TRIG_RANGE"`. The probe `["atan",u]` has no range limit. Always propagate the first child state from left to right. These strings carry no mathematical evidence. The public interval calls raise the errors listed in §2.
  
  `cover.run` manages ordinary output through `ledger`. There is no entry point to inject handwritten leaves or summaries. Fix the header before classification, write leaves in order and check the entire record before completing `ledger.jsonl` and `CLAIMS.md`. A failure leaves incomplete records and returns no successful `Summary`.
  
@@ -49,9 +49,9 @@ diff -ruN ge060_l6Ww/API.md ge070/package/API.md
  ## 7. `geoenclosure.check` — independent verification from records
  
 -`verify(out: PathLike, *, leaves: Sequence[int] = (), backend=None) -> CheckReport` reads only the two files in `out`. Number the first leaf 0. Omitting indices requests structure and accounting checks only.
-+`verify(out: PathLike, *, leaves: Sequence[int] or "all" = (), backend=None) -> CheckReport` reads only the two files in `out`. Number the first leaf 0. Omitting indices requests structure and accounting checks only. `leaves="all"` replays every leaf in one pass and gives the same report as `leaves=range(n)` for a ledger of n leaves (0.7.0, fix log 30). Any other string raises `TypeError`.
++`verify(out: PathLike, *, leaves: Sequence[int] or "all" = (), backend=None) -> CheckReport` reads only the two files in `out`. Number the first leaf 0. Omitting indices requests structure and accounting checks only. `leaves="all"` replays every leaf in one pass and gives the same report as `leaves=range(n)` for a ledger of n leaves (1.1.0, fix log 30). Any other string raises `TypeError`.
 +
-+**After a production run, replay every leaf.** `cover.run` does not. From the command line (0.7.0):
++**After a production run, replay every leaf.** `cover.run` does not. From the command line (1.1.0):
 +
 +```
 +python -m geoenclosure.check OUT [--leaves all|none] [--backend arb|stdlib]
@@ -62,7 +62,7 @@ diff -ruN ge060_l6Ww/API.md ge070/package/API.md
  Duplicate indices (e.g. `leaves=[0, 0]`) and negative indices raise plain `ValueError` before the files are read. A nonnegative index past the last leaf raises `CheckError`, a subclass of `ValueError`, at the end of the ledger. Catch `ValueError` to handle both cases.
  
 -1. Accept `geoenclosure/0.5` with `package_version="0.6.0"`, `geoenclosure/0.4` with `package_version="0.6.0"` or `"0.5.0"`, `geoenclosure/0.3` with `package_version="0.6.0"`, `"0.5.0"`, `"0.4.0"`, `"0.3.2"`, `"0.3.1"` or `"0.3.0"`, `geoenclosure/0.2` with `package_version="0.2.0"` or `geoenclosure/0.1` with `package_version="0.1.0"`. Require the matching summary title. Before replay, reject `sin`, `cos`, `atan` and `TRIG_RANGE` in 0.1 and 0.2. In 0.1 also reject `exp`, `logp`, `EXP_RANGE` and `LOG_DOMAIN`. Check every nesting depth even for structure-only verification. Reject `log` and `tan` in all versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
-+1. Accept `geoenclosure/0.5` with `package_version="0.7.0"` or `"0.6.0"`, `geoenclosure/0.4` with `package_version="0.7.0"`, `"0.6.0"` or `"0.5.0"`, `geoenclosure/0.3` with `package_version="0.7.0"`, `"0.6.0"`, `"0.5.0"`, `"0.4.0"`, `"0.3.2"`, `"0.3.1"` or `"0.3.0"`, `geoenclosure/0.2` with `package_version="0.2.0"` or `geoenclosure/0.1` with `package_version="0.1.0"`. Require the matching summary title. Before replay, reject `sin`, `cos`, `atan` and `TRIG_RANGE` in 0.1 and 0.2. In 0.1 also reject `exp`, `logp`, `EXP_RANGE` and `LOG_DOMAIN`. Check every nesting depth even for structure-only verification. Reject `log` and `tan` in all versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
++1. Accept `geoenclosure/0.5` with `package_version="1.1.0"` or `"0.6.0"`, `geoenclosure/0.4` with `package_version="1.1.0"`, `"0.6.0"` or `"0.5.0"`, `geoenclosure/0.3` with `package_version="1.1.0"`, `"0.6.0"`, `"0.5.0"`, `"0.4.0"`, `"0.3.2"`, `"0.3.1"` or `"0.3.0"`, `geoenclosure/0.2` with `package_version="0.2.0"` or `geoenclosure/0.1` with `package_version="0.1.0"`. Require the matching summary title. Before replay, reject `sin`, `cos`, `atan` and `TRIG_RANGE` in 0.1 and 0.2. In 0.1 also reject `exp`, `logp`, `EXP_RANGE` and `LOG_DOMAIN`. Check every nesting depth even for structure-only verification. Reject `log` and `tan` in all versions. Read the header, record types, reason codes and their declarations. Reconstruct the binary tree and boxes from paths and check tiling, budget and calls.
  2. Recompute all three categories and the breakdown from leaves. Check sums over Q. Hash the original bytes with SHA-256 and compare the regenerated summary with the saved one. Never use the search's running totals as inputs.
  3. `backend=None` selects the header backend. Any other value must be a string (`TypeError` for a wrong type, `ValueError` for an unknown name). Explicit `"arb"` or `"stdlib"` differing from the header raises `CheckError`. Replaying selected leaves requires the recorded backend and precision. Arb additionally requires exact matches of both `flint.__version__` and `flint.__FLINT_VERSION__`. On `stdlib` both fields must be null. Explain inability to reproduce with `CheckError`. Even identical endpoints from another backend cannot pass.
  4. Only when conditions match, re-evaluate expressions on the selected leaves. Never call the original `classify`, external files or search routine for replay. Report exact endpoint and state matches separately. Structure and accounting alone can be checked over Q and never count as successful numerical replay.
@@ -70,7 +70,7 @@ diff -ruN ge060_l6Ww/API.md ge070/package/API.md
  
  `near_zero` and `tail` cover the two ends that `isolate` cannot take: an end at 0 where the polynomial vanishes for every parameter (a factor x^m), and a half-infinite interval. For example, with p(r) = r²q(r) and q(0) > 0, call `isolate` on [eps, X] after `near_zero` on (0, eps] and `tail` on [X, ∞).
  
-+## 10. `geoenclosure.matrix` — positive definite interval matrices (0.7.0)
++## 10. `geoenclosure.matrix` — positive definite interval matrices (1.1.0)
 +
 +Use it to show that a stationary point is a minimum: enclose the Hessian on the whole box and test it (fix log 40, experiment 7-3).
 +
@@ -90,7 +90,7 @@ diff -ruN ge060_l6Ww/API.md ge070/package/API.md
 +
 +A ledger in formats 0.3 to 0.5 has no operation for this test. Record H, S and the margin in a separate file if the claim depends on it.
 +
-+## 11. `geoenclosure.expr` — probe expressions with operators (0.7.0)
++## 11. `geoenclosure.expr` — probe expressions with operators (1.1.0)
 +
 +Builds the trees of LEDGER_FORMAT §§7, 9 and 10 without writing nested lists by hand (fix log 28). It computes nothing, simplifies nothing and keeps the order written, because another order can round differently on `arb`.
 +
@@ -114,52 +114,53 @@ diff -ruN ge060_l6Ww/API.md ge070/package/API.md
  ## Self-tests and acceptance scope
  
  On each of Python 3.11 and 3.13, run `python -m geoenclosure.selftest --backend arb` and `python -m geoenclosure.selftest --backend stdlib`. Require `FAILURES 0` in all four combinations. The default `auto` reports the actual backend. Also check ZIP import without python-flint. Both acceptance problems use Arb as primary backend. Worked Example 1 must also pass over its entire range on `stdlib`. Produce separate ledgers per backend and replay each on the same backend.
-diff -ruN ge060_l6Ww/CHANGELOG.md ge070/package/CHANGELOG.md
+diff -ruN ge060_l6Ww/CHANGELOG.md ge070/package110/CHANGELOG.md
 --- ge060_l6Ww/CHANGELOG.md	2026-12-24 11:04:16.011306345 +0900
-+++ ge070/package/CHANGELOG.md	2026-12-24 11:51:05.180096947 +0900
-@@ -2,6 +2,18 @@
++++ ge070/package110/CHANGELOG.md	2026-12-24 12:37:16.976471324 +0900
+@@ -2,6 +2,19 @@
  
  Versions follow the `package_version` field written to each ledger header. The "Ledger format" line of each entry gives the format the writer emits and the formats the verifier (`geoenclosure.check`) reads at that version. Commit IDs up to 0.3.2 refer to the branch `astra/ge-package-v0-1-20261213` of <https://github.com/cotaxxxx/GeoEnclosure>. Dates are given with each entry (JST).
  
-+## 0.7.0 (2026-12-24) — candidate for GeoEnclosure software 1.1
++## 1.1.0 (2026-12-24) — candidate for GeoEnclosure software 1.1
 +
-+- Written by Claude (audit) on the Judge's ruling of 2026-12-24, from the GE fix log items 28, 30, 37, 39 and 40 (experiments 6-6, 7-2 and 7-3). Specification: `docs/ge_software_0_7_0_20261224/SPEC_GE_0_7_0_20261224.md` in the experimental-mathematics-ai-collaboration repository. Not yet published. Software 1.1 is to carry 0.4.0 to 0.7.0.
++- **One number.** From this version the package and the published software carry the same number (Judge's ruling of 2026-12-24): package 1.1.0 is GeoEnclosure software 1.1. The version after 0.6.0 is 1.1.0; there is no 0.7.0, 0.8.0, 0.9.0 or package 1.0. GeoEnclosure software 1.0 is package 0.3.2.
++- Written by Claude (audit) on the Judge's ruling of 2026-12-24, from the GE fix log items 28, 30, 37, 39 and 40 (experiments 6-6, 7-2 and 7-3). Specification: `docs/ge_software_0_7_0_20261224/SPEC_GE_0_7_0_20261224.md` in the experimental-mathematics-ai-collaboration repository. Not yet published. It carries the additions of 0.4.0, 0.5.0 and 0.6.0, which were never published on their own.
 +- `enclose.decimal` and `enclose.decimals`: outward decimal strings (fix log 37).
 +- `enclose.significant` and `enclose.coarsen`: outward rounding to significant binary digits, for numbers of any size (fix log 39).
 +- New module `matrix`: `definite` shows that every symmetric matrix in an interval matrix is positive definite, with exact rational arithmetic and any rational S; `suggest` proposes S (fix log 40).
 +- `check.verify(out, leaves="all")` and the command `python -m geoenclosure.check OUT` replay every leaf (fix log 30).
 +- New module `expr`: probe expressions written with operators (fix log 28).
 +- Unchanged: every existing call, the ledger formats, and each line of a ledger apart from the header's `package_version`.
-+- Self-test: 93 earlier tests and 13 new ones (106). The ten self-test headers are `prereg/v070_selftests.jsonl` (the 0.6.0 headers with `package_version` 0.7.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
-+- Ledger format: writes `geoenclosure/0.3`, or `/0.4` or `/0.5` on request; reads `/0.1`, `/0.2`, `/0.3` (package 0.3.0–0.7.0), `/0.4` (0.5.0–0.7.0) and `/0.5` (0.6.0, 0.7.0).
++- Self-test: 93 earlier tests and 13 new ones (106). The ten self-test headers are `prereg/v110_selftests.jsonl` (the 0.6.0 headers with `package_version` 1.1.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
++- Ledger format: writes `geoenclosure/0.3`, or `/0.4` or `/0.5` on request; reads `/0.1`, `/0.2`, `/0.3` (package 0.3.0–0.6.0 and 1.1.0), `/0.4` (0.5.0, 0.6.0 and 1.1.0) and `/0.5` (0.6.0, 1.1.0).
 +
  ## 0.6.0 (2026-12-20) — candidate for GeoEnclosure software 1.1
  
  - Written by Claude (audit) on the Judge's ruling of 2026-12-20, from the GE fix log items 19–26 (experiment 6-5). Design: `docs/ge_software_0_6_0_20261220/DESIGN_GE_0_6_0_20261220.md` in the experimental-mathematics-ai-collaboration repository. Not yet published. Software 1.1 is to carry 0.4.0, 0.5.0 and 0.6.0.
-diff -ruN ge060_l6Ww/LEDGER_FORMAT.md ge070/package/LEDGER_FORMAT.md
+diff -ruN ge060_l6Ww/LEDGER_FORMAT.md ge070/package110/LEDGER_FORMAT.md
 --- ge060_l6Ww/LEDGER_FORMAT.md	2026-12-24 11:04:16.011276271 +0900
-+++ ge070/package/LEDGER_FORMAT.md	2026-12-24 11:51:05.178933502 +0900
++++ ge070/package110/LEDGER_FORMAT.md	2026-12-24 12:37:16.937730926 +0900
 @@ -32,10 +32,13 @@
  
  ## 3. Header
  
 -Package 0.6.0 writes format 0.3, or format 0.4 or 0.5 when the header asks for it (§§9, 10), with its own package version. Package 0.5.0 wrote format 0.3 or 0.4; package 0.4.0 wrote only format 0.3. A reader must accept all eleven pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
-+Packages 0.6.0 and 0.7.0 write format 0.3, or format 0.4 or 0.5 when the header asks for it (§§9, 10), each with its own package version. Package 0.5.0 wrote format 0.3 or 0.4; package 0.4.0 wrote only format 0.3. A reader must accept all fourteen pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
++Packages 0.6.0 and 1.1.0 write format 0.3, or format 0.4 or 0.5 when the header asks for it (§§9, 10), each with its own package version. Package 0.5.0 wrote format 0.3 or 0.4; package 0.4.0 wrote only format 0.3. A reader must accept all fourteen pairs below and reject any other pairing. Select the grammar from the header even when no replay is requested. Retain the original bytes of older records.
  
  | `format` | `package_version` | First line of `CLAIMS.md` |
  |---|---|---|
-+| `geoenclosure/0.5` | `0.7.0` | `# GeoEnclosure 0.5` |
-+| `geoenclosure/0.4` | `0.7.0` | `# GeoEnclosure 0.4` |
-+| `geoenclosure/0.3` | `0.7.0` | `# GeoEnclosure 0.3` |
++| `geoenclosure/0.5` | `1.1.0` | `# GeoEnclosure 0.5` |
++| `geoenclosure/0.4` | `1.1.0` | `# GeoEnclosure 0.4` |
++| `geoenclosure/0.3` | `1.1.0` | `# GeoEnclosure 0.3` |
  | `geoenclosure/0.5` | `0.6.0` | `# GeoEnclosure 0.5` |
  | `geoenclosure/0.4` | `0.6.0` | `# GeoEnclosure 0.4` |
  | `geoenclosure/0.3` | `0.6.0` | `# GeoEnclosure 0.3` |
-diff -ruN ge060_l6Ww/README.md ge070/package/README.md
+diff -ruN ge060_l6Ww/README.md ge070/package110/README.md
 --- ge060_l6Ww/README.md	2026-12-24 11:04:16.011202718 +0900
-+++ ge070/package/README.md	2026-12-24 11:51:05.178359752 +0900
++++ ge070/package110/README.md	2026-12-24 12:37:16.976714749 +0900
 @@ -1,4 +1,4 @@
 -# GeoEnclosure 0.6.0
-+# GeoEnclosure 0.7.0
++# GeoEnclosure 1.1.0
  
  - All output is **DIAGNOSTIC_ONLY**. The package records what interval enclosures establish under the stated assumptions. Passing self-tests or verification does not constitute a mathematical proof.
  - **No liability.** The package and documents come as is, without warranty. You are responsible for checking any output you use. See [Licenses](#licenses).
@@ -168,7 +169,7 @@ diff -ruN ge060_l6Ww/README.md ge070/package/README.md
  12. **[Get releases](#obtaining-and-checking-a-copy) from the Zenodo record identified by its DOI or the GitHub repository linked there.** Compare the ZIP or wheel SHA-256 with the value in **the Zenodo record**, since a file and a nearby hash can be replaced together.
  13. **The official `geoenclosure/` modules use only the standard library and optional `python-flint==0.9.0`.** They never open network connections, start other programs or evaluate strings as code, and write files only in the new `cover.run` output directory or the self-test's temporary directory.
 -14. **Cite and pin version `0.6.0` and its version-specific Zenodo DOI** when published. For a prerelease, retain the full Git commit and the archive's SHA-256.
-+14. **Cite and pin version `0.7.0` and its version-specific Zenodo DOI** when published. For a prerelease, retain the full Git commit and the archive's SHA-256.
++14. **Cite and pin version `1.1.0` and its version-specific Zenodo DOI** when published. For a prerelease, retain the full Git commit and the archive's SHA-256.
  15. **No liability.** **You are responsible for checking the output of this package, provided with its documents “as is” and without warranty under the [MIT License and CC BY 4.0](#licenses). To the extent permitted by law, the author and contributors accept no responsibility or liability for any use, result, ledger, claim, decision or damage, including use of modified or unofficial copies.**
  
  ### Caution
@@ -177,12 +178,12 @@ diff -ruN ge060_l6Ww/README.md ge070/package/README.md
  ```
  
 -Without a network connection or pip, place the ZIP itself on `PYTHONPATH` to run on `stdlib`. From the directory holding the ZIP, use `PYTHONPATH=geoenclosure-0.6.0.zip python -S -m geoenclosure.selftest --backend stdlib`. Alternatively, in Python use
-+Without a network connection or pip, place the ZIP itself on `PYTHONPATH` to run on `stdlib`. From the directory holding the ZIP, use `PYTHONPATH=geoenclosure-0.7.0.zip python -S -m geoenclosure.selftest --backend stdlib`. Alternatively, in Python use
++Without a network connection or pip, place the ZIP itself on `PYTHONPATH` to run on `stdlib`. From the directory holding the ZIP, use `PYTHONPATH=geoenclosure-1.1.0.zip python -S -m geoenclosure.selftest --backend stdlib`. Alternatively, in Python use
  
  ```python
  import sys
 -sys.path.insert(0, "geoenclosure-0.6.0.zip")
-+sys.path.insert(0, "geoenclosure-0.7.0.zip")
++sys.path.insert(0, "geoenclosure-1.1.0.zip")
  from geoenclosure import box, check, cover, enclose, krawczyk, ledger, read
  ```
  
@@ -190,7 +191,7 @@ diff -ruN ge060_l6Ww/README.md ge070/package/README.md
  
  ```sh
 -python -I - "./geoenclosure-0.6.0.zip" <<'PY'
-+python -I - "./geoenclosure-0.7.0.zip" <<'PY'
++python -I - "./geoenclosure-1.1.0.zip" <<'PY'
  from pathlib import Path
  import runpy
  import sys
@@ -208,7 +209,7 @@ diff -ruN ge060_l6Ww/README.md ge070/package/README.md
  ```
  
 -Then run `PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-0.6.0.zip" /path/to/target/python -S -m geoenclosure.selftest --backend arb`. Both approaches keep the installed files in the working directory. Replace `python_with_pip` and `/path/to/target/python` with the appropriate interpreter paths.
-+Then run `PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-0.7.0.zip" /path/to/target/python -S -m geoenclosure.selftest --backend arb`. Both approaches keep the installed files in the working directory. Replace `python_with_pip` and `/path/to/target/python` with the appropriate interpreter paths.
++Then run `PYTHONPATH="$PWD/flintlib:$PWD/geoenclosure-1.1.0.zip" /path/to/target/python -S -m geoenclosure.selftest --backend arb`. Both approaches keep the installed files in the working directory. Replace `python_with_pip` and `/path/to/target/python` with the appropriate interpreter paths.
  
  `python -m pip install .` has no external dependencies. `python -B build_backend.py` builds a ZIP and a wheel in `dist/` and prints their SHA-256 digests. The build uses only the standard library. It refuses symbolic links at the output directory or archive name, then resolves the output directory for both staging and replacement. It replaces an existing regular archive only after the new one is complete. The package has not been published to PyPI.
  
@@ -216,7 +217,7 @@ diff -ruN ge060_l6Ww/README.md ge070/package/README.md
  
  **Offline use.** The ZIP includes this guide, `API.md`, `LEDGER_FORMAT.md` and the registered headers under `prereg/`. The GitHub links document the history. To check a run offline, keep its registered header and classifier, compare the planned header bytes, then use the ledger and summary together for verification. The example headers describe the package tests and acceptance runs. Create a fresh header for your own problem.
  
-+Package 0.7.0 adds no ledger format. It adds `enclose.decimal` and `decimals` (outward decimal strings), `enclose.significant` and `coarsen` (outward rounding to significant bits), the module `matrix` (a positive definiteness test for interval symmetric matrices), the module `expr` (probe expressions written with operators), `check.verify(out, leaves="all")` and the command `python -m geoenclosure.check OUT`, which replays every leaf (API.md §§2, 7, 10, 11; fix log 28, 30, 37, 39 and 40, experiments 6-6, 7-2 and 7-3). Ledgers are written as 0.6.0 wrote them apart from `package_version`. Its ten [self-test headers](prereg/v070_selftests.jsonl) are the 0.6.0 headers with only `package_version` changed. The 0.7.0 reader accepts everything the 0.6.0 reader accepted, and its own version in formats 0.3, 0.4 and 0.5.
++Package 1.1.0 adds no ledger format. It adds `enclose.decimal` and `decimals` (outward decimal strings), `enclose.significant` and `coarsen` (outward rounding to significant bits), the module `matrix` (a positive definiteness test for interval symmetric matrices), the module `expr` (probe expressions written with operators), `check.verify(out, leaves="all")` and the command `python -m geoenclosure.check OUT`, which replays every leaf (API.md §§2, 7, 10, 11; fix log 28, 30, 37, 39 and 40, experiments 6-6, 7-2 and 7-3). Ledgers are written as 0.6.0 wrote them apart from `package_version`. Its ten [self-test headers](prereg/v110_selftests.jsonl) are the 0.6.0 headers with only `package_version` changed. The 1.1.0 reader accepts everything the 0.6.0 reader accepted, and its own version in formats 0.3, 0.4 and 0.5.
 +
  Package 0.6.0 adds ledger format 0.5 (LEDGER_FORMAT.md §10): scans and covers, with which a ledger shows by itself that a counted range holds exactly n roots in its windows and none elsewhere; the probe operations `poly_mv`, `clip_ok` and `split`; `ANY` requirements and `counts` in rules; declared undecided codes `U_*`; and, in the package, `roots1d.to_cover`, `Roots1D.trail`, `ledger.scan_functions`, `poly.enclose_split`, `enclose.fraction` and `enclose.exact`, with the report fields `ruled_with_witness`, `ruled_without_witness` and `covered` (fix log 19–26, experiment 6-5). A header opts into format 0.5; formats 0.3 and 0.4 are written as 0.5.0 wrote them apart from `package_version`. Its ten [self-test headers](prereg/v060_selftests.jsonl) are the 0.5.0 headers with only `package_version` changed. The 0.6.0 reader accepts format 0.5 from 0.6.0, format 0.4 from 0.5.0 and 0.6.0, and format 0.3 from 0.3.0 to 0.6.0.
  
@@ -226,7 +227,7 @@ diff -ruN ge060_l6Ww/README.md ge070/package/README.md
  ## Obtaining and checking a copy
  
 -The [GeoEnclosure research note](https://doi.org/10.5281/zenodo.24421364) identifies the project. Package 0.3.2 is published as GeoEnclosure software 1.0 in the GeoEnclosure 1.0 record ([doi:10.5281/zenodo.25378300](https://doi.org/10.5281/zenodo.25378300)). Packages 0.5.0 and 0.6.0 have no release DOI yet; 0.6.0 is planned as GeoEnclosure software 1.1, which also carries the 0.4.0 and 0.5.0 additions (0.4.0 was never published on its own). Until it has a DOI, compare the full commit and the SHA-256 of the ZIP or wheel with the build report. Version `0.6.0` alone cannot distinguish builds.
-+The [GeoEnclosure research note](https://doi.org/10.5281/zenodo.24421364) identifies the project. Package 0.3.2 is published as GeoEnclosure software 1.0 in the GeoEnclosure 1.0 record ([doi:10.5281/zenodo.25378300](https://doi.org/10.5281/zenodo.25378300)). Packages 0.4.0 to 0.6.0 were never published on their own; 0.7.0 is planned as GeoEnclosure software 1.1, which carries their additions as well. Until it has a DOI, compare the full commit and the SHA-256 of the ZIP or wheel with the build report. Version `0.7.0` alone cannot distinguish builds.
++The [GeoEnclosure research note](https://doi.org/10.5281/zenodo.24421364) identifies the project. Package 0.3.2 is published as GeoEnclosure software 1.0 in the GeoEnclosure 1.0 record ([doi:10.5281/zenodo.25378300](https://doi.org/10.5281/zenodo.25378300)). Package 1.1.0 is GeoEnclosure software 1.1: from this version both carry the same number. It follows 0.6.0 and carries the additions of 0.4.0, 0.5.0 and 0.6.0, which were never published on their own. Until it has a DOI, compare the full commit and the SHA-256 of the ZIP or wheel with the build report. Version `1.1.0` alone cannot distinguish builds.
  
  For a published release, use the DOI of the specific version and keep a copy of the SHA-256 from its Zenodo record. [Zenodo permits limited corrections](https://help.zenodo.org/docs/deposit/manage-files/#modify-files-after-publication). If the digests differ, stop and check the source. A match indicates the same bytes as the reference file. It cannot establish authorship or correctness.
  
@@ -235,25 +236,25 @@ diff -ruN ge060_l6Ww/README.md ge070/package/README.md
  ## Licenses
  
 -The code is licensed under the [MIT License](https://github.com/cotaxxxx/GeoEnclosure/blob/8a27cbe3e90973eb0656c4352add47a89f36680b/LICENSE). The full text, including the “AS IS” warranty disclaimer and limitation of liability, is in `LICENSE` at the ZIP root and in `geoenclosure-0.6.0.dist-info/licenses/LICENSE` in the wheel. The documents under `package/` are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en#s5).
-+The code is licensed under the [MIT License](https://github.com/cotaxxxx/GeoEnclosure/blob/8a27cbe3e90973eb0656c4352add47a89f36680b/LICENSE). The full text, including the “AS IS” warranty disclaimer and limitation of liability, is in `LICENSE` at the ZIP root and in `geoenclosure-0.7.0.dist-info/licenses/LICENSE` in the wheel. The documents under `package/` are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en#s5).
++The code is licensed under the [MIT License](https://github.com/cotaxxxx/GeoEnclosure/blob/8a27cbe3e90973eb0656c4352add47a89f36680b/LICENSE). The full text, including the “AS IS” warranty disclaimer and limitation of liability, is in `LICENSE` at the ZIP root and in `geoenclosure-1.1.0.dist-info/licenses/LICENSE` in the wheel. The documents under `package/` are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en#s5).
  
  Modified versions are welcome. Please use a different name or version label, identify your changes and avoid presenting the output as coming from the official package. This naming request is voluntary.
-diff -ruN ge060_l6Ww/geoenclosure/__init__.py ge070/package/geoenclosure/__init__.py
+diff -ruN ge060_l6Ww/geoenclosure/__init__.py ge070/package110/geoenclosure/__init__.py
 --- ge060_l6Ww/geoenclosure/__init__.py	2026-12-24 11:04:16.010522943 +0900
-+++ ge070/package/geoenclosure/__init__.py	2026-12-24 11:48:38.020730652 +0900
++++ ge070/package110/geoenclosure/__init__.py	2026-12-24 12:37:16.938565709 +0900
 @@ -1,3 +1,3 @@
  """GeoEnclosure: diagnostic box covers and reproducible ledgers."""
  
 -__version__ = "0.6.0"
-+__version__ = "0.7.0"
-diff -ruN ge060_l6Ww/geoenclosure/check.py ge070/package/geoenclosure/check.py
++__version__ = "1.1.0"
+diff -ruN ge060_l6Ww/geoenclosure/check.py ge070/package110/geoenclosure/check.py
 --- ge060_l6Ww/geoenclosure/check.py	2026-12-24 11:04:16.010851697 +0900
-+++ ge070/package/geoenclosure/check.py	2026-12-24 11:48:38.021971196 +0900
++++ ge070/package110/geoenclosure/check.py	2026-12-24 12:37:16.938287294 +0900
 @@ -1,8 +1,18 @@
 -"""Read a finished ledger without access to its classifier or any user code."""
 +"""Read a finished ledger without access to its classifier or any user code.
  
-+From the command line (0.7.0), replay every leaf of the ledger in the directory OUT:
++From the command line (1.1.0), replay every leaf of the ledger in the directory OUT:
 +
 +    python -m geoenclosure.check OUT [--leaves all|none] [--backend arb|stdlib]
 +
@@ -288,7 +289,7 @@ diff -ruN ge060_l6Ww/geoenclosure/check.py ge070/package/geoenclosure/check.py
  
  
  def _verify(data_path, claims_path, selected, backend):
-+    every = selected is None  # leaves="all" (0.7.0): the leaves are not counted beforehand
++    every = selected is None  # leaves="all" (1.1.0): the leaves are not counted beforehand
      digest = sha256()
      replay = {}
      location = "ledger.jsonl line 1"
@@ -379,9 +380,9 @@ diff -ruN ge060_l6Ww/geoenclosure/check.py ge070/package/geoenclosure/check.py
 +
 +if __name__ == "__main__":
 +    raise SystemExit(main())
-diff -ruN ge060_l6Ww/geoenclosure/enclose.py ge070/package/geoenclosure/enclose.py
+diff -ruN ge060_l6Ww/geoenclosure/enclose.py ge070/package110/geoenclosure/enclose.py
 --- ge060_l6Ww/geoenclosure/enclose.py	2026-12-24 11:04:16.010898417 +0900
-+++ ge070/package/geoenclosure/enclose.py	2026-12-24 11:51:24.011049321 +0900
++++ ge070/package110/geoenclosure/enclose.py	2026-12-24 12:37:16.938439287 +0900
 @@ -5,14 +5,15 @@
  from math import isqrt
  from operator import mul, truediv
@@ -419,7 +420,7 @@ diff -ruN ge060_l6Ww/geoenclosure/enclose.py ge070/package/geoenclosure/enclose.
 +
 +def decimal(q, places, direction):
 +    """q rounded outward to a decimal string with exactly `places` digits after the point
-+    (added in 0.7.0, fix log 37). "down" rounds towards -infinity and "up" towards
++    (added in 1.1.0, fix log 37). "down" rounds towards -infinity and "up" towards
 +    +infinity, so the string is never above, respectively below, q. No exponent, and no
 +    sign on zero. Takes what fraction() takes, on either backend."""
 +    q = exact_fraction(fraction(q))
@@ -435,7 +436,7 @@ diff -ruN ge060_l6Ww/geoenclosure/enclose.py ge070/package/geoenclosure/enclose.
 +
 +def decimals(x, places):
 +    """The endpoints of x as decimal strings, lower rounded down and upper rounded up
-+    (added in 0.7.0)."""
++    (added in 1.1.0)."""
 +    lo, hi = typed(x, Interval, "x").bounds()
 +    return decimal(lo, places, "down"), decimal(hi, places, "up")
 +
@@ -457,7 +458,7 @@ diff -ruN ge060_l6Ww/geoenclosure/enclose.py ge070/package/geoenclosure/enclose.
 +
 +
 +def significant(q, bits, direction):
-+    """Round q to `bits` significant binary digits, "down" or "up" (added in 0.7.0, fix
++    """Round q to `bits` significant binary digits, "down" or "up" (added in 1.1.0, fix
 +    log 39). With 2**e <= |q| < 2**(e+1) the grid is 2**(e+1-bits), so the error is at
 +    most |q| * 2**(1-bits) whatever the size of q, where dyadic() has one absolute grid.
 +    The sign is kept, and a nonzero q never becomes 0. The result is an exact rational of
@@ -472,7 +473,7 @@ diff -ruN ge060_l6Ww/geoenclosure/enclose.py ge070/package/geoenclosure/enclose.
 +
 +def coarsen(x, bits):
 +    """An interval that contains x, with endpoints rounded outward to `bits` significant
-+    binary digits (added in 0.7.0). On arb an endpoint with more digits than the working
++    binary digits (added in 1.1.0). On arb an endpoint with more digits than the working
 +    precision is rounded outward once more."""
 +    with work(typed(x, Interval, "x").backend):
 +        lo, hi = x.bounds()
@@ -482,11 +483,11 @@ diff -ruN ge060_l6Ww/geoenclosure/enclose.py ge070/package/geoenclosure/enclose.
  def from_box(box):
      with work(typed(box, Box, "box").backend):
          return tuple(interval(a, b) for a, b in box.bounds)
-diff -ruN ge060_l6Ww/geoenclosure/expr.py ge070/package/geoenclosure/expr.py
+diff -ruN ge060_l6Ww/geoenclosure/expr.py ge070/package110/geoenclosure/expr.py
 --- ge060_l6Ww/geoenclosure/expr.py	1970-01-01 09:00:00.000000000 +0900
-+++ ge070/package/geoenclosure/expr.py	2026-12-24 11:51:05.169337968 +0900
++++ ge070/package110/geoenclosure/expr.py	2026-12-24 12:37:16.938665022 +0900
 @@ -0,0 +1,172 @@
-+"""Write probe expressions of the ledger with operators (added in 0.7.0, fix log 28).
++"""Write probe expressions of the ledger with operators (added in 1.1.0, fix log 28).
 +
 +    from geoenclosure.expr import axis, trees
 +    x = axis(0)
@@ -658,11 +659,11 @@ diff -ruN ge060_l6Ww/geoenclosure/expr.py ge070/package/geoenclosure/expr.py
 +        if not isinstance(e, Expr):
 +            raise TypeError(f"trees: expected Expr, got {type(e).__name__}")
 +    return tuple(e.tree for e in expressions)
-diff -ruN ge060_l6Ww/geoenclosure/matrix.py ge070/package/geoenclosure/matrix.py
+diff -ruN ge060_l6Ww/geoenclosure/matrix.py ge070/package110/geoenclosure/matrix.py
 --- ge060_l6Ww/geoenclosure/matrix.py	1970-01-01 09:00:00.000000000 +0900
-+++ ge070/package/geoenclosure/matrix.py	2026-12-24 11:48:37.994466731 +0900
++++ ge070/package110/geoenclosure/matrix.py	2026-12-24 12:37:16.939512034 +0900
 @@ -0,0 +1,158 @@
-+"""Positive definiteness of interval symmetric matrices (added in 0.7.0, fix log 40).
++"""Positive definiteness of interval symmetric matrices (added in 1.1.0, fix log 40).
 +
 +definite(H, S) encloses T = S^T M S, in exact rational arithmetic, for every real
 +symmetric matrix M with entries in H. If every diagonal lower bound of T exceeds the
@@ -820,9 +821,9 @@ diff -ruN ge060_l6Ww/geoenclosure/matrix.py ge070/package/geoenclosure/matrix.py
 +        for i in range(c + 1):
 +            S[i][c] = near(X[i] * scale[c])
 +    return tuple(map(tuple, S))
-diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftest.py
+diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package110/geoenclosure/selftest.py
 --- ge060_l6Ww/geoenclosure/selftest.py	2026-12-24 11:04:16.011120375 +0900
-+++ ge070/package/geoenclosure/selftest.py	2026-12-24 11:51:05.167887105 +0900
++++ ge070/package110/geoenclosure/selftest.py	2026-12-24 12:37:16.976218524 +0900
 @@ -1,9 +1,11 @@
  """Run with python -m geoenclosure.selftest [--backend arb|stdlib|auto]."""
  
@@ -851,7 +852,7 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
  
  _REGISTERED = {
 -    # SHA-256 of each line (with its LF) of prereg/v060_selftests.jsonl, Arb first.
-+    # SHA-256 of each line (with its LF) of prereg/v070_selftests.jsonl, Arb first.
++    # SHA-256 of each line (with its LF) of prereg/v110_selftests.jsonl, Arb first.
      # The file is prereg/v032_selftests.jsonl with only package_version changed.
 -    "arb": ("491c3e37a54cabbb823b622a78d34e02992286bdbb50f45002113c42fc87032d",
 -            "771b80805d37d9f220257b82efd91ddee10844fa2c52f446411ca029a6d71f63",
@@ -863,16 +864,16 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
 -               "071f709846cfc5a0f413f3684d6a52bf09d10f78d61e54bb093e5cdc4f618864",
 -               "d1c46a5dd2ea5bfb90c75ff3420d316e0974468edeea98f3f0e1febcf6571f84",
 -               "22e82e3a1ff427498e6e6efdabcd24774681c8b3eb6e1f358bfa039c49594f76"),
-+    "arb": ("652083d78ade17a838b560cf977f6318ce037537ad988a0dd597702f085a987b",
-+            "5b1628e406aca4fc9832f99193c662fd521370a56a28db6cc32a8b456093fe87",
-+            "3285ed1e380a0f6e1b50aa141a8875f6bae82c19004a5427f8e58ca85cabc128",
-+            "2e1629af1ec41dc87fd411290cdfe923b7789b952d860074eba786f725228310",
-+            "9c78b2f1697dd68da2b19e0db4f5d2ba8c66259477171cbddbe36362edf7c6a7"),
-+    "stdlib": ("bdd868f91b8eab796506df6a38862ab65f803f05e6e25adfb5208090586bbb31",
-+               "804a976e2672abfe64ae9a7b8e864ab64ebc0d7ac50f82931a7b0a9e148d1903",
-+               "dc59137cfe9be325d2575713906a3e2a021d5383844e1b7dd15917dc00850d15",
-+               "feffe3df342ca160549bd707929e032ec4a994b38c68ebe22e4e81b447ccce05",
-+               "31cba41176f09eb3c509a3979ff6183461b2967e6c726915ba9401b2aa707bf3"),
++    "arb": ("13f474e85735c6681e82898c0ae74d9e36820ae1f69d3adc859606628ed2ece7",
++            "9cb0a89ed841ad5391767ef8785dc030f86e06021050f51bed531eb779360c7c",
++            "6d0681ce6a9568935b27a2ae4ab1e8b985a7a6ba81338cd0651a1a6080852c7d",
++            "8c678c915930aa3880097eca7ff9a493e4e5fca43a0202b22ee66da150fc14a5",
++            "91590c83fec9d04128810eded17d8d176718ee294b9d59dc5dd1d4d2e31cd0fa"),
++    "stdlib": ("4c86c23053ff716d82570e5527cefba3b15c7217e9870da6bed4032079e93b79",
++               "90dd3c46120c5ee6fa33abf168851e61eca105daf5e0ea24a96631e2ff125412",
++               "2e7fbc29dc3f6d98a341af3b5e1b134c75819f6a26f3625a680c5d676cc15d8e",
++               "e4696680bea028bfa4b46a4af4fa6dd32b5e716861c1aea06c9c3f39867e3fa4",
++               "c89dbd9affa1616e299fdbed41ff21a5e93938755b75163ad6a39fad600c97f8"),
  }
  
  _REGISTERED_032 = {
@@ -880,9 +881,9 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
          with self.assertRaisesRegex(ValueError, "complete result"):
              roots1d.to_cover(bad, [])
  
-+    # ---- 0.7.0 ----
++    # ---- 1.1.0 ----
 +
-+    def test_decimal_070(self):
++    def test_decimal_110(self):
 +        d = en.decimal
 +        for q, places, down, up in (
 +            ("1/3", 2, "0.33", "0.34"), ("-1/3", 2, "-0.34", "-0.33"),
@@ -906,7 +907,7 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
 +        with self.assertRaises(TypeError):
 +            en.decimals("1/3", 2)
 +
-+    def test_significant_070(self):
++    def test_significant_110(self):
 +        Q = self.Q
 +        both = lambda q, n: (en.significant(q, n, "down"), en.significant(q, n, "up"))
 +        for q, n, down, up in (
@@ -946,7 +947,7 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
 +        w = Fraction(width)
 +        return [[en.interval(en.exact(v - w), en.exact(v + w)) for v in row] for row in rows]
 +
-+    def test_definite_070(self):
++    def test_definite_110(self):
 +        m = self._matrix
 +        plain = matrix.definite(m([[2, 1], [1, 2]]))
 +        self.assertTrue(plain)
@@ -973,7 +974,7 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
 +        self.assertFalse(matrix.definite(m([[2, 1], [1, 2]]), [[1, 1], [1, 1]]))  # singular S
 +        self.assertEqual(matrix.definite(m([[3]])).margin, 3)
 +
-+    def test_definite_grouping_070(self):
++    def test_definite_grouping_110(self):
 +        # With S = [[1, 1], [1, -1]] the entry T_01 is M_00 - M_11: M_01 enters with the
 +        # coefficients -1 and +1, which must cancel before the interval is used.
 +        one, wide = en.point(1), en.interval("-1/2", "1/2")
@@ -981,7 +982,7 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
 +        self.assertEqual(r.margin, 1)
 +        self.assertTrue(r)
 +
-+    def test_definite_rejects_070(self):
++    def test_definite_rejects_110(self):
 +        one, two = en.point(1), en.point(2)
 +        identity = [[one if i == j else en.point(0) for j in range(33)] for i in range(33)]
 +        self.assertTrue(matrix.definite([row[:32] for row in identity[:32]]))
@@ -1004,14 +1005,14 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
 +        self.assertEqual(len(every.replay), leaves)
 +        return every
 +
-+    def test_verify_all_070(self):
++    def test_verify_all_110(self):
 +        self.sample()
 +        self.assertEqual(self._same_as_range(4).replay[3], "NOT_EVALUATED")
 +        for leaves in ("ALL", "none", "0"):
 +            with self.subTest(leaves=leaves), self.assertRaises(TypeError):
 +                check.verify(self.out, leaves=leaves)
 +
-+    def test_verify_all_formats_070(self):
++    def test_verify_all_formats_110(self):
 +        cover.run(self._v4(), self._classify_v4, out=self.out)
 +        self.assertEqual(self._same_as_range(4).ruled, 2)
 +        self.out = self.out.parent / "five"
@@ -1019,7 +1020,7 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
 +        cover.run(h, self._rings(h), out=self.out)
 +        self.assertEqual(self._same_as_range(1).covered, 1)
 +
-+    def test_verify_all_finds_a_late_change_070(self):
++    def test_verify_all_finds_a_late_change_110(self):
 +        # Leaf 2 is the last evaluated leaf of the §8 ledger. Its recorded interval is
 +        # changed and the digest repaired, so only replay can notice.
 +        self.sample()
@@ -1044,7 +1045,7 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
 +                code = stop.code
 +        return code, out.getvalue(), err.getvalue()
 +
-+    def test_check_command_070(self):
++    def test_check_command_110(self):
 +        self.sample()
 +        code, out, err = self._command(self.out)
 +        self.assertEqual((code, err), (0, ""))
@@ -1065,7 +1066,7 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
 +        self.assertEqual((code, out), (1, ""))
 +        self.assertIn("SHA-256 mismatch", err)
 +
-+    def test_expr_trees_070(self):
++    def test_expr_trees_110(self):
 +        e = expr
 +        x, y, c = e.axis(0), e.axis(1), lambda v: ("q", v)
 +        X, Y = ("axis", 0), ("axis", 1)
@@ -1091,7 +1092,7 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
 +        self.assertNotEqual(x + 1, 1 + x)
 +        self.assertEqual(len({x, e.axis(0), y}), 2)
 +
-+    def test_expr_rejects_070(self):
++    def test_expr_rejects_110(self):
 +        e, x = expr, expr.axis(0)
 +        for error, f in (
 +            (TypeError, lambda: x + 0.5), (TypeError, lambda: True * x),
@@ -1108,7 +1109,7 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
 +            with self.assertRaises(error):
 +                f()
 +
-+    def test_expr_in_a_ledger_070(self):
++    def test_expr_in_a_ledger_110(self):
 +        e = expr
 +        x, w = e.axis(0), e.wit(0)
 +        f = lambda u: u - "3/8"
@@ -1127,7 +1128,7 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
 +            replace(self.h, problem=replace(self.h.problem, probes=e.trees(x ** 2)))
 +
 +    def test_formats_written_by_060(self):
-+        # 0.7.0 reads what 0.6.0 wrote in every format (the bytes differ only in the version).
++        # 1.1.0 reads what 0.6.0 wrote in every format (the bytes differ only in the version).
 +        self.sample()
 +        self.rewrite(lambda raw: raw.replace(_CURRENT, b'"0.6.0"', 1))
 +        check.verify(self.out, leaves="all")
@@ -1150,29 +1151,29 @@ diff -ruN ge060_l6Ww/geoenclosure/selftest.py ge070/package/geoenclosure/selftes
  
  def main():
      parser = argparse.ArgumentParser(description=__doc__)
-diff -ruN ge060_l6Ww/prereg/v070_selftests.jsonl ge070/package/prereg/v070_selftests.jsonl
---- ge060_l6Ww/prereg/v070_selftests.jsonl	1970-01-01 09:00:00.000000000 +0900
-+++ ge070/package/prereg/v070_selftests.jsonl	2026-12-24 11:49:40.523680239 +0900
+diff -ruN ge060_l6Ww/prereg/v110_selftests.jsonl ge070/package110/prereg/v110_selftests.jsonl
+--- ge060_l6Ww/prereg/v110_selftests.jsonl	1970-01-01 09:00:00.000000000 +0900
++++ ge070/package110/prereg/v110_selftests.jsonl	2026-12-24 12:37:16.938171349 +0900
 @@ -0,0 +1,10 @@
-+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.7.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
-+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"演算の試験","axes":["x","y"],"formula":"x, y と四則・平方根の包み","probes":[["axis",0],["abs",["axis",1]],["sq",["axis",1]],["sqrtp",["q","2"]],["sqrtp",["q","1/9"]],["mul",["q","1/3"],["axis",0]],["div",["add",["axis",1],["axis",0]],["q","2"]],["hull",["axis",1],["axis",0]],["clip",["axis",0],["axis",1]],["clip",["axis",0],["range","4","5"]],["div",["axis",1],["q","0"]],["sqrtp",["neg",["q","2"]]],["sub",["clip",["axis",0],["range","4","5"]],["div",["axis",1],["q","0"]]],["add",["q","2"],["sqrtp",["neg",["q","2"]]]]]},"domain":[["0","2"],["-1","1"]],"claim":"区間と定義域外などの状態を区別して記録する。","excluded":"なし","conventions":{"boundaries":"共有面を両方に含む。","singularities":"零除算は状態として残す。"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":2,"limits":"なし","package_version":"0.7.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":32}
-+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Exponential and logarithm","axes":["x"],"formula":"exp(x), ln(x), compositions, exact points and invalid inputs.","probes":[["exp",["axis",0]],["logp",["axis",0]],["logp",["exp",["axis",0]]],["exp",["logp",["axis",0]]],["exp",["q","0"]],["logp",["q","1"]],["exp",["q","1025"]],["logp",["range","0","1"]],["logp",["exp",["q","-1025"]]],["exp",["logp",["range","0","1"]]],["add",["exp",["q","1025"]],["logp",["range","0","1"]]],["add",["logp",["range","0","1"]],["exp",["q","1025"]]]]},"domain":[["1/2","2"]],"claim":"Enclose exp(x) and ln(x) and distinguish range and domain failures.","excluded":"なし","conventions":{"boundaries":"Both endpoints included.","singularities":"Record invalid probe inputs as states."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"0.7.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":32}
-+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Angles in radians","axes":["x"],"formula":"sin(x), cos(x), atan(x), extrema, compositions and range errors.","probes":[["sin",["axis",0]],["cos",["range","3","4"]],["atan",["axis",0]],["cos",["axis",0]],["sin",["range","3","4"]],["sin",["neg",["axis",0]]],["cos",["range","-1","1"]],["atan",["q","2048"]],["atan",["sin",["axis",0]]],["sin",["q","0"]],["cos",["q","0"]],["atan",["q","0"]],["sin",["q","2048"]],["cos",["neg",["q","2048"]]],["atan",["cos",["neg",["q","2048"]]]],["cos",["exp",["q","2048"]]],["add",["sin",["q","2048"]],["logp",["q","0"]]],["add",["logp",["q","0"]],["cos",["neg",["q","2048"]]]]]},"domain":[["1","2"]],"claim":"Enclose the three functions and distinguish invalid inputs from intervals.","excluded":"なし","conventions":{"boundaries":"Both endpoints and all interior extrema included.","singularities":"Propagate the first probe state from left to right."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"0.7.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":4}
-+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Angles in radians","axes":["x"],"formula":"sin(x), cos(x), atan(x), extrema, compositions and range errors.","probes":[["sin",["axis",0]],["cos",["range","3","4"]],["atan",["axis",0]],["cos",["axis",0]],["sin",["range","3","4"]],["sin",["neg",["axis",0]]],["cos",["range","-1","1"]],["atan",["q","2048"]],["atan",["sin",["axis",0]]],["sin",["q","0"]],["cos",["q","0"]],["atan",["q","0"]],["sin",["q","2048"]],["cos",["neg",["q","2048"]]],["atan",["cos",["neg",["q","2048"]]]],["cos",["exp",["q","2048"]]],["add",["sin",["q","2048"]],["logp",["q","0"]]],["add",["logp",["q","0"]],["cos",["neg",["q","2048"]]]]]},"domain":[["1","2"]],"claim":"Enclose the three functions and distinguish invalid inputs from intervals.","excluded":"なし","conventions":{"boundaries":"Both endpoints and all interior extrema included.","singularities":"Propagate the first probe state from left to right."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"0.7.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":32}
-+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"0.7.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":128}
-+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"演算の試験","axes":["x","y"],"formula":"x, y と四則・平方根の包み","probes":[["axis",0],["abs",["axis",1]],["sq",["axis",1]],["sqrtp",["q","2"]],["sqrtp",["q","1/9"]],["mul",["q","1/3"],["axis",0]],["div",["add",["axis",1],["axis",0]],["q","2"]],["hull",["axis",1],["axis",0]],["clip",["axis",0],["axis",1]],["clip",["axis",0],["range","4","5"]],["div",["axis",1],["q","0"]],["sqrtp",["neg",["q","2"]]],["sub",["clip",["axis",0],["range","4","5"]],["div",["axis",1],["q","0"]]],["add",["q","2"],["sqrtp",["neg",["q","2"]]]]]},"domain":[["0","2"],["-1","1"]],"claim":"区間と定義域外などの状態を区別して記録する。","excluded":"なし","conventions":{"boundaries":"共有面を両方に含む。","singularities":"零除算は状態として残す。"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":2,"limits":"なし","package_version":"0.7.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":32}
-+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Exponential and logarithm","axes":["x"],"formula":"exp(x), ln(x), compositions, exact points and invalid inputs.","probes":[["exp",["axis",0]],["logp",["axis",0]],["logp",["exp",["axis",0]]],["exp",["logp",["axis",0]]],["exp",["q","0"]],["logp",["q","1"]],["exp",["q","1025"]],["logp",["range","0","1"]],["logp",["exp",["q","-1025"]]],["exp",["logp",["range","0","1"]]],["add",["exp",["q","1025"]],["logp",["range","0","1"]]],["add",["logp",["range","0","1"]],["exp",["q","1025"]]]]},"domain":[["1/2","2"]],"claim":"Enclose exp(x) and ln(x) and distinguish range and domain failures.","excluded":"なし","conventions":{"boundaries":"Both endpoints included.","singularities":"Record invalid probe inputs as states."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"0.7.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":32}
-+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Angles in radians","axes":["x"],"formula":"sin(x), cos(x), atan(x), extrema, compositions and range errors.","probes":[["sin",["axis",0]],["cos",["range","3","4"]],["atan",["axis",0]],["cos",["axis",0]],["sin",["range","3","4"]],["sin",["neg",["axis",0]]],["cos",["range","-1","1"]],["atan",["q","2048"]],["atan",["sin",["axis",0]]],["sin",["q","0"]],["cos",["q","0"]],["atan",["q","0"]],["sin",["q","2048"]],["cos",["neg",["q","2048"]]],["atan",["cos",["neg",["q","2048"]]]],["cos",["exp",["q","2048"]]],["add",["sin",["q","2048"]],["logp",["q","0"]]],["add",["logp",["q","0"]],["cos",["neg",["q","2048"]]]]]},"domain":[["1","2"]],"claim":"Enclose the three functions and distinguish invalid inputs from intervals.","excluded":"なし","conventions":{"boundaries":"Both endpoints and all interior extrema included.","singularities":"Propagate the first probe state from left to right."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"0.7.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":4}
-+{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Angles in radians","axes":["x"],"formula":"sin(x), cos(x), atan(x), extrema, compositions and range errors.","probes":[["sin",["axis",0]],["cos",["range","3","4"]],["atan",["axis",0]],["cos",["axis",0]],["sin",["range","3","4"]],["sin",["neg",["axis",0]]],["cos",["range","-1","1"]],["atan",["q","2048"]],["atan",["sin",["axis",0]]],["sin",["q","0"]],["cos",["q","0"]],["atan",["q","0"]],["sin",["q","2048"]],["cos",["neg",["q","2048"]]],["atan",["cos",["neg",["q","2048"]]]],["cos",["exp",["q","2048"]]],["add",["sin",["q","2048"]],["logp",["q","0"]]],["add",["logp",["q","0"]],["cos",["neg",["q","2048"]]]]]},"domain":[["1","2"]],"claim":"Enclose the three functions and distinguish invalid inputs from intervals.","excluded":"なし","conventions":{"boundaries":"Both endpoints and all interior extrema included.","singularities":"Propagate the first probe state from left to right."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"0.7.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":32}
-diff -ruN ge060_l6Ww/pyproject.toml ge070/package/pyproject.toml
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"1.1.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":128}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"演算の試験","axes":["x","y"],"formula":"x, y と四則・平方根の包み","probes":[["axis",0],["abs",["axis",1]],["sq",["axis",1]],["sqrtp",["q","2"]],["sqrtp",["q","1/9"]],["mul",["q","1/3"],["axis",0]],["div",["add",["axis",1],["axis",0]],["q","2"]],["hull",["axis",1],["axis",0]],["clip",["axis",0],["axis",1]],["clip",["axis",0],["range","4","5"]],["div",["axis",1],["q","0"]],["sqrtp",["neg",["q","2"]]],["sub",["clip",["axis",0],["range","4","5"]],["div",["axis",1],["q","0"]]],["add",["q","2"],["sqrtp",["neg",["q","2"]]]]]},"domain":[["0","2"],["-1","1"]],"claim":"区間と定義域外などの状態を区別して記録する。","excluded":"なし","conventions":{"boundaries":"共有面を両方に含む。","singularities":"零除算は状態として残す。"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":2,"limits":"なし","package_version":"1.1.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":32}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Exponential and logarithm","axes":["x"],"formula":"exp(x), ln(x), compositions, exact points and invalid inputs.","probes":[["exp",["axis",0]],["logp",["axis",0]],["logp",["exp",["axis",0]]],["exp",["logp",["axis",0]]],["exp",["q","0"]],["logp",["q","1"]],["exp",["q","1025"]],["logp",["range","0","1"]],["logp",["exp",["q","-1025"]]],["exp",["logp",["range","0","1"]]],["add",["exp",["q","1025"]],["logp",["range","0","1"]]],["add",["logp",["range","0","1"]],["exp",["q","1025"]]]]},"domain":[["1/2","2"]],"claim":"Enclose exp(x) and ln(x) and distinguish range and domain failures.","excluded":"なし","conventions":{"boundaries":"Both endpoints included.","singularities":"Record invalid probe inputs as states."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"1.1.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":32}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Angles in radians","axes":["x"],"formula":"sin(x), cos(x), atan(x), extrema, compositions and range errors.","probes":[["sin",["axis",0]],["cos",["range","3","4"]],["atan",["axis",0]],["cos",["axis",0]],["sin",["range","3","4"]],["sin",["neg",["axis",0]]],["cos",["range","-1","1"]],["atan",["q","2048"]],["atan",["sin",["axis",0]]],["sin",["q","0"]],["cos",["q","0"]],["atan",["q","0"]],["sin",["q","2048"]],["cos",["neg",["q","2048"]]],["atan",["cos",["neg",["q","2048"]]]],["cos",["exp",["q","2048"]]],["add",["sin",["q","2048"]],["logp",["q","0"]]],["add",["logp",["q","0"]],["cos",["neg",["q","2048"]]]]]},"domain":[["1","2"]],"claim":"Enclose the three functions and distinguish invalid inputs from intervals.","excluded":"なし","conventions":{"boundaries":"Both endpoints and all interior extrema included.","singularities":"Propagate the first probe state from left to right."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"1.1.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":4}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Angles in radians","axes":["x"],"formula":"sin(x), cos(x), atan(x), extrema, compositions and range errors.","probes":[["sin",["axis",0]],["cos",["range","3","4"]],["atan",["axis",0]],["cos",["axis",0]],["sin",["range","3","4"]],["sin",["neg",["axis",0]]],["cos",["range","-1","1"]],["atan",["q","2048"]],["atan",["sin",["axis",0]]],["sin",["q","0"]],["cos",["q","0"]],["atan",["q","0"]],["sin",["q","2048"]],["cos",["neg",["q","2048"]]],["atan",["cos",["neg",["q","2048"]]]],["cos",["exp",["q","2048"]]],["add",["sin",["q","2048"]],["logp",["q","0"]]],["add",["logp",["q","0"]],["cos",["neg",["q","2048"]]]]]},"domain":[["1","2"]],"claim":"Enclose the three functions and distinguish invalid inputs from intervals.","excluded":"なし","conventions":{"boundaries":"Both endpoints and all interior extrema included.","singularities":"Propagate the first probe state from left to right."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"1.1.0","backend":"arb","python_flint_version":"0.9.0","flint_version":"3.6.0","precision_bits":32}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"一次式の零","axes":["x"],"formula":"F(x) = x - 3/8","probes":[["sub",["axis",0],["q","3/8"]]]},"domain":[["0","1"]],"claim":"対象とする各区間で F の零の個数を数える。","excluded":[{"code":"X_BAND","where":"3/4 <= x < 7/8","reason":"比較の対象から帯を外す。"}],"conventions":{"boundaries":"左閉右開、全体の右端だけ含む。","singularities":"なし"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":6,"limits":"なし","package_version":"1.1.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":128}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"演算の試験","axes":["x","y"],"formula":"x, y と四則・平方根の包み","probes":[["axis",0],["abs",["axis",1]],["sq",["axis",1]],["sqrtp",["q","2"]],["sqrtp",["q","1/9"]],["mul",["q","1/3"],["axis",0]],["div",["add",["axis",1],["axis",0]],["q","2"]],["hull",["axis",1],["axis",0]],["clip",["axis",0],["axis",1]],["clip",["axis",0],["range","4","5"]],["div",["axis",1],["q","0"]],["sqrtp",["neg",["q","2"]]],["sub",["clip",["axis",0],["range","4","5"]],["div",["axis",1],["q","0"]]],["add",["q","2"],["sqrtp",["neg",["q","2"]]]]]},"domain":[["0","2"],["-1","1"]],"claim":"区間と定義域外などの状態を区別して記録する。","excluded":"なし","conventions":{"boundaries":"共有面を両方に含む。","singularities":"零除算は状態として残す。"},"evidence_grade":"DIAGNOSTIC_ONLY","budget":2,"limits":"なし","package_version":"1.1.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":32}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Exponential and logarithm","axes":["x"],"formula":"exp(x), ln(x), compositions, exact points and invalid inputs.","probes":[["exp",["axis",0]],["logp",["axis",0]],["logp",["exp",["axis",0]]],["exp",["logp",["axis",0]]],["exp",["q","0"]],["logp",["q","1"]],["exp",["q","1025"]],["logp",["range","0","1"]],["logp",["exp",["q","-1025"]]],["exp",["logp",["range","0","1"]]],["add",["exp",["q","1025"]],["logp",["range","0","1"]]],["add",["logp",["range","0","1"]],["exp",["q","1025"]]]]},"domain":[["1/2","2"]],"claim":"Enclose exp(x) and ln(x) and distinguish range and domain failures.","excluded":"なし","conventions":{"boundaries":"Both endpoints included.","singularities":"Record invalid probe inputs as states."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"1.1.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":32}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Angles in radians","axes":["x"],"formula":"sin(x), cos(x), atan(x), extrema, compositions and range errors.","probes":[["sin",["axis",0]],["cos",["range","3","4"]],["atan",["axis",0]],["cos",["axis",0]],["sin",["range","3","4"]],["sin",["neg",["axis",0]]],["cos",["range","-1","1"]],["atan",["q","2048"]],["atan",["sin",["axis",0]]],["sin",["q","0"]],["cos",["q","0"]],["atan",["q","0"]],["sin",["q","2048"]],["cos",["neg",["q","2048"]]],["atan",["cos",["neg",["q","2048"]]]],["cos",["exp",["q","2048"]]],["add",["sin",["q","2048"]],["logp",["q","0"]]],["add",["logp",["q","0"]],["cos",["neg",["q","2048"]]]]]},"domain":[["1","2"]],"claim":"Enclose the three functions and distinguish invalid inputs from intervals.","excluded":"なし","conventions":{"boundaries":"Both endpoints and all interior extrema included.","singularities":"Propagate the first probe state from left to right."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"1.1.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":4}
++{"type":"header","format":"geoenclosure/0.3","problem":{"name":"Angles in radians","axes":["x"],"formula":"sin(x), cos(x), atan(x), extrema, compositions and range errors.","probes":[["sin",["axis",0]],["cos",["range","3","4"]],["atan",["axis",0]],["cos",["axis",0]],["sin",["range","3","4"]],["sin",["neg",["axis",0]]],["cos",["range","-1","1"]],["atan",["q","2048"]],["atan",["sin",["axis",0]]],["sin",["q","0"]],["cos",["q","0"]],["atan",["q","0"]],["sin",["q","2048"]],["cos",["neg",["q","2048"]]],["atan",["cos",["neg",["q","2048"]]]],["cos",["exp",["q","2048"]]],["add",["sin",["q","2048"]],["logp",["q","0"]]],["add",["logp",["q","0"]],["cos",["neg",["q","2048"]]]]]},"domain":[["1","2"]],"claim":"Enclose the three functions and distinguish invalid inputs from intervals.","excluded":"なし","conventions":{"boundaries":"Both endpoints and all interior extrema included.","singularities":"Propagate the first probe state from left to right."},"evidence_grade":"DIAGNOSTIC_ONLY","budget":1,"limits":"なし","package_version":"1.1.0","backend":"stdlib","python_flint_version":null,"flint_version":null,"precision_bits":32}
+diff -ruN ge060_l6Ww/pyproject.toml ge070/package110/pyproject.toml
 --- ge060_l6Ww/pyproject.toml	2026-12-24 11:04:16.011326652 +0900
-+++ ge070/package/pyproject.toml	2026-12-24 11:48:38.020941917 +0900
++++ ge070/package110/pyproject.toml	2026-12-24 12:37:16.937673196 +0900
 @@ -5,7 +5,7 @@
  
  [project]
  name = "geoenclosure"
 -version = "0.6.0"
-+version = "0.7.0"
++version = "1.1.0"
  requires-python = ">=3.10"
  dependencies = []
  description = "Diagnostic interval covers with exact rational ledgers"

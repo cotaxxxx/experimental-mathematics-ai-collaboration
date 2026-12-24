@@ -2,7 +2,7 @@
 
 **はじめて使う人と、はじめて使う AI のために**
 
-2026-12-24 · 古田勝士（DAYBREAK） · 部品の版 0.7.0 · 日本語版
+2026-12-24 · 古田勝士（DAYBREAK） · 日本語版
 
 この手引きは、最初の台帳を一つ作って読めるようになるまでを扱う。細かい約束は「仕様書」に、すべての関数は zip の中の `API.md`（英語、正本）にある。
 
@@ -29,11 +29,11 @@
 Python 3.10 以上があればよい。ほかの部品は要らない。zip は展開しなくても使える。
 
 ```sh
-export PYTHONPATH="$PWD/geoenclosure-0.7.0.zip"
+export PYTHONPATH="$PWD/geoenclosure-1.1.0.zip"
 python -m geoenclosure.selftest --backend stdlib
 ```
 
-一行目は macOS と Linux の書き方である。Windows の PowerShell では `$env:PYTHONPATH = "$PWD\geoenclosure-0.7.0.zip"` と書く。
+一行目は macOS と Linux の書き方である。Windows の PowerShell では `$env:PYTHONPATH = "$PWD\geoenclosure-1.1.0.zip"` と書く。
 
 最後に `FAILURES 0` と出れば、道具は動いている。
 
@@ -128,8 +128,8 @@ python -m geoenclosure.check result
 ```
 
 ```text
-geoenclosure.check 0.7.0
-ledger: geoenclosure/0.4, written by package 0.7.0, backend stdlib, 128 bits
+geoenclosure.check 1.1.0
+ledger: geoenclosure/0.4, written by package 1.1.0, backend stdlib, 128 bits
 ledger_sha256: …
 leaves: 8 = claimed 6 + excluded 0 + undecided 2
 replayed: 8 leaves; 0 were never evaluated in the run
@@ -232,4 +232,4 @@ True
 
 ---
 
-文書：CC BY 4.0　部品：MIT　下書き・図・部品 0.4.0〜0.7.0 の追加分：Claude（Anthropic）　部品 0.3.2 まで：ChatGPT（OpenAI）　方針・裁定・公開の判断：著者
+文書：CC BY 4.0　部品：MIT　下書き・図・software 1.1 で足した部分：Claude（Anthropic）　software 1.0：ChatGPT（OpenAI）　方針・裁定・公開の判断：著者

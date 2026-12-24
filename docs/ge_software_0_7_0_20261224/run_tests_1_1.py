@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""研究 PC で GeoEnclosure 0.7.0 の試験を全部流す（監査の台本、2026-12-24 版 3。手引きの例も流す）。
-使い方：  python3 run_tests_0_7_0.py          0.7.0 を試す（本番）
-          python3 run_tests_0_7_0.py --rehearse   今ある 0.6.0 で環境だけを確かめる
+"""研究 PC で GeoEnclosure 1.1.0 の試験を全部流す（監査の台本、2026-12-24 版 4。手引きの例も流す）。
+使い方：  python3 run_tests_1_1.py          1.1.0 を試す（本番）
+          python3 run_tests_1_1.py --rehearse   今ある 0.6.0 で環境だけを確かめる
 同じフォルダの kit/ を使う。すべて bwrap の中（ネットワークなし、書けるのは新しい作業フォルダだけ）。
 何も導入しない。結果は一つの zip。"""
 import hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, time, zipfile
@@ -16,16 +16,16 @@ for l in (K / "SHA256SUMS.txt").read_text().splitlines():
     h, n = l.split("  ", 1)
     if sha((K / n).read_bytes()) != h: stop(n + " のハッシュが合いません。zip を展開し直してください。")
 print("受け取ったファイルのハッシュ：すべて一致")
-W = pathlib.Path(tempfile.mkdtemp(prefix="GE070_REHEARSE_" if rehearse else "GE070_TEST_", dir=here)); logs = W / "logs"; logs.mkdir()
+W = pathlib.Path(tempfile.mkdtemp(prefix="GE110_REHEARSE_" if rehearse else "GE110_TEST_", dir=here)); logs = W / "logs"; logs.mkdir()
 get = lambda n: (K / n).read_bytes()
 old = W / "geoenclosure-0.6.0.zip"; old.write_bytes(get("geoenclosure-0.6.0.zip"))
-for n in ("fuzz_ge_0_7_0.py", "fuzz_ge_0_6_0_cover.py", "fuzz_ge_0_5_0.py", "compat_ge_0_5_0.py"): (W / n).write_bytes(get(n))
+for n in ("fuzz_ge_1_1_0.py", "fuzz_ge_0_6_0_cover.py", "fuzz_ge_0_5_0.py", "compat_ge_0_5_0.py"): (W / n).write_bytes(get(n))
 L = zipfile.ZipFile(K / "old_ledgers.zip")
 for i in L.infolist():
     p = W / i.filename
     if not p.resolve().is_relative_to(W.resolve()): stop("台帳の zip の名前がおかしい。")
     p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(L.read(i))
-G = old if rehearse else W / "geoenclosure-0.7.0.zip"
+G = old if rehearse else W / "geoenclosure-1.1.0.zip"
 if not rehearse: G.write_bytes(get(G.name))
 print("試す部品:", G.name, sha(G.read_bytes()))
 def box(py, pkg, args):
@@ -35,7 +35,7 @@ def box(py, pkg, args):
 cand = [shutil.which(x) for x in ("python3.11", "python3.13", "python3")]
 for d, sub, _ in os.walk(H):
     if len(pathlib.Path(d).relative_to(H).parts) >= 6: sub[:] = []
-    sub[:] = [s for s in sub if s not in ("node_modules", ".git", "site-packages", "__pycache__") and not s.startswith("GE070_")]
+    sub[:] = [s for s in sub if s not in ("node_modules", ".git", "site-packages", "__pycache__") and not s.startswith("GE110_")]
     if "pyvenv.cfg" in _ : cand.append(d + "/bin/python"); sub[:] = []
 probe = "import sys,importlib.metadata as m\ntry: f=m.version('python-flint')\nexcept Exception: f=''\nprint('%d.%d'%sys.version_info[:2],f)"
 env = {}
@@ -56,26 +56,26 @@ main = runs[-1] if not arb else arb[-1]; py = main[2]
 if not rehearse:
     for b in ("stdlib", "arb") if arb else ("stdlib",):
         for s in "12":
-            jobs += [(f"fuzz070_{b}_{s}", py, G, ["fuzz_ge_0_7_0.py", b, s, "2000"], "TOTAL VIOLATIONS+ERRORS 0"),
+            jobs += [(f"fuzz110_{b}_{s}", py, G, ["fuzz_ge_1_1_0.py", b, s, "2000"], "TOTAL VIOLATIONS+ERRORS 0"),
                      (f"fuzz060_{b}_{s}", py, G, ["fuzz_ge_0_6_0_cover.py", b, s, "300", "fuzz060_out"], "TOTAL VIOLATIONS+ERRORS 0"),
                      (f"fuzz050_{b}_{s}", py, G, ["fuzz_ge_0_5_0.py", b, s, "2000", "fuzz050_out"], "TOTAL VIOLATIONS+ERRORS 0")]
     (W / "guide.md").write_bytes(get("guide.md")); (W / "run_guide_examples.py").write_bytes(get("run_guide_examples.py"))
     jobs += [("guide_examples", py, G, ["run_guide_examples.py", "guide.md", "guide_out"], "EXAMPLES 5 FAILURES 0")]
     jobs += [("check_all", py, G, ["-m", "geoenclosure.check", "old_ledgers/6-5/001"], "")]
-jobs += [("compat_060", py, old, ["compat_ge_0_5_0.py", "compat_060.json", "old_ledgers"], ""), ] + ([] if rehearse else [("compat_070", py, G, ["compat_ge_0_5_0.py", "compat_070.json", "old_ledgers"], "")])
+jobs += [("compat_060", py, old, ["compat_ge_0_5_0.py", "compat_060.json", "old_ledgers"], ""), ] + ([] if rehearse else [("compat_110", py, G, ["compat_ge_0_5_0.py", "compat_110.json", "old_ledgers"], "")])
 def run(j):
     name, p, pkg, a, need = j; t = time.time()
     try: c = subprocess.run(box(p, pkg, a), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=7200); out, code = c.stdout, c.returncode
     except subprocess.TimeoutExpired as e: out, code = (e.stdout or b"") + b"\nTIMEOUT 7200 s\n", -1
     (logs / (name + ".log")).write_bytes(out); text = out.decode("utf-8", "replace"); ok = code == 0 and (not need or need in text.splitlines())
-    if name.startswith("fuzz070"): ok = ok and "NONTRIVIAL True" in text
+    if name.startswith("fuzz110"): ok = ok and "NONTRIVIAL True" in text
     tests = next((x for x in text.splitlines() if x.startswith("Ran ")), "")
     print(("合格  " if ok else "不合格"), name, tests, f"{time.time() - t:.0f} 秒", flush=True)
     return {"job": name, "ok": ok, "exit": code, "tests": tests, "seconds": round(time.time() - t, 1), "command": a, "python": str(p)}
 with ThreadPoolExecutor(max(1, min(8, (os.cpu_count() or 2) // 2))) as ex: res = list(ex.map(run, jobs))
 same = None
 if not rehearse:
-    a, b = W / "compat_060.json", W / "compat_070.json"; same = a.is_file() and b.is_file() and a.read_bytes() == b.read_bytes(); print("合格  " if same else "不合格", "古い台帳の読み比べ（0.6.0 と同じ）")
+    a, b = W / "compat_060.json", W / "compat_110.json"; same = a.is_file() and b.is_file() and a.read_bytes() == b.read_bytes(); print("合格  " if same else "不合格", "古い台帳の読み比べ（0.6.0 と同じ）")
 ok = all(x["ok"] for x in res) and same is not False
 summary = {"rehearse": rehearse, "package": G.name, "sha256": sha(G.read_bytes()), "ok": ok, "compat_same": same, "missing": missing, "jobs": res}
 (W / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
