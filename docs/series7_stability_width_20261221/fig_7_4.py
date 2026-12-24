@@ -1,4 +1,4 @@
-# Figure 1 of 7-4 from the certified tables (primary bundle). usage: python3 fig_7_4.py ja|en
+# Figure 1 of 7-4 from the certified tables (primary bundle). usage: python3 fig_7_4.py ja|en [output folder]
 import csv,sys,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 l=sys.argv[1]; J=l=='ja'; plt.rcParams['font.family']='Noto Sans CJK JP' if J else 'DejaVu Sans'; plt.rcParams['axes.unicode_minus']=False
 A={}
@@ -16,4 +16,4 @@ a.set_xlabel('流束 $n_1$' if J else 'Flux $n_1$'); a.set_ylabel('最初の正�
 L=range(1,101); N=[2*x for x in L]; mn=[min(A[i][1] for i in k if -x<=i<x) for x in L]; ex=[1/sum(1/(A[i][1]-A[i][0]) for i in k if -x<=i<x) for x in L]
 b.set_xscale('log'); b.plot(N,ex,color='#8a8984',lw=2,ls='--',label='でたらめに当たるときの大きさ' if J else 'scale expected if hits are random'); b.step(N,mn,where='post',color='#d4562a',lw=2.2,label='見つかった最小' if J else 'smallest found')
 b.axvline(22,color='#c9a24a',lw=1); b.text(20.5,.0036,'7-3',color='#5c4a1c',fontsize=9,ha='right'); b.set_xticks([2,10,50,200]); b.set_xticklabels(['2','10','50','200']); b.minorticks_off(); b.set_xlabel('列の数（内側から）' if J else 'Number of columns (from the center)'); b.set_title('列を増やすと、最小は小さくなる' if J else 'More columns, smaller minimum',loc='left',fontsize=12); b.legend(frameon=False,fontsize=9,loc='upper right')
-f.savefig(f'note_7_4/figure_7_4/fig_7_4_{l}.png',dpi=150,bbox_inches='tight')
+f.savefig((sys.argv[2] if len(sys.argv)>2 else 'note_7_4/figure_7_4')+f'/fig_7_4_{l}.png',dpi=150,bbox_inches='tight')

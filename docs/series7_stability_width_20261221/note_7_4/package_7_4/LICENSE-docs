@@ -1,0 +1,13 @@
+The documents in this package (the Markdown and text files), the result tables
+(CSV files), the ledger, and the figures are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+Copyright (c) 2026 Katsushi Furuta (DAYBREAK)
+
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:   https://creativecommons.org/licenses/by/4.0/
+
+The code (the Python scripts, and the code inside the zip files under component/,
+primary/ and check/) is licensed under the MIT License; see LICENSE. The zip files
+under component/, primary/, check/ and production/ are kept byte for byte as
+received; the GeoEnclosure component inside carries its own LICENSE.
