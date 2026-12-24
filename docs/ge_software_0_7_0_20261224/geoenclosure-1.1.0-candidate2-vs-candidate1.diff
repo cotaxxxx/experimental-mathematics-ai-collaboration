@@ -1,0 +1,451 @@
+diff -ruN c1/API.md c2/API.md
+--- c1/API.md	2026-12-24 16:53:54.735773078 +0900
++++ c2/API.md	2026-12-24 16:53:28.504750638 +0900
+@@ -253,7 +253,9 @@
+ python -m geoenclosure.check OUT [--leaves all|none] [--backend arb|stdlib]
+ ```
+ 
+-It prints the format, package version and backend, the ledger's SHA-256, the claimed, excluded and undecided leaves together, the replayed leaves, the rule and cover counts of `CheckReport`, and `PASS`. The exit code is 0 for a pass, 1 for a `CheckError` or an unreadable file (one line starting with `FAIL` on the standard error), and 2 for a usage error. `PASS` means that the ledger agrees with its own records. It is not a mathematical proof.
++It prints the format, package version and backend, the ledger's SHA-256, the claimed, excluded and undecided leaves together, the replayed leaves, the rule counts of `CheckReport`, the number of claimed leaves with a recomputed cover, and `PASS`. The header shown is the one that was checked and hashed; the ledger is read once. The exit code is 0 for a pass, 1 for a `CheckError` or an unreadable file (one line starting with `FAIL` on the standard error), and 2 for a usage error. `PASS` means that the ledger agrees with its own records. It is not a mathematical proof.
++
++**What a full replay does.** It checks every leaf, and for each leaf that the run evaluated it recomputes the declared observations and every recorded cover piece. Leaves the run never evaluated are reported as such. Witnesses are taken as recorded; the classifier is never run, and no witness is searched for again. A root count follows from the ledger only when a format 0.5 rule states it in `counts` and the leaves are replayed. A `PASS` alone says nothing about a count.
+ 
+ Duplicate indices (e.g. `leaves=[0, 0]`) and negative indices raise plain `ValueError` before the files are read. A nonnegative index past the last leaf raises `CheckError`, a subclass of `ValueError`, at the end of the ledger. Catch `ValueError` to handle both cases.
+ 
+@@ -266,7 +268,7 @@
+ 
+ In format 0.5, also check every cover's structure and every rule's `counts` on every leaf, and recompute every piece of the cover of each replayed leaf (LEDGER_FORMAT §10).
+ 
+-`CheckReport` has `summary: Summary`, `tiling: Tiling`, `replay`, `ruled: int`, `unruled: int`, and from 0.6.0 `ruled_with_witness`, `ruled_without_witness` (their sum is `ruled`; a rule counts as with witness when it has counts, or one of its plain requirements refers to a witness, or every member of one of its `ANY` requirements does) and `covered` (replayed claimed leaves whose cover was recomputed). `unruled` counts visited claimed leaves (`DECIDED` or `NO_SOLUTION`) that no rule covers, in every format; compare it with zero when every claim is meant to be ruled (0.5.0). The last maps selected leaf indices to tuples of `INTERVAL_MATCH` or `STATE_MATCH` per expression. For an unvisited leaf its value is `"NOT_EVALUATED"`. An empty selection gives an empty mapping. Neither unvisited nor unselected leaves count as successful numerical replays. Invalid ledgers and verification mismatches raise `CheckError`, a `ValueError` subclass identifying location and reason. An unavailable numerical environment never produces a match.
++`CheckReport` has `summary: Summary`, `tiling: Tiling`, `replay`, `ruled: int`, `unruled: int`, and from 0.6.0 `ruled_with_witness`, `ruled_without_witness` (their sum is `ruled`; a rule counts as with witness when it has counts, or one of its plain requirements refers to a witness, or every member of one of its `ANY` requirements does) and `covered` (replayed claimed leaves with at least one recomputed cover; a leaf whose cover entries are all null counts 0 from 1.1.0). `unruled` counts visited claimed leaves (`DECIDED` or `NO_SOLUTION`) that no rule covers, in every format; compare it with zero when every claim is meant to be ruled (0.5.0). The last maps selected leaf indices to tuples of `INTERVAL_MATCH` or `STATE_MATCH` per expression. For an unvisited leaf its value is `"NOT_EVALUATED"`. An empty selection gives an empty mapping. Neither unvisited nor unselected leaves count as successful numerical replays. Invalid ledgers and verification mismatches raise `CheckError`, a `ValueError` subclass identifying location and reason. An unavailable numerical environment never produces a match.
+ 
+ `INTERVAL_MATCH` means the recomputed interval for a registered expression matches the recorded interval. Replay does not rerun the classifier. If two leaves exchange decisions without changing the totals or breakdown, updating the ledger hash in `CLAIMS.md` can make the edited pair pass replay of every leaf. To detect such edits, compare the SHA-256 of `ledger.jsonl` with the digest published independently for that run, for example on Zenodo. Classification reasoning and problem-specific mathematics remain subject to independent verification and review.
+ 
+@@ -352,7 +354,7 @@
+ | `x ** n`, `wit(k)`, `lo(x)`, `hi(x)`, `mid(x)`, `horner(x, c0, c1, …)`, `polynomial([c0, c1, …], x)` | `powi`, `wit`, `lo`, `hi`, `mid`, `horner`, `horner` | 0.4 |
+ | `poly_mv(x, c0, …)`, `clip_ok(x, y)`, `split(n, x)`; `var()` in scans | the same names | 0.5 |
+ 
+-An operand may be an `Expr`, an int, a rational string, a `Fraction` or an `fmpq`. Floats and bools raise `TypeError`. `Expr.tree` is the tuple; use it for the expressions of a `Scan`, and `trees(…)` for `probes`. Two expressions are equal when their trees are. `bool(x)` and `x < y` raise `TypeError`, since an expression is data and not a result.
++Build expressions with these functions. `Expr(tree)` itself accepts only nonempty nested tuples of strings and ints (`TypeError` otherwise), so an expression never changes after it is made. An operand may be an `Expr`, an int, a rational string, a `Fraction` or an `fmpq`. Floats and bools raise `TypeError`. `Expr.tree` is the tuple; use it for the expressions of a `Scan`, and `trees(…)` for `probes`. Two expressions are equal when their trees are. `bool(x)` and `x < y` raise `TypeError`, since an expression is data and not a result.
+ 
+ ## Self-tests and acceptance scope
+ 
+diff -ruN c1/CHANGELOG.md c2/CHANGELOG.md
+--- c1/CHANGELOG.md	2026-12-24 16:53:54.735848706 +0900
++++ c2/CHANGELOG.md	2026-12-24 16:52:56.186033893 +0900
+@@ -11,8 +11,10 @@
+ - New module `matrix`: `definite` shows that every symmetric matrix in an interval matrix is positive definite, with exact rational arithmetic and any rational S; `suggest` proposes S (fix log 40).
+ - `check.verify(out, leaves="all")` and the command `python -m geoenclosure.check OUT` replay every leaf (fix log 30).
+ - New module `expr`: probe expressions written with operators (fix log 28).
+-- Unchanged: every existing call, the ledger formats, and each line of a ledger apart from the header's `package_version`.
+-- Self-test: 93 earlier tests and 13 new ones (106). The ten self-test headers are `prereg/v110_selftests.jsonl` (the 0.6.0 headers with `package_version` 1.1.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
++- Otherwise unchanged: every existing call, the ledger formats, and each line of a ledger apart from the header's `package_version`.
++- Corrections of 0.6.0 behaviour found by the outside review: `CheckReport.covered` no longer counts a leaf whose cover entries are all null, since nothing is recomputed for it (fix log 45); `enclose.exact` accepts a `Fraction` or `fmpq` with more digits than the interpreter's limit on decimal strings, where it raised `ValueError` (fix log 46).
++- Outside review of the first candidate by Codex (OpenAI, 2026-12-24): no wrong conclusion found; the argument for `matrix.definite` was confirmed, with 1,127 cases compared vertex by vertex. Fixed before release: the command read the header a second time after the check (fix log 43); `expr.rng` compared fixed-width integers before normalizing them, `Expr` could be built around a list and change later, and a wrong type of direction raised `ValueError` (fix log 44); the command failed on a precision of more than 4,300 digits (fix log 43); five planted errors that the self-test missed now have tests (fix log 47); the counterexample script (fix log 48); and the wording on what a replay shows.
++- Self-test: 93 earlier tests and 24 new ones (117). The ten self-test headers are `prereg/v110_selftests.jsonl` (the 0.6.0 headers with `package_version` 1.1.0). Written without running the package in the audit's environment (Judge's ruling); the self-test runs on the research PC.
+ - Ledger format: writes `geoenclosure/0.3`, or `/0.4` or `/0.5` on request; reads `/0.1`, `/0.2`, `/0.3` (package 0.3.0–0.6.0 and 1.1.0), `/0.4` (0.5.0, 0.6.0 and 1.1.0) and `/0.5` (0.6.0, 1.1.0).
+ 
+ ## 0.6.0 (2026-12-20) — candidate for GeoEnclosure software 1.1
+diff -ruN c1/README.md c2/README.md
+--- c1/README.md	2026-12-24 16:53:54.735737549 +0900
++++ c2/README.md	2026-12-24 16:52:56.185419355 +0900
+@@ -75,7 +75,7 @@
+ PY
+ ```
+ 
+-The 106 self-tests exercise the package using built-in examples and temporary directories. The pickle regression tests restore only trusted data created in memory by the tests. Use the JSON Lines ledger to exchange results across versions. Success requires a final `FAILURES 0` and exit status 0. Repeating the suite for another task runs the same checks. Test your own equations, reductions, boundary rules and classifier separately.
++The 117 self-tests exercise the package using built-in examples and temporary directories. The pickle regression tests restore only trusted data created in memory by the tests. Use the JSON Lines ledger to exchange results across versions. Success requires a final `FAILURES 0` and exit status 0. Repeating the suite for another task runs the same checks. Test your own equations, reductions, boundary rules and classifier separately.
+ 
+ For Arb, run these commands from the source root.
+ 
+@@ -277,7 +277,7 @@
+ 
+ **Offline use.** The ZIP includes this guide, `API.md`, `LEDGER_FORMAT.md` and the registered headers under `prereg/`. The GitHub links document the history. To check a run offline, keep its registered header and classifier, compare the planned header bytes, then use the ledger and summary together for verification. The example headers describe the package tests and acceptance runs. Create a fresh header for your own problem.
+ 
+-Package 1.1.0 adds no ledger format. It adds `enclose.decimal` and `decimals` (outward decimal strings), `enclose.significant` and `coarsen` (outward rounding to significant bits), the module `matrix` (a positive definiteness test for interval symmetric matrices), the module `expr` (probe expressions written with operators), `check.verify(out, leaves="all")` and the command `python -m geoenclosure.check OUT`, which replays every leaf (API.md §§2, 7, 10, 11; fix log 28, 30, 37, 39 and 40, experiments 6-6, 7-2 and 7-3). Ledgers are written as 0.6.0 wrote them apart from `package_version`. Its ten [self-test headers](prereg/v110_selftests.jsonl) are the 0.6.0 headers with only `package_version` changed. The 1.1.0 reader accepts everything the 0.6.0 reader accepted, and its own version in formats 0.3, 0.4 and 0.5.
++Package 1.1.0 adds no ledger format. It adds `enclose.decimal` and `decimals` (outward decimal strings), `enclose.significant` and `coarsen` (outward rounding to significant bits), the module `matrix` (a positive definiteness test for interval symmetric matrices), the module `expr` (probe expressions written with operators), `check.verify(out, leaves="all")` and the command `python -m geoenclosure.check OUT`, which checks every leaf and recomputes what was recorded for it (API.md §§2, 7, 10, 11; fix log 28, 30, 37, 39 and 40, experiments 6-6, 7-2 and 7-3). Ledgers are written as 0.6.0 wrote them apart from `package_version`. Its ten [self-test headers](prereg/v110_selftests.jsonl) are the 0.6.0 headers with only `package_version` changed. The 1.1.0 reader accepts everything the 0.6.0 reader accepted, and its own version in formats 0.3, 0.4 and 0.5.
+ 
+ Package 0.6.0 adds ledger format 0.5 (LEDGER_FORMAT.md §10): scans and covers, with which a ledger shows by itself that a counted range holds exactly n roots in its windows and none elsewhere; the probe operations `poly_mv`, `clip_ok` and `split`; `ANY` requirements and `counts` in rules; declared undecided codes `U_*`; and, in the package, `roots1d.to_cover`, `Roots1D.trail`, `ledger.scan_functions`, `poly.enclose_split`, `enclose.fraction` and `enclose.exact`, with the report fields `ruled_with_witness`, `ruled_without_witness` and `covered` (fix log 19–26, experiment 6-5). A header opts into format 0.5; formats 0.3 and 0.4 are written as 0.5.0 wrote them apart from `package_version`. Its ten [self-test headers](prereg/v060_selftests.jsonl) are the 0.5.0 headers with only `package_version` changed. The 0.6.0 reader accepts format 0.5 from 0.6.0, format 0.4 from 0.5.0 and 0.6.0, and format 0.3 from 0.3.0 to 0.6.0.
+ 
+diff -ruN c1/geoenclosure/check.py c2/geoenclosure/check.py
+--- c1/geoenclosure/check.py	2026-12-24 16:53:54.735225020 +0900
++++ c2/geoenclosure/check.py	2026-12-24 16:52:33.927816604 +0900
+@@ -16,7 +16,7 @@
+ from types import MappingProxyType
+ 
+ from . import __version__, _probes, _wire, ledger
+-from ._core import PIN, integer, rational, require, sentence, sequence, typed, versions
++from ._core import decimal, PIN, integer, rational, require, sentence, sequence, typed, versions
+ from .box import Box, Tile, Tiling, _Partition
+ from .enclose import precision
+ 
+@@ -45,7 +45,9 @@
+     # 0.6.0 (fix log 21): ruled = ruled_with_witness + ruled_without_witness.
+     ruled_with_witness: int = 0  # the rule refers to a witness or has counts on a cover
+     ruled_without_witness: int = 0  # the rule checks nothing found for the leaf
+-    covered: int = 0  # replayed claimed leaves whose cover was recomputed (format 0.5)
++    # Replayed claimed leaves with at least one recomputed cover (format 0.5). A leaf whose
++    # entries are all null has none to recompute (corrected in 1.1.0, fix log 45).
++    covered: int = 0
+ 
+ 
+ def _box(data, backend):
+@@ -182,6 +184,7 @@
+ 
+ 
+ def _verify(data_path, claims_path, selected, backend):
++    """The report and the checked header record, both from one reading of the ledger."""
+     every = selected is None  # leaves="all" (1.1.0): the leaves are not counted beforehand
+     digest = sha256()
+     replay = {}
+@@ -214,7 +217,8 @@
+                     unruled += 1
+                 if every or index in selected:
+                     replay[index] = _replay(leaf, h)
+-                    covered += int(leaf.cover is not None)
++                    covered += int(leaf.cover is not None
++                                   and any(entry is not None for entry in leaf.cover))
+         location = "ledger.jsonl end"
+         tiling = partition.finish()
+         require(every or selected == replay.keys(), "requested leaf index out of range")
+@@ -226,10 +230,10 @@
+     except (ValueError, TypeError, ArithmeticError, RecursionError, ImportError) as exc:
+         raise CheckError(f"{location}: {exc}") from exc
+     return CheckReport(summary, tiling, MappingProxyType(replay), ruled, unruled,
+-                       with_witness, ruled - with_witness, covered)
++                       with_witness, ruled - with_witness, covered), record
+ 
+ 
+-def verify(out, *, leaves=(), backend=None):
++def _check(out, leaves, backend):
+     if isinstance(leaves, str) and leaves == "all":
+         selected = None
+     else:
+@@ -243,6 +247,33 @@
+     return _verify(directory / "ledger.jsonl", directory / "CLAIMS.md", selected, backend)
+ 
+ 
++def verify(out, *, leaves=(), backend=None):
++    return _check(out, leaves, backend)[0]
++
++
++def _lines(r, head, every):
++    """The text of the command. The header is the one that was checked and hashed."""
++    s = r.summary
++    evaluated = sum(v != "NOT_EVALUATED" for v in r.replay.values())
++    yield f"geoenclosure.check {__version__}"
++    yield (f"ledger: {head['format']}, written by package {head['package_version']}, "
++           f"backend {head['backend']}, {decimal(head['precision_bits'])} bits")
++    yield f"ledger_sha256: {s.ledger_sha256}"
++    yield (f"leaves: {s.total.leaves} = claimed {s.claimed.leaves} + excluded "
++           f"{s.excluded.leaves} + undecided {s.undecided.leaves}")
++    if every:
++        yield (f"replayed: {evaluated} leaves; {len(r.replay) - evaluated} were never evaluated "
++               "in the run")
++    else:
++        yield "replayed: none (structure and accounting only; use --leaves all to replay)"
++    yield (f"claimed leaves with a rule: {r.ruled_with_witness} referring to a witness or a "
++           f"count, {r.ruled_without_witness} not; without a rule: {r.unruled}")
++    yield f"claimed leaves with a recomputed cover: {r.covered}"
++    yield "PASS" if every else "PASS (nothing was replayed)"
++    yield ("DIAGNOSTIC_ONLY: the ledger agrees with its own records. This is not a "
++           "mathematical proof.")
++
++
+ def main(argv=None):
+     parser = argparse.ArgumentParser(
+         prog="python -m geoenclosure.check",
+@@ -256,31 +287,12 @@
+     args = parser.parse_args(argv)
+     every = args.leaves == "all"
+     try:
+-        r = verify(args.out, leaves="all" if every else (), backend=args.backend)
+-        with (Path(args.out) / "ledger.jsonl").open("rb") as stream:
+-            head = _wire.load_line(stream.readline())
++        report, head = _check(args.out, "all" if every else (), args.backend)
++        text = "\n".join(_lines(report, head, every))
+     except (ValueError, OSError) as exc:
+         print(f"FAIL {' '.join(str(exc).split())}", file=sys.stderr)
+         return 1
+-    s = r.summary
+-    evaluated = sum(v != "NOT_EVALUATED" for v in r.replay.values())
+-    print(f"geoenclosure.check {__version__}")
+-    print(f"ledger: {head['format']}, written by package {head['package_version']}, "
+-          f"backend {head['backend']}, {head['precision_bits']} bits")
+-    print(f"ledger_sha256: {s.ledger_sha256}")
+-    print(f"leaves: {s.total.leaves} = claimed {s.claimed.leaves} + excluded "
+-          f"{s.excluded.leaves} + undecided {s.undecided.leaves}")
+-    if every:
+-        print(f"replayed: {evaluated} leaves; {len(r.replay) - evaluated} were never evaluated "
+-              "in the run")
+-    else:
+-        print("replayed: none (structure and accounting only; use --leaves all to replay)")
+-    print(f"claimed leaves with a rule: {r.ruled_with_witness} referring to a witness or a "
+-          f"count, {r.ruled_without_witness} not; without a rule: {r.unruled}")
+-    print(f"covers recomputed: {r.covered}")
+-    print("PASS" if every else "PASS (nothing was replayed)")
+-    print("DIAGNOSTIC_ONLY: the ledger agrees with its own records. This is not a "
+-          "mathematical proof.")
++    print(text)
+     return 0
+ 
+ 
+diff -ruN c1/geoenclosure/enclose.py c2/geoenclosure/enclose.py
+--- c1/geoenclosure/enclose.py	2026-12-24 16:53:54.735378924 +0900
++++ c2/geoenclosure/enclose.py	2026-12-24 16:52:33.929359740 +0900
+@@ -170,11 +170,12 @@
+     """q (a Fraction, flint.fmpq, int or rational string) as an exact rational of the
+     active backend (added in 0.6.0). The inverse of fraction()."""
+     backend = select()
+-    if isinstance(q, Fraction):
+-        q = str(q)
+-    elif not isinstance(q, (int, str)) or isinstance(q, bool):
+-        q = str(fraction(q))
+-    return rational(q, backend)
++    if isinstance(q, (int, str)) and not isinstance(q, bool):
++        return rational(q, backend)
++    # Built from the integers, so the length limit on decimal strings does not apply
++    # (corrected in 1.1.0, fix log 46).
++    q = exact_fraction(fraction(q))
++    return qtype(backend)(q.numerator, q.denominator)
+ 
+ 
+ DECIMAL_PLACES_MAX = 4096
+@@ -186,6 +187,7 @@
+ 
+ 
+ def _direction(value):
++    typed(value, str, "direction")
+     require(value in ("down", "up"), 'direction: expected "down" or "up"')
+ 
+ 
+diff -ruN c1/geoenclosure/expr.py c2/geoenclosure/expr.py
+--- c1/geoenclosure/expr.py	2026-12-24 16:53:54.735427360 +0900
++++ c2/geoenclosure/expr.py	2026-12-24 16:52:33.929839735 +0900
+@@ -23,10 +23,28 @@
+ 
+ @dataclass(frozen=True)
+ class Expr:
+-    """One expression. `tree` is the nested tuple that ledger.Problem takes."""
++    """One expression. `tree` is the nested tuple that ledger.Problem takes.
++
++    Use the functions of this module to build one. Expr(tree) accepts only nonempty
++    nested tuples of strings and integers, so that an Expr can never change; whether the
++    tree is a valid probe is checked by ledger.Problem."""
+ 
+     tree: tuple
+ 
++    def __post_init__(self):
++        pending = [self.tree]
++        while pending:
++            node = pending.pop()
++            if type(node) is not tuple or not node:
++                raise TypeError("Expr: expected nonempty nested tuples; use the functions of "
++                                "geoenclosure.expr")
++            for item in node:
++                if type(item) is tuple:
++                    pending.append(item)
++                elif type(item) not in (str, int):
++                    raise TypeError(f"Expr: expected str or int in a tree, got "
++                                    f"{type(item).__name__}")
++
+     def __bool__(self):
+         raise TypeError("an expression has no truth value: it is data for the ledger, "
+                         "not a computed result")
+@@ -65,11 +83,18 @@
+         """powi, for a built-in integer 0 <= n <= 1024 (format 0.4)."""
+         integer(n, "power")
+         require(n <= POWI_MAX, f"power: maximum {POWI_MAX}")
+-        return Expr(("powi", self.tree, n))
++        return _make(("powi", self.tree, n))
++
++
++def _make(tree):
++    """An Expr from a tree built here out of checked parts, without walking it again."""
++    e = object.__new__(Expr)
++    object.__setattr__(e, "tree", tree)
++    return e
+ 
+ 
+-def _string(value):
+-    return qstr(exact_fraction(fraction(value)))
++def _exact(value):
++    return exact_fraction(fraction(value))
+ 
+ 
+ def _lift(value):
+@@ -77,33 +102,34 @@
+ 
+ 
+ def _node(op, *children):
+-    return Expr((op, *(_lift(child).tree for child in children)))
++    return _make((op, *(_lift(child).tree for child in children)))
+ 
+ 
+ def axis(i):
+     """Axis i of the box, counted from 0."""
+-    return Expr(("axis", integer(i, "axis")))
++    return _make(("axis", integer(i, "axis")))
+ 
+ 
+ def q(value):
+     """A rational constant: int, rational string, Fraction or flint.fmpq."""
+-    return Expr(("q", _string(value)))
++    return _make(("q", qstr(_exact(value))))
+ 
+ 
+ def rng(low, high):
+     """The fixed interval [low, high] of two rationals (the operation "range")."""
+-    require(fraction(low) <= fraction(high), "reversed range")
+-    return Expr(("range", _string(low), _string(high)))
++    low, high = _exact(low), _exact(high)  # before comparing: fixed-width products wrap
++    require(low <= high, "reversed range")
++    return _make(("range", qstr(low), qstr(high)))
+ 
+ 
+ def wit(k):
+     """Witness k of the leaf (format 0.4)."""
+-    return Expr(("wit", integer(k, "witness index")))
++    return _make(("wit", integer(k, "witness index")))
+ 
+ 
+ def var():
+     """The variable of a scan (format 0.5, scan expressions only)."""
+-    return Expr(("var",))
++    return _make(("var",))
+ 
+ 
+ def _unary(op, text):
+@@ -143,7 +169,7 @@
+ 
+ def split(n, x):
+     """Hull over n equal parts of every axis (format 0.5)."""
+-    return Expr(("split", integer(n, "split parts", 2), _lift(x).tree))
++    return _make(("split", integer(n, "split parts", 2), _lift(x).tree))
+ 
+ 
+ def horner(x, *coefficients):
+diff -ruN c1/geoenclosure/selftest.py c2/geoenclosure/selftest.py
+--- c1/geoenclosure/selftest.py	2026-12-24 16:53:54.735654916 +0900
++++ c2/geoenclosure/selftest.py	2026-12-24 16:52:56.143833771 +0900
+@@ -12,6 +12,7 @@
+ import os
+ from pathlib import Path
+ import pickle
++import re
+ import sys
+ import tempfile
+ import unittest
+@@ -2125,6 +2126,112 @@
+         with self.assertRaisesRegex(check.CheckError, "wrong package_version"):
+             check.verify(self.out)
+ 
++    # Regression tests after the outside review of 1.1.0 by Codex (fix log 43-48).
++
++    def test_definite_counts_every_entry_110(self):
++        # Row 1 is dominated only if the entry in column 2 is counted: eigenvalue -1.
++        r = matrix.definite(self._matrix([[1, 0, 0], [0, 1, 2], [0, 2, 1]]))
++        self.assertEqual(r.margin, -1)
++        self.assertFalse(r)
++        r = matrix.definite(self._matrix([[9, 1, 2, 3], [1, 9, 4, 1], [2, 4, 9, 2],
++                                          [3, 1, 2, 9]]))
++        self.assertEqual(r.margin, 1)
++
++    def test_coarsen_points_110(self):
++        for q, lo, hi in (("1/3", (1, 4), (3, 8)), ("-1/3", (-3, 8), (-1, 4)),
++                          (5, (4, 1), (6, 1)), ("3/4", (3, 4), (3, 4))):
++            x = en.interval(q, q)
++            with self.subTest(q=q):
++                self.assertEqual(en.coarsen(x, 2).bounds(), (self.Q(*lo), self.Q(*hi)))
++
++    def test_huge_fractions_110(self):
++        n = 10 ** 5000
++        for q in (Fraction(n, 3), Fraction(1, n), Fraction(-n)):
++            self.assertEqual(en.fraction(en.exact(q)), q)
++        self.assertEqual(en.exact(self.Q(-2, 3)), self.Q(-2, 3))
++        self.assertEqual(en.exact(Fraction(_Int64(3), _Int64(4))), self.Q(3, 4))
++
++    def test_direction_types_110(self):
++        for f in (en.decimal, en.significant):
++            for value in (False, 1.5, None):
++                with self.subTest(f=f.__name__, value=value), self.assertRaises(TypeError):
++                    f(1, 2, value)
++            with self.assertRaises(ValueError):
++                f(1, 2, "LEFT")
++
++    def test_expr_order_and_ranges_110(self):
++        e = expr
++        x, y = e.axis(0), e.axis(1)
++        self.assertEqual((x * y).tree, ("mul", ("axis", 0), ("axis", 1)))
++        self.assertEqual((x + y).tree, ("add", ("axis", 0), ("axis", 1)))
++        n = 2 ** 32
++        wide, small = Fraction(_Int64(n), 1), Fraction(1, n)
++        self.assertEqual(e.rng(small, wide).tree, ("range", f"1/{n}", str(n)))
++        self.assertEqual(e.rng(wide, n).tree, ("range", str(n), str(n)))
++        with self.assertRaises(ValueError):
++            e.rng(wide, small)
++
++    def test_expr_is_fixed_110(self):
++        for tree in (("add", ("axis", 0), ["q", "1"]), ["axis", 0], (), ("q", 0.5),
++                     ("axis", True), ("neg", ()), "axis"):
++            with self.subTest(tree=tree), self.assertRaises(TypeError):
++                expr.Expr(tree)
++        same = expr.Expr(("add", ("axis", 0), ("q", "1")))
++        self.assertEqual(same, expr.axis(0) + 1)
++        self.assertEqual(hash(same), hash(expr.axis(0) + 1))
++
++    def test_replay_recomputes_covers_110(self):
++        h = self._v5()
++        cover.run(h, self._rings(h), out=self.out)
++        self.assertIn(b'"SIGN"', self.data.read_bytes())
++        pattern = re.compile(rb'(\["SIGN","[^"]+","[^"]+",)"POS"\]')
++        self.rewrite(lambda raw: pattern.sub(rb'\1"NEG"]', raw, count=1))
++        self.assertEqual(check.verify(self.out).covered, 0)  # the structure is still valid
++        with self.assertRaisesRegex(check.CheckError, "cover of F"):
++            check.verify(self.out, leaves="all")
++        self.assertEqual(self._command(self.out)[0], 1)
++
++    def test_empty_cover_is_not_counted_110(self):
++        h = self._v5(rules=[ledger.Rule("DECIDED", "rings=2", [(1, "POS")])])
++        found = [(1, 2), (3, 4)]
++        cover.run(h, lambda tile: cover.DECIDED("rings=2", witness=found, cover={}),
++                  out=self.out)
++        self.assertEqual(check.verify(self.out, leaves="all").covered, 0)
++        code, out, _ = self._command(self.out)
++        self.assertEqual(code, 0)
++        self.assertIn("claimed leaves with a recomputed cover: 0\n", out)
++
++    def test_command_reads_the_ledger_once_110(self):
++        self.sample()
++        opened, original = [], Path.open
++
++        def counted(path, *args, **kwargs):
++            opened.append(path.name)
++            return original(path, *args, **kwargs)
++
++        with patch.object(Path, "open", counted):
++            code, out, _ = self._command(self.out)
++        self.assertEqual((code, opened.count("ledger.jsonl")), (0, 1))
++        self.assertIn(f"backend {self.backend}, {self.h.precision_bits} bits\n", out)
++        self.assertIn(sha256(self.data.read_bytes()).hexdigest(), out)
++
++    def test_command_backend_110(self):
++        self.sample()
++        other = "arb" if self.backend == "stdlib" else "stdlib"
++        self.assertEqual(self._command(self.out, "--backend", self.backend)[0], 0)
++        code, out, err = self._command(self.out, "--backend", other)
++        self.assertEqual((code, out), (1, ""))
++        self.assertTrue(err.startswith("FAIL "))
++
++    def test_command_long_precision_110(self):
++        if self.backend != "stdlib":
++            return  # a working precision, not a grid, on arb
++        bits = 10 ** 4500  # longer than the default limit on decimal strings
++        cover.run(replace(self.h, precision_bits=bits), _classify, out=self.out)
++        code, out, err = self._command(self.out)
++        self.assertEqual((code, err), (0, ""))
++        self.assertIn("backend stdlib, 1" + "0" * 4500 + " bits\n", out)
++
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)

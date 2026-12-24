@@ -121,7 +121,7 @@ print("未決の割合", summary.undecided.volume_fraction)
 
 ## 5　台帳を点検する
 
-`result` フォルダに二つのファイルができる。`ledger.jsonl` が一枚ずつの記録、`CLAIMS.md` が要約である。**記録を全部計算し直して確かめるのは、次の一行である。**
+`result` フォルダに二つのファイルができる。`ledger.jsonl` が一枚ずつの記録、`CLAIMS.md` が要約である。**すべての葉を点検し、記録した値を計算し直して照らすのは、次の一行である。**
 
 ```sh
 python -m geoenclosure.check result
@@ -134,10 +134,12 @@ ledger_sha256: …
 leaves: 8 = claimed 6 + excluded 0 + undecided 2
 replayed: 8 leaves; 0 were never evaluated in the run
 claimed leaves with a rule: 0 referring to a witness or a count, 6 not; without a rule: 0
-covers recomputed: 0
+claimed leaves with a recomputed cover: 0
 PASS
 DIAGNOSTIC_ONLY: the ledger agrees with its own records. This is not a mathematical proof.
 ```
+
+計算し直すのは、葉ごとに台帳へ残した観測の値（と、形 0.5 の覆い）である。`classify` は動かさず、根の窓などの証人も探し直さない。予算が切れて一度も調べなかった葉は、その数を分けて出す。
 
 点検は、作った人のプログラムを使わない。だから、**受け取った人が、自分の手元で確かめられる。** 点検が見るのは「記録が、書いてあるとおりに再現するか」である。「問いの立て方が正しいか」は、人が読んで確かめる。
 
