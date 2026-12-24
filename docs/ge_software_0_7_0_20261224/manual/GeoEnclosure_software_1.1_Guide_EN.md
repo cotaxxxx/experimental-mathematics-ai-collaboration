@@ -2,7 +2,7 @@
 
 **For people, and for AIs, using it for the first time**
 
-2026-12-24 · Katsushi Furuta (DAYBREAK) · English version
+2026-12-25 · Katsushi Furuta (DAYBREAK) · English version
 
 This guide takes you as far as making your first ledger and reading it. The promises in detail are in the Specification; every function is in `API.md` inside the zip, which is authoritative.
 

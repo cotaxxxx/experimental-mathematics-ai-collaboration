@@ -1,6 +1,6 @@
 # GeoEnclosure software 1.1 Prompts for AI
 
-2026-12-24 · Katsushi Furuta (DAYBREAK) · English version
+2026-12-25 · Katsushi Furuta (DAYBREAK) · English version
 
 These prompts are meant to be pasted as they are when you ask an AI to do a GeoEnclosure calculation. They collect the items whose absence caused trouble when AIs were asked to do the work of Experimental Mathematics 1 to 7.
 
