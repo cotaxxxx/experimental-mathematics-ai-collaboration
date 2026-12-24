@@ -2,7 +2,7 @@
 
 2026-12-24 · Claude（監査）が用意。査読（Gemini・Muse）、先行研究の調べ、Judge の通読を反映した版。
 
-**投稿するのは Judge。** この短報の予約 DOI は、短報と zip に書き入れない。**先に 7-3 を公開し、その DOI を監査が入れてから、下の 3 ファイルを組み立てる。**
+**投稿するのは Judge。** この短報の予約 DOI は、短報と zip に書き入れない。7-3 は 2026-12-24 に公開済み。その DOI を入れて組み立てた。
 
 ## 入力する項目
 
@@ -57,7 +57,7 @@ Use of AI: design, audit, sealed answers, comparison, figure, draft and English 
 
 | 関係 | 識別子 | Scheme | Resource type |
 |---|---|---|---|
-| Is supplement to | （7-3 の DOI。公開後に入れる） | DOI | Publication / Working paper |
+| Is supplement to | 10.5281/zenodo.25596484（実験数学 7-3、版の DOI） | DOI | Publication / Working paper |
 | References | arXiv:2612.30255（文献 [1]） | arXiv | Publication / Preprint |
 | References | 10.5281/zenodo.25378300（GeoEnclosure 1.0） | DOI | Software |
 | References | 10.1088/1126-6708/2000/06/006（文献 [3]） | DOI | Publication / Journal article |
@@ -67,13 +67,15 @@ Use of AI: design, audit, sealed answers, comparison, figure, draft and English 
 | References | 10.1088/1126-6708/2005/06/056（文献 [7]） | DOI | Publication / Journal article |
 | Is documented by | https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/tree/main/docs/series7_stability_width_20261221 | URL | Other |
 
-## 上げるファイル（3 個。7-3 の DOI を入れて組み立てたあとに、大きさと MD5 を書く）
+## 上げるファイル（3 個）
 
-- `GeoEnclosure_Experiment_7-4_EN.md`
-- `GeoEnclosure_Experiment_7-4_package_v1.0.zip`（約 11 MB）
-- `GeoEnclosure_Experiment_7-4_figures.zip`
+| ファイル | 大きさ | SHA-256 | MD5（プレビューで照合） |
+|---|---:|---|---|
+| `GeoEnclosure_Experiment_7-4_EN.md` | 12,139 B | `9eca281c98e481b5c529f8b14f9c3a2200f95d9093d1e1df92ed032e9a3c1f13` | `31664d1c93debf16d6cbf9fecd69f2d6` |
+| `GeoEnclosure_Experiment_7-4_package_v1.0.zip` | 10,742,267 B | `17199c49493f3ff7a4224708fd41e8a740569a0b9b64347953c385a4aeb2932d` | `41b676f3007824439f34bdedcd694e85` |
+| `GeoEnclosure_Experiment_7-4_figures.zip` | 195,717 B | `c3021dcfb5cba422b504489c78c2d37d877e1c781544856bd06b6730257ab46f` | `3857833f934e91fb5253b8c6516648b6` |
 
-仮の DOI での試し組み（2026-12-24）：66 ファイル。2 回組み立てて同じバイト。展開した一式の中だけで、照合、台帳の読み取り（誤り 0）、査読の点検、図（英語）が一致。
+2 回組み立てて同じバイト。展開した一式の中だけで、照合、台帳の読み取り（誤り 0）、査読の点検、図（英語）が一致。7-3 の束をそのまま使っているので、7-3 は版の DOI で引く。
 
 ## 公開の手順（Judge）
 
