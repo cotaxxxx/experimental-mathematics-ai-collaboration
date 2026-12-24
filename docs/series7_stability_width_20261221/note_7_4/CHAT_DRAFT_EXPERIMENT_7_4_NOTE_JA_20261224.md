@@ -28,7 +28,7 @@
 
 範囲をここで切ったのは、外へ行くほど内部の空間が小さくなり、模型の前提が弱くなるためである。監査の浮動小数点の計算では、谷は少なくとも |n₁| = 268 まで続く。
 
-「どこまで 0 に近づくか」を流束の整数で考えることは、Bousso–Polchinski [3] から始まり、0 に近い値の数え方 [4]、探し方の難しさと速い方法 [5]、別の模型での並び方 [6] など、多くの研究がある。ここでは考え方の新しさを主張しない。[1] の模型で、実際に数えた記録である。
+「どこまで 0 に近づくか」を流束の整数で考えることは、Bousso–Polchinski [3] から始まり、0 に近い値の数え方 [4]、探し方の難しさと速い方法 [5]、別の模型での並び方 [6]、M 理論のほかのコンパクト化での真空の統計 [7] など、多くの研究がある。ここでは考え方の新しさを主張しない。[1] の模型で、実際に数えた記録である。
 
 ## 2　結果
 
@@ -88,6 +88,7 @@
 - 二つの束に点を渡す台本と計算：Claude Code（Anthropic、別の会話）
 - 主の束：Codex（OpenAI）、検算の束：Muse（Meta）。どちらも 7-3 で作ったもの
 - 日英の版の査読：Gemini（Google）、Muse（Meta。検算の束の作り手と同じ製品）
+- 文献の検索：Perplexity、Claude（Anthropic）
 - 問い・方針・裁定・公開の判断：著者
 
 ## 文献
@@ -98,3 +99,4 @@
 [4] C. Asensio, A. Seguí, "A geometric-probabilistic method for counting low-lying states in the Bousso-Polchinski Landscape", arXiv:0812.3247
 [5] N. Bao, R. Bousso, S. Jordan, B. Lackey, "Fast optimization algorithms and the cosmological constant", Phys. Rev. D 96, 103512 (2017), arXiv:1706.08503
 [6] J. Halverson, J. Khoury, C. Long, "Small Vacuum Energy and Tunneling in a Modified Bousso-Polchinski Model", arXiv:2605.05357 (2026)
+[7] B. S. Acharya, F. Denef, R. Valandro, "Statistics of M theory vacua", JHEP 06 (2005) 056, hep-th/0502060

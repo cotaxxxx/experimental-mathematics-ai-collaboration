@@ -8,4 +8,4 @@
 '5\u3000Reproduction\n\nThe design, ' JA only {} EN only {}
 'Use of AI\n\n- Design, audit, ' JA only {} EN only {}
 'References\n\n[1] G. B. De Luc' JA only {} EN only {}
-CJK left in EN: {'あ', 'と', 'れ', 'に', '開', 'る', '公', '入', 'の'}
+CJK left in EN: {'公', 'に', 'と', 'る', '開', '入', 'あ', 'れ', 'の'}

@@ -50,10 +50,10 @@ Limits: only the reference potential was examined, without corrections. The smal
 
 Contents: the note (English, with a Japanese reference translation), Figure 1 with its script, the two scripts that hand the points to the bundles, tables, logs, the production ledger of the primary bundle, the sealed preview, the comparison and its output, the audit's reading of the ledger, the reviews with the audit's answers, and the design, request, seal record and audits. The bundles themselves are in the package of 7-3.
 
-Use of AI: design, audit, sealed answers, comparison, figure, draft and English version by Claude (Anthropic); the scripts and the calculation by Claude Code (Anthropic, a separate conversation); primary bundle by Codex (OpenAI) and checker bundle by Muse (Meta), both made for 7-3; reviews by Gemini (Google) and Muse (Meta). Decisions and responsibility rest with the author.
+Use of AI: design, audit, sealed answers, comparison, figure, draft and English version by Claude (Anthropic); the scripts and the calculation by Claude Code (Anthropic, a separate conversation); primary bundle by Codex (OpenAI) and checker bundle by Muse (Meta), both made for 7-3; literature search by Perplexity and Claude; reviews by Gemini (Google) and Muse (Meta). Decisions and responsibility rest with the author.
 ```
 
-### Related works（1 行に識別子 1 個、8 行）
+### Related works（1 行に識別子 1 個、9 行）
 
 | 関係 | 識別子 | Scheme | Resource type |
 |---|---|---|---|
@@ -64,6 +64,7 @@ Use of AI: design, audit, sealed answers, comparison, figure, draft and English 
 | References | arXiv:0812.3247（文献 [4]） | arXiv | Publication / Preprint |
 | References | arXiv:1706.08503（文献 [5]） | arXiv | Publication / Preprint |
 | References | arXiv:2605.05357（文献 [6]） | arXiv | Publication / Preprint |
+| References | 10.1088/1126-6708/2005/06/056（文献 [7]） | DOI | Publication / Journal article |
 | Is documented by | https://github.com/cotaxxxx/experimental-mathematics-ai-collaboration/tree/main/docs/series7_stability_width_20261221 | URL | Other |
 
 ## 上げるファイル（3 個。7-3 の DOI を入れて組み立てたあとに、大きさと MD5 を書く）

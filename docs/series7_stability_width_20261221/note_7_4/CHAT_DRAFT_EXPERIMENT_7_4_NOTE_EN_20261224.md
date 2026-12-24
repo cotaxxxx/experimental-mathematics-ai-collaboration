@@ -28,7 +28,7 @@ The model, the symbols, the decisions and the two bundles are those of 7-3. A pa
 
 The range was cut here because the internal space becomes smaller further out, and the assumptions of the model become weaker. In the audit's floating-point calculation the valley continues at least to |n₁| = 268.
 
-The question of how close to 0 the energy can come by a choice of flux integers goes back to Bousso and Polchinski [3], and there is much work on it: ways of counting values near 0 [4], the difficulty of the search and fast methods for it [5], the arrangement of the values in another model [6], and more. We claim nothing new in the idea. This is a record of an actual count in the model of [1].
+The question of how close to 0 the energy can come by a choice of flux integers goes back to Bousso and Polchinski [3], and there is much work on it: ways of counting values near 0 [4], the difficulty of the search and fast methods for it [5], the arrangement of the values in another model [6], the statistics of vacua in other compactifications of M theory [7], and more. We claim nothing new in the idea. This is a record of an actual count in the model of [1].
 
 ## 2　Results
 
@@ -88,6 +88,7 @@ The design, the request, the seal record, the scripts, the tables of results and
 - Scripts that hand the points to the two bundles, and the calculation: Claude Code (Anthropic, a separate conversation)
 - Primary bundle: Codex (OpenAI); checker bundle: Muse (Meta). Both were made for 7-3
 - Review of the English and Japanese versions: Gemini (Google) and Muse (Meta; the same product as the maker of the checker bundle)
+- Literature search: Perplexity and Claude (Anthropic)
 - Question, policy, rulings and the decision to publish: the author
 
 ## References
@@ -98,3 +99,4 @@ The design, the request, the seal record, the scripts, the tables of results and
 [4] C. Asensio, A. Seguí, "A geometric-probabilistic method for counting low-lying states in the Bousso-Polchinski Landscape", arXiv:0812.3247
 [5] N. Bao, R. Bousso, S. Jordan, B. Lackey, "Fast optimization algorithms and the cosmological constant", Phys. Rev. D 96, 103512 (2017), arXiv:1706.08503
 [6] J. Halverson, J. Khoury, C. Long, "Small Vacuum Energy and Tunneling in a Modified Bousso-Polchinski Model", arXiv:2605.05357 (2026)
+[7] B. S. Acharya, F. Denef, R. Valandro, "Statistics of M theory vacua", JHEP 06 (2005) 056, hep-th/0502060
