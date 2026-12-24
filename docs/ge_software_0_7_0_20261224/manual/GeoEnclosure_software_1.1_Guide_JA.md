@@ -1,0 +1,231 @@
+# GeoEnclosure software 1.1 手引き
+
+**はじめて使う人と、はじめて使う AI のために**
+
+2026-12-24 · 古田勝士（DAYBREAK） · 部品の版 0.7.0 · 日本語版
+
+この手引きは、最初の台帳を一つ作って読めるようになるまでを扱う。細かい約束は「仕様書」に、すべての関数は zip の中の `API.md`（英語、正本）にある。
+
+## 1　これは何をする道具か
+
+式の値を、一点ずつではなく**区画ごとに**調べる道具である。
+
+> **何を測るかを決め、値を区間で包み、符号を読み、判断を一つずつ台帳に残す。**
+
+たとえば「どの b でも解が 2 個ある」と言いたいとき、b を細かく刻んで 1,000 点試しても、点と点の間は残る。GeoEnclosure は、b の区画をまるごと入れて計算し、値が必ず入る区間を返す。その区間が 0 をまたがなければ、区画の中のどの b でも符号は同じである。
+
+結果は三つに分かれる。**三つは、いつも並べて報告する。**
+
+| 分類 | 意味 |
+|---|---|
+| **主張**（claimed） | 決まった。解の個数が決まった区画と、解がないと決まった区画 |
+| **除外**（excluded） | 計算の前に、理由を書いて外すと決めた区画 |
+| **未決**（undecided） | 決められなかった区画。止まった理由を残す |
+
+**結果の格は、いつも `DIAGNOSTIC_ONLY`（診断用）である。** 台帳が点検に合格しても、数学の証明にはならない。
+
+## 2　用意
+
+Python 3.10 以上があればよい。ほかの部品は要らない。zip は展開しなくても使える。
+
+```sh
+export PYTHONPATH="$PWD/geoenclosure-0.7.0.zip"
+python -m geoenclosure.selftest --backend stdlib
+```
+
+最後に `FAILURES 0` と出れば、道具は動いている。
+
+計算の土台は二つある。`stdlib` は Python だけで動く。`arb` は `python-flint` 0.9.0 を入れたときに使え、重い計算で速い。**一つの台帳は、一つの土台で通す。**
+
+## 3　区間で包む
+
+```python
+from geoenclosure import enclose as en
+from geoenclosure.read import sign
+
+with en.precision(64, backend="stdlib"):
+    x = en.interval(1, 2)              # 1 から 2 までの、すべての x
+    y = en.sq(x) - en.point(2)         # x² − 2
+    print(*y.bounds())
+    print(sign(y).value)
+    print(en.decimals(en.sqrtp(en.point(2)), 6))
+```
+
+```text
+-1 2
+CONTAINS_ZERO
+('1.414213', '1.414214')
+```
+
+- `y` は、x が 1 から 2 のどこにあっても x² − 2 が必ず入る区間である。0 を含むので、符号はまだ分からない（`CONTAINS_ZERO`）。**分からないことは、分からないと返る。**
+- 小数は `0.1` ではなく `"1/10"` と書く。コンピューターの小数は、0.1 を正確に表せないためである。
+- 画面や表に書くときは `decimals` を使う。下は切り捨て、上は切り上げなので、書いた値が本当の値を外さない。
+
+## 4　最初の台帳
+
+問い：**t² + b t + 1 = 0 の実数解は、b が 0 から 4 のとき何個か。**
+
+答えは判別式 D = b² − 4 の符号で決まる。負なら 0 個、正なら 2 個、0 なら重なって 1 個である。
+
+```python
+from geoenclosure import box, cover, enclose as en, ledger
+from geoenclosure.expr import axis, sq, trees
+from geoenclosure.read import Sign, sign
+
+b = axis(0)
+header = ledger.Header(
+    problem=ledger.Problem(
+        "二次方程式の実数解", ["b"], "t^2 + b t + 1 = 0、D = b^2 - 4",
+        trees(sq(b) - 4),                                      # 0 番の観測：D
+        rules=[ledger.Rule("DECIDED", "roots=2", [(0, "POS")]),
+               ledger.Rule("NO_SOLUTION", None, [(0, "NEG")])]),
+    domain=box.Box([(0, 4)], backend="stdlib"),
+    claim="b の区画ごとに、実数解の個数を数える。",
+    excluded="なし",
+    conventions=ledger.Conventions("区画は閉区間。境目の b は両側に入る。", "D = 0 は未決に残す。"),
+    budget=100,
+    limits="幅 1/4 まで分ける。内側の計算の上限は なし。",
+    format=ledger.FORMAT4)
+
+def classify(tile):
+    s = sign(ledger.evaluate(header, tile)[0])                 # 台帳に残るのと同じ値で決める
+    if s is Sign.POS:
+        return cover.DECIDED("roots=2")
+    if s is Sign.NEG:
+        return cover.NO_SOLUTION
+    low, high = tile.bounds[0]
+    return cover.UNDECIDED("DEPTH") if high - low <= en.exact("1/4") else cover.SPLIT(0)
+
+summary = cover.run(header, classify, out="result")
+print("主張", summary.claimed.leaves, "除外", summary.excluded.leaves,
+      "未決", summary.undecided.leaves)
+print("未決の割合", summary.undecided.volume_fraction)
+```
+
+```text
+主張 6 除外 0 未決 2
+未決の割合 1/8
+```
+
+![図 1](figure/guide_example_ja.png)
+
+**図 1.** 上：D = b² − 4 と、区画ごとに包んだ箱。下：台帳の 8 枚の葉。D が 0 をまたぐ b = 2 の両隣だけが、未決に残る。
+
+**未決の 2 枚は、失敗ではない。** b = 2 では D がちょうど 0 なので、どれだけ細かく分けても、b = 2 に触れる区画の符号は決まらない。それが正直に残っている。
+
+このプログラムは警告を一つ出す（`LedgerWarning`）。「規則が、葉ごとに見つけたものを確かめていない」という知らせである。この問いは D の符号だけで決まるので、このままでよい。根の窓などを使う問題では、手を止めて読む。
+
+## 5　台帳を点検する
+
+`result` フォルダに二つのファイルができる。`ledger.jsonl` が一枚ずつの記録、`CLAIMS.md` が要約である。**記録を全部計算し直して確かめるのは、次の一行である。**
+
+```sh
+python -m geoenclosure.check result
+```
+
+```text
+geoenclosure.check 0.7.0
+ledger: geoenclosure/0.4, written by package 0.7.0, backend stdlib, 128 bits
+ledger_sha256: …
+leaves: 8 = claimed 6 + excluded 0 + undecided 2
+replayed: 8 leaves; 0 were never evaluated in the run
+claimed leaves with a rule: 0 referring to a witness or a count, 6 not; without a rule: 0
+covers recomputed: 0
+PASS
+DIAGNOSTIC_ONLY: the ledger agrees with its own records. This is not a mathematical proof.
+```
+
+点検は、作った人のプログラムを使わない。だから、**受け取った人が、自分の手元で確かめられる。** 点検が見るのは「記録が、書いてあるとおりに再現するか」である。「問いの立て方が正しいか」は、人が読んで確かめる。
+
+`cover.run` が終わっただけでは、葉の計算し直しは済んでいない。本番のあとは、必ずこの一行を流す。
+
+## 6　よく使う形を二つ
+
+### 根を数える（1 変数）
+
+```python
+from geoenclosure import enclose as en, roots1d
+
+p = lambda x: en.horner([1, -3, 0, 1], x)       # x³ − 3x + 1（低い次数から並べる）
+dp = lambda x: en.horner([-3, 0, 3], x)         # 微分
+with en.precision(64, backend="stdlib"):
+    r = roots1d.isolate(-2, 2, p, dp, max_depth=20, max_evals=2000)
+    print(r.complete, len(r.windows))
+```
+
+```text
+True 3
+```
+
+`complete` が `True` のとき、窓の一つ一つに根がちょうど一つあり、窓の外には一つもない。`False` のときは**何も言えない**（「根がない」ではない）。止まった理由は `r.reason` と `r.detail` にある。
+
+### 谷かどうかを確かめる（正定値）
+
+```python
+from geoenclosure import enclose as en, matrix
+
+with en.precision(64, backend="stdlib"):
+    e = lambda v: en.interval(en.exact(v) - en.exact("1/100"), en.exact(v) + en.exact("1/100"))
+    H = [[e(5), e(2)], [e(2), e(1)]]            # 二階微分の行列（幅つき）
+    print(bool(matrix.definite(H)))
+    print(bool(matrix.definite(H, matrix.suggest(H))))
+```
+
+```text
+False
+True
+```
+
+二階微分の行列が正定値なら、そこは谷（極小）である。一つ目の `False` は「この見方では示せない」という意味で、「谷でない」ではない。`suggest` は見る向きを選び直し、二つ目で示せている。
+
+## 7　何を測るかを決める
+
+道具が決めてくれないのは、ここである。**計算の前に、次の七つを書く。**
+
+1. **問い**：何の個数、何の符号を知りたいか
+2. **測る量**：符号を読めば答えが出る量は何か（上の例では判別式）
+3. **範囲**：どの箱を調べるか
+4. **外すもの**：特異点の近くなど、先に外す所とその理由
+5. **境目**：区画の端にある解を、どう数えるか
+6. **上限**：何回まで、どこまで細かく分けるか
+7. **答え合わせ**：答えの分かっている問題で、同じ道具立てを先に試したか
+
+計算を始める前に、見出し（header）とプログラムを Git などに記録しておくと、「結果を見てから条件を変えていない」ことを示せる。
+
+決まらない区画が多いときは、分ける数を増やす前に、**測る量を変えられないか**を考える。同じ式でも、くくり方や座標を変えると、区間の幅が大きく変わる。
+
+## 8　つまずきやすい所
+
+| したこと | どうなるか | こうする |
+|---|---|---|
+| `0.25` と書いた | 断られる | `"1/4"` と書く |
+| 結果を `float` や `round` で表に書いた | 区間が本当の値を外すことがある | `en.decimals(x, 桁数)` |
+| とても小さい数を `dyadic` で丸めた | 0 になるか、幅が巨大になる | `en.coarsen(x, 有効ビット数)` |
+| 未決を「解なし」と読んだ | 誤り | 未決は「分からない」。割合を書く |
+| 除外を書かずに主張だけ報告した | 都合のよい範囲だけに見える | 主張・除外・未決を並べる |
+| 隣の区画の根の数を足した | 誤り（区画ごとの b が違う） | 足さない |
+| 区画の端に根があった | 決まらない | 端をずらすか、未決に残す |
+| `PASS` を証明と読んだ | 誤り | 「記録どおりに再現した」だけ |
+
+## 9　AI に使わせるとき
+
+AI に zip を渡し、次のように頼む。
+
+> 添付の GeoEnclosure の zip にある README.md、API.md、LEDGER_FORMAT.md を先に読んでください。
+> 計算の前に、問い、測る量、範囲、除外、境目、上限を書いて見せてください。私が承認してから流してください。
+> 結果は、主張・除外・未決を必ず並べてください。未決を減らすために、範囲や除外をあとから変えないでください。
+> 最後に `python -m geoenclosure.check` を流し、出力をそのまま見せてください。
+
+**何を測るかを決めるのは、人の仕事である。** そこを任せきりにすると、答えやすい問いに置き換わっていても気づけない。大事な結果は、別の作り手に、この部品を使わずに作らせて比べる。
+
+## 10　使ってはいけない所
+
+- 安全、人命、お金に関わる判断の、ただ一つの根拠にしない。
+- 「GeoEnclosure が認めた」という形で、結論に権威をつけない。認証や保証のしくみではない。
+- ほかの人から受け取った台帳は、データとして点検できる。**プログラムのほうは、中を読んでから、隔離した所で流す。**
+
+部品と文書は無保証で、使った結果の責任は使う人にある。くわしくは zip の中の `README.md` の Warnings を読む。
+
+---
+
+文書：CC BY 4.0　部品：MIT　下書き・図・部品 0.4.0〜0.7.0 の追加分：Claude（Anthropic）　部品 0.3.2 まで：ChatGPT（OpenAI）　方針・裁定・公開の判断：著者

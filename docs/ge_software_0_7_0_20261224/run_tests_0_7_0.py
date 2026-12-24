@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""研究 PC で GeoEnclosure 0.7.0 の試験を全部流す（監査の台本、2026-12-24 版 2）。
+"""研究 PC で GeoEnclosure 0.7.0 の試験を全部流す（監査の台本、2026-12-24 版 3。手引きの例も流す）。
 使い方：  python3 run_tests_0_7_0.py          0.7.0 を試す（本番）
           python3 run_tests_0_7_0.py --rehearse   今ある 0.6.0 で環境だけを確かめる
 同じフォルダの kit/ を使う。すべて bwrap の中（ネットワークなし、書けるのは新しい作業フォルダだけ）。
@@ -30,7 +30,7 @@ if not rehearse: G.write_bytes(get(G.name))
 print("試す部品:", G.name, sha(G.read_bytes()))
 def box(py, pkg, args):
     return ["bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--cap-drop", "ALL", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp",
-            "--bind", str(W), str(W), "--chdir", str(W), "--setenv", "PYTHONPATH", str(pkg), "--setenv", "PYTHONDONTWRITEBYTECODE", "1", "--", str(py), *args]
+            "--bind", str(W), str(W), "--chdir", str(W), "--setenv", "PYTHONPATH", str(pkg), "--setenv", "PYTHONDONTWRITEBYTECODE", "1", "--setenv", "PYTHONUTF8", "1", "--", str(py), *args]
 # Python を探す：3.10 以上。版と、python-flint 0.9.0 の有無で分ける
 cand = [shutil.which(x) for x in ("python3.11", "python3.13", "python3")]
 for d, sub, _ in os.walk(H):
@@ -59,6 +59,8 @@ if not rehearse:
             jobs += [(f"fuzz070_{b}_{s}", py, G, ["fuzz_ge_0_7_0.py", b, s, "2000"], "TOTAL VIOLATIONS+ERRORS 0"),
                      (f"fuzz060_{b}_{s}", py, G, ["fuzz_ge_0_6_0_cover.py", b, s, "300", "fuzz060_out"], "TOTAL VIOLATIONS+ERRORS 0"),
                      (f"fuzz050_{b}_{s}", py, G, ["fuzz_ge_0_5_0.py", b, s, "2000", "fuzz050_out"], "TOTAL VIOLATIONS+ERRORS 0")]
+    (W / "guide.md").write_bytes(get("guide.md")); (W / "run_guide_examples.py").write_bytes(get("run_guide_examples.py"))
+    jobs += [("guide_examples", py, G, ["run_guide_examples.py", "guide.md", "guide_out"], "EXAMPLES 5 FAILURES 0")]
     jobs += [("check_all", py, G, ["-m", "geoenclosure.check", "old_ledgers/6-5/001"], "")]
 jobs += [("compat_060", py, old, ["compat_ge_0_5_0.py", "compat_060.json", "old_ledgers"], ""), ] + ([] if rehearse else [("compat_070", py, G, ["compat_ge_0_5_0.py", "compat_070.json", "old_ledgers"], "")])
 def run(j):
