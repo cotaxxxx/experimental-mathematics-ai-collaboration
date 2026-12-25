@@ -19,7 +19,7 @@
 | GeoEnclosure_software_1.1_AI_Prompts_EN.md | 9f84ae40ea3bba449782d47261ae6116 |
 | GeoEnclosure_software_1.1_Specification_EN.md | 586f35c11430e5f88af2af708b1e5b55 |
 
-ファイルを落として SHA-256 まで照らす確認は、Dig に頼む（まだ）。
+**研究 PC での照合（Dig、2026-12-25）：** 14:05:36〜14:05:46 JST に 5 個を Zenodo から落とし、SHA-256 が 5 個とも一致。DOI は登録 25619928 に行き着き、HTTP 200。根拠は Dig の報告の文による（報告の表の SHA-256 の欄は空で、値そのものは監査は見ていない）。
 
 ## 公開の前に見つけて直したこと
 
@@ -33,6 +33,5 @@
 
 ## 残り
 
-- Dig による、Zenodo から落としたファイルの照合
-- 三回目の試験の結果 `GE_1_1_dig_3_result.zip` の受け取り
+- 三回目の試験の結果 `GE_1_1_dig_3_result.zip` の受け取り（Dig は 14:07 の報告で、SHA-256 `ab26597c0c26da16b0d225959316fa7cea9ad7a5ea6725a3a91c481ccf84ce95` の一致と zip の整合を確認。現物は監査にまだ届いていない）
 - 次の版への宿題：`docs/ge_fix_log/GE_FIX_LOG.md` の 49 と 50
