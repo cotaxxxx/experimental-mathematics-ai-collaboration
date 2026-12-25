@@ -1,5 +1,7 @@
 # Zenodo 投稿票：GeoEnclosure software 1.1（GeoEnclosure 1.0 の登録の New version）
 
+**使わない（2026-12-25 昼）：** Judge の裁定で、ソフトだけの新規登録に変えた。投稿票は `ZENODO_SUBMISSION_SHEET_GE_1_1_SOFTWARE_20261225.md`。
+
 2026-12-24 · Claude（監査）が用意。公開日は 2026-12-25 の予定。**投稿するのは Judge。** 12-19 の票（部品 0.4.0 のとき）は使わない。
 
 - 裁定（12-19）：DOI は別にとらず、1.0 の New version にする。全版共通の DOI は 10.5281/zenodo.25378299 のまま。
